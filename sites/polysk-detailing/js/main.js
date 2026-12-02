@@ -88,9 +88,16 @@
     });
   }
 
+  // Suwak przed / po
+  document.querySelectorAll('.ba').forEach((ba) => {
+    const r = ba.querySelector('.ba-range');
+    const set = () => ba.style.setProperty('--pos', r.value + '%');
+    r.addEventListener('input', set); set();
+  });
+
   // Delikatne pojawianie się sekcji
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const els = document.querySelectorAll('.steps li, .review, .pr, .mosaic figure');
+    const els = document.querySelectorAll('.svc, .steps li, .review, .pr, .mosaic figure');
     const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
     els.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
   }
