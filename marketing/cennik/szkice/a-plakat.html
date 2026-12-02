@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Szkic A — polska szkoła plakatu</title>
+<link rel="stylesheet" href="../../../design/fonts/caveat-brush/caveat-brush.css">
+<link rel="stylesheet" href="../../../design/fonts/poltawski-nowy/poltawski-nowy.css">
+<style>
+  :root { --paper: #f4f4f1; --red: #d4202c; --ink: #141414; --sun: #f2b705; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1080px; height: 1350px; overflow: hidden; background: var(--paper); color: var(--ink); position: relative;
+         font-family: 'Poltawski Nowy Variable', Georgia, serif; }
+  svg.art { position: absolute; left: 0; top: 0; width: 1080px; height: 720px; }
+  .hand { font-family: 'Caveat Brush', cursive; }
+  .title { position: absolute; left: 150px; top: 205px; width: 640px; transform: rotate(-5deg); color: #fff;
+           font-size: 112px; line-height: .86; }
+  .title small { display: block; font-size: 52px; margin-top: 18px; color: var(--sun); }
+  .list { position: absolute; left: 90px; right: 90px; top: 760px; }
+  .row { display: flex; align-items: baseline; gap: 14px; font-size: 33px; padding: 9px 0; }
+  .row i { flex: 1; border-bottom: 2px dotted #9a9a96; transform: translateY(-8px); }
+  .row b { font-weight: 700; font-variant-numeric: lining-nums; }
+  .row em { font-size: 21px; color: #66665f; font-style: italic; margin-left: 4px; }
+  .row.hit b { background: var(--sun); padding: 0 8px; }
+  .extra { font-size: 21px; line-height: 1.5; color: #4a4a45; margin-top: 18px; font-style: italic; }
+  .sign { position: absolute; left: 90px; right: 90px; bottom: 54px; display: flex; justify-content: space-between; align-items: end; }
+  .sign p { font-size: 19px; line-height: 1.45; color: #4a4a45; }
+  .sign .hand { font-size: 62px; color: var(--red); transform: rotate(-4deg); line-height: 1; }
+</style>
+</head>
+<body>
+<svg class="art" viewBox="0 0 1080 720" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="14"/>
+    </filter>
+    <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="9"/>
+    </filter>
+  </defs>
+  <!-- słońce -->
+  <circle cx="880" cy="150" r="96" fill="#f2b705" filter="url(#rough)"/>
+  <!-- okno przeglądarki jak wycinanka -->
+  <g transform="rotate(-5 520 380)" filter="url(#rough)">
+    <rect x="110" y="120" width="780" height="520" fill="#d4202c"/>
+    <rect x="110" y="120" width="780" height="70" fill="#141414"/>
+  </g>
+  <g transform="rotate(-5 520 380)" filter="url(#rough2)">
+    <circle cx="160" cy="155" r="13" fill="#f4f4f1"/><circle cx="200" cy="155" r="13" fill="#f4f4f1"/><circle cx="240" cy="155" r="13" fill="#f4f4f1"/>
+  </g>
+  <!-- kursor -->
+  <path d="M760 430 L760 690 L818 632 L862 712 L900 692 L858 614 L940 606 Z" fill="#141414" filter="url(#rough2)"/>
+</svg>
+
+<h1 class="title hand">Twoja firma w internecie<small>strony od 699 zł</small></h1>
+
+<div class="list">
+  <p class="row">Landing page<em>jedna strona</em><i></i><b>699 zł</b></p>
+  <p class="row">Strona wizytówka<em>do 4 podstron</em><i></i><b>999 zł</b></p>
+  <p class="row hit">Strona firmowa<em>do 7 podstron, galeria</em><i></i><b>1 499 zł</b></p>
+  <p class="row">Premium<em>do 10 podstron</em><i></i><b>2 499 zł</b></p>
+  <p class="row">Sklep internetowy<em>koszyk i płatności</em><i></i><b>od 2 499 zł</b></p>
+  <p class="extra">Domena 100 zł · podstrona 100 zł · SEO od 200 zł · opieka od 99 zł/mies.</p>
+</div>
+
+<div class="sign">
+  <p>50% przedpłaty, 50% po zakończeniu.<br>Domena i hosting płatne osobno.</p>
+  <span class="hand">Napisz do mnie!</span>
+</div>
+</body>
+</html>
