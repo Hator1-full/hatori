@@ -36,7 +36,7 @@
   .packages { list-style: none; }
   .pkg {
     display: grid; grid-template-columns: 54px 1fr auto; column-gap: 18px;
-    padding: 15px 0 15px; border-bottom: 1px solid var(--line); position: relative;
+    padding: 12px 0 12px; border-bottom: 1px solid var(--line); position: relative;
   }
   .num { font-family: var(--display); font-size: 15px; font-weight: 500; color: var(--muted); padding-top: 9px; }
   .head { display: flex; align-items: baseline; gap: 14px; }
@@ -56,12 +56,15 @@
   .badge { font-family: var(--text); font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; background: var(--accent); color: #fff; padding: 6px 11px 5px; border-radius: 999px; align-self: center; }
 
   /* ---------- Usługi dodatkowe ---------- */
-  .extras { margin-top: 22px; }
+  .extras { margin-top: 20px; }
   h2 { font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: .02em; text-transform: uppercase; margin-bottom: 12px; }
   .extras ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
   .extras li { display: flex; align-items: baseline; font-size: 18.5px; font-weight: 500; padding: 6px 0; border-bottom: 1px dashed var(--line); }
   .extras li .dots { flex: 1; }
   .extras li b { font-weight: 700; white-space: nowrap; }
+  .extras sup { color: var(--accent); font-weight: 700; font-size: .7em; margin-left: 2px; }
+  .extra-note { margin-top: 12px; font-size: 15.5px; line-height: 1.5; color: var(--muted); font-weight: 500; }
+  .extra-note b { color: var(--ink); font-weight: 700; }
 
   /* ---------- Stopka ---------- */
   footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 32px; padding-top: 22px; border-top: 2px solid var(--ink); }
@@ -125,10 +128,11 @@
     <li>Podłączenie domeny<span class="dots"></span><b>100 zł</b></li>
     <li>Dodanie animacji<span class="dots"></span><b>od 150 zł</b></li>
     <li>Opieka nad stroną<span class="dots"></span><b>od 99 zł / mies.</b></li>
-    <li>Konfiguracja SEO<span class="dots"></span><b>od 200 zł</b></li>
+    <li>Konfiguracja SEO<sup>*</sup><span class="dots"></span><b>od 200 zł</b></li>
     <li>Dodatkowe zmiany<span class="dots"></span><b>60 zł / godz.</b></li>
     <li>Uzupełnienie treści<span class="dots"></span><b>od 100 zł</b></li>
   </ul>
+  <p class="extra-note"><b>* Konfiguracja SEO</b> — podłączenie do Google Search Console, wizytówka firmy w Mapach Google, dobór słów kluczowych, tytuły i opisy stron pod wyszukiwarkę. Nie obejmuje gwarancji pozycji ani reklamy Google Ads.</p>
 </section>
 
 <footer>
