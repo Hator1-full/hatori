@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Szkic C — styl szwajcarski</title>
+<link rel="stylesheet" href="../../../design/fonts/hanken-grotesk/hanken-grotesk.css">
+<style>
+  :root { --bg: #0e0e0e; --fg: #f2f2f2; --dim: #8b8b8b; --red: #ff2a1a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); color: var(--fg); position: relative;
+         font-family: 'Hanken Grotesk Variable', sans-serif; }
+  /* siatka 6 kolumn: margines 60, kolumna 140, odstęp 12 */
+  .art { position: absolute; left: 0; top: 0; }
+  .t { position: absolute; left: 60px; top: 400px; font-size: 96px; font-weight: 700; line-height: .9; letter-spacing: -.045em; }
+  .meta { position: absolute; left: 60px; top: 60px; display: grid; grid-template-columns: 292px 292px; gap: 12px; font-size: 17px; line-height: 1.35; color: var(--dim); }
+  .meta b { color: var(--fg); font-weight: 600; }
+  table { position: absolute; left: 60px; right: 60px; top: 720px; border-collapse: collapse; width: 960px; }
+  td { padding: 15px 0 14px; border-top: 1px solid #333; vertical-align: baseline; }
+  tr:last-child td { border-bottom: 1px solid #333; }
+    .k { font-size: 31px; font-weight: 600; letter-spacing: -.02em; }
+  .d { width: 380px; font-size: 17px; color: var(--dim); }
+  .c { width: 180px; text-align: right; font-size: 31px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  tr.hit .k, tr.hit .c { color: var(--red); }
+  .foot { position: absolute; left: 60px; right: 60px; bottom: 58px; display: grid; grid-template-columns: 444px 1fr; gap: 72px; font-size: 17px; line-height: 1.45; color: var(--dim); }
+  .foot b { color: var(--fg); font-weight: 600; }
+  .foot .cta { justify-self: end; align-self: end; font-size: 31px; font-weight: 700; color: var(--fg); letter-spacing: -.02em; }
+  .foot .cta span { color: var(--red); }
+</style>
+</head>
+<body>
+<svg class="art" width="1080" height="700" viewBox="0 0 1080 700" aria-hidden="true">
+  <g fill="none" stroke="#ff2a1a">
+    <circle cx="790" cy="300" r="230" stroke-width="2"/>
+    <circle cx="790" cy="300" r="178" stroke-width="10"/>
+    <circle cx="790" cy="300" r="122" stroke-width="22"/>
+  </g>
+  <circle cx="790" cy="300" r="58" fill="#ff2a1a"/>
+  <circle cx="944" cy="146" r="24" fill="#f2f2f2"/>
+</svg>
+
+<div class="meta">
+  <p><b>Strony internetowe</b><br>projekt i wykonanie</p>
+  <p><b>Cennik 2026</b><br>ceny orientacyjne, cała Polska</p>
+</div>
+
+<h1 class="t">Strony<br>internetowe<br>od 699 zł</h1>
+
+<table>
+  <tr><td class="k">Landing page</td><td class="d">jedna strona, formularz</td><td class="c">699 zł</td></tr>
+  <tr><td class="k">Wizytówka</td><td class="d">do 4 podstron, mapa Google</td><td class="c">999 zł</td></tr>
+  <tr class="hit"><td class="k">Strona firmowa</td><td class="d">do 7 podstron, galeria, SEO</td><td class="c">1 499 zł</td></tr>
+  <tr><td class="k">Premium</td><td class="d">do 10 podstron</td><td class="c">2 499 zł</td></tr>
+  <tr><td class="k">Sklep</td><td class="d">koszyk, płatności online</td><td class="c">od 2 499 zł</td></tr>
+</table>
+
+<div class="foot">
+  <p><b>Dodatkowo</b> — domena 100 zł, podstrona 100 zł, SEO od 200 zł, opieka od 99 zł / mies. <b>50% przedpłaty.</b></p>
+  <p class="cta">Napisz do mnie <span>→</span></p>
+</div>
+</body>
+</html>

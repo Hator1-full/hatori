@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Szkic B — modernizm, mocny kolor</title>
+<link rel="stylesheet" href="../../../design/fonts/archivo/archivo.css">
+<link rel="stylesheet" href="../../../design/fonts/archivo-black/archivo-black.css">
+<style>
+  :root { --bg: #ffd31a; --ink: #111; --blue: #1f3bff; --red: #ff3b1f; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); color: var(--ink); position: relative;
+         font-family: 'Archivo Variable', sans-serif; padding: 64px; }
+  .shapes { position: absolute; right: 0; top: 0; width: 400px; height: 400px; }
+  h1 { position: relative; font-family: 'Archivo Black', sans-serif; font-size: 150px; line-height: .8; letter-spacing: -.05em; text-transform: uppercase; margin-top: 340px; }
+  h1 span { display: block; }
+  .sub { position: relative; font-size: 28px; font-weight: 600; margin-top: 26px; letter-spacing: -.01em; }
+  .grid { position: absolute; left: 64px; right: 64px; top: 760px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; border-top: 6px solid var(--ink); }
+  .p { padding: 18px 0 16px; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .p h2 { font-size: 30px; font-weight: 750; letter-spacing: -.02em; line-height: 1.05; }
+  .p h2 small { display: block; font-size: 18px; font-weight: 500; letter-spacing: 0; margin-top: 4px; }
+  .p strong { font-family: 'Archivo Black', sans-serif; font-size: 40px; letter-spacing: -.04em; white-space: nowrap; }
+  .p strong sub { font-family: 'Archivo Variable'; font-size: 18px; font-weight: 700; vertical-align: baseline; letter-spacing: 0; margin-left: 3px; }
+  .p.hit { background: var(--ink); color: var(--bg); margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+  .p.wide { grid-column: 1 / -1; }
+  .foot { position: absolute; left: 64px; right: 64px; bottom: 56px; display: flex; justify-content: space-between; align-items: end; font-size: 19px; font-weight: 500; line-height: 1.45; }
+  .foot b { font-weight: 800; }
+  .cta { font-family: 'Archivo Black'; font-size: 38px; letter-spacing: -.03em; background: var(--blue); color: #fff; padding: 14px 24px 16px; }
+</style>
+</head>
+<body>
+<svg class="shapes" viewBox="0 0 520 520" aria-hidden="true">
+  <circle cx="330" cy="190" r="190" fill="#1f3bff"/>
+  <path d="M140 520 A190 190 0 0 1 520 520 Z" fill="#ff3b1f"/>
+  <rect x="120" y="300" width="160" height="160" fill="#111"/>
+</svg>
+
+<h1><span>Strony</span><span>www</span></h1>
+<p class="sub">Projekt, wykonanie, uruchomienie. Ceny 2026.</p>
+
+<div class="grid">
+  <div class="p"><h2>Landing page<small>jedna strona</small></h2><strong>699<sub>zł</sub></strong></div>
+  <div class="p"><h2>Wizytówka<small>do 4 podstron, mapa</small></h2><strong>999<sub>zł</sub></strong></div>
+  <div class="p hit"><h2>Strona firmowa<small>do 7 podstron, galeria, SEO</small></h2><strong>1 499<sub>zł</sub></strong></div>
+  <div class="p"><h2>Premium<small>do 10 podstron</small></h2><strong>2 499<sub>zł</sub></strong></div>
+  <div class="p wide"><h2>Sklep internetowy<small>katalog, koszyk, płatności online</small></h2><strong><sub style="margin:0 6px 0 0">od</sub>2 499<sub>zł</sub></strong></div>
+</div>
+
+<div class="foot">
+  <p><b>Dodatkowo:</b> domena 100 zł, podstrona 100 zł,<br>SEO od 200 zł, opieka od 99 zł / mies.</p>
+  <span class="cta">Napisz →</span>
+</div>
+</body>
+</html>
