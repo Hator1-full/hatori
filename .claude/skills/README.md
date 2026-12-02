@@ -10,4 +10,14 @@ Claude Code подхватывает их автоматически из `.clau
 | `web-artifacts-builder` | Каркас React + TypeScript + Vite + Tailwind + shadcn/ui и сборка в один HTML |
 | `webapp-testing` | Проверка сайта через Playwright: скриншоты, логи консоли, клики по интерфейсу |
 
-Вызов вручную: `/frontend-design`, `/theme-factory`, `/web-artifacts-builder`, `/webapp-testing`.
+## UX/UI-дизайн
+
+| Скилл | Источник | Для чего |
+|---|---|---|
+| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (`5b829a2`, MIT) | База дизайн-знаний с поиском: стили, палитры под тип продукта, пары шрифтов, 141 UX-правило, анимации, иконки; генерирует дизайн-систему под проект (`scripts/search.py --design-system`) |
+| `design-system` | там же (`5b829a2`, MIT) | Дизайн-токены в три слоя (primitive → semantic → component), CSS-переменные, шкалы отступов и типографики, спецификации компонентов и состояний |
+| `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (`5a37a63`, MIT) | Аудит готовой вёрстки по Web Interface Guidelines: доступность, фокус, формы, анимации, адаптив — с отчётом `файл:строка` |
+
+Вызов вручную: `/frontend-design`, `/theme-factory`, `/web-artifacts-builder`, `/webapp-testing`, `/ui-ux-pro-max`, `/design-system`, `/web-design-guidelines`.
+
+**Как они работают вместе:** `ui-ux-pro-max` + `frontend-design` задают направление и дизайн-систему → `design-system` превращает её в токены → вёрстка → `web-design-guidelines` проверяет UX и доступность → `webapp-testing` смотрит результат в браузере.
