@@ -1,0 +1,98 @@
+[
+  {
+    "family": "Cormorant Garamond",
+    "folder": "cormorant-garamond-static",
+    "variable": false,
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "cyrillic": true
+  },
+  {
+    "family": "Golos Text",
+    "folder": "golos-text-static",
+    "variable": false,
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "cyrillic": true
+  },
+  {
+    "family": "Inter",
+    "folder": "inter-static",
+    "variable": false,
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "cyrillic": true
+  },
+  {
+    "family": "Lora",
+    "folder": "lora-static",
+    "variable": false,
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "cyrillic": true
+  },
+  {
+    "family": "Manrope",
+    "folder": "manrope-static",
+    "variable": false,
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "cyrillic": true
+  },
+  {
+    "family": "Montserrat",
+    "folder": "montserrat-static",
+    "variable": false,
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "cyrillic": true
+  },
+  {
+    "family": "Nunito",
+    "folder": "nunito-static",
+    "variable": false,
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "cyrillic": true
+  },
+  {
+    "family": "Onest",
+    "folder": "onest-static",
+    "variable": false,
+    "version": "5.3.1",
+    "license": "OFL-1.1",
+    "cyrillic": true
+  },
+  {
+    "family": "Playfair Display",
+    "folder": "playfair-display-static",
+    "variable": false,
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "cyrillic": true
+  },
+  {
+    "family": "Raleway",
+    "folder": "raleway-static",
+    "variable": false,
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "cyrillic": true
+  },
+  {
+    "family": "Rubik",
+    "folder": "rubik-static",
+    "variable": false,
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "cyrillic": true
+  },
+  {
+    "family": "Unbounded",
+    "folder": "unbounded-static",
+    "variable": false,
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "cyrillic": true
+  }
+]

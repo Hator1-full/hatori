@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przykładowe strony internetowe</title>
+<meta name="description" content="Przykładowe strony internetowe — projekty demonstracyjne.">
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink: #1f2433; --bg: #edeef0; --muted: #5c6272; --line: rgba(31,36,51,.14); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { width: min(100% - 2rem, 56rem); margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) 0; }
+  h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); line-height: 1.05; margin: 0 0 .75rem; letter-spacing: -.02em; }
+  p { color: var(--muted); margin: 0 0 2.5rem; max-width: 44ch; }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  li a { display: grid; grid-template-columns: 9rem 1fr; gap: 1.25rem; align-items: center; padding: 1.25rem 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+  li img { width: 9rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+  li strong { display: block; font-size: 1.25rem; }
+  li span { color: var(--muted); }
+  li a:hover strong { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  @media (max-width: 480px) { li a { grid-template-columns: 6rem 1fr; } li img { width: 6rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Przykładowe strony</h1>
+  <p>Projekty demonstracyjne. Firmy, dane kontaktowe i opinie na tych stronach są wymyślone.</p>
+  <ul>
+    <li><a href="zlota-godzina/">
+      <img src="zlota-godzina/img/hero-800.webp" alt="" width="800" height="533">
+      <div><strong>Złota Godzina</strong><span>Fotograf plenerowy z Krakowa. Pakiet „Strona firmowa”: 6 podstron, galeria, formularz rezerwacji.</span></div>
+    </a></li>
+  </ul>
+</main>
+</body>
+</html>

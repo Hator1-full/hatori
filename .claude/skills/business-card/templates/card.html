@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Визитка — шаблон</title>
+<!--
+  Шаблон двусторонней визитки. Каждая сторона — <section class="card">.
+  Размеры приходят из render.mjs через --trim-w, --trim-h, --bleed;
+  значения ниже — для просмотра в браузере (90×50 мм, вылет 2 мм).
+  Путь к шрифтам указан для файла, лежащего в print/<папка>/ в корне репозитория.
+  Для печати — только статичные шрифты (design/fonts/print/ или статичные семейства
+  из design/fonts/), не «Variable»: вариативные Chrome встраивает как Type 3.
+-->
+<link rel="stylesheet" href="../../design/fonts/print/manrope-static/manrope-static.css">
+<link rel="stylesheet" href="../../design/fonts/print/unbounded-static/unbounded-static.css">
+<style>
+  :root {
+    --trim-w: 90mm;
+    --trim-h: 50mm;
+    --bleed: 2mm;
+    --safe: 4mm;              /* отступ текста от линии реза */
+
+    --ink: #14161a;
+    --paper: #f4f1ea;
+    --accent: #d2492a;
+    --muted: #5b5f66;
+
+    --font-display: 'Unbounded', system-ui, sans-serif;
+    --font-text: 'Manrope', system-ui, sans-serif;
+  }
+
+  body { margin: 0; background: #888; display: grid; gap: 8mm; padding: 8mm; justify-content: center; }
+
+  .card {
+    position: relative;
+    width: calc(var(--trim-w) + 2 * var(--bleed));
+    height: calc(var(--trim-h) + 2 * var(--bleed));
+    box-sizing: border-box;
+    overflow: hidden;
+    font-family: var(--font-text);
+    color: var(--ink);
+    background: var(--paper);
+  }
+  /* Рабочая область внутри безопасной зоны */
+  .safe {
+    position: absolute;
+    inset: calc(var(--bleed) + var(--safe));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* ---------- Лицевая сторона ---------- */
+  .front .name { font-family: var(--font-display); font-weight: 600; font-size: 13pt; line-height: 1.1; letter-spacing: -0.01em; margin: 0; }
+  .front .role { font-size: 7.5pt; font-weight: 500; color: var(--muted); margin: 1.5mm 0 0; }
+  .front .contacts { font-size: 7pt; font-weight: 500; line-height: 1.55; margin: 0; padding: 0; list-style: none; }
+  .front .contacts li { display: flex; align-items: center; gap: 1.6mm; }
+  .front .contacts svg { width: 2.6mm; height: 2.6mm; flex: none; stroke: var(--accent); }
+  /* Полоса акцента уходит в вылет справа */
+  .front::after {
+    content: ""; position: absolute; top: 0; right: 0; bottom: 0;
+    width: calc(var(--bleed) + 6mm); background: var(--accent);
+  }
+
+  /* ---------- Оборот ---------- */
+  .back { background: var(--ink); color: var(--paper); }
+  .back .safe { align-items: center; justify-content: center; text-align: center; }
+  .back .logo { font-family: var(--font-display); font-weight: 700; font-size: 16pt; letter-spacing: 0.04em; }
+  .back .tagline { font-size: 7pt; font-weight: 500; opacity: 0.75; margin-top: 2mm; }
+</style>
+</head>
+<body>
+
+<section class="card front">
+  <div class="safe">
+    <div>
+      <p class="name">Имя Фамилия</p>
+      <p class="role">Должность · Компания</p>
+    </div>
+    <ul class="contacts">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +7 900 000-00-00
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        name@example.com
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        example.com
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="card back">
+  <div class="safe">
+    <div class="logo">ЛОГОТИП</div>
+    <div class="tagline">Короткий слоган компании</div>
+  </div>
+</section>
+
+</body>
+</html>
