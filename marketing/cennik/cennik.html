@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Cennik — tworzenie stron internetowych</title>
+<link rel="stylesheet" href="../../design/fonts/unbounded/unbounded.css">
+<link rel="stylesheet" href="../../design/fonts/manrope/manrope.css">
+<style>
+  :root {
+    --paper: #f3f0e8;
+    --ink: #141414;
+    --muted: #6b6860;
+    --line: #d9d4c7;
+    --accent: #e4572e;
+    --display: 'Unbounded Variable', system-ui, sans-serif;
+    --text: 'Manrope Variable', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); }
+  body {
+    width: 1080px; height: 1350px; overflow: hidden;
+    padding: 60px 64px 52px;
+    font-family: var(--text); color: var(--ink);
+    display: flex; flex-direction: column;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* ---------- Nagłówek ---------- */
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 22px; border-bottom: 2px solid var(--ink); }
+  .eyebrow { font-size: 17px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  h1 { font-family: var(--display); font-weight: 700; font-size: 58px; line-height: .98; letter-spacing: -.035em; }
+  .meta { text-align: right; font-size: 16px; line-height: 1.5; color: var(--muted); font-weight: 500; }
+
+  /* ---------- Pakiety ---------- */
+  .packages { list-style: none; }
+  .pkg {
+    display: grid; grid-template-columns: 54px 1fr auto; column-gap: 18px;
+    padding: 15px 0 15px; border-bottom: 1px solid var(--line); position: relative;
+  }
+  .num { font-family: var(--display); font-size: 15px; font-weight: 500; color: var(--muted); padding-top: 9px; }
+  .head { display: flex; align-items: baseline; gap: 14px; }
+  .name { font-family: var(--display); font-weight: 600; font-size: 27px; letter-spacing: -.02em; }
+  .desc { font-size: 17px; color: var(--muted); font-weight: 500; }
+  .price { font-family: var(--display); font-weight: 600; font-size: 38px; letter-spacing: -.03em; text-align: right; white-space: nowrap; line-height: 1.05; }
+  .price small { font-size: 18px; font-weight: 500; letter-spacing: 0; margin-right: 6px; color: var(--muted); }
+  .price .cur { font-size: 22px; margin-left: 4px; }
+  .feats { grid-column: 2 / 4; margin-top: 9px; font-size: 19.5px; line-height: 1.5; font-weight: 500; }
+  .feats { display: flex; flex-wrap: wrap; column-gap: 22px; }
+  .feats span { white-space: nowrap; }
+  .feats span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 9px; vertical-align: 3px; }
+  .note { grid-column: 2 / 4; margin-top: 4px; font-size: 16px; color: var(--muted); font-style: italic; }
+
+  .pkg.hit { background: var(--ink); color: var(--paper); margin: 0 -28px; padding-left: 28px; padding-right: 28px; border-radius: 18px; border-bottom: none; }
+  .pkg.hit .num, .pkg.hit .desc { color: #a7a39a; }
+  .badge { font-family: var(--text); font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; background: var(--accent); color: #fff; padding: 6px 11px 5px; border-radius: 999px; align-self: center; }
+
+  /* ---------- Usługi dodatkowe ---------- */
+  .extras { margin-top: 22px; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: .02em; text-transform: uppercase; margin-bottom: 12px; }
+  .extras ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .extras li { display: flex; align-items: baseline; font-size: 18.5px; font-weight: 500; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .extras li .dots { flex: 1; }
+  .extras li b { font-weight: 700; white-space: nowrap; }
+
+  /* ---------- Stopka ---------- */
+  footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 32px; padding-top: 22px; border-top: 2px solid var(--ink); }
+  .terms { font-size: 16px; line-height: 1.55; color: var(--muted); font-weight: 500; }
+  .terms b { color: var(--ink); }
+  .cta { flex: none; font-family: var(--display); font-weight: 600; font-size: 19px; background: var(--accent); color: #fff; padding: 18px 26px; border-radius: 999px; letter-spacing: -.01em; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <p class="eyebrow">Cennik</p>
+    <h1>Tworzenie stron<br>internetowych</h1>
+  </div>
+  <p class="meta">Ceny orientacyjne<br>Dla osób prywatnych i firm<br>Cała Polska</p>
+</header>
+
+<ol class="packages">
+  <li class="pkg">
+    <span class="num">01</span>
+    <div class="head"><span class="name">Landing Page</span><span class="desc">strona jednostronicowa</span></div>
+    <span class="price">699<span class="cur">zł</span></span>
+    <p class="feats"><span>Nowoczesny design</span><span>Wersja na telefon i komputer</span><span>Formularz kontaktowy</span><span>Animacje i efekty</span><span>Podstawowe SEO</span></p>
+  </li>
+
+  <li class="pkg">
+    <span class="num">02</span>
+    <div class="head"><span class="name">Strona wizytówka</span><span class="desc">dla małej firmy</span></div>
+    <span class="price">999<span class="cur">zł</span></span>
+    <p class="feats"><span>Do 4 podstron: Start, O firmie, Usługi, Kontakt</span><span>Mapa Google</span><span>Responsywny design</span></p>
+  </li>
+
+  <li class="pkg hit">
+    <span class="num">03</span>
+    <div class="head"><span class="name">Strona firmowa</span><span class="badge">Najczęściej wybierana</span></div>
+    <span class="price">1 499<span class="cur">zł</span></span>
+    <p class="feats"><span>Do 7 podstron</span><span>Indywidualny design</span><span>Nowoczesne animacje</span><span>Galeria zdjęć</span><span>Formularze kontaktowe</span><span>Optymalizacja SEO</span><span>Integracja z social media</span></p>
+  </li>
+
+  <li class="pkg">
+    <span class="num">04</span>
+    <div class="head"><span class="name">Premium Website</span><span class="desc">złożone projekty</span></div>
+    <span class="price">2 499<span class="cur">zł</span></span>
+    <p class="feats"><span>Do 10 podstron</span><span>Indywidualny design</span><span>Zaawansowane animacje</span><span>Niestandardowe rozwiązania wizualne</span><span>Rozszerzone funkcje</span><span>SEO i optymalizacja szybkości</span></p>
+  </li>
+
+  <li class="pkg">
+    <span class="num">05</span>
+    <div class="head"><span class="name">Sklep internetowy</span></div>
+    <span class="price"><small>od</small>2 499<span class="cur">zł</span></span>
+    <p class="feats"><span>Katalog i karty produktów</span><span>Koszyk</span><span>Integracja płatności</span><span>Wersja mobilna</span><span>Podstawowe SEO</span></p>
+    <p class="note">Cena zależy od liczby produktów i złożoności integracji.</p>
+  </li>
+</ol>
+
+<section class="extras">
+  <h2>Usługi dodatkowe</h2>
+  <ul>
+    <li>Dodatkowa podstrona<span class="dots"></span><b>100 zł</b></li>
+    <li>Podłączenie domeny<span class="dots"></span><b>100 zł</b></li>
+    <li>Dodanie animacji<span class="dots"></span><b>od 150 zł</b></li>
+    <li>Opieka nad stroną<span class="dots"></span><b>od 99 zł / mies.</b></li>
+    <li>Konfiguracja SEO<span class="dots"></span><b>od 200 zł</b></li>
+    <li>Dodatkowe zmiany<span class="dots"></span><b>60 zł / godz.</b></li>
+    <li>Uzupełnienie treści<span class="dots"></span><b>od 100 zł</b></li>
+  </ul>
+</section>
+
+<footer>
+  <p class="terms"><b>50% przedpłaty, 50% po zakończeniu.</b> Domena i hosting płatne osobno.<br>Termin zależy od złożoności projektu. Dodatkowe funkcje wyceniam indywidualnie.</p>
+  <span class="cta">Napisz do mnie →</span>
+</footer>
+
+</body>
+</html>
