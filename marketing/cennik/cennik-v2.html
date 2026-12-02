@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Cennik — strony internetowe (wersja 2)</title>
+<link rel="stylesheet" href="../../design/fonts/onest/onest.css">
+<style>
+  :root {
+    --ink: #111;
+    --muted: #6f6f6f;
+    --line: #dcdcdc;
+    --mark: #ffe34d;
+    --f: 'Onest Variable', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    width: 1080px; height: 1350px; overflow: hidden;
+    padding: 58px 64px 50px;
+    font-family: var(--f); color: var(--ink);
+    display: flex; flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  header { display: grid; grid-template-columns: 1fr 300px; align-items: end; gap: 40px; padding-bottom: 22px; }
+  h1 { font-size: 70px; font-weight: 800; line-height: .92; letter-spacing: -.045em; }
+  .intro { font-size: 18px; line-height: 1.45; color: var(--muted); }
+  .intro b { color: var(--ink); font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; border-top: 3px solid var(--ink); }
+  td { vertical-align: top; padding: 13px 0 12px; border-bottom: 1px solid var(--line); }
+  .name { font-size: 29px; font-weight: 700; letter-spacing: -.025em; line-height: 1.15; }
+  .feats { font-size: 18px; line-height: 1.45; color: #4a4a4a; margin-top: 5px; max-width: 690px; }
+  .price { text-align: right; white-space: nowrap; font-size: 40px; font-weight: 700; letter-spacing: -.035em; line-height: 1; padding-top: 15px; }
+  .price span { font-size: 22px; font-weight: 600; letter-spacing: 0; margin-left: 4px; }
+  .price small { font-size: 20px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-right: 6px; }
+  .hit .name em { font-style: normal; background: linear-gradient(transparent 52%, var(--mark) 52%, var(--mark) 92%, transparent 92%); padding: 0 4px; margin: 0 -4px; }
+  .tag { display: inline-block; font-size: 16px; font-weight: 600; margin-left: 14px; vertical-align: 4px; letter-spacing: 0; }
+
+  .bottom { display: grid; grid-template-columns: 1fr 260px; gap: 48px; margin-top: 22px; }
+  h2 { font-size: 21px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 8px; }
+  .extras ul { list-style: none; }
+  .extras li { display: flex; justify-content: space-between; gap: 16px; font-size: 18px; padding: 6px 0; border-bottom: 1px solid #ececec; }
+  .extras li b { font-weight: 600; white-space: nowrap; }
+  .extras sup { font-size: .7em; }
+  .note { font-size: 14.5px; line-height: 1.45; color: var(--muted); margin-top: 10px; }
+
+  .work h2 { margin-bottom: 12px; }
+  .work figure + figure { margin-top: 12px; }
+  .work img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid #e2e2e2; border-radius: 3px; }
+  .work figcaption { font-size: 15px; margin-top: 6px; color: var(--muted); }
+  .work figcaption b { color: var(--ink); font-weight: 600; }
+
+  footer { margin-top: auto; display: flex; justify-content: space-between; align-items: end; gap: 40px; padding-top: 18px; border-top: 3px solid var(--ink); }
+  .terms { font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .terms b { color: var(--ink); font-weight: 600; }
+  .cta { flex: none; font-size: 26px; font-weight: 700; letter-spacing: -.02em; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--mark); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Strony<br>internetowe</h1>
+  <p class="intro"><b>Cennik 2026.</b> Ceny orientacyjne dla firm i osób prywatnych, praca zdalnie z całą Polską.</p>
+</header>
+
+<table>
+  <tr><td>
+    <p class="name">Landing page</p>
+    <p class="feats">Strona jednostronicowa: nowoczesny design, wersja na telefon i komputer, formularz kontaktowy, animacje, podstawowe SEO.</p>
+  </td><td class="price">699<span>zł</span></td></tr>
+
+  <tr><td>
+    <p class="name">Strona wizytówka</p>
+    <p class="feats">Do 4 podstron (Start, O firmie, Usługi, Kontakt), mapa Google, wersja na telefon.</p>
+  </td><td class="price">999<span>zł</span></td></tr>
+
+  <tr class="hit"><td>
+    <p class="name"><em>Strona firmowa</em><span class="tag">— wybierana najczęściej</span></p>
+    <p class="feats">Do 7 podstron, indywidualny design, animacje, galeria zdjęć, formularze, optymalizacja SEO, integracja z social media.</p>
+  </td><td class="price">1 499<span>zł</span></td></tr>
+
+  <tr><td>
+    <p class="name">Premium</p>
+    <p class="feats">Do 10 podstron, niestandardowe rozwiązania wizualne, zaawansowane animacje i funkcje, SEO i optymalizacja szybkości.</p>
+  </td><td class="price">2 499<span>zł</span></td></tr>
+
+  <tr><td>
+    <p class="name">Sklep internetowy</p>
+    <p class="feats">Katalog i karty produktów, koszyk, płatności online, wersja mobilna, podstawowe SEO. Cena zależy od liczby produktów.</p>
+  </td><td class="price"><small>od</small>2 499<span>zł</span></td></tr>
+</table>
+
+<div class="bottom">
+  <section class="extras">
+    <h2>Usługi dodatkowe</h2>
+    <ul>
+      <li>Dodatkowa podstrona<b>100 zł</b></li>
+      <li>Podłączenie domeny<b>100 zł</b></li>
+      <li>Dodanie animacji<b>od 150 zł</b></li>
+      <li><span>Konfiguracja SEO<sup>*</sup></span><b>od 200 zł</b></li>
+      <li>Uzupełnienie treści<b>od 100 zł</b></li>
+      <li>Opieka nad stroną<b>od 99 zł / mies.</b></li>
+      <li>Dodatkowe zmiany<b>60 zł / godz.</b></li>
+    </ul>
+    <p class="note">* Google Search Console, wizytówka firmy w Mapach Google, dobór słów kluczowych, tytuły i opisy stron. Bez gwarancji pozycji i bez reklamy Google Ads.</p>
+  </section>
+
+  <section class="work">
+    <h2>Przykłady</h2>
+    <figure>
+      <img src="img/zlota-godzina.jpg" alt="">
+      <figcaption><b>Fotograf</b> · strona firmowa</figcaption>
+    </figure>
+    <figure>
+      <img src="img/polysk-detailing.jpg" alt="">
+      <figcaption><b>Studio detailingu</b> · wizytówka</figcaption>
+    </figure>
+  </section>
+</div>
+
+<footer>
+  <p class="terms"><b>50% przedpłaty, 50% po zakończeniu.</b> Domena i hosting płatne osobno.<br>Termin zależy od projektu. Dodatkowe funkcje wyceniam indywidualnie.</p>
+  <span class="cta">Napisz do mnie</span>
+</footer>
+
+</body>
+</html>
