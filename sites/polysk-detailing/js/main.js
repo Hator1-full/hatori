@@ -46,17 +46,15 @@
   if (groups.length) apply(size, false);
 
   // Otwarte teraz? (czas lokalny Poznania)
-  const opens = document.querySelectorAll('[data-open]');
-  if (opens.length) {
+  const open = document.querySelector('[data-open]');
+  if (open) {
     const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Warsaw', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
       .formatToParts(new Date()).reduce((a, p) => (a[p.type] = p.value, a), {});
     const m = Number(parts.hour) * 60 + Number(parts.minute);
     const d = parts.weekday;
     const isOpen = (['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(d) && m >= 480 && m < 1080) || (d === 'Sat' && m >= 540 && m < 840);
-    opens.forEach((open) => {
-      open.textContent = isOpen ? 'Teraz otwarte' : 'Teraz zamknięte — zostaw wiadomość';
-      open.classList.toggle('is-open', isOpen);
-    });
+    open.textContent = isOpen ? '● Teraz otwarte' : 'Teraz zamknięte — zostaw wiadomość';
+    open.classList.toggle('is-open', isOpen);
   }
 
   // Formularz — wybór usługi z adresu i walidacja
@@ -88,16 +86,9 @@
     });
   }
 
-  // Suwak przed / po
-  document.querySelectorAll('.ba').forEach((ba) => {
-    const r = ba.querySelector('.ba-range');
-    const set = () => ba.style.setProperty('--pos', r.value + '%');
-    r.addEventListener('input', set); set();
-  });
-
   // Delikatne pojawianie się sekcji
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const els = document.querySelectorAll('.svc, .steps li, .review, .pr, .mosaic figure');
+    const els = document.querySelectorAll('.svc, .steps li, .review, .pr, .mosaic figure, .values li');
     const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
     els.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
   }
