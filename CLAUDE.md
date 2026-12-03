@@ -32,4 +32,4 @@
 ## Прочее
 - Тексты для клиентов на польском, цены в zł.
 - Фото только со свободной лицензией (Unsplash/Pexels, без Unsplash+). Pinterest не использовать.
-- Актуальный прайс для Facebook: `marketing/cennik/cennik-facebook-v2.png` (исходник `cennik-v2.html`). Английская версия со скидкой −10% до 31 декабря: `cennik-facebook-en.png` (исходник `cennik-en.html`).
+- Актуальный прайс для Facebook: `marketing/cennik/cennik-facebook-v2.png` (исходник `cennik-v2.html`). Английская версия в евро (курс НБП 4,4320 от 02.12.2026), зачёркнутые цены и −10% до 31 декабря: `cennik-facebook-en.png` (исходник `cennik-en.html`).
