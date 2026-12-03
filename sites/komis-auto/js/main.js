@@ -71,8 +71,6 @@
       $('#reset').hidden = !dirty;
       const q = new URLSearchParams();
       Object.entries(state).forEach(([k, v]) => { if (v && !(k === 'sort' && v === 'new')) q.set(k, v); });
-      const keep = params.get('rata');
-      if (keep) q.set('rata', keep);
       history.replaceState(null, '', `${location.pathname}${q.toString() ? `?${q}` : ''}${location.hash}`);
     };
     const seg = segInit($('.seg', form), (v) => { state.nadwozie = v; apply(); });
@@ -90,39 +88,44 @@
     seg.set(['suv', 'kombi', 'hatchback', 'sedan'].includes(state.nadwozie) ? state.nadwozie : '');
   }
 
-  // Kalkulator raty
-  const calc = $('.calc');
+  // Kalkulator rat na stronie auta
+  const calc = $('form[data-calc]');
   if (calc) {
-    const car = $('#c-car');
-    const price = $('#c-price');
-    const priceWrap = $('#c-price-wrap');
-    const down = $('#c-down');
-    let months = 60;
+    const price = $('#k-price');
+    const down = $('#k-down');
+    const downR = $('#k-down-range');
+    const months = $('#k-months');
+    const err = $('#k-down-err');
+    const btns = $$('.seg-months button', calc);
+    const num = (el) => Math.max(0, Math.round(Number(String(el.value).replace(/\s/g, '').replace(',', '.')) || 0));
+    const mies = (n) => (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'miesiące' : 'miesięcy');
     const run = () => {
-      const opt = car.selectedOptions[0];
-      const custom = !opt.value;
-      priceWrap.hidden = !custom;
-      const p = custom ? Math.max(0, Number(price.value) || 0) : Number(opt.dataset.price);
-      const dp = p * Number(down.value) / 100;
-      $('#c-down-out').textContent = `${down.value}% · ${fmt(dp)} zł`;
-      $('#c-rate').textContent = fmt(monthly(p - dp, months));
-      $('#c-loan').textContent = `${fmt(p - dp)} zł`;
-      $('#c-dp').textContent = `${fmt(dp)} zł`;
-      $('#c-ask').href = `kontakt.html?usluga=finansowanie${custom ? '' : `&auto=${opt.value}`}`;
+      const p = num(price);
+      let d = num(down);
+      const tooMuch = d > p;
+      err.classList.toggle('show', tooMuch);
+      down.setAttribute('aria-invalid', String(tooMuch));
+      if (tooMuch) d = p;
+      const n = Number(months.value);
+      const loan = p - d;
+      const r = monthly(loan, n);
+      $('#k-down-pct').textContent = `${p ? Math.round(d / p * 100) : 0}% ceny`;
+      $('#k-months-out').textContent = `${n} ${mies(n)}`;
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.m) === n)));
+      $('#k-rate').textContent = fmt(r);
+      $('#k-loan').textContent = `${fmt(loan)} zł`;
+      $('#k-int').textContent = `${fmt(Math.max(0, r * n - loan))} zł`;
+      $('#k-total').textContent = `${fmt(r * n)} zł`;
+      $('#k-ask').href = `kontakt.html?usluga=finansowanie&auto=${calc.dataset.auto}&cena=${p}&wklad=${d}&okres=${n}`;
     };
-    segInit($('#c-months'), (v) => { months = Number(v); run(); });
-    [car, price, down].forEach((el) => el.addEventListener('input', run));
-    car.addEventListener('change', run);
-    const pre = new URLSearchParams(location.search).get('rata');
-    if (pre && car.querySelector(`option[value="${CSS.escape(pre)}"]`)) car.value = pre;
+    const fromPct = () => { down.value = Math.round(num(price) * Number(downR.value) / 100 / 100) * 100; };
+    downR.addEventListener('input', () => { fromPct(); run(); });
+    down.addEventListener('input', () => { const p = num(price); downR.value = p ? Math.min(70, Math.round(num(down) / p * 20) * 5) : 0; run(); });
+    price.addEventListener('input', () => { fromPct(); run(); });
+    months.addEventListener('input', run);
+    btns.forEach((b) => b.addEventListener('click', () => { months.value = b.dataset.m; run(); }));
+    calc.addEventListener('submit', (e) => e.preventDefault());
     run();
-    // Przycisk „Rata” na karcie na tej samej stronie
-    $$('[data-calc]').forEach((a) => a.addEventListener('click', (e) => {
-      e.preventDefault();
-      car.value = a.dataset.calc; run();
-      $('#rata').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      car.focus({ preventScroll: true });
-    }));
   }
 
   // Podnawigacja usług — podświetlenie aktywnej sekcji
@@ -177,6 +180,10 @@
     const pick = (sel, v) => { if (v && sel.querySelector(`option[value="${CSS.escape(v)}"]`)) sel.value = v; };
     pick(f.service, q.get('usluga'));
     pick(f.auto, q.get('auto'));
+    if (q.get('okres') && f.msg && !f.msg.value) {
+      const n = (v) => fmt(Number(v) || 0);
+      f.msg.value = `Proszę o ofertę kredytu: cena ${n(q.get('cena'))} zł, wkład własny ${n(q.get('wklad'))} zł, okres ${Number(q.get('okres')) || ''} mies.`;
+    }
     const rules = [['name', (v) => v.trim().length > 1], ['tel', (v) => v.replace(/\D/g, '').length >= 9]];
     const check = (name, ok) => {
       const el = f.elements[name];

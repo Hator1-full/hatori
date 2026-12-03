@@ -390,3 +390,54 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Strona auta ---------- */
+.car-link { color: inherit; }
+.car-link:hover { color: var(--accent-text); }
+a.car-media { display: block; }
+.car-page { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.crumbs { display: flex; align-items: center; gap: .35rem; font-size: .9375rem; color: var(--muted); margin-bottom: 1rem; }
+.crumbs a { color: var(--ink); font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+.crumbs svg { width: 1rem; height: 1rem; }
+.car-hero { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.25rem; align-items: start; }
+.car-photo { position: relative; }
+.car-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.car-panel { background: var(--card); box-shadow: var(--shadow); border-radius: var(--radius); padding: clamp(1.25rem, 2.5vw, 1.75rem); display: flex; flex-direction: column; gap: .25rem; }
+.car-panel h1 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); }
+.car-panel .specs { margin: 1rem 0 .5rem; font-size: .9375rem; }
+.car-price-lg { font-size: clamp(2rem, 1.7rem + 1.2vw, 2.5rem); margin-top: .5rem; }
+.panel-actions { display: grid; grid-template-columns: 1fr auto; gap: .5rem; margin-top: 1.25rem; }
+.panel-actions .panel-call { grid-column: 1 / -1; }
+.panel-perks { list-style: none; margin: 1.25rem 0 0; padding: 1.1rem 0 0; display: grid; gap: .55rem; font-size: .9375rem; color: var(--ink-2); box-shadow: inset 0 1px 0 var(--soft); }
+.panel-perks li { display: flex; gap: .6rem; align-items: center; }
+.panel-perks svg { width: 1.15rem; height: 1.15rem; color: var(--accent-text); }
+.car-details { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
+.car-details > section { background: var(--card); box-shadow: var(--shadow); border-radius: var(--radius); padding: clamp(1.25rem, 2.5vw, 1.75rem); }
+.h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
+.car-desc { color: var(--ink-2); margin: .6rem 0 1.5rem; max-width: 44rem; }
+.ticks-2 { grid-template-columns: 1fr 1fr; gap: .55rem 1.5rem; margin-top: .75rem; }
+.spec-grid { display: grid; gap: .5rem; margin: .9rem 0 0; }
+.spec-grid div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .65rem .85rem; border-radius: var(--radius-sm); background: var(--bg); }
+.spec-grid dt { display: flex; align-items: center; gap: .55rem; color: var(--muted); font-size: .9375rem; }
+.spec-grid dt svg { width: 1.05rem; height: 1.05rem; }
+.spec-grid dd { margin: 0; font-weight: 600; text-align: right; }
+
+/* ---------- Kalkulator rat ---------- */
+.money { position: relative; }
+.money input { padding-right: 3rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+.money span { position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.calc input[type="range"] { margin-top: .35rem; }
+.calc .range-row { margin-bottom: .4rem; }
+.seg-months { display: grid; grid-template-columns: repeat(6, 1fr); width: 100%; margin-top: .35rem; }
+.seg-months button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(20, 23, 28, .14); }
+.calc .err { margin-top: .4rem; }
+
+@media (max-width: 960px) {
+  .car-hero, .car-details { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ticks-2 { grid-template-columns: 1fr; }
+  .seg.seg-months { grid-template-columns: repeat(6, 1fr); }
+  .seg.seg-months button, .seg.seg-months button:nth-child(n) { grid-column: auto; padding-inline: 0; }
+}
+#raty { scroll-margin-top: 6rem; }
