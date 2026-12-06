@@ -188,7 +188,7 @@
     if (f.km) p.set('km', f.km);
     if (f.countries.length !== 4) p.set('in', f.countries.join(','));
     const s = p.toString();
-    history.replaceState(null, '', s ? `?${s}#results` : location.pathname);
+    try { history.replaceState(null, '', s ? `?${s}#results` : location.pathname); } catch { /* sandboxed viewer */ }
   }
 
   function describe(f) {
