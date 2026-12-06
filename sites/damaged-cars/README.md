@@ -7,24 +7,24 @@
 - На карточке зелёным — фильтры, которые попали в ссылку, серым — те, что площадка в ссылке не принимает (их выбирают на сайте).
 - Все площадки и шаблоны ссылок — в `js/app.js`, массив `SITES`. Добавить площадку = добавить объект с `url(f)` и `fills`.
 
-## Площадки и надёжность ссылок
+## Площадки и надёжность ссылок (проверка 06.12.2026)
 
-Сами сайты из облачной среды открыть не удалось (защита от ботов), поэтому форматы собраны по поиску. **Перед показом клиенту прокликать каждую карточку.**
+Из облака сайты частично блокируют ботов (403 / Cloudflare), поэтому проверено не всё.
 
-| Площадка | Формат ссылки | Статус |
-|---|---|---|
-| mobile.de | `suchen.mobile.de/auto/{марка}-{модель}-unfallwagen.html` | формат подтверждён (такие страницы есть в поиске) |
-| Allegro Lokalnie | `/oferty/motoryzacja/q/{запрос}/uszkodzone` | формат подтверждён |
-| Sprzedajemy | `/motoryzacja/samochody-osobowe/{марка}/{модель}/temat/uszkodzony` | формат подтверждён |
-| Skelbiu.lt | `/paieska/{слова-через-дефис}/` + «dauztas» | формат подтверждён |
-| eCarsTrade | `/pl/selection/damaged` | подтверждён |
-| Otomoto | `search[filter_enum_damaged]=1`, год/цена/пробег `search[filter_float_*]` | по памяти, проверить |
-| OLX | `search[filter_enum_condition][0]=damaged`, пробег `filter_float_milage` | по памяти, проверить |
-| AutoScout24 | `/lst/{марка}/{модель}?damaged_listing=only&fregfrom&priceto&kmto` | `only` не подтверждён (точно есть `exclude`) |
-| Kleinanzeigen | `/s-autos/preis::{цена}/{слова}-unfall/k0c216` | по памяти, проверить |
-| Allegro | `/kategoria/samochody-osobowe-4029?string=…uszkodzony` | по памяти, проверить |
-| Autoplius | `?qt={марка модель daužtas}` | не подтверждён; в Autoplius марки — числовые id |
-| Gratka, Autogidas | только марка/модель в пути | фильтр повреждений выбирается на сайте |
-| Copart.de, Autobid.de | главная страница | нужен аккаунт |
+| Площадка | Как передаётся машина | Повреждённые | Статус |
+|---|---|---|---|
+| AutoScout24 (DE и 8 стран) | путь `/lst/{марка}` + `kwd={модель}` | `damaged_listing=damaged-only` | **проверено вживую**: Golf → 724, с фильтрами 46 |
+| Kleinanzeigen | `/s-autos/{марка}/preis::{цена}/{модель}/k0c216+autos.marke_s:{марка}` | `+autos.schaden_s:ja`, год `autos.ez_i:2015,`, пробег `autos.km_i:,200000` | **проверено вживую**: 189 |
+| OLX | `/samochody/{марка}/q-{модель}-uszkodzony/` | словом в запросе | формат подтверждён поиском, сайт блокирует бота |
+| Autoplius | `?category_id=2&qt={марка-модель}` | фильтр «Daužtas» выбрать на сайте | формат подтверждён поиском |
+| Autogidas | `/skelbimai/automobiliai/{марка}/{модель}/` | выбрать на сайте | формат подтверждён поиском |
+| Skelbiu | `/paieska/{марка-модель-dauztas}/` | словом | формат подтверждён поиском |
+| Allegro Lokalnie | `/oferty/motoryzacja/q/{запрос}/uszkodzone` | в пути | формат подтверждён поиском |
+| Sprzedajemy | `/samochody-osobowe/temat/{марка+модель+uszkodzony}` | словом | формат подтверждён поиском |
+| Allegro | `?string={марка модель uszkodzony}` | словом | не проверено |
+| Otomoto | `/osobowe/{марка}/{модель}` | `search[filter_enum_damaged]=1` | не проверено (403) |
+| mobile.de | `/auto/{марка}-{модель}-unfallwagen.html` | в пути | такие страницы есть не для всех моделей (403) |
+| Copart.de | `lotSearchResults?free=true&query=` | весь сайт — битые | не проверено |
+| eCarsTrade | — (модель не передаётся) | `/selection/damaged` | подтверждено |
 
-Слаги моделей у площадок иногда отличаются (BMW «seria-3» на Otomoto против «3er» на mobile.de) — сейчас модель передаётся как ввёл пользователь.
+Убраны: Gratka (формат не подтвердить) и Autobid.de (модель не передаётся).

@@ -17,6 +17,13 @@
   const pln = (eur) => (eur ? Math.round(eur * PLN_PER_EUR) : '');
 
   // f = { make, model, year, price (EUR), km }; make/model already slugged in f.mk / f.md
+  // "tested" = opened on the live site on 6 Dec 2026 and returned the right cars.
+  const AS24_EU = 'D,A,B,E,F,I,L,NL';
+  const autoscout = (f, cy) => `https://www.autoscout24.de/lst${path(f.mk)}` + qs([
+    ['atype', 'C'], ['cy', cy], ['damaged_listing', 'damaged-only'],
+    ['kwd', f.model], ['fregfrom', f.year], ['priceto', f.price], ['kmto', f.km],
+  ]);
+
   const SITES = [
     // ---------- Poland ----------
     {
@@ -30,10 +37,10 @@
       ]),
     },
     {
+      // OLX's own search pages: /samochody/volkswagen/q-golf-uszkodzony/
       id: 'olx', name: 'OLX', host: 'olx.pl', country: 'pl', kind: 'Classifieds',
       fills: ['damaged', 'model', 'year', 'price', 'km'],
-      url: (f) => `https://www.olx.pl/motoryzacja/samochody${path(f.mk, f.mk && f.md)}/` + qs([
-        ['search[filter_enum_condition][0]', 'damaged'],
+      url: (f) => `https://www.olx.pl/motoryzacja/samochody${path(f.mk)}/q-${slug(words(f.mk ? '' : f.make, f.model, 'uszkodzony'))}/` + qs([
         ['search[filter_float_year:from]', f.year],
         ['search[filter_float_price:to]', pln(f.price)],
         ['search[filter_float_milage:to]', f.km],
@@ -57,44 +64,43 @@
       },
     },
     {
+      // Sprzedajemy's search-by-phrase pages: /temat/vw+golf+uszkodzony
       id: 'sprzedajemy', name: 'Sprzedajemy', host: 'sprzedajemy.pl', country: 'pl', kind: 'Classifieds',
       fills: ['damaged', 'model'],
-      url: (f) => `https://sprzedajemy.pl/motoryzacja/samochody-osobowe${path(f.mk, f.mk && f.md)}/temat/uszkodzony`,
-    },
-    {
-      id: 'gratka', name: 'Gratka', host: 'gratka.pl', country: 'pl', kind: 'Classifieds',
-      fills: ['model'],
-      url: (f) => `https://gratka.pl/motoryzacja/osobowe${path(f.mk, f.mk && f.md)}`,
+      url: (f) => `https://sprzedajemy.pl/motoryzacja/samochody-osobowe/temat/${slug(words(f.make, f.model, 'uszkodzony')).replace(/-/g, '+')}`,
     },
     // ---------- Germany ----------
+    {
+      id: 'autoscout', name: 'AutoScout24', host: 'autoscout24.de', country: 'de', kind: 'Classifieds', tested: true,
+      fills: ['damaged', 'model', 'year', 'price', 'km'],
+      url: (f) => autoscout(f, 'D'),
+    },
+    {
+      id: 'kleinanzeigen', name: 'Kleinanzeigen', host: 'kleinanzeigen.de', country: 'de', kind: 'Classifieds', tested: true,
+      fills: ['damaged', 'model', 'year', 'price', 'km'],
+      url: (f) => {
+        const mk = f.mk.replace(/-/g, '_');
+        const segs = [mk, f.price ? `preis::${f.price}` : '', f.md].filter(Boolean).join('/');
+        const attrs = [
+          mk && `autos.marke_s:${mk}`,
+          'autos.schaden_s:ja',
+          f.year && `autos.ez_i:${f.year}%2C`,
+          f.km && `autos.km_i:%2C${f.km}`,
+        ].filter(Boolean).join('+');
+        return `https://www.kleinanzeigen.de/s-autos/${segs ? `${segs}/` : ''}${f.md ? 'k0' : ''}c216+${attrs}`;
+      },
+    },
     {
       id: 'mobile', name: 'mobile.de', host: 'mobile.de', country: 'de', kind: 'Classifieds',
       fills: ['damaged', 'model'],
       url: (f) => `https://suchen.mobile.de/auto/${[f.mk, f.mk && f.md, 'unfallwagen'].filter(Boolean).join('-')}.html`,
     },
-    {
-      id: 'autoscout', name: 'AutoScout24', host: 'autoscout24.de', country: 'de', kind: 'Classifieds',
-      fills: ['damaged', 'model', 'year', 'price', 'km'],
-      url: (f) => `https://www.autoscout24.de/lst${path(f.mk, f.mk && f.md)}` + qs([
-        ['atype', 'C'], ['cy', 'D'], ['damaged_listing', 'only'],
-        ['fregfrom', f.year], ['priceto', f.price], ['kmto', f.km],
-      ]),
-    },
-    {
-      id: 'kleinanzeigen', name: 'Kleinanzeigen', host: 'kleinanzeigen.de', country: 'de', kind: 'Classifieds',
-      fills: ['damaged', 'model', 'price'],
-      url: (f) => {
-        const kw = slug(words(f.make, f.model, 'unfall'));
-        const price = f.price ? `preis::${f.price}/` : '';
-        return `https://www.kleinanzeigen.de/s-autos/${price}${kw}/k0c216`;
-      },
-    },
     // ---------- Lithuania ----------
     {
       id: 'autoplius', name: 'Autoplius', host: 'autoplius.lt', country: 'lt', kind: 'Classifieds',
-      fills: ['damaged', 'model'],
+      fills: ['model'],
       url: (f) => 'https://autoplius.lt/skelbimai/naudoti-automobiliai' + qs([
-        ['qt', words(f.make, f.model, 'daužtas')],
+        ['category_id', '2'], ['qt', slug(words(f.make, f.model))],
       ]),
     },
     {
@@ -107,16 +113,19 @@
       fills: ['damaged', 'model'],
       url: (f) => `https://www.skelbiu.lt/paieska/${slug(words(f.make, f.model, 'dauztas'))}/`,
     },
-    // ---------- Salvage auctions ----------
+    // ---------- Europe-wide and salvage auctions ----------
     {
-      id: 'copart', name: 'Copart Germany', host: 'copart.de', country: 'auction', kind: 'Auction · account needed',
-      fills: ['damaged'],
-      url: () => 'https://www.copart.de/',
+      id: 'autoscout-eu', name: 'AutoScout24 Europe', host: 'autoscout24.de', country: 'auction', kind: '8 countries · classifieds', tested: true,
+      fills: ['damaged', 'model', 'year', 'price', 'km'],
+      url: (f) => autoscout(f, AS24_EU),
     },
     {
-      id: 'autobid', name: 'Autobid.de', host: 'autobid.de', country: 'auction', kind: 'Auction · account needed',
-      fills: ['damaged'],
-      url: () => 'https://autobid.de/',
+      id: 'copart', name: 'Copart Germany', host: 'copart.de', country: 'auction', kind: 'Auction · account needed',
+      fills: ['damaged', 'model'],
+      url: (f) => {
+        const q = words(f.make, f.model);
+        return q ? `https://www.copart.de/lotSearchResults?free=true&query=${encodeURIComponent(q)}` : 'https://www.copart.de/en/vehicleFinder';
+      },
     },
     {
       id: 'ecarstrade', name: 'eCarsTrade', host: 'ecarstrade.com', country: 'auction', kind: 'Dealer auction · account needed',
@@ -129,7 +138,7 @@
     { id: 'pl', title: 'Poland', note: 'Prices converted to złoty at 4.4320 per euro (NBP, 2 December 2026).' },
     { id: 'de', title: 'Germany', note: 'Prices in euro.' },
     { id: 'lt', title: 'Lithuania', note: 'Prices in euro.' },
-    { id: 'auction', title: 'Salvage auctions', note: 'Insurance write-offs sold at auction. Bidding needs a free or dealer account on each site.' },
+    { id: 'auction', title: 'Europe-wide and auctions', note: 'AutoScout24 across 8 countries, plus insurance write-off auctions that need an account to bid.' },
   ];
 
   const FILTERS = [
