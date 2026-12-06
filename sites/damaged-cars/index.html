@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dentlist: damaged car search for Poland, Germany and Lithuania</title>
+<meta name="description" content="Search damaged and accident cars on Otomoto, OLX, Allegro, mobile.de, AutoScout24, Kleinanzeigen, Autoplius and 8 more marketplaces with one form.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dentlist: damaged car search for Poland, Germany and Lithuania">
+<meta property="og:description" content="One form, 15 marketplaces. Every link opens a search already filtered to damaged cars.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/manrope/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/manrope/manrope.css?v=45ae16d1">
+<link rel="stylesheet" href="fonts/inter/inter.css?v=735cd1ae">
+<link rel="stylesheet" href="css/style.css?v=1477853f">
+<script src="js/app.js?v=d6dac801" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-bar">Demo. Dentlist copies no listings: each link opens the marketplace's own search page.</div>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="./" aria-label="Dentlist home">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b1220"/><path d="M9 25.5h22M12 25.5l2.6-6.4a2 2 0 0 1 1.9-1.3h4.2l2.6 3 4.2.9a2 2 0 0 1 1.5 1.9v1.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.7 17.8l-1.4 2.6 2.3.4-1.3 2.4" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="logo-word">Dentlist</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#search-title">Search</a>
+      <a href="#results">Marketplaces</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">Damaged car search for Poland, Germany and Lithuania</h1>
+        <p class="lead">Fill in one form and get 15 marketplaces and salvage auctions with the damaged-car filter already switched on. No more setting the same filters on every site.</p>
+        <ul class="hero-points">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Otomoto, OLX, Allegro, mobile.de, AutoScout24, Autoplius</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Euro prices converted to złoty for Polish sites</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Share a search as one link</li>
+        </ul>
+      </div>
+
+      <form id="search" class="search-card" aria-labelledby="search-title" novalidate>
+        <h2 id="search-title" class="card-title">Find damaged cars</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="make">Make</label>
+            <input id="make" name="make" list="makes" autocomplete="off" placeholder="Any make" spellcheck="false">
+            <datalist id="makes">
+              <option value="Alfa Romeo"><option value="Audi"><option value="BMW"><option value="Citroën"><option value="Dacia"><option value="Fiat"><option value="Ford"><option value="Honda"><option value="Hyundai"><option value="Jeep"><option value="Kia"><option value="Land Rover"><option value="Lexus"><option value="Mazda"><option value="Mercedes-Benz"><option value="Mini"><option value="Mitsubishi"><option value="Nissan"><option value="Opel"><option value="Peugeot"><option value="Porsche"><option value="Renault"><option value="Seat"><option value="Škoda"><option value="Subaru"><option value="Suzuki"><option value="Tesla"><option value="Toyota"><option value="Volkswagen"><option value="Volvo">
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="model">Model</label>
+            <input id="model" name="model" autocomplete="off" placeholder="Golf, Octavia, A4" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="year">Year from</label>
+            <input id="year" name="year" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="2015">
+          </div>
+          <div class="field">
+            <label for="km">Mileage up to, km</label>
+            <input id="km" name="km" inputmode="numeric" pattern="[0-9 ]*" placeholder="200 000">
+          </div>
+          <div class="field field-wide">
+            <label for="price">Price up to, €</label>
+            <input id="price" name="price" inputmode="numeric" pattern="[0-9 ]*" placeholder="8 000" aria-describedby="price-pln">
+            <small id="price-pln" class="field-hint">Converted to złoty for Polish sites</small>
+          </div>
+        </div>
+
+        <fieldset class="countries">
+          <legend>Search in</legend>
+          <label class="toggle"><input type="checkbox" name="country" value="pl" checked><span>Poland</span></label>
+          <label class="toggle"><input type="checkbox" name="country" value="de" checked><span>Germany</span></label>
+          <label class="toggle"><input type="checkbox" name="country" value="lt" checked><span>Lithuania</span></label>
+          <label class="toggle"><input type="checkbox" name="country" value="auction" checked><span>Salvage auctions</span></label>
+        </fieldset>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg><span>Show <b id="results-count">15</b> searches</span></button>
+          <button class="btn btn-quiet" type="reset">Clear</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="results" class="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <div class="results-head">
+        <div>
+          <h2 id="results-title">Your searches by marketplace</h2>
+          <p class="muted">Search: <strong id="results-summary">Any make</strong></p>
+        </div>
+        <div class="share">
+          <button id="copy-link" class="btn btn-soft" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy search link</button>
+          <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div id="results-groups"></div>
+    </div>
+  </section>
+
+  <section id="how" class="how" aria-labelledby="how-title">
+    <div class="wrap how-grid">
+      <h2 id="how-title">How Dentlist works</h2>
+      <div class="how-items">
+        <article class="how-item">
+          <h3>Filters go into each site's link</h3>
+          <p>Make, model, year, price and mileage are written into every marketplace's own search address, together with its damaged-car filter.</p>
+        </article>
+        <article class="how-item">
+          <h3>Green marks what is already set</h3>
+          <p>Some sites accept only part of the filters in a link. Those show in grey on the card, and you finish them on the site in a click.</p>
+        </article>
+        <article class="how-item">
+          <h3>Listings stay on the marketplace</h3>
+          <p>Prices, photos and sellers come straight from the original site, so you always see the current ad and contact the seller there.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <span class="logo-word">Dentlist</span>
+    <p>Damaged car search for Poland, Germany and Lithuania. Not affiliated with the marketplaces listed; their names belong to their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

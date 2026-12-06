@@ -16,6 +16,7 @@ Claude Code подхватывает их автоматически из `.clau
 |---|---|---|
 | `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (`5b829a2`, MIT) | База дизайн-знаний с поиском: стили, палитры под тип продукта, пары шрифтов, 141 UX-правило, анимации, иконки; генерирует дизайн-систему под проект (`scripts/search.py --design-system`) |
 | `design-system` | там же (`5b829a2`, MIT) | Дизайн-токены в три слоя (primitive → semantic → component), CSS-переменные, шкалы отступов и типографики, спецификации компонентов и состояний |
+| `design-taste-frontend` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (`952435f`, MIT, v2.5.1) | «Anti-slop» дизайн сайтов: правила текстов (`scripts/copy-lint.mjs`), раскладка, фото, иконки, проверка в браузере (`scripts/gate.mjs`). Правила из CLAUDE.md важнее его правил |
 | `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (`5a37a63`, MIT) | Аудит готовой вёрстки по Web Interface Guidelines: доступность, фокус, формы, анимации, адаптив — с отчётом `файл:строка` |
 
 ## Визитки, полиграфия, фирменный стиль
@@ -29,6 +30,6 @@ Claude Code подхватывает их автоматически из `.clau
 
 Шрифты, иконки и CSS лежат в [`design/`](../../design/README.md).
 
-Вызов вручную: `/frontend-design`, `/theme-factory`, `/web-artifacts-builder`, `/webapp-testing`, `/ui-ux-pro-max`, `/design-system`, `/web-design-guidelines`, `/business-card`, `/canvas-design`, `/banner-design`, `/brand`.
+Вызов вручную: `/frontend-design`, `/theme-factory`, `/web-artifacts-builder`, `/webapp-testing`, `/ui-ux-pro-max`, `/design-system`, `/web-design-guidelines`, `/design-taste-frontend`, `/business-card`, `/canvas-design`, `/banner-design`, `/brand`.
 
 **Как они работают вместе:** `ui-ux-pro-max` + `frontend-design` задают направление и дизайн-систему → `design-system` превращает её в токены → вёрстка → `web-design-guidelines` проверяет UX и доступность → `webapp-testing` смотрит результат в браузере.
