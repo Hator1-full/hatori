@@ -52,6 +52,26 @@ Claude Code подхватывает их автоматически из `.clau
 | `meeting-insights-analyzer` | Анализ расшифровок встреч |
 | `internal-comms` | Внутренние рассылки и отчёты |
 
+## Видео из HTML: HyperFrames
+
+[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (`95a0f17`, Apache 2.0). Видео пишется как HTML-страница и рендерится в MP4 программой `npx hyperframes` (нужны Node, Chromium и ffmpeg).
+
+| Скилл | Для чего |
+|---|---|
+| `hyperframes` | Точка входа: ролики, эксплейнеры, титры, субтитры, вертикальные клипы |
+| `hyperframes-cli` | Команды: создать проект, превью, рендер |
+| `hyperframes-registry` | ~450 готовых блоков: переходы, титры, кинетическая типографика, графики, 3D |
+| `media-use` | Музыка, звуки, картинки, озвучка, субтитры, цветокоррекция |
+| `slideshow` | Презентация со слайдами и режимом докладчика |
+| `style-sampling` | Новый ролик в проверенном стиле (explainer и др.) |
+| `reverse-any-video` | Повторить готовое видео как редактируемый проект |
+| `remotion-to-hyperframes` | Перенос из Remotion, Lottie, After Effects и т.п. |
+| `figma` | Макеты и бренд из Figma в видео |
+
+## Распознавание речи: Whisper
+
+[openai/whisper](https://github.com/openai/whisper) — программа, не скилл: ставится на компьютер (`pip install git+https://github.com/openai/whisper.git`, нужен ffmpeg), её используют `talking-head-edit-style` и `media-use` для расшифровки и субтитров.
+
 Шрифты, иконки и CSS лежат в [`design/`](../../design/README.md).
 
 Вызов вручную: `/frontend-design`, `/theme-factory`, `/web-artifacts-builder`, `/webapp-testing`, `/ui-ux-pro-max`, `/design-system`, `/web-design-guidelines`, `/design-taste-frontend`, `/business-card`, `/canvas-design`, `/banner-design`, `/brand`.
