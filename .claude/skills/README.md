@@ -28,6 +28,30 @@ Claude Code подхватывает их автоматически из `.clau
 | `banner-design` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (`5b829a2`, MIT) | Баннеры для соцсетей, рекламы, hero-блоков и печати: размеры площадок, безопасные зоны, арт-направления |
 | `brand` | там же (MIT) | Фирменный стиль: голос бренда, логотип, палитра, типографика, гайдлайн `docs/brand-guidelines.md`, синхронизация с токенами |
 
+## Скиллы с ПК (перенесены 07.12.2026)
+
+Скопированы из `~/.claude/skills` на ПК. Скиллы, которые уже были в репозитории (`canvas-design`, `design-taste-frontend`, `theme-factory`, `ui-ux-pro-max`, `web-design-guidelines`, `webapp-testing`), оставлены в версии репозитория: она такая же или новее.
+
+| Скилл | Для чего |
+|---|---|
+| `anydesign` | Разбор дизайна со скриншота, сайта или Figma в design.md (токены, компоненты, раскладка) или копия одного элемента |
+| `image-to-code` | Вёрстка сайта по сгенерированным макетам-картинкам |
+| `playwright-cli` | Управление браузером и тесты Playwright |
+| `brand-guidelines` | Фирменные цвета и шрифты Anthropic |
+| `slack-gif-creator` | Анимированные GIF для Slack |
+| `image-enhancer` | Улучшение качества скриншотов и картинок |
+| `car-reel` | Вертикальный ролик про авто 15–20 с: грейд в DaVinci (личный PowerGrade, в репозитории его нет: см. `car-reel/assets/README.md`), монтаж в Premiere, стабилизация, музыка |
+| `talking-head-edit-style` | Монтаж говорящих роликов: нарезка по Whisper, субтитры, графика, саунд-дизайн |
+| `claude-youtube` | YouTube: аудит канала, SEO, сценарии, хуки, превью, стратегия, Shorts |
+| `video-downloader` | Скачивание видео с YouTube |
+| `twitter-algorithm-optimizer` | Оптимизация твитов под алгоритм X/Twitter |
+| `competitive-ads-extractor` | Разбор рекламы конкурентов из библиотек объявлений |
+| `lead-research-assistant` | Поиск потенциальных клиентов |
+| `content-research-writer` | Тексты с ресёрчем и источниками |
+| `domain-name-brainstormer` | Идеи доменов и проверка доступности |
+| `meeting-insights-analyzer` | Анализ расшифровок встреч |
+| `internal-comms` | Внутренние рассылки и отчёты |
+
 Шрифты, иконки и CSS лежат в [`design/`](../../design/README.md).
 
 Вызов вручную: `/frontend-design`, `/theme-factory`, `/web-artifacts-builder`, `/webapp-testing`, `/ui-ux-pro-max`, `/design-system`, `/web-design-guidelines`, `/design-taste-frontend`, `/business-card`, `/canvas-design`, `/banner-design`, `/brand`.

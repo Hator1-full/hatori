@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Личный PowerGrade для скилла car-reel: лежит только на ПК, в публичный репозиторий не попадает
+.claude/skills/car-reel/assets/*.drx
