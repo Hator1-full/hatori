@@ -3,48 +3,67 @@
 <head>
 <meta charset="utf-8">
 <title>Glass Clinica — świąteczny voucher (Instagram 1080×1350)</title>
-<link rel="stylesheet" href="../../design/fonts/archivo/archivo.css">
 <style>
-  /* Фото: Unsplash, ID 1633014041037-f5446fb4ce99 (Unsplash License), номер размыт */
+  /* Archivo с осью ширины (OFL), локально */
+  @font-face { font-family: 'Archivo W'; font-weight: 100 900; font-stretch: 62% 125%;
+    src: url(fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2-variations');
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: 'Archivo W'; font-weight: 100 900; font-stretch: 62% 125%;
+    src: url(fonts/archivo-latin-wdth-normal.woff2) format('woff2-variations');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+  /* Фото: Unsplash 1633014041037-f5446fb4ce99 (Unsplash License), номер размыт, цветокоррекция своя */
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #111; }
   .post {
     width: 1080px; height: 1350px; position: relative; overflow: hidden;
-    background: #2a2e2f url(img/zdjecie-piana.jpg) right 30% / 106% auto no-repeat;
-    color: #fff; font-family: 'Archivo Variable', system-ui, sans-serif;
+    background: #222 url(img/zdjecie-grade.jpg) 0 0 / 1080px 1350px no-repeat;
+    color: #fff; font-family: 'Archivo W', system-ui, sans-serif;
   }
+  /* слой машины поверх слова: крыша перекрывает низ букв */
+  .car { position: absolute; left: 0; top: 0; width: 1080px; height: 700px; z-index: 2;
+    background: url(img/auto-maska.png) 0 0 / 1080px 700px no-repeat; }
 
-  .brand { position: absolute; left: 72px; top: 64px; font-size: 30px; font-weight: 800; letter-spacing: -.01em; }
-  .brand span { font-weight: 400; opacity: .75; }
+  .top { position: absolute; left: 60px; right: 60px; top: 40px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 22px; font-weight: 500; font-stretch: 112%; letter-spacing: .01em; z-index: 3; }
+  .top b { font-weight: 800; display: flex; align-items: center; gap: 14px; font-size: 24px; }
+  .top b img { width: 84px; }
+  .top span { opacity: .7; }
 
-  h1 {
-    position: absolute; left: 72px; top: 132px; width: 900px;
-    font-size: 84px; line-height: .95; font-weight: 800; letter-spacing: -.035em;
-    text-shadow: 0 2px 24px rgba(0,0,0,.25);
-  }
+  .xmas { position: absolute; left: 58px; top: 178px; z-index: 1;
+    font-size: 64px; line-height: 1; font-weight: 800; font-stretch: 125%; letter-spacing: -.02em; color: #ff3b3b; }
+  .word { position: absolute; left: 56px; top: 246px; z-index: 1; white-space: nowrap;
+    font-size: 184px; line-height: 1; font-weight: 900; font-stretch: 125%; letter-spacing: -.045em; }
 
-  .doc { position: absolute; right: 18px; bottom: 268px; width: 310px; z-index: 1; }
+  .copy { position: absolute; left: 60px; bottom: 64px; width: 900px; z-index: 3; }
+  .copy h2 { font-size: 60px; line-height: 1; font-weight: 800; font-stretch: 112%; letter-spacing: -.025em; }
+  .copy p { margin-top: 22px; max-width: 760px; font-size: 26px; line-height: 1.35; font-weight: 450; font-stretch: 100%; color: rgba(255,255,255,.86); }
+  .copy p b { color: #fff; font-weight: 700; }
 
-  .band {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 270px; z-index: 2;
-    background: #b8141f; padding: 44px 72px 0;
-  }
-  .band h2 { font-size: 92px; line-height: .9; font-weight: 850; letter-spacing: -.04em; }
-  .band p { margin-top: 18px; font-size: 30px; line-height: 1.25; font-weight: 500; letter-spacing: -.01em; }
-  .band p b { font-weight: 800; }
+  .sign { position: absolute; right: 56px; bottom: 60px; z-index: 3; text-align: center; width: 200px; }
+  .sign img { width: 170px; display: block; margin: 0 auto 10px; }
+  .sign div { font-size: 20px; font-weight: 800; font-stretch: 115%; letter-spacing: .02em; }
 </style>
 </head>
 <body>
 <div class="post">
-  <div class="brand">Glass Clinica <span>· studio autodetailingu</span></div>
-  <h1>Jedyny śnieg, który<br>polubi Twoje auto.</h1>
+  <div class="top"><b><img src="img/logo-cut.png" alt="">Glass Clinica</b><span>grudzień 2026</span></div>
 
-  <img class="doc" src="img/logo-cut.png" alt="Logo Glass Clinica">
+  <div class="xmas">Świąteczny</div>
+  <div class="word">VOUCHER</div>
+  <div class="car" aria-hidden="true"></div>
 
-  <div class="band">
-    <h2>Świąteczny voucher</h2>
-    <p>na usługę autodetailingową — <b>idealny prezent pod choinkę.</b><br>Zakres dopasujemy do Twoich oczekiwań.</p>
+  <div class="copy">
+    <h2>Jedyny śnieg, który<br>polubi Twoje auto.</h2>
+    <p>Voucher na usługę autodetailingową — <b>idealny prezent pod choinkę.</b> Zakres dopasujemy do Twoich oczekiwań.</p>
   </div>
 </div>
+<script>
+  // слово «VOUCHER» ровно по ширине макета (поля 60px)
+  document.fonts.ready.then(() => {
+    const w = document.querySelector('.word');
+    w.style.fontSize = (parseFloat(getComputedStyle(w).fontSize) * 960 / w.scrollWidth) + 'px';
+  });
+</script>
 </body>
 </html>
