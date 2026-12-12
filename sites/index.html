@@ -2,46 +2,164 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Przykładowe strony internetowe</title>
-<meta name="description" content="Przykładowe strony internetowe — projekty demonstracyjne.">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio — strony internetowe</title>
+<meta name="description" content="Przykłady stron internetowych: barber, fryzjer, warsztat, komis, detailing, bar z burgerami, fotograf i filmowiec. Każda działa na telefonie i komputerze.">
+<meta property="og:title" content="Portfolio — strony internetowe">
+<meta property="og:description" content="Dziewięć stron dla różnych branż. Kliknij i zobacz, jak działają.">
+<meta property="og:image" content="portfolio/slodowa-d.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F4F4F2">
 <style>
-  :root { --ink: #1f2433; --bg: #edeef0; --muted: #5c6272; --line: rgba(31,36,51,.14); }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { width: min(100% - 2rem, 56rem); margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) 0; }
-  h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); line-height: 1.05; margin: 0 0 .75rem; letter-spacing: -.02em; }
-  p { color: var(--muted); margin: 0 0 2.5rem; max-width: 44ch; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
-  li a { display: grid; grid-template-columns: 9rem 1fr; gap: 1.25rem; align-items: center; padding: .75rem; border-radius: 14px; background: #fff; color: inherit; text-decoration: none;
-    box-shadow: 0 1px 2px rgba(31,36,51,.05), 0 10px 28px -14px rgba(31,36,51,.2); transition: box-shadow .2s, transform .2s; }
-  li a:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(31,36,51,.06), 0 20px 40px -16px rgba(31,36,51,.28); }
-  li img { width: 9rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
-  li strong { display: block; font-size: 1.25rem; }
-  li span { color: var(--muted); }
-  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-  @media (max-width: 480px) { li a { grid-template-columns: 6rem 1fr; } li img { width: 6rem; } }
+@font-face { font-family: 'Onest Variable'; font-style: normal; font-display: swap; font-weight: 100 900; src: url(portfolio/fonts/onest-latin-ext-wght-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Onest Variable'; font-style: normal; font-display: swap; font-weight: 100 900; src: url(portfolio/fonts/onest-latin-wght-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { --ink: #111; --muted: #66665f; --bg: #F4F4F2; --card: #fff; --soft: #E9E9E5; --mark: #FFE34D;
+  --shadow: 0 1px 2px rgb(17 17 17 / .05), 0 10px 28px -14px rgb(17 17 17 / .2); --shadow-hover: 0 2px 4px rgb(17 17 17 / .06), 0 22px 44px -18px rgb(17 17 17 / .3);
+  --ease: cubic-bezier(.2, .7, .2, 1); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 'Onest Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+h1, h2, p { margin: 0; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+
+header { padding: clamp(48px, 8vw, 104px) 0 clamp(28px, 4vw, 44px); }
+h1 { font-size: clamp(44px, 7vw, 96px); line-height: 1; font-weight: 800; letter-spacing: -.045em; max-width: 10em; }
+h1 mark { background: var(--mark); color: inherit; padding: 0 .08em; border-radius: .08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.lead { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); max-width: 34em; margin-top: 22px; }
+
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 14px 24px; flex-wrap: wrap; margin-bottom: 24px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 14px; background: var(--soft); }
+.seg button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; font: 600 15px/1 inherit; font-family: inherit; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background-color .2s, color .2s, box-shadow .2s; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgb(17 17 17 / .14); }
+.seg button small { font-size: 13px; font-weight: 500; color: var(--muted); }
+.seg svg { width: 18px; height: 18px; }
+
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid li[hidden] { display: none; }
+.item { display: flex; flex-direction: column; height: 100%; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); text-decoration: none; color: inherit; overflow: hidden; transition: box-shadow .25s var(--ease), transform .25s var(--ease); }
+.item:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+.shot { position: relative; aspect-ratio: 16 / 10; background: var(--tint, var(--soft)); overflow: hidden; }
+.shot img { position: absolute; transition: transform .6s var(--ease), opacity .25s; }
+.shot .d { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.shot .m { left: 50%; top: 9%; width: 40%; height: auto; transform: translateX(-50%); border-radius: 14px; box-shadow: 0 18px 36px -16px rgb(0 0 0 / .45); opacity: 0; }
+.item:hover .shot .d { transform: scale(1.03); }
+.phone .shot .d { opacity: 0; }
+.phone .shot .m { opacity: 1; }
+.phone .item:hover .shot .m { transform: translateX(-50%) translateY(-6px); }
+.body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+h2 { font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.pkg { flex: none; font-size: 13px; font-weight: 600; padding: 4px 9px; border-radius: 7px; background: var(--soft); color: #44443e; white-space: nowrap; }
+.where { color: var(--muted); font-size: 15px; }
+.what { font-size: 15px; margin-top: 4px; }
+.open { margin-top: auto; padding-top: 14px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+.open svg { width: 18px; height: 18px; transition: transform .2s var(--ease); }
+.item:hover .open svg { transform: translate(2px, -2px); }
+
+footer { padding: 48px 0 56px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 1023px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; gap: 14px; }
+  .bar { flex-direction: column; align-items: stretch; }
+  .seg { max-width: 100%; }
+  h1 { line-height: 1.04; }
+  .seg.dev { align-self: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>Przykładowe strony</h1>
-  <p>Projekty demonstracyjne. Firmy, dane kontaktowe i opinie na tych stronach są wymyślone.</p>
-  <ul>
-    <li><a href="komis-auto/">
-      <img src="komis-auto/img/hero-800.webp" alt="" width="800" height="450">
-      <div><strong>Brzozowa Auto</strong><span>Komis z serwisem, pomocą drogową i ubezpieczeniami z Łodzi. Pakiet „Strona firmowa”: katalog aut z filtrami, strona każdego auta z kalkulatorem rat, pomoc drogowa 24/7.</span></div>
-    </a></li>
-    <li><a href="zlota-godzina/">
-      <img src="zlota-godzina/img/hero-800.webp" alt="" width="800" height="533">
-      <div><strong>Złota Godzina</strong><span>Fotograf plenerowy z Krakowa. Pakiet „Strona firmowa”: 6 podstron, galeria, formularz rezerwacji.</span></div>
-    </a></li>
-    <li><a href="polysk-detailing/">
-      <img src="polysk-detailing/img/polerowanie-800.webp" alt="" width="800" height="1000">
-      <div><strong>Połysk</strong><span>Studio detailingu z Poznania. Pakiet „Strona wizytówka”: 4 podstrony, cennik z przełącznikiem wielkości auta, mapa Google.</span></div>
-    </a></li>
+<header class="wrap">
+  <h1>Strony, które <mark>pracują</mark> na&nbsp;klienta</h1>
+  <p class="lead">Dziewięć stron dla różnych branż. Kliknij kartę, żeby otworzyć stronę i sprawdzić, jak działa na komputerze albo telefonie.</p>
+</header>
+
+<main class="wrap" id="list">
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Branża">
+      <button type="button" aria-pressed="true" data-f="all">Wszystkie <small>9</small></button>
+      <button type="button" aria-pressed="false" data-f="auto">Motoryzacja <small>4</small></button>
+      <button type="button" aria-pressed="false" data-f="uroda">Uroda <small>2</small></button>
+      <button type="button" aria-pressed="false" data-f="gastro">Gastronomia <small>1</small></button>
+      <button type="button" aria-pressed="false" data-f="foto">Foto i wideo <small>2</small></button>
+    </div>
+    <div class="seg dev" role="group" aria-label="Podgląd">
+      <button type="button" aria-pressed="true" data-v="desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Komputer</button>
+      <button type="button" aria-pressed="false" data-v="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Telefon</button>
+    </div>
+  </div>
+
+  <ul class="grid">
+    <li data-cat="uroda"><a class="item" href="https://hator1-full.github.io/srem-demo/bokobrody/" target="_blank" rel="noopener">
+      <div class="shot" style="--tint:#2A1E19"><img class="d" src="portfolio/bokobrody-d.webp" alt="" width="960" height="600" loading="lazy"><img class="m" src="portfolio/bokobrody-m.webp" alt="" width="390" height="844" loading="lazy"></div>
+      <div class="body"><div class="top"><h2>Bokobrody</h2><span class="pkg">Landing page</span></div><p class="where">Barbershop · Śrem</p>
+        <p class="what">Cennik w kartach, rezerwacja przez Booksy, godziny z informacją, czy teraz otwarte.</p><span class="open">Otwórz stronę <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div></a></li>
+
+    <li data-cat="uroda"><a class="item" href="https://hator1-full.github.io/srem-demo/siejak-hair/" target="_blank" rel="noopener">
+      <div class="shot" style="--tint:#F3E6EE"><img class="d" src="portfolio/siejak-hair-d.webp" alt="" width="960" height="600" loading="lazy"><img class="m" src="portfolio/siejak-hair-m.webp" alt="" width="390" height="844" loading="lazy"></div>
+      <div class="body"><div class="top"><h2>Siejak | HAIR</h2><span class="pkg">Landing page</span></div><p class="where">Salon fryzjerski · Śrem</p>
+        <p class="what">Porównanie Air Touch i pasemek na osi roku: jak często wracasz do salonu.</p><span class="open">Otwórz stronę <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div></a></li>
+
+    <li data-cat="gastro"><a class="item" href="https://hator1-full.github.io/srem-demo/slodowa/" target="_blank" rel="noopener">
+      <div class="shot" style="--tint:#DCE4FA"><img class="d" src="portfolio/slodowa-d.webp" alt="" width="960" height="600" loading="lazy"><img class="m" src="portfolio/slodowa-m.webp" alt="" width="390" height="844" loading="lazy"></div>
+      <div class="body"><div class="top"><h2>Słodowa bar</h2><span class="pkg">Landing page</span></div><p class="where">Burgery · Śrem</p>
+        <p class="what">Menu w zakładkach, zamówienie na wynos jednym kliknięciem, status otwarcia do pierwszej w nocy.</p><span class="open">Otwórz stronę <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div></a></li>
+
+    <li data-cat="auto"><a class="item" href="https://hator1-full.github.io/srem-demo/skrzycki/" target="_blank" rel="noopener">
+      <div class="shot" style="--tint:#2B2F33"><img class="d" src="portfolio/skrzycki-d.webp" alt="" width="960" height="600" loading="lazy"><img class="m" src="portfolio/skrzycki-m.webp" alt="" width="390" height="844" loading="lazy"></div>
+      <div class="body"><div class="top"><h2>Auto Centrum Skrzycki</h2><span class="pkg">Landing page</span></div><p class="where">Mechanik i opony · Śrem</p>
+        <p class="what">Kalendarz opon, który sam podpowiada, czy to już czas na zimówki. Wybór jednego z dwóch numerów.</p><span class="open">Otwórz stronę <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div></a></li>
+
+    <li data-cat="auto"><a class="item" href="https://hator1-full.github.io/srem-demo/motoweiss/" target="_blank" rel="noopener">
+      <div class="shot" style="--tint:#DDE3E7"><img class="d" src="portfolio/motoweiss-d.webp" alt="" width="960" height="600" loading="lazy"><img class="m" src="portfolio/motoweiss-m.webp" alt="" width="390" height="844" loading="lazy"></div>
+      <div class="body"><div class="top"><h2>Motoweiss</h2><span class="pkg">Landing page</span></div><p class="where">Sklep motoryzacyjny i warsztat · Śrem</p>
+        <p class="what">Dwie drogi od pierwszego ekranu: warsztat albo sklep. Zamawianie części po numerze VIN.</p><span class="open">Otwórz stronę <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div></a></li>
+
+    <li data-cat="auto"><a class="item" href="https://hator1-full.github.io/hatori/komis-auto/" target="_blank" rel="noopener">
+      <div class="shot" style="--tint:#26292E"><img class="d" src="portfolio/komis-auto-d.webp" alt="" width="960" height="600" loading="lazy"><img class="m" src="portfolio/komis-auto-m.webp" alt="" width="390" height="844" loading="lazy"></div>
+      <div class="body"><div class="top"><h2>Brzozowa Auto</h2><span class="pkg">Strona firmowa</span></div><p class="where">Komis samochodowy · Łódź</p>
+        <p class="what">Katalog aut z filtrami, osobna strona każdego auta z kalkulatorem rat, pomoc drogowa 24/7.</p><span class="open">Otwórz stronę <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div></a></li>
+
+    <li data-cat="auto"><a class="item" href="https://hator1-full.github.io/hatori/polysk-detailing/" target="_blank" rel="noopener">
+      <div class="shot" style="--tint:#1B2438"><img class="d" src="portfolio/polysk-detailing-d.webp" alt="" width="960" height="600" loading="lazy"><img class="m" src="portfolio/polysk-detailing-m.webp" alt="" width="390" height="844" loading="lazy"></div>
+      <div class="body"><div class="top"><h2>Połysk</h2><span class="pkg">Strona wizytówka</span></div><p class="where">Studio detailingu · Poznań</p>
+        <p class="what">Cennik, który przelicza ceny po wybraniu wielkości auta. Formularz i mapa dojazdu.</p><span class="open">Otwórz stronę <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div></a></li>
+
+    <li data-cat="foto"><a class="item" href="https://hator1-full.github.io/hatori/zlota-godzina/" target="_blank" rel="noopener">
+      <div class="shot" style="--tint:#2B3245"><img class="d" src="portfolio/zlota-godzina-d.webp" alt="" width="960" height="600" loading="lazy"><img class="m" src="portfolio/zlota-godzina-m.webp" alt="" width="390" height="844" loading="lazy"></div>
+      <div class="body"><div class="top"><h2>Złota Godzina</h2><span class="pkg">Strona firmowa</span></div><p class="where">Fotograf plenerowy · Kraków</p>
+        <p class="what">Widżet z godziną najlepszego światła na dziś, galeria z filtrami, formularz rezerwacji sesji.</p><span class="open">Otwórz stronę <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div></a></li>
+
+    <li data-cat="foto"><a class="item" href="https://hator1-full.github.io/h3lo-visual/" target="_blank" rel="noopener">
+      <div class="shot" style="--tint:#1A1A1C"><img class="d" src="portfolio/h3lo-visual-d.webp" alt="" width="960" height="600" loading="lazy"><img class="m" src="portfolio/h3lo-visual-m.webp" alt="" width="390" height="844" loading="lazy"></div>
+      <div class="body"><div class="top"><h2>h3lo.visual</h2><span class="pkg">Landing page</span></div><p class="where">Filmowiec motoryzacyjny · Wielkopolska</p>
+        <p class="what">Rolki i filmy z podglądem po najechaniu, odtwarzacz na pełny ekran, formularz zapytania.</p><span class="open">Otwórz stronę <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div></a></li>
   </ul>
 </main>
+
+<footer class="wrap">
+  <p>Część projektów to strony demonstracyjne przygotowane pod konkretną branżę. Zdjęcia na stronach: Unsplash i Pexels.</p>
+</footer>
+
+<script>
+(() => {
+  const items = [...document.querySelectorAll('.grid li')];
+  document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    items.forEach(li => { li.hidden = b.dataset.f !== 'all' && li.dataset.cat !== b.dataset.f; });
+  }));
+  const grid = document.querySelector('.grid');
+  document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    grid.classList.toggle('phone', b.dataset.v === 'phone');
+  }));
+})();
+</script>
 </body>
 </html>
