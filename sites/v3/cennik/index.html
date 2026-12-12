@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cennik i kalkulator — strony internetowe dla małych firm</title>
+<meta name="description" content="Ceny stron internetowych 2026: landing page 499 zł, wizytówka 799 zł, strona firmowa 1 199 zł. Kalkulator z dodatkami.">
+<meta property="og:title" content="Cennik stron internetowych">
+<meta property="og:description" content="Landing page od 499 zł. Policz dokładną cenę w kalkulatorze.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F2F2F0">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../portfolio/v3.css?v=6802467b">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="calc-page">
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../">Strony internetowe <span class="mono">dla małych firm</span></a>
+    <div class="top-r">
+      <nav class="nav" aria-label="Menu"><a href="../">Prace</a><a href="./" aria-current="page">Cennik</a></nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="h1">
+    <div class="sec-head" style="margin-bottom:clamp(28px,4vw,48px)">
+      <h1 id="h1" style="font-weight:700;font-stretch:118%;font-size:clamp(44px,6.2vw,100px);line-height:.94;letter-spacing:-.045em"><span class="ln"><span>Policz cenę</span></span><span class="ln"><span style="--d:.07s">swojej strony.</span></span></h1>
+      <p class="rv" style="--d:.2s;color:var(--muted)">Wybierz pakiet i dodatki. Suma liczy się od razu, bez ukrytych kosztów. Ceny 2026, praca zdalnie z całą Polską.</p>
+    </div>
+
+    <form class="calc" id="calc" onsubmit="return false">
+      <div class="opts rv">
+        <p class="group-h" id="g-pak">Pakiet</p>
+        <div role="radiogroup" aria-labelledby="g-pak" class="opts">
+          <label class="opt"><input type="radio" name="pak" value="499" data-n="Landing page" checked><span class="tick"></span><b>Landing page</b><span class="pr">499 zł</span>
+            <span>Jedna strona: projekt pod firmę, wersja na telefon, formularz kontaktowy, animacje, podstawowe SEO.<span class="ex" style="display:block">Przykłady: <a href="https://hator1-full.github.io/srem-demo/slodowa/" target="_blank" rel="noopener">Słodowa</a>, <a href="https://hator1-full.github.io/srem-demo/bokobrody/" target="_blank" rel="noopener">Bokobrody</a>, <a href="https://hator1-full.github.io/h3lo-visual/" target="_blank" rel="noopener">h3lo.visual</a></span></span></label>
+          <label class="opt"><input type="radio" name="pak" value="799" data-n="Strona wizytówka"><span class="tick"></span><b>Strona wizytówka</b><span class="pr">799 zł</span>
+            <span>Do 4 podstron (Start, O firmie, Usługi, Kontakt), mapa Google, wersja na telefon.<span class="ex" style="display:block">Przykład: <a href="https://hator1-full.github.io/hatori/polysk-detailing/" target="_blank" rel="noopener">Połysk</a></span></span></label>
+          <label class="opt"><input type="radio" name="pak" value="1199" data-n="Strona firmowa"><span class="tick"></span><b>Strona firmowa</b><span class="pr">1&nbsp;199 zł</span>
+            <span>Do 7 podstron, galeria zdjęć, formularze, optymalizacja SEO, integracja z social media.<span class="ex" style="display:block">Przykład: <a href="https://hator1-full.github.io/hatori/zlota-godzina/" target="_blank" rel="noopener">Złota Godzina</a></span></span></label>
+          <label class="opt"><input type="radio" name="pak" value="1899" data-n="Premium"><span class="tick"></span><b>Premium</b><span class="pr">1&nbsp;899 zł</span>
+            <span>Do 10 podstron, niestandardowe rozwiązania, zaawansowane animacje i funkcje, optymalizacja szybkości.</span></label>
+          <label class="opt"><input type="radio" name="pak" value="1999" data-n="Sklep internetowy" data-from="1"><span class="tick"></span><b>Sklep internetowy</b><span class="pr"><small>od </small>1&nbsp;999 zł</span>
+            <span>Katalog i karty produktów, koszyk, płatności online. Cena zależy od liczby produktów.</span></label>
+        </div>
+
+        <p class="group-h">Dodatki</p>
+        <div class="opt check" style="cursor:default"><span class="tick" style="visibility:hidden"></span><b>Dodatkowe podstrony</b><span class="pr" id="sub-pr">0 zł</span>
+          <span>80 zł za każdą.
+            <span style="display:flex;align-items:center;gap:8px;margin-top:10px">
+              <button type="button" class="btn btn--soft" id="sub-m" aria-label="Mniej podstron" style="min-height:40px;width:40px;padding:0;background:var(--bg)">−</button>
+              <output id="sub-n" aria-live="polite" style="min-width:2ch;text-align:center;font-weight:600;color:var(--ink)">0</output>
+              <button type="button" class="btn btn--soft" id="sub-p" aria-label="Więcej podstron" style="min-height:40px;width:40px;padding:0;background:var(--bg)">+</button>
+            </span></span></div>
+        <label class="opt check"><input type="checkbox" value="150" data-n="Konfiguracja SEO" data-from="1"><span class="tick"></span><b>Konfiguracja SEO</b><span class="pr"><small>od </small>150 zł</span>
+          <span>Google Search Console, wizytówka w Mapach Google, słowa kluczowe, tytuły i opisy. Bez gwarancji pozycji.</span></label>
+        <label class="opt check"><input type="checkbox" value="100" data-n="Dodatkowe animacje" data-from="1"><span class="tick"></span><b>Dodatkowe animacje</b><span class="pr"><small>od </small>100 zł</span><span>Efekty przy przewijaniu i ruchome elementy ponad standard.</span></label>
+        <label class="opt check"><input type="checkbox" value="80" data-n="Uzupełnienie treści" data-from="1"><span class="tick"></span><b>Uzupełnienie treści</b><span class="pr"><small>od </small>80 zł</span><span>Piszę teksty na stronę na podstawie rozmowy.</span></label>
+        <label class="opt check"><input type="checkbox" value="69" data-n="Opieka nad stroną" data-month="1"><span class="tick"></span><b>Opieka nad stroną</b><span class="pr">69 zł<small> / mies.</small></span><span>Drobne zmiany, aktualizacje i kontrola, że wszystko działa.</span></label>
+      </div>
+
+      <aside class="sum rv" id="sum" style="--d:.08s" aria-live="polite">
+        <span class="mono">Szacunkowa cena</span>
+        <div class="sum-total" id="total">499<small>zł</small></div>
+        <ul id="lines"></ul>
+        <p class="note" id="month"></p>
+        <p class="note">Podłączenie domeny w cenie. Domena i hosting płatne osobno. 50% przedpłaty, 50% po zakończeniu.</p>
+      </aside>
+    </form>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="h-war">
+    <div class="sec-head">
+      <h2 id="h-war" class="rv">Warunki</h2>
+      <p class="rv" style="--d:.08s">Proste zasady, żeby nie było niespodzianek ani po Twojej, ani po mojej stronie.</p>
+    </div>
+    <div class="terms">
+      <div class="rv"><b>Płatność</b><p>50% przedpłaty na start, 50% po zakończeniu, gdy strona działa.</p></div>
+      <div class="rv" style="--d:.06s"><b>Termin</b><p>Zależy od projektu i pakietu. Ustalamy go przed rozpoczęciem pracy.</p></div>
+      <div class="rv" style="--d:.12s"><b>Zmiany później</b><p>Dodatkowe zmiany 50 zł za godzinę albo w ramach opieki od 69 zł miesięcznie.</p></div>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="h-end">
+    <div class="wrap end-in">
+      <h2 id="h-end" class="rv">Zobacz, jak to <span class="a">wygląda w praktyce.</span></h2>
+      <div class="rv" style="--d:.08s"><p>Dziewięć gotowych stron dla barbera, fryzjera, burgerowni, warsztatów, komisu, detailingu, fotografa i filmowca.</p><a class="btn btn--light" href="../#prace">Zobacz prace <svg class="ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+    </div>
+  </section>
+</main>
+<div class="sumbar" id="sumbar"><div><span>Szacunkowa cena</span><b id="mini">499 zł</b></div><a class="btn btn--light" href="#sum">Szczegóły</a></div>
+<footer><div class="wrap foot"><p>Ceny w zł, aktualne w 2026 roku.</p><a href="#main">Do góry ↑</a></div></footer>
+
+<script>
+(() => {
+  const top = document.querySelector('.top');
+  const onScroll = () => top.classList.toggle('scrolled', scrollY > 4);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const f = document.getElementById('calc'), total = document.getElementById('total'), lines = document.getElementById('lines'), month = document.getElementById('month');
+  const subN = document.getElementById('sub-n'), subPr = document.getElementById('sub-pr');
+  let subs = 0;
+  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+  const zl = n => fmt(n) + '\u00a0zł';
+  const calc = () => {
+    const pak = f.querySelector('input[name="pak"]:checked');
+    let sum = +pak.value, from = !!pak.dataset.from, rows = [[pak.dataset.n, zl(+pak.value)]];
+    if (subs) { sum += subs * 80; rows.push([`Podstrony × ${subs}`, zl(subs * 80)]); }
+    let m = 0;
+    f.querySelectorAll('input[type="checkbox"]:checked').forEach(c => {
+      if (c.dataset.month) { m += +c.value; return; }
+      sum += +c.value; if (c.dataset.from) from = true; rows.push([c.dataset.n, (c.dataset.from ? 'od ' : '') + zl(+c.value)]);
+    });
+    total.innerHTML = (from ? '<small style="margin:0 .2em 0 0">od</small>' : '') + fmt(sum) + '<small>zł</small>';
+    document.getElementById('mini').textContent = (from ? 'od ' : '') + zl(sum);
+    lines.innerHTML = rows.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('');
+    month.textContent = m ? `Plus opieka nad stroną: ${zl(m)} miesięcznie.` : '';
+    subN.textContent = subs; subPr.textContent = zl(subs * 80);
+  };
+  f.addEventListener('change', calc);
+  document.getElementById('sub-p').addEventListener('click', () => { subs = Math.min(20, subs + 1); calc(); });
+  document.getElementById('sub-m').addEventListener('click', () => { subs = Math.max(0, subs - 1); calc(); });
+  calc();
+  const bar = document.getElementById('sumbar'), sumEl = document.getElementById('sum');
+  new IntersectionObserver(([e]) => bar.classList.toggle('off', e.isIntersecting)).observe(sumEl);
+
+  const hero = document.querySelector('.hero');
+  requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in')));
+  if (!('IntersectionObserver' in window)) return document.querySelectorAll('.rv').forEach(e => e.classList.add('in'));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.rv').forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>
