@@ -204,13 +204,44 @@
   const r10 = n => Math.round(n / 10) * 10;
   const days = () => sel.a ? Math.max(1, dayDiff(sel.a, sel.b || sel.a)) : 0;
   const dob = n => n === 1 ? 'doba' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'doby' : 'dób';
+  /* godzina odbioru: sloty z godzin pracy w dniu odbioru + własna godzina z dopłatą */
+  const hourSel = $('#f-hour'), timeWrap = $('#time-wrap'), timeIn = $('#f-time'), hourHint = $('#hour-hint'), timeErr = $('#e-time');
+  const OPEN = { 1: [9, 20], 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20], 6: [10, 16] };
+  const DAYS_LOC = ['w niedzielę', 'w poniedziałek', 'we wtorek', 'w środę', 'w czwartek', 'w piątek', 'w sobotę'];
+  const OTHER = 'inna', OFF_FEE = 100;
+  let hoursFor = null;
+  const syncTime = () => { timeWrap.hidden = hourSel.value !== OTHER; };
+  const fillHours = () => {
+    const wd = sel.a ? sel.a.getDay() : -1;
+    if (hoursFor === wd) return; hoursFor = wd;
+    const prev = hourSel.value, o = OPEN[wd === -1 ? 1 : wd], opts = [];
+    if (o) for (let h = o[0]; h < o[1]; h++) opts.push(`${h}:00`);
+    hourSel.innerHTML = opts.map(v => `<option>${v}</option>`).join('') + `<option value="${OTHER}">Inna godzina…</option>`;
+    hourSel.value = opts.includes(prev) || prev === OTHER ? prev : (o ? (opts.includes('16:00') ? '16:00' : opts[opts.length - 1]) : OTHER);
+    hourHint.textContent = wd === -1 ? 'Salon: Pn–Pt 9:00–20:00, Sb 10:00–16:00.' : o ? `Salon ${DAYS_LOC[wd]} czynny ${o[0]}:00–${o[1]}:00.` : 'W niedzielę salon jest zamknięty: wybierz własną godzinę (z dopłatą).';
+    syncTime();
+  };
+  const pickupTime = () => hourSel.value === OTHER ? timeIn.value : hourSel.value;
+  const offHours = () => {
+    if (hourSel.value !== OTHER || !timeIn.value) return false;
+    const o = OPEN[sel.a ? sel.a.getDay() : 1]; if (!o) return true;
+    const [h, m] = timeIn.value.split(':').map(Number), t = h + m / 60;
+    return t < o[0] || t >= o[1];
+  };
+  hourSel.addEventListener('change', () => { syncTime(); summary(); if (!timeWrap.hidden) timeIn.focus(); });
+  timeIn.addEventListener('input', () => { timeErr.classList.toggle('show', false); timeIn.setAttribute('aria-invalid', 'false'); summary(); });
+  const addrWrap = $('#addr-wrap');
+  const syncAddr = () => { addrWrap.hidden = $('input[name="pickup"]:checked').value !== 'dowoz'; };
+
   const calc = () => {
     const c = CARS[car], n = days(), rate = n >= 7 ? r10(c.p * .8) : n >= 3 ? r10(c.p * .9) : c.p;
     const dowoz = $('input[name="pickup"]:checked').value === 'dowoz' ? 150 : 0;
-    return { c, n, rate, dowoz, total: n * rate + dowoz };
+    const off = offHours() ? OFF_FEE : 0;
+    return { c, n, rate, dowoz, off, total: n * rate + dowoz + off };
   };
   const summary = () => {
-    const { c, n, rate, dowoz, total } = calc();
+    fillHours();
+    const { c, n, rate, dowoz, off, total } = calc();
     $('#s-img').src = c.img; $('#s-name').textContent = c.n;
     $('#s-dates').textContent = !sel.a ? 'Wybierz daty w kalendarzu' : !sel.b || +sel.b === +sel.a ? `Odbiór ${fmtD(sel.a)}, zwrot następnego dnia. Zaznacz dzień zwrotu, jeśli chcesz dłużej.` : `Odbiór ${fmtD(sel.a)}, zwrot ${fmtD(sel.b)}`;
     const lines = [];
@@ -220,11 +251,12 @@
       lines.push([`Limit kilometrów`, `${String(n * 250).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} km`]);
     }
     if (dowoz) lines.push(['Podstawienie w Warszawie', zl(dowoz)]);
+    if (off) lines.push([`Odbiór poza godzinami pracy (${timeIn.value})`, zl(off)]);
     $('#s-lines').innerHTML = lines.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('');
     $('#s-total').textContent = n ? zl(total) : '—';
     $('#s-note').textContent = `Kaucja zwrotna ${zl(c.k)}, pobierana przy odbiorze.`;
   };
-  $$('input[name="pickup"]').forEach(i => i.addEventListener('change', summary));
+  $$('input[name="pickup"]').forEach(i => i.addEventListener('change', () => { syncAddr(); summary(); }));
 
   /* ---------- formularz ---------- */
   const form = $('#form'), done = $('#done');
@@ -246,18 +278,19 @@
     let first = null;
     Object.keys(rules).forEach(n => { if (!check(n) && !first) first = form.elements[n]; });
     ['age', 'rodo'].forEach(n => { const ok = form.elements[n].checked; $('#c-' + n).setAttribute('aria-invalid', !ok); if (!ok && !first) first = form.elements[n]; });
+    if (hourSel.value === OTHER && !timeIn.value) { timeIn.setAttribute('aria-invalid', 'true'); timeErr.classList.add('show'); if (!first) first = timeIn; }
     if (!sel.a) { fErr.textContent = 'Zaznacz w kalendarzu dzień odbioru.'; fErr.classList.add('show'); if (!first) { monthsEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); return; } }
     if (first) { if (!fErr.classList.contains('show')) { fErr.textContent = 'Uzupełnij zaznaczone pola.'; fErr.classList.add('show'); } first.focus(); return; }
     const btn = $('#send'); btn.disabled = true; btn.firstChild.textContent = 'Wysyłanie… ';
     setTimeout(() => {
       const { c, n, total } = calc();
-      $('#done-txt').textContent = `${c.n}: odbiór ${fmtD(sel.a)}, zwrot ${fmtD(addDays(sel.a, n))} (${n} ${dob(n)}), razem ${zl(total)}. Oddzwonimy na numer ${form.elements.tel.value.trim()}, żeby potwierdzić termin. To strona demonstracyjna: zapytanie nie zostało nigdzie wysłane.`;
+      $('#done-txt').textContent = `${c.n}: odbiór ${fmtD(sel.a)}, zwrot ${fmtD(addDays(sel.a, n))} (${n} ${dob(n)}), godzina ${pickupTime()}${$('input[name="pickup"]:checked').value === 'dowoz' ? (form.elements.addr.value.trim() ? ', pod adres ' + form.elements.addr.value.trim() : ', z podstawieniem') : ', w salonie'}, razem ${zl(total)}. Oddzwonimy na numer ${form.elements.tel.value.trim()}, żeby potwierdzić termin. To strona demonstracyjna: zapytanie nie zostało nigdzie wysłane.`;
       form.style.display = 'none'; done.classList.add('show'); done.focus();
       btn.disabled = false; btn.firstChild.textContent = 'Wyślij zapytanie o rezerwację ';
     }, 900);
   });
   ['age', 'rodo'].forEach(n => form.elements[n].addEventListener('change', () => $('#c-' + n).removeAttribute('aria-invalid')));
-  $('#again').addEventListener('click', () => { form.reset(); sel = { a: null, b: null }; render(); summary(); done.classList.remove('show'); form.style.display = ''; });
+  $('#again').addEventListener('click', () => { form.reset(); sel = { a: null, b: null }; hoursFor = null; syncAddr(); render(); summary(); done.classList.remove('show'); form.style.display = ''; });
 
   /* ---------- status otwarcia w stopce ---------- */
   const st = $('#status'), now = new Date(), wd = now.getDay(), h = now.getHours() + now.getMinutes() / 60;

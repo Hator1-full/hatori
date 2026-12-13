@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,600..900&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-1200.webp 1200w, img/hero.webp 2400w" imagesizes="100vw">
-<link rel="stylesheet" href="css/style.css?v=8e81fd64">
+<link rel="stylesheet" href="css/style.css?v=e173d0b6">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRental","name":"OKTAN","description":"Wynajem samochodów sportowych i premium w Warszawie (strona demonstracyjna).","areaServed":"Warszawa","priceRange":"1190–3490 zł za dobę","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"16:00"}]}
@@ -36,10 +36,11 @@
   </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
-  <nav aria-label="Menu mobilne">
-    <a href="#flota" style="--i:0">Flota</a><a href="#jak" style="--i:1">Jak to działa</a><a href="#cennik" style="--i:2">Cennik</a><a href="#warunki" style="--i:3">Warunki</a><a href="#rezerwacja" style="--i:4">Rezerwacja</a>
-  </nav>
-  <p>Pn–Pt 9:00–20:00 · Sb 10:00–16:00<br>Warszawa, Mokotów</p>
+  <nav aria-label="Menu mobilne"><a href="#flota" style="--i:0"><span>Flota</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#jak" style="--i:1"><span>Jak to działa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#cennik" style="--i:2"><span>Cennik</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#warunki" style="--i:3"><span>Warunki</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
+  <div class="drawer-foot">
+    <a class="btn" href="#rezerwacja">Sprawdź wolne terminy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p>Pn–Pt 9:00–20:00 · Sb 10:00–16:00<br>Warszawa, Mokotów</p>
+  </div>
 </div>
 
 <main id="main">
@@ -238,7 +239,7 @@
         <a class="btn btn--ink go" href="#rezerwacja" data-pick="rs6">Rezerwuj</a>
       </div>
     </div>
-    <p class="price-notes"><span>Podstawienie w Warszawie 150 zł</span><span>Kolejny kilometr ponad limit 5 zł</span><span>Paliwo: odbierasz i oddajesz z pełnym bakiem</span></p>
+    <p class="price-notes"><span>Podstawienie w Warszawie 150 zł</span><span>Odbiór poza godzinami pracy 100 zł</span><span>Kolejny kilometr ponad limit 5 zł</span><span>Paliwo: odbierasz i oddajesz z pełnym bakiem</span></p>
   </section>
 
   <section class="dark-sec" id="rezerwacja" aria-labelledby="h-rez">
@@ -289,9 +290,12 @@
                 <label class="radio"><input type="radio" name="pickup" value="salon" checked><i></i><span>W salonie, Warszawa Mokotów <small>bez dopłaty</small></span></label>
                 <label class="radio"><input type="radio" name="pickup" value="dowoz"><i></i><span>Podstawienie pod adres w Warszawie <small>+150 zł</small></span></label>
               </fieldset>
+              <div class="field reveal" id="addr-wrap" hidden><label for="f-addr">Adres podstawienia <span class="opt">(opcjonalnie)</span></label><input id="f-addr" name="addr" autocomplete="street-address" placeholder="np. ul. Puławska 1, Mokotów"><span class="hint">Możesz podać go też przez telefon.</span></div>
               <div class="field"><label for="f-hour">Godzina odbioru</label>
-                <select id="f-hour" name="hour"><option>9:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option selected>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option></select></div>
-              <div class="field"><label for="f-msg">Uwagi <span style="color:var(--muted-dark);font-weight:400">(opcjonalnie)</span></label><textarea id="f-msg" name="msg" placeholder="np. adres podstawienia, okazja, pytania"></textarea></div>
+                <select id="f-hour" name="hour"></select>
+                <span class="hint" id="hour-hint">Salon: Pn–Pt 9:00–20:00, Sb 10:00–16:00.</span></div>
+              <div class="field reveal" id="time-wrap" hidden><label for="f-time">Twoja godzina</label><input id="f-time" name="time" type="time" step="900" value="21:00"><span class="hint">Wpisz dowolną godzinę. Poza godzinami pracy salonu dopłata 100 zł.</span><span class="err" id="e-time">Podaj godzinę odbioru.</span></div>
+              <div class="field"><label for="f-msg">Uwagi <span class="opt">(opcjonalnie)</span></label><textarea id="f-msg" name="msg" placeholder="np. okazja, pytania"></textarea></div>
               <label class="check" id="c-age"><input type="checkbox" name="age" required><i></i><span>Mam ukończone 25 lat i prawo jazdy kat. B od co najmniej 3 lat.</span></label>
               <label class="check" id="c-rodo"><input type="checkbox" name="rodo" required><i></i><span>Zgadzam się na kontakt w sprawie tej rezerwacji.</span></label>
               <span class="err" id="e-form" role="alert"></span>
@@ -352,6 +356,6 @@
 <div class="mbar off" id="mbar"><a class="btn" href="#rezerwacja">Sprawdź wolne terminy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 <script src="js/cars.js?v=ed55bbc0"></script>
-<script src="js/app.js?v=96c72c9b"></script>
+<script src="js/app.js?v=55e411ea"></script>
 </body>
 </html>
