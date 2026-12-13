@@ -1,5 +1,14 @@
 # Wiadomość do firm (bez imienia i danych kontaktowych)
 
+## Najkrótsza wersja (2 linki)
+
+Dzień dobry! Robię nowoczesne strony internetowe dla firm — każda zaprojektowana pod konkretną firmę, nie z szablonu.
+
+Moje prace: https://hator1-full.github.io/hatori/
+Przykład strony z rezerwacją online: https://hator1-full.github.io/hatori/oktan/
+
+Chętnie przygotuję bezpłatny projekt dla Państwa firmy. Czy mogę wysłać?
+
 ## Pełna wersja
 
 Dzień dobry!
