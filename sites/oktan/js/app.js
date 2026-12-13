@@ -263,8 +263,8 @@
   const form = $('#form'), done = $('#done');
   const rules = {
     name: v => v.trim().length >= 3 && /\s/.test(v.trim()),
-    tel: v => v.replace(/\D/g, '').replace(/^48/, '').length === 9,
-    mail: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+    tel: v => /^\+?[\d\s().-]+$/.test(v.trim()) && v.replace(/\D/g, '').length >= 7 && v.replace(/\D/g, '').length <= 15,
+    mail: v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
   };
   const check = n => {
     const el = form.elements[n], ok = rules[n](el.value), err = $('#e-' + n);
