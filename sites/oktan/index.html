@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,600..900&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-1200.webp 1200w, img/hero.webp 2400w" imagesizes="100vw">
-<link rel="stylesheet" href="css/style.css?v=e173d0b6">
+<link rel="stylesheet" href="css/style.css?v=375bd65f">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRental","name":"OKTAN","description":"Wynajem samochodów sportowych i premium w Warszawie (strona demonstracyjna).","areaServed":"Warszawa","priceRange":"1190–3490 zł za dobę","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"16:00"}]}
@@ -294,7 +294,9 @@
               <div class="field"><label for="f-hour">Godzina odbioru</label>
                 <select id="f-hour" name="hour"></select>
                 <span class="hint" id="hour-hint">Salon: Pn–Pt 9:00–20:00, Sb 10:00–16:00.</span></div>
-              <div class="field reveal" id="time-wrap" hidden><label for="f-time">Twoja godzina</label><input id="f-time" name="time" type="time" step="900" value="21:00"><span class="hint">Wpisz dowolną godzinę. Poza godzinami pracy salonu dopłata 100 zł.</span><span class="err" id="e-time">Podaj godzinę odbioru.</span></div>
+              <fieldset class="field reveal fs-time" id="time-wrap" hidden><legend>Twoja godzina</legend>
+                <div class="time-row"><select id="f-th" name="th" aria-label="Godzina"><option>00</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option selected>21</option><option>22</option><option>23</option></select><span aria-hidden="true">:</span><select id="f-tm" name="tm" aria-label="Minuty"><option>00</option><option>15</option><option>30</option><option>45</option></select></div>
+                <span class="hint">Wybierz dowolną godzinę. Poza godzinami pracy salonu dopłata 100 zł.</span></fieldset>
               <div class="field"><label for="f-msg">Uwagi <span class="opt">(opcjonalnie)</span></label><textarea id="f-msg" name="msg" placeholder="np. okazja, pytania"></textarea></div>
               <label class="check" id="c-age"><input type="checkbox" name="age" required><i></i><span>Mam ukończone 25 lat i prawo jazdy kat. B od co najmniej 3 lat.</span></label>
               <label class="check" id="c-rodo"><input type="checkbox" name="rodo" required><i></i><span>Zgadzam się na kontakt w sprawie tej rezerwacji.</span></label>
@@ -356,6 +358,6 @@
 <div class="mbar off" id="mbar"><a class="btn" href="#rezerwacja">Sprawdź wolne terminy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 <script src="js/cars.js?v=ed55bbc0"></script>
-<script src="js/app.js?v=55e411ea"></script>
+<script src="js/app.js?v=76d94111"></script>
 </body>
 </html>

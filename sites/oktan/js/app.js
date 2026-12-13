@@ -205,7 +205,8 @@
   const days = () => sel.a ? Math.max(1, dayDiff(sel.a, sel.b || sel.a)) : 0;
   const dob = n => n === 1 ? 'doba' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'doby' : 'dób';
   /* godzina odbioru: sloty z godzin pracy w dniu odbioru + własna godzina z dopłatą */
-  const hourSel = $('#f-hour'), timeWrap = $('#time-wrap'), timeIn = $('#f-time'), hourHint = $('#hour-hint'), timeErr = $('#e-time');
+  const hourSel = $('#f-hour'), timeWrap = $('#time-wrap'), hourHint = $('#hour-hint'), thSel = $('#f-th'), tmSel = $('#f-tm');
+  const timeVal = () => `${+thSel.value}:${tmSel.value}`;
   const OPEN = { 1: [9, 20], 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20], 6: [10, 16] };
   const DAYS_LOC = ['w niedzielę', 'w poniedziałek', 'we wtorek', 'w środę', 'w czwartek', 'w piątek', 'w sobotę'];
   const OTHER = 'inna', OFF_FEE = 100;
@@ -221,15 +222,15 @@
     hourHint.textContent = wd === -1 ? 'Salon: Pn–Pt 9:00–20:00, Sb 10:00–16:00.' : o ? `Salon ${DAYS_LOC[wd]} czynny ${o[0]}:00–${o[1]}:00.` : 'W niedzielę salon jest zamknięty: wybierz własną godzinę (z dopłatą).';
     syncTime();
   };
-  const pickupTime = () => hourSel.value === OTHER ? timeIn.value : hourSel.value;
+  const pickupTime = () => hourSel.value === OTHER ? timeVal() : hourSel.value;
   const offHours = () => {
-    if (hourSel.value !== OTHER || !timeIn.value) return false;
+    if (hourSel.value !== OTHER) return false;
     const o = OPEN[sel.a ? sel.a.getDay() : 1]; if (!o) return true;
-    const [h, m] = timeIn.value.split(':').map(Number), t = h + m / 60;
+    const t = +thSel.value + +tmSel.value / 60;
     return t < o[0] || t >= o[1];
   };
-  hourSel.addEventListener('change', () => { syncTime(); summary(); if (!timeWrap.hidden) timeIn.focus(); });
-  timeIn.addEventListener('input', () => { timeErr.classList.toggle('show', false); timeIn.setAttribute('aria-invalid', 'false'); summary(); });
+  hourSel.addEventListener('change', () => { syncTime(); summary(); if (!timeWrap.hidden) thSel.focus({ preventScroll: true }); });
+  [thSel, tmSel].forEach(x => x.addEventListener('change', () => summary()));
   const addrWrap = $('#addr-wrap');
   const syncAddr = () => { addrWrap.hidden = $('input[name="pickup"]:checked').value !== 'dowoz'; };
 
@@ -251,7 +252,7 @@
       lines.push([`Limit kilometrów`, `${String(n * 250).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} km`]);
     }
     if (dowoz) lines.push(['Podstawienie w Warszawie', zl(dowoz)]);
-    if (off) lines.push([`Odbiór poza godzinami pracy (${timeIn.value})`, zl(off)]);
+    if (off) lines.push([`Odbiór poza godzinami pracy (${timeVal()})`, zl(off)]);
     $('#s-lines').innerHTML = lines.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('');
     $('#s-total').textContent = n ? zl(total) : '—';
     $('#s-note').textContent = `Kaucja zwrotna ${zl(c.k)}, pobierana przy odbiorze.`;
@@ -278,7 +279,6 @@
     let first = null;
     Object.keys(rules).forEach(n => { if (!check(n) && !first) first = form.elements[n]; });
     ['age', 'rodo'].forEach(n => { const ok = form.elements[n].checked; $('#c-' + n).setAttribute('aria-invalid', !ok); if (!ok && !first) first = form.elements[n]; });
-    if (hourSel.value === OTHER && !timeIn.value) { timeIn.setAttribute('aria-invalid', 'true'); timeErr.classList.add('show'); if (!first) first = timeIn; }
     if (!sel.a) { fErr.textContent = 'Zaznacz w kalendarzu dzień odbioru.'; fErr.classList.add('show'); if (!first) { monthsEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); return; } }
     if (first) { if (!fErr.classList.contains('show')) { fErr.textContent = 'Uzupełnij zaznaczone pola.'; fErr.classList.add('show'); } first.focus(); return; }
     const btn = $('#send'); btn.disabled = true; btn.firstChild.textContent = 'Wysyłanie… ';
