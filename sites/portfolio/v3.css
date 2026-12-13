@@ -271,3 +271,4 @@ footer { background: var(--dark); color: var(--muted-dark); }
   .js .rv, .js .hero h1 .ln > span { opacity: 1; transform: none; }
 }
 .det { margin: 0; }
+@media (max-width: 380px) { .brand .mono { display: none; } .brand { font-size: 15px; } .nav a { padding: 8px 10px; } .top-in { gap: 8px; } }

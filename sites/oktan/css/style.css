@@ -363,9 +363,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero-in { padding-top: 110px; }
   .hero h1 { font-size: clamp(30px, 9.6vw, 44px); }
   .hero-cta .btn { flex: 1 1 100%; }
-  .hero-facts { grid-template-columns: 1fr 1fr 1fr; }
+  .hero-facts { grid-template-columns: 1.3fr 1fr 1fr; }
   .hero-facts div { padding: 12px 10px; }
-  .hero-facts b { font-size: 16px; }
+  .hero-facts b { font-size: clamp(13px, 4vw, 16px); white-space: nowrap; }
   .hero-facts span { font-size: 12.5px; }
   .specs b { font-size: 24px; }
   .cars-pick { grid-template-columns: 1fr; }
