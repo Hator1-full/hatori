@@ -7,10 +7,10 @@
   /* ---------- wejście ---------- */
   const start = () => requestAnimationFrame(() => requestAnimationFrame(() => app.classList.add('ready')));
   const heroImg = $('.hero-media img');
-  if (heroImg.complete) start(); else { heroImg.addEventListener('load', start, { once: true }); setTimeout(start, 1500); }
+  if (!heroImg || heroImg.complete) start(); else { heroImg.addEventListener('load', start, { once: true }); setTimeout(start, 1500); }
 
   /* ---------- nagłówek ---------- */
-  const top = $('#top'), mbar = $('#mbar'), hero = $('.hero'), book = $('#rezerwacja');
+  const top = $('#top'), mbar = $('#mbar'), hero = $('.hero');
   let lastY = scrollY;
   const onScroll = () => {
     const y = scrollY, past = y > hero.offsetHeight - 80;
@@ -18,8 +18,7 @@
     top.classList.toggle('hide', past && y > lastY + 4 && !document.body.classList.contains('nav-open'));
     if (y < lastY - 4) top.classList.remove('hide');
     lastY = y;
-    const b = book.getBoundingClientRect();
-    mbar.classList.toggle('off', y < innerHeight * .8 || (b.top < innerHeight && b.bottom > 0));
+    if (mbar) mbar.classList.toggle('off', y < innerHeight * .6);
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -36,7 +35,9 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
 
   /* ---------- zmieniające się modele w nagłówku ---------- */
-  const rot = $('#rot'), words = $$('span', rot);
+  const rot = $('#rot');
+  if (rot) {
+  const words = $$('span', rot);
   let wi = 0;
   const fit = () => { rot.style.width = words[wi].offsetWidth + 'px'; };
   rot.style.transition = 'width .9s cubic-bezier(.16,1,.3,1)';
@@ -50,8 +51,10 @@
     fit();
   }, 2600);
 
+  }
+
   /* ---------- paralaksa zdjęcia w hero ---------- */
-  if (!reduce) {
+  if (!reduce && heroImg) {
     let ticking = false;
     addEventListener('scroll', () => {
       if (ticking) return; ticking = true;
@@ -64,7 +67,9 @@
   }
 
   /* ---------- flota: poziome przewijanie ---------- */
-  const fleet = $('#flota'), pin = $('.fleet-pin'), track = $('#track'), prog = $('#prog');
+  const fleet = $('#flota.fleet');
+  if (fleet) {
+  const pin = $('.fleet-pin'), track = $('#track'), prog = $('#prog');
   const wideMQ = matchMedia('(min-width: 901px)');
   const sizeFleet = () => {
     if (!wideMQ.matches) { fleet.style.height = ''; track.style.transform = ''; return; }
@@ -82,6 +87,8 @@
   addEventListener('scroll', () => requestAnimationFrame(moveFleet), { passive: true });
   addEventListener('resize', sizeFleet); wideMQ.addEventListener('change', sizeFleet);
   addEventListener('load', sizeFleet); sizeFleet();
+
+  }
 
   /* ---------- liczniki ---------- */
   const count = el => {
@@ -114,6 +121,7 @@
     qa.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
   }));
 
+  if ($('#months')) {
   /* ---------- kalendarz dostępności ---------- */
   const DAY = 864e5;
   const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -197,7 +205,6 @@
     render(); summary();
   };
   $$('input[name="car"]').forEach(i => i.addEventListener('change', () => setCar(i.value)));
-  $$('[data-pick]').forEach(a => a.addEventListener('click', () => setCar(a.dataset.pick)));
 
   /* ---------- podsumowanie i cena ---------- */
   const zl = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' zł';
@@ -243,7 +250,7 @@
   const summary = () => {
     fillHours();
     const { c, n, rate, dowoz, off, total } = calc();
-    $('#s-img').src = c.img; $('#s-name').textContent = c.n;
+    $('#s-img').src = (document.body.dataset.root || '') + c.img; $('#s-name').textContent = c.n;
     $('#s-dates').textContent = !sel.a ? 'Wybierz daty w kalendarzu' : !sel.b || +sel.b === +sel.a ? `Odbiór ${fmtD(sel.a)}, zwrot następnego dnia. Zaznacz dzień zwrotu, jeśli chcesz dłużej.` : `Odbiór ${fmtD(sel.a)}, zwrot ${fmtD(sel.b)}`;
     const lines = [];
     if (n) {
@@ -292,10 +299,15 @@
   ['age', 'rodo'].forEach(n => form.elements[n].addEventListener('change', () => $('#c-' + n).removeAttribute('aria-invalid')));
   $('#again').addEventListener('click', () => { form.reset(); sel = { a: null, b: null }; hoursFor = null; syncAddr(); render(); summary(); done.classList.remove('show'); form.style.display = ''; });
 
+  const want = new URLSearchParams(location.search).get('auto');
+  if (want && CARS[want]) car = want;
+  $$('input[name="car"]').forEach(i => { i.checked = i.value === car; });
+  render(); summary();
+  }
+
   /* ---------- status otwarcia w stopce ---------- */
   const st = $('#status'), now = new Date(), wd = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
   const open = (wd >= 1 && wd <= 5 && h >= 9 && h < 20) || (wd === 6 && h >= 10 && h < 16);
   st.classList.toggle('open', open); st.textContent = open ? `Teraz otwarte, do ${wd === 6 ? '16:00' : '20:00'}` : 'Teraz zamknięte';
 
-  render(); summary();
 })();
