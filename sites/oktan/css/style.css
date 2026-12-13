@@ -198,13 +198,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .dow span { text-align: center; font-size: 12px; color: var(--muted-dark); padding-bottom: 6px; }
 .day { position: relative; aspect-ratio: 1; min-height: 38px; border: 0; border-radius: 8px; background: var(--dark-3); color: var(--on-dark); font-size: 15px; font-weight: 500; cursor: pointer; font-variant-numeric: tabular-nums;
   transition: background-color .2s, color .2s, transform .25s var(--ease); }
-.day:hover:not(:disabled) { background: #33363D; transform: translateY(-1px); }
+@media (hover: hover) { .day:hover:not(:disabled):not(.start):not(.end):not(.in) { background: #33363D; } }
+.day:focus { outline: none; }
+.day:focus-visible { outline: 2px solid var(--on-dark); outline-offset: 2px; }
 .day:disabled { cursor: not-allowed; }
 .day.past { background: transparent; color: #85888E; }
 .day.busy { background: transparent; color: #8E9197; text-decoration: line-through; text-decoration-color: var(--red-light); text-decoration-thickness: 2px; }
-.day.in { background: rgb(255 90 78 / .22); border-radius: 0; }
+.day.in { background: #7A1913; color: #fff; }
 .day.start, .day.end { background: var(--red); color: #fff; }
-.day.start { border-radius: 8px 0 0 8px; } .day.end { border-radius: 0 8px 8px 0; } .day.start.end { border-radius: 8px; }
+
 .day.today::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 14px; color: var(--muted-dark); }
 .legend i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 4px; vertical-align: -2px; background: var(--dark-3); }
