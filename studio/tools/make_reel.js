@@ -33,7 +33,6 @@ const { pathToFileURL } = require('node:url');
   const logo = pathToFileURL(path.join(ROOT, 'studio/brand/logo/orto-lockup-light.svg')).href;
   const html = `<!doctype html><html><head><meta charset="utf-8">${fontCss}<style>
   *{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#111213;overflow:hidden;font-family:'Jost Variable';color:#F7F7F5;position:relative}
-  .rec{position:absolute;right:100px;top:98px;width:20px;height:20px;border-radius:50%;background:#C2362F}
   .scr{position:absolute;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
   .scr img{position:absolute;left:0;top:0;width:100%}
   #d{left:60px;right:60px;top:240px;height:1060px}
@@ -45,7 +44,7 @@ const { pathToFileURL } = require('node:url');
   .meta{position:absolute;left:100px;top:660px;font:400 32px 'Jost Variable';color:#A4A7AA}
   .logo{position:absolute;left:100px;top:100px;height:52px}
   .end-cta{position:absolute;left:100px;top:1120px;padding:30px 44px;background:#F7F7F5;color:#111213;font-size:44px;font-weight:500;border-radius:3px}
-  </style></head><body><i class="rec" id="rec"></i><img class="logo" src="${logo}">
+  </style></head><body><img class="logo" src="${logo}">
   <div id="stage"></div></body></html>`;
   fs.writeFileSync(path.join(tmp, 'f.html'), html);
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
@@ -85,7 +84,6 @@ const { pathToFileURL } = require('node:url');
       const f3 = seg(13, 13.4);
       if (t >= 13) { $('big').innerHTML = 'Twoja branża<span>następna?</span>'; $('big').style.opacity = f3; $('big').style.filter = `blur(${(1 - f3) * 10}px)`; $('meta').textContent = 'Projekt koncepcyjny · ORTO'; $('meta').style.opacity = f3; }
       $('cta').style.opacity = t >= 13 ? f3 : 0;
-      $('rec').style.opacity = (Math.floor(t * 1.2) % 2) ? .25 : 1;
     }, [t, dims, 'return ' + ease.toString().replace(/^x => /, '')]);
     await p.screenshot({ path: path.join(frames, String(i).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 92 });
   }
