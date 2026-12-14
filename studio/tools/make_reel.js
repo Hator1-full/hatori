@@ -1,6 +1,6 @@
 // Reels „realizacja w 16 s”: przewijanie prawdziwej strony (komputer + telefon) w kadrze 1080×1920, napisy, plansza końcowa.
 //   node studio/tools/make_reel.js sites/oktan "Wynajem aut sportowych" studio/video/out/reel-oktan.mp4
-// Wymaga ffmpeg. Dźwięk: cicha ścieżka (muzykę dodaje się w aplikacji Instagram przy publikacji).
+// Wymaga ffmpeg. Dźwięk: muzyka studio/video/music + efekty studio/video/sfx (CC0, patrz studio/video/CREDITS.md).
 const { chromium } = require('playwright');
 const fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
@@ -33,7 +33,6 @@ const { pathToFileURL } = require('node:url');
   const logo = pathToFileURL(path.join(ROOT, 'studio/brand/logo/orto-lockup-light.svg')).href;
   const html = `<!doctype html><html><head><meta charset="utf-8">${fontCss}<style>
   *{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#111213;overflow:hidden;font-family:'Jost Variable';color:#F7F7F5;position:relative}
-  .k{position:absolute;inset:60px;--c:rgba(247,247,245,.85);--k:70px;--t:3px;background:linear-gradient(var(--c),var(--c)) top left/var(--k) var(--t),linear-gradient(var(--c),var(--c)) top left/var(--t) var(--k),linear-gradient(var(--c),var(--c)) top right/var(--k) var(--t),linear-gradient(var(--c),var(--c)) top right/var(--t) var(--k),linear-gradient(var(--c),var(--c)) bottom left/var(--k) var(--t),linear-gradient(var(--c),var(--c)) bottom left/var(--t) var(--k),linear-gradient(var(--c),var(--c)) bottom right/var(--k) var(--t),linear-gradient(var(--c),var(--c)) bottom right/var(--t) var(--k);background-repeat:no-repeat}
   .rec{position:absolute;right:100px;top:98px;width:20px;height:20px;border-radius:50%;background:#C2362F}
   .scr{position:absolute;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
   .scr img{position:absolute;left:0;top:0;width:100%}
@@ -46,7 +45,7 @@ const { pathToFileURL } = require('node:url');
   .meta{position:absolute;left:100px;top:660px;font:400 32px 'Jost Variable';color:#A4A7AA}
   .logo{position:absolute;left:100px;top:100px;height:52px}
   .end-cta{position:absolute;left:100px;top:1120px;padding:30px 44px;background:#F7F7F5;color:#111213;font-size:44px;font-weight:500;border-radius:3px}
-  </style></head><body><div class="k"></div><i class="rec" id="rec"></i><img class="logo" src="${logo}">
+  </style></head><body><i class="rec" id="rec"></i><img class="logo" src="${logo}">
   <div id="stage"></div></body></html>`;
   fs.writeFileSync(path.join(tmp, 'f.html'), html);
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
@@ -68,7 +67,7 @@ const { pathToFileURL } = require('node:url');
       const $ = id => document.getElementById(id), seg = (a, z) => Math.min(1, Math.max(0, (t - a) / (z - a)));
       const fade = (a, z, d = .35) => Math.min(seg(a, a + d), 1 - seg(z - d, z));
       // tytuł
-      const f0 = fade(0, 3); $('big').innerHTML = 'Strona dla<span>' + C[0][2] + '</span>'; $('big').style.opacity = f0; $('big').style.filter = `blur(${(1 - seg(0, .6)) * 10}px)`;
+      const f0 = 1 - seg(2.65, 3); $('big').innerHTML = 'Strona dla<span>' + C[0][2] + '</span>'; $('big').style.opacity = f0; $('big').style.filter = 'none';
       $('meta').textContent = 'Realizacja · 16 s'; $('meta').style.opacity = f0;
       // komputer
       const f1 = fade(3, 9); $('d').style.opacity = f1;
@@ -93,8 +92,16 @@ const { pathToFileURL } = require('node:url');
   await b.close();
   // 3. wideo + napisy
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(frames, '%04d.jpg'), '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
-    '-shortest', '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', out]);
+  // dźwięk: [plik, start s, głośność dB]; whoosh kończy się na cięciu, riser prowadzi do planszy, sub-boom na planszę
+  const V = path.join(ROOT, 'studio/video');
+  const SFX = [['whoosh_air_1', 0.05, -9], ['whoosh_fast_2', 2.78, -6], ['swipe_1', 6.0, -14], ['whoosh_flyby_1', 8.55, -7],
+    ['riser_short_1', 12.05, -10], ['boom_sub_1', 13.0, -6], ['pop_soft_1', 13.42, -8]];
+  const ins = ['-i', path.join(V, 'music/holiznacc0-not-it-lofi.mp3')], fx = [`[1:a]atrim=0.4:${T + 0.4},asetpts=PTS-STARTPTS,afade=t=in:d=0.4,afade=t=out:st=${T - 1.6}:d=1.6,volume=-8dB[m]`];
+  SFX.forEach(([f, t, db], i) => { ins.push('-i', path.join(V, 'sfx', f + '.wav')); fx.push(`[${i + 2}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(t * 1000)}:all=1,volume=${db}dB[s${i}]`); });
+  fx.push(`[m]${SFX.map((_, i) => `[s${i}]`).join('')}amix=inputs=${SFX.length + 1}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]`);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(frames, '%04d.jpg'), ...ins,
+    '-filter_complex', fx.join(';'), '-map', '0:v', '-map', '[a]', '-t', String(T),
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out]);
   const ts = s => `00:00:${String(Math.floor(s)).padStart(2, '0')},${String(Math.round((s % 1) * 1000)).padStart(3, '0')}`;
   const srt = C.map((c, i) => `${i + 1}\n${ts(c[0])} --> ${ts(c[1])}\n${(c[3] ? c[3] + '. ' : '') + c[2]}\n`).join('\n');
   fs.writeFileSync(out.replace(/\.mp4$/, '.srt'), srt);
