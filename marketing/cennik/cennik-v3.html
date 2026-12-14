@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Cennik — strony internetowe (wersja 3, prostym językiem)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Styl jak portfolio v3: papier #F2F2F0, tusz #0B0B0C, kobalt #2B36D9; Archivo + IBM Plex Mono */
+  :root {
+    --bg: #F2F2F0; --paper: #fff; --ink: #0B0B0C; --muted: #55554F; --accent: #2B36D9;
+    --line: rgb(11 11 12 / .1);
+    --f: "Archivo", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body {
+    width: 1080px; height: 1350px; overflow: hidden;
+    padding: 56px 56px 48px;
+    font-family: var(--f); color: var(--ink);
+    display: flex; flex-direction: column;
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 26px; }
+  h1 { font-size: 62px; font-weight: 700; font-stretch: 118%; line-height: .96; letter-spacing: -.045em; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .meta { font-family: var(--mono); font-size: 17px; line-height: 1.5; color: var(--muted); text-align: right; flex: none; }
+
+  /* pakiety */
+  .packs { background: var(--paper); border-radius: 16px; box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 10px 30px -14px rgb(0 0 0 / .14); padding: 4px 28px; }
+  .pack { display: grid; grid-template-columns: 112px 1fr auto; gap: 22px; align-items: center; padding: 18px 0; }
+  .pack + .pack { border-top: 1px solid var(--line); }
+
+  /* ile zakładek — małe prostokąty = podstrony */
+  .pages { display: flex; flex-direction: column; gap: 7px; }
+  .dots { display: flex; flex-wrap: wrap; gap: 4px; width: 92px; }
+  .dots i { width: 14px; height: 18px; border-radius: 3px; background: var(--accent); }
+  .dots.long i:first-child { height: 34px; width: 22px; }
+  .dots.shop i { width: 18px; height: 18px; border-radius: 4px; background: #C9CCF6; }
+  .dots.shop i.c { background: var(--accent); }
+  .pages span { white-space: nowrap; font-family: var(--mono); font-size: 14px; color: var(--muted); line-height: 1.2; }
+
+  .name { font-size: 27px; font-weight: 700; font-stretch: 112%; letter-spacing: -.03em; line-height: 1.1; }
+  .who { font-size: 20px; line-height: 1.35; margin-top: 5px; color: var(--ink); }
+  .what { font-size: 17.5px; line-height: 1.4; margin-top: 3px; color: var(--muted); }
+
+  .price { text-align: right; white-space: nowrap; font-size: 42px; font-weight: 700; font-stretch: 110%; letter-spacing: -.04em; line-height: 1; }
+  .price span { font-size: 22px; font-weight: 600; letter-spacing: 0; margin-left: 5px; }
+  .price small { display: block; font-size: 17px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-bottom: 4px; font-stretch: 100%; }
+
+  .always { display: flex; gap: 28px; font-size: 18px; margin: 16px 4px 0; }
+  .always b { font-weight: 600; }
+  .always li { list-style: none; display: flex; align-items: center; gap: 9px; }
+  .always svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
+
+  /* dół */
+  .bottom { display: grid; grid-template-columns: 1fr 360px; gap: 22px; margin-top: 26px; }
+  h2 { font-size: 23px; font-weight: 700; font-stretch: 112%; letter-spacing: -.02em; margin-bottom: 10px; }
+  .extras li { list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.3; }
+  .extras li:last-child { border-bottom: 0; }
+  .extras li em { font-style: normal; color: var(--muted); }
+  .extras li b { font-weight: 600; white-space: nowrap; }
+
+  .apart { background: var(--ink); color: #F2F2F0; border-radius: 16px; padding: 22px 24px; }
+  .apart h2 { color: #fff; }
+  .apart dl { font-size: 17.5px; line-height: 1.4; }
+  .apart dt { font-weight: 600; color: #fff; }
+  .apart dd { color: #BDBDB7; margin-bottom: 10px; }
+  .apart dd q { quotes: none; font-family: var(--mono); font-size: 16px; color: #9AA2FF; }
+  .apart p { font-size: 17.5px; line-height: 1.4; color: #F2F2F0; }
+
+  footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+  .terms { font-size: 18px; line-height: 1.45; color: var(--muted); }
+  .terms b { color: var(--ink); font-weight: 600; }
+  .terms .url { font-family: var(--mono); font-size: 16px; color: var(--accent); }
+  .cta { flex: none; display: inline-flex; align-items: center; gap: 12px; background: var(--accent); color: #fff; border-radius: 12px; padding: 18px 26px; font-size: 22px; font-weight: 600; font-stretch: 108%; letter-spacing: -.01em; }
+  .cta svg { width: 22px; height: 22px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ile kosztuje<br>strona <em>internetowa?</em></h1>
+  <p class="meta">Ceny 2026<br>cała Polska, zdalnie</p>
+</header>
+
+<section class="packs">
+  <div class="pack">
+    <div class="pages"><div class="dots long"><i></i></div><span>1 strona</span></div>
+    <div>
+      <p class="name">Landing page</p>
+      <p class="who">Na jedną usługę, ofertę lub wydarzenie.</p>
+      <p class="what">Wszystko na jednej przewijanej stronie, z formularzem kontaktu.</p>
+    </div>
+    <p class="price">499<span>zł</span></p>
+  </div>
+
+  <div class="pack">
+    <div class="pages"><div class="dots"><i></i><i></i><i></i><i></i></div><span>4 zakładki</span></div>
+    <div>
+      <p class="name">Strona wizytówka</p>
+      <p class="who">Dla małej firmy, która chce być w internecie.</p>
+      <p class="what">Start, O firmie, Usługi, Kontakt i mapa Google z dojazdem.</p>
+    </div>
+    <p class="price">799<span>zł</span></p>
+  </div>
+
+  <div class="pack">
+    <div class="pages"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>do 7 zakładek</span></div>
+    <div>
+      <p class="name">Strona firmowa</p>
+      <p class="who">Dla firmy z kilkoma usługami i zdjęciami prac.</p>
+      <p class="what">Galeria, formularze, linki do Facebooka i Instagrama, ustawienia pod Google.</p>
+    </div>
+    <p class="price">1 199<span>zł</span></p>
+  </div>
+
+  <div class="pack">
+    <div class="pages"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>do 10 zakładek</span></div>
+    <div>
+      <p class="name">Premium</p>
+      <p class="who">Gdy strona ma się wyróżniać i robić wrażenie.</p>
+      <p class="what">Wygląd szyty na miarę, ruchome efekty, np. kalendarz rezerwacji.</p>
+    </div>
+    <p class="price">1 899<span>zł</span></p>
+  </div>
+
+  <div class="pack">
+    <div class="pages"><div class="dots shop"><i class="c"></i><i></i><i></i><i></i><i class="c"></i><i></i><i></i><i></i></div><span>produkty</span></div>
+    <div>
+      <p class="name">Sklep internetowy</p>
+      <p class="who">Gdy chcesz sprzedawać przez internet.</p>
+      <p class="what">Produkty ze zdjęciami, koszyk, płatność online. Cena zależy od liczby produktów.</p>
+    </div>
+    <p class="price"><small>od</small>1 999<span>zł</span></p>
+  </div>
+</section>
+
+<ul class="always">
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>W każdej cenie:</b> wersja na telefon i komputer</span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>podłączenie adresu strony (domeny)</span></li>
+</ul>
+
+<div class="bottom">
+  <section class="extras">
+    <h2>Dopłaty, tylko jeśli potrzebujesz</h2>
+    <ul>
+      <li><span>Dodatkowa zakładka <em>(podstrona)</em></span><b>80 zł</b></li>
+      <li><span>Teksty na stronę <em>— napiszę je za Ciebie</em></span><b>od 80 zł</b></li>
+      <li><span>Lepsza widoczność w Google <em>(SEO)</em></span><b>od 150 zł</b></li>
+      <li><span>Dodatkowe ruchome efekty <em>(animacje)</em></span><b>od 100 zł</b></li>
+      <li><span>Opieka: drobne zmiany i kontrola</span><b>69 zł / mies.</b></li>
+      <li><span>Zmiany później, bez opieki</span><b>50 zł / godz.</b></li>
+    </ul>
+  </section>
+
+  <section class="apart">
+    <h2>Płatne osobno</h2>
+    <dl>
+      <dt>Domena</dt>
+      <dd>adres strony, np. <q>twojafirma.pl</q></dd>
+      <dt>Hosting</dt>
+      <dd>miejsce w internecie, gdzie strona „mieszka”</dd>
+    </dl>
+    <p>Opłacasz je zwykle raz w roku. Pomogę wybrać i wszystko podłączę.</p>
+  </section>
+</div>
+
+<footer>
+  <p class="terms"><b>50% na start, 50% gdy strona już działa.</b><br>Policz cenę: <span class="url">hator1-full.github.io/hatori/cennik</span></p>
+  <span class="cta">Napisz, doradzę pakiet<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</footer>
+
+</body>
+</html>
