@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Cennik — strony internetowe (wersja 4, menu)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Koncepcja: menu na ciemnej tablicy. Każdy pakiet tłumaczony porównaniem do rzeczy z codziennego życia.
+     Barlow (krój inspirowany tablicami drogowymi) — wersja wąska na nazwy i ceny, zwykła na tekst. */
+  :root {
+    --bg: #15191A; --ink: #EEEDE6; --soft: #A7AAA2; --accent: #E5CE73;
+    --rule: rgb(238 237 230 / .13);
+    --cond: "Barlow Condensed", sans-serif; --text: "Barlow", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body {
+    width: 1080px; height: 1350px; overflow: hidden;
+    padding: 60px 64px 54px;
+    font-family: var(--text); color: var(--ink);
+    display: flex; flex-direction: column;
+    font-variant-numeric: lining-nums tabular-nums; -webkit-font-smoothing: antialiased;
+  }
+
+  header { display: grid; grid-template-columns: 1fr auto; align-items: end; padding-bottom: 22px; border-bottom: 1px solid var(--rule); }
+  h1 { font-family: var(--cond); font-weight: 700; font-size: 100px; line-height: .86; letter-spacing: -.01em; text-transform: uppercase; }
+  .year { font-family: var(--cond); font-weight: 600; font-size: 30px; color: var(--accent); line-height: 1; padding-bottom: 6px; }
+  .lead { font-size: 22px; line-height: 1.4; color: var(--soft); margin-top: 18px; max-width: 820px; }
+  .lead b { color: var(--ink); font-weight: 500; }
+
+  .menu { margin-top: 18px; }
+  .item { padding: 14px 0 14px; border-bottom: 1px solid var(--rule); }
+  .head { display: flex; align-items: baseline; gap: 14px; }
+  .name { font-family: var(--cond); font-weight: 600; font-size: 40px; line-height: 1; text-transform: uppercase; letter-spacing: .005em; white-space: nowrap; }
+  .lead-dots { flex: 1; border-bottom: 3px dotted rgb(238 237 230 / .32); transform: translateY(-7px); min-width: 30px; }
+  .price { font-family: var(--cond); font-weight: 700; font-size: 52px; line-height: 1; white-space: nowrap; }
+  .price small { font-size: 26px; font-weight: 500; color: var(--soft); margin-right: 6px; }
+  .price span { font-size: 28px; font-weight: 600; margin-left: 4px; }
+  .like { font-size: 21px; line-height: 1.35; margin-top: 6px; }
+  .like em { font-style: normal; color: var(--accent); font-weight: 600; }
+  .det { font-size: 18px; line-height: 1.35; color: var(--soft); margin-top: 2px; }
+
+  .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 26px; }
+  h2 { font-family: var(--cond); font-weight: 600; font-size: 30px; text-transform: uppercase; line-height: 1; margin-bottom: 10px; }
+  .extras li { list-style: none; display: flex; align-items: baseline; gap: 10px; font-size: 19px; line-height: 1.5; }
+  .extras li i { flex: 1; border-bottom: 2px dotted rgb(238 237 230 / .26); transform: translateY(-5px); min-width: 16px; }
+  .extras li b { font-weight: 600; white-space: nowrap; }
+  .gloss p { font-size: 19px; line-height: 1.42; color: var(--soft); }
+  .gloss p + p { margin-top: 9px; }
+  .gloss b { color: var(--ink); font-weight: 600; }
+
+  footer { margin-top: auto; display: flex; justify-content: space-between; align-items: end; gap: 32px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  .terms { font-size: 19px; line-height: 1.45; color: var(--soft); }
+  .terms b { color: var(--ink); font-weight: 600; }
+  .cta { text-align: right; flex: none; }
+  .cta strong { display: block; font-family: var(--cond); font-weight: 700; font-size: 40px; line-height: 1; text-transform: uppercase; color: var(--accent); }
+  .cta span { display: block; font-size: 17px; color: var(--soft); margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Strony internetowe</h1>
+  <p class="year">cennik 2026</p>
+</header>
+<p class="lead"><b>Pięć gotowych zestawów, jak w&nbsp;menu.</b> Wybierz ten, który pasuje do Twojej firmy. Projekt, wykonanie i&nbsp;uruchomienie biorę na siebie. Wersja na telefon zawsze w&nbsp;cenie.</p>
+
+<section class="menu">
+  <div class="item">
+    <div class="head"><p class="name">Landing page</p><i class="lead-dots"></i><p class="price">499<span>zł</span></p></div>
+    <p class="like"><em>Jak ulotka.</em> Jedna strona o&nbsp;jednej usłudze, ofercie lub wydarzeniu.</p>
+    <p class="det">Przewijana w&nbsp;dół, z&nbsp;formularzem, przez który klient od razu napisze.</p>
+  </div>
+  <div class="item">
+    <div class="head"><p class="name">Strona wizytówka</p><i class="lead-dots"></i><p class="price">799<span>zł</span></p></div>
+    <p class="like"><em>Jak wizytówka firmy.</em> Kim jesteś, co robisz i&nbsp;jak Cię znaleźć.</p>
+    <p class="det">4 zakładki: Start, O&nbsp;firmie, Usługi, Kontakt, plus mapa z&nbsp;dojazdem.</p>
+  </div>
+  <div class="item">
+    <div class="head"><p class="name">Strona firmowa</p><i class="lead-dots"></i><p class="price">1 199<span>zł</span></p></div>
+    <p class="like"><em>Jak katalog firmy.</em> Wszystkie usługi, zdjęcia prac, formularze.</p>
+    <p class="det">Do 7 zakładek, galeria, linki do Facebooka i&nbsp;Instagrama, ustawienia pod Google.</p>
+  </div>
+  <div class="item">
+    <div class="head"><p class="name">Premium</p><i class="lead-dots"></i><p class="price">1 899<span>zł</span></p></div>
+    <p class="like"><em>Jak lokal urządzony na zamówienie.</em> Robi wrażenie od wejścia.</p>
+    <p class="det">Do 10 zakładek, wyjątkowy wygląd, ruchome efekty, np. rezerwacje online.</p>
+  </div>
+  <div class="item">
+    <div class="head"><p class="name">Sklep internetowy</p><i class="lead-dots"></i><p class="price"><small>od</small>1 999<span>zł</span></p></div>
+    <p class="like"><em>Jak sklep, tylko otwarty całą dobę.</em> Klient wybiera, płaci i&nbsp;zamawia.</p>
+    <p class="det">Produkty ze zdjęciami, koszyk, płatność online. Cena zależy od liczby produktów.</p>
+  </div>
+</section>
+
+<div class="bottom">
+  <section class="extras">
+    <h2>Do tego, jeśli chcesz</h2>
+    <ul>
+      <li>Kolejna zakładka<i></i><b>80 zł</b></li>
+      <li>Teksty, które napiszę za Ciebie<i></i><b>od 80 zł</b></li>
+      <li>Lepsza widoczność w&nbsp;Google<i></i><b>od 150 zł</b></li>
+      <li>Więcej ruchomych efektów<i></i><b>od 100 zł</b></li>
+      <li>Opieka i&nbsp;drobne zmiany<i></i><b>69 zł / mies.</b></li>
+      <li>Zmiany bez opieki<i></i><b>50 zł / godz.</b></li>
+    </ul>
+  </section>
+  <section class="gloss">
+    <h2>Co to jest?</h2>
+    <p><b>Domena</b> to adres strony, np. twojafirma.pl.</p>
+    <p><b>Hosting</b> to miejsce, w&nbsp;którym strona stoi.</p>
+    <p>Jak adres i&nbsp;czynsz za lokal: płatne osobno, zwykle raz w&nbsp;roku. Pomogę wybrać i&nbsp;wszystko podłączę.</p>
+  </section>
+</div>
+
+<footer>
+  <p class="terms"><b>Połowa na start, połowa, gdy strona już działa.</b><br>Dokładną cenę policzysz na hator1-full.github.io/hatori/cennik</p>
+  <p class="cta"><strong>Napisz do mnie</strong><span>doradzę, który zestaw wybrać</span></p>
+</footer>
+
+</body>
+</html>
