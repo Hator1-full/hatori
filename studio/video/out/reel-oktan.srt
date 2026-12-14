@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:03,000
+Strona dla. wynajmu aut sportowych.
+
+2
+00:00:03,000 --> 00:00:09,000
+Strona na komputerze: pierwszy ekran, oferta, cennik.
+
+3
+00:00:09,000 --> 00:00:13,000
+Na telefonie wszystko pod kciukiem.
+
+4
+00:00:13,000 --> 00:00:16,000
+Projekt koncepcyjny. Twoja branża następna?
