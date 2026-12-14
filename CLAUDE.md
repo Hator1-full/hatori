@@ -57,7 +57,7 @@
 - Адреса: https://hator1-full.github.io/hatori/ и https://hator1-full.github.io/hatori/cennik/
 - Текущий стиль (одобрен, на основном адресе с 12.12.2026): светлый нейтральный фон #F2F2F0, текст #0B0B0C, второстепенный #55554F, акцент кобальт #2B36D9 (на тёмном #9AA2FF), тёмные секции #0B0B0C; шрифты Archivo (расширенный для заголовков) + IBM Plex Mono для мелких подписей. Контраст всех пар посчитан (≥ 6.7:1).
 - Структура: первый экран со «сценой» (сайты сменяются сами, кнопки-названия выбирают сайт), реальные цифры, список всех работ с превью у курсора, тёмный блок с настоящими фрагментами сайтов (portfolio/d-*.webp), «W każdej stronie», «Jak pracuję», цены, финальный призыв. Скриншоты portfolio/<сайт>-d.webp и -m.webp.
-- Сайты в портфолио: hatori/sites/oktan (первый на сцене), srem-demo (bokobrody, siejak-hair, motoweiss, skrzycki, slodowa), hatori/sites (polysk-detailing, komis-auto, zlota-godzina), h3lo-visual. Цифры: 10 проектов, 33 страницы, 10 отраслей.
+- Сайты в портфолио: hatori/sites/oktan (первый на сцене), srem-demo (bokobrody, siejak-hair, motoweiss, skrzycki, slodowa), hatori/sites (polysk-detailing, komis-auto, zlota-godzina), h3lo-visual. Цифры: 10 проектов, 37 страниц (Słodowa и Siejak теперь по 3), 10 отраслей.
 - Прошлые версии отклонены: наклейки (пёстро), белый минимализм (тухло), зелёный+розовый (текст в тон фона).
 
 **Цены (актуальные, ниже старого прайса — «приемлемые для клиента»)**
