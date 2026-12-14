@@ -10,7 +10,7 @@ Wszystkie strony mają po 3 podstrony. W wiadomościach podajemy widełki **od 7
 | Kwiaciarnia Molucella | kwiaciarnia + kwiatomat 24/7 | ul. 1 Maja 37A ⚠️ | 604 719 708 | [Messenger](https://m.me/KwiaciarniaMolucella), [Instagram @kwiaciarnia_molucella](https://www.instagram.com/kwiaciarnia_molucella/) | https://hator1-full.github.io/srem-demo/molucella/ |
 | Pan Serniczek | cukiernia i kawiarnia | ul. Piłsudskiego 1D lok. 2 | 725 877 117 ⚠️ | Facebook / Instagram (wyszukać „Pan Serniczek Śrem”), SMS | https://hator1-full.github.io/srem-demo/pan-serniczek/ |
 | ToTu TATU | tatuaż i piercing | ul. Chłapowskiego 28/39a ⚠️ | brak publicznego | [Instagram @totu.tatu](https://www.instagram.com/totu.tatu/), [TikTok](https://www.tiktok.com/@totu.tatu), [Booksy](https://booksy.com/pl-pl/25175_to-tu-tatu_tatuaz-i-piercing_17223_srem) | https://hator1-full.github.io/srem-demo/totu-tatu/ |
-| Kącik Piękna | makijaż (ślubny, okolicznościowy) | ul. Zamenhofa 3/4 | 603 599 061 | [Messenger](https://m.me/KacikPieknaMakeup), SMS | https://hator1-full.github.io/srem-demo/kacik-piekna/ |
+| Kącik Piękna | paznokcie (manicure, żel, pedicure) i makijaż | ul. Zamenhofa 3/4 | 603 599 061 | [Messenger](https://m.me/KacikPieknaMakeup), SMS | https://hator1-full.github.io/srem-demo/kacik-piekna/ |
 
 ⚠️ Do sprawdzenia przed wysłaniem (źródła się różnią):
 - **Gabinet Kosmetologii**: Panorama Firm podaje 503 307 **607**, inne źródła 503 307 **601** (na stronie jest 601).
@@ -18,7 +18,7 @@ Wszystkie strony mają po 3 podstrony. W wiadomościach podajemy widełki **od 7
 - **Pan Serniczek**: drugi numer w sieci to 451 104 764. Godziny na stronie są przykładowe.
 - **ToTu TATU**: Booksy podaje Chłapowskiego 28/39a, Instagram Mickiewicza 2. Ceny (XS 200 zł, sesja krótka 350 zł, sesja długa 800 zł) są prawdziwe, z Booksy.
 
-Na wszystkich demo ceny usług (poza ToTu), menu i opisy są przykładowe. Na stronach jest o tym dopisek w stopce.
+Na demo ceny usług są przykładowe, poza ToTu (Booksy) i paznokciami w Kąciku Piękna (cennik salonu). Na stronach jest o tym dopisek w stopce.
 
 ---
 
@@ -68,10 +68,10 @@ Pozdrawiam
 
 ### Kącik Piękna (Messenger / SMS)
 
-Dzień dobry! Przygotowałem przykładową stronę internetową dla Kącika Piękna: start, oferta i kontakt.
-Dla Panien Młodych jest planer poranka ślubnego: wpisuje się godzinę ceremonii i liczbę osób do makijażu, a strona rozpisuje, o której zacząć, i pozwala od razu zapytać o termin SMS-em.
+Dzień dobry! Przygotowałem przykładową stronę internetową dla Kącika Piękna: start, cennik i kontakt.
+Wpisałem Państwa prawdziwy cennik paznokci, a do tego jest kalkulator: klientka wybiera usługę, długość i dodatki (french, zdobienia), widzi cenę i rysunek paznokcia, a potem od razu pyta o termin SMS-em. Makijaż też ma swoje miejsce.
 Proszę zobaczyć: https://hator1-full.github.io/srem-demo/kacik-piekna/
-Ceny wpisałem przykładowe. Jeśli strona się spodoba, uzupełnię ją Państwa cennikiem i zdjęciami makijaży i uruchomię pod własnym adresem. Koszt: od 799 do 1 199 zł, zależnie od liczby podstron i funkcji (np. kalkulator, formularz, galeria). Domena w cenie.
+Jeśli strona się spodoba, dodam zdjęcia Państwa prac i uruchomię ją pod własnym adresem. Koszt: od 799 do 1 199 zł, zależnie od liczby podstron i funkcji (np. kalkulator, formularz, galeria). Domena w cenie.
 Pozdrawiam
 
 ---
