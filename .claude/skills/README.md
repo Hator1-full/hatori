@@ -25,10 +25,11 @@ Claude Code подхватывает их автоматически из `.clau
 | `business-card` | собственный | Визитки, бейджи, открытки, флаеры: форматы (90×50, 85×55 и др.), вылеты, безопасная зона, печатный PDF с метками реза и PNG-превью 300 dpi (`scripts/render.mjs`), проверка мелкого текста и шрифтов |
 | `canvas-design` | [anthropics/skills](https://github.com/anthropics/skills) (Apache 2.0) | Постеры, обложки, арт в PNG/PDF; в комплекте ~50 TTF-шрифтов (OFL) |
 | `banner-design` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (`5b829a2`, MIT) | Баннеры для соцсетей, рекламы, hero-блоков и печати: размеры площадок, безопасные зоны, арт-направления |
+| `ponytail` (+ `-review`, `-audit`, `-debt`, `-gain`, `-help`, `-task-to-pr`) | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (v5.4.0, MIT) | «Ленивый сеньор»: минимальное изменение, которое полностью решает задачу, без лишних абстракций и зависимостей; ревью и аудит кода с объяснением по-простому. Только навыки, без хуков. `/ponytail-task-to-pr` в облачной сессии не работает (нужны gh GraphQL / gh pr) |
 | `brand` | там же (MIT) | Фирменный стиль: голос бренда, логотип, палитра, типографика, гайдлайн `docs/brand-guidelines.md`, синхронизация с токенами |
 
 Шрифты, иконки и CSS лежат в [`design/`](../../design/README.md).
 
-Вызов вручную: `/frontend-design`, `/theme-factory`, `/web-artifacts-builder`, `/webapp-testing`, `/ui-ux-pro-max`, `/design-system`, `/web-design-guidelines`, `/business-card`, `/canvas-design`, `/banner-design`, `/brand`.
+Вызов вручную: `/frontend-design`, `/theme-factory`, `/web-artifacts-builder`, `/webapp-testing`, `/ui-ux-pro-max`, `/design-system`, `/web-design-guidelines`, `/business-card`, `/canvas-design`, `/banner-design`, `/brand`, `/ponytail`, `/ponytail-review`, `/ponytail-audit`.
 
 **Как они работают вместе:** `ui-ux-pro-max` + `frontend-design` задают направление и дизайн-систему → `design-system` превращает её в токены → вёрстка → `web-design-guidelines` проверяет UX и доступность → `webapp-testing` смотрит результат в браузере.
