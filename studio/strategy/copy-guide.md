@@ -21,7 +21,7 @@
 | Reels | hook na ekranie w 1 s → napisy co 1,5–2,5 s → CTA na końcu | 15–40 s |
 | Stories | 3–5 kadrów: pytanie/ankieta → przykład → link/odpowiedź | 1 zdanie na kadr |
 | Reklama | primary text 125 znaków przed „więcej”, nagłówek ≤ 40, CTA przyciskiem Meta | |
-| Strona | nagłówek = korzyść, podtytuł = jak, przycisk = czynność („Zamów audyt”) | |
+| Strona | nagłówek = korzyść, podtytuł = jak, przycisk = czynność („Umów konsultację”) | |
 | Oferta | problem klienta jego słowami → zakres → harmonogram → cena → kolejny krok | 1–2 strony |
 | E-mail | temat ≤ 6 słów, 4–6 zdań, jedno pytanie na końcu | |
 

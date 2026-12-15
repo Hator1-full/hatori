@@ -2,7 +2,7 @@
 
 Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = przygotowanie profilu (bio, avatar, 3 przypięte posty). Częstotliwość dopasowana do studia jednoosobowego: 2 Reels + 2 karuzele + 1 post tygodniowo, Stories 3 razy w tygodniu.
 
-**Bio:** Strony internetowe dla firm. Projekt, kod, start w 2–3 tygodnie. Stała cena od 499 zł. Bezpłatny audyt strony: link niżej.
+**Bio:** Strony internetowe dla firm. Projekt, kod, start w 2–3 tygodnie. Stała cena od 499 zł. Bezpłatna konsultacja: link niżej.
 
 | Data | Format | Temat | Cel | Status | Plik |
 |---|---|---|---|---|---|
@@ -23,15 +23,15 @@ Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = pr
 | 2027-01-23 | carousel | Goście szukali menu na zdjęciach z Facebooka. | Case gastronomia; zaufanie. | NEEDS_REVIEW | `2027-01-23_car_case_slodowa_*.png` |
 | 2027-01-26 | reel | 3 błędy, przez które gość wybiera lokal obok. | Zasięg w niszy gastronomii. | DRAFT | `2027-01-26_reel_restauracje_cover.png` |
 | 2027-01-27 | carousel | Twój formularz kontaktowy może nie działać od miesięcy. | Edukacja: konwersja strony. | NEEDS_REVIEW | `2027-01-27_car_formularz_*.png` |
-| 2027-01-28 | post | Bezpłatny audyt strony. | Bezpośrednia oferta lead magnetu. | NEEDS_REVIEW | `2027-01-28_post_audyt.png` |
+| 2027-01-28 | post | Bezpłatna konsultacja. | Bezpośrednia oferta lead magnetu. | NEEDS_REVIEW | `2027-01-28_post_konsultacja.png` |
 | 2027-01-29 | reel | Policz cenę strony w 20 sekund. | Zaprosić na stronę ORTO (kalkulator). | DRAFT | `2027-01-29_reel_kalkulator_cover.png` |
 | 2027-01-30 | carousel | Zanim zamówisz stronę, zapytaj o to. | Obsłużyć obiekcje przed zakupem. | NEEDS_REVIEW | `2027-01-30_car_faq_*.png` |
 | 2027-02-02 | reel | Zmieniasz cenę i czekasz tydzień na programistę? | Różnica konkurencyjna: niezależność klienta. | DRAFT | `2027-02-02_reel_zmiany_cover.png` |
 
 ## Stories
-- Tydzień 1 (pon/śr/pt): Ankieta: „Twoja strona ma cennik?” Tak / Nie → odpowiedź z wynikami i link do karuzeli · Zakulisie: biurko, projekt na ekranie, pytanie „co projektować dalej: restauracja czy detailing?” · Przypomnienie audytu: naklejka linku do kontaktu
+- Tydzień 1 (pon/śr/pt): Ankieta: „Twoja strona ma cennik?” Tak / Nie → odpowiedź z wynikami i link do karuzeli · Zakulisie: biurko, projekt na ekranie, pytanie „co projektować dalej: restauracja czy detailing?” · Przypomnienie o bezpłatnej konsultacji: naklejka linku do kontaktu
 - Tydzień 2 (pon/śr/pt): Quiz: „Ile kosztuje strona firmowa u nas?” 3 odpowiedzi → odpowiedź 1 199 zł · Przed publikacją: fragment projektu z rozmytymi danymi klienta · Pytanie otwarte: „Co Cię irytuje na stronach firm?”
-- Tydzień 3 (pon/śr/pt): Mini-audyt na żywo: anonimowa strona (za zgodą lub fikcyjna), 3 poprawki · Proces: kalendarz projektu tygodnia · Link do realizacji Słodowa
+- Tydzień 3 (pon/śr/pt): Konsultacja w pigułce: anonimowa strona (za zgodą lub fikcyjna), 3 wskazówki · Proces: kalendarz projektu tygodnia · Link do realizacji Słodowa
 - Tydzień 4 (pon/śr/pt): Ankieta: „Formularz na Twojej stronie działa?” Sprawdziłem / Nie wiem · Zakulisie: kod i test na 5 szerokościach · Podsumowanie miesiąca: najczęstsze pytania + link do FAQ
 
 ---
@@ -42,7 +42,7 @@ Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = pr
 - **Pomysł:** Manifest marki: dobra firma, słaba strona.
 - **Hook:** Firma w dobrym kadrze.
 - **Przekaz:** Robimy strony dla firm, które w sieci wyglądają gorzej, niż pracują.
-- **CTA:** Link w bio: bezpłatny audyt strony.
+- **CTA:** Link w bio: bezpłatna konsultacja.
 - **Wizual:** Ciemne zdjęcie architektury z dołu, narożniki kadru, dwutonowy nagłówek, czerwona kropka REC.
 - **Produkcja:** Render szablonu: node studio/tools/render.js (build_content.py). Bez dodatkowych materiałów.
 - **Plik:** `2027-01-04_post_intro.png` · **Status:** NEEDS_REVIEW
@@ -56,7 +56,7 @@ ORTO to studio, które projektuje i buduje strony internetowe. Jedna osoba prowa
 
 Pokażemy tu realizacje, proces i konkretne rady, co poprawić na stronie, żeby klient szybciej zadzwonił.
 
-Zacznij od bezpłatnego audytu: link w bio.
+Zacznij od bezpłatnej konsultacji: link w bio.
 
 #stronyinternetowe #stronadlafirmy #projektowaniestron #webdesign
 ```
@@ -69,7 +69,7 @@ Zacznij od bezpłatnego audytu: link w bio.
 - **Pomysł:** Test 10 sekund: otwórz swoją stronę na telefonie i sprawdź 3 rzeczy.
 - **Hook:** Otwórz teraz swoją stronę na telefonie.
 - **Przekaz:** Jeśli w 10 sekund nie widać ceny, telefonu i tego, co robisz, klient wraca do Google.
-- **CTA:** Napisz „AUDYT” w wiadomości.
+- **CTA:** Napisz „STRONA” w wiadomości.
 - **Wizual:** Okładka: zdjęcie wieżowca z dołu, nagłówek w górnej połowie, format 9:16.
 - **Produkcja:** Nagrać ekran telefonu (stara strona dowolnej firmy z własnego telefonu, bez pokazywania nazwy cudzej firmy, albo makieta) + ekran koncepcji z portfolio. Montaż w CapCut/Premiere wg scenariusza, napisy z pliku SRT.
 - **Plik:** `2027-01-05_reel_telefon_cover.png` · **Status:** DRAFT
@@ -83,7 +83,7 @@ Zacznij od bezpłatnego audytu: link w bio.
 | 0:06–0:10 | Przewijanie, szukanie numeru telefonu. | Nie widać telefonu bez przewijania? Drugi. |
 | 0:10–0:14 | Ekran ładuje się, licznik sekund. | Ładuje się dłużej niż 3 sekundy? Trzeci. |
 | 0:14–0:20 | Cięcie: ta sama firma na nowej, czytelnej stronie (koncepcja z portfolio). | Trzy minusy = klient wraca do Google. |
-| 0:20–0:24 | Logo ORTO, napis CTA. | Napisz „AUDYT”, sprawdzimy Twoją stronę za darmo. |
+| 0:20–0:24 | Logo ORTO, napis CTA. | Napisz „STRONA”, umówimy bezpłatną konsultację. |
 
 Lektor: Brak lektora: napisy na ekranie + dźwięk interfejsu. · Muzyka: Minimalny, rytmiczny podkład elektroniczny 100–110 BPM z biblioteki Instagrama (bez praw autorskich do odsprzedaży). · SFX: Klik ekranu przy każdym minusie, krótki „whoosh” przy cięciu na nową stronę.
 Montaż: Cięcia co 2–4 s, napisy Jost 64–72 px w bezpiecznym polu (od 250 px z góry i 420 px z dołu), kolor napisu #F7F7F5 na półprzezroczystym grafitowym pasku.
@@ -99,7 +99,7 @@ Zrób ten test teraz, zajmie 10 sekund.
 
 Jeśli choć jedna odpowiedź brzmi „nie”, tracisz część klientów, zanim w ogóle przeczytają ofertę.
 
-Napisz w wiadomości „AUDYT”, a sprawdzimy Twoją stronę bezpłatnie i wyślemy listę poprawek.
+Napisz w wiadomości „STRONA”, a umówimy bezpłatną konsultację i powiemy, co poprawić.
 
 #stronainternetowa #redesign #stronadlafirmy #małabiznes
 ```
@@ -112,7 +112,7 @@ Napisz w wiadomości „AUDYT”, a sprawdzimy Twoją stronę bezpłatnie i wyś
 - **Pomysł:** Lista: co klient sprawdza na stronie w pierwszych 10 sekundach.
 - **Hook:** Klient daje Twojej stronie 10 sekund.
 - **Przekaz:** Pięć rzeczy decyduje, czy zostanie.
-- **CTA:** Zapisz post. Bezpłatny audyt: link w bio.
+- **CTA:** Zapisz post. Bezpłatna konsultacja: link w bio.
 - **Wizual:** Okładka ze zdjęciem, slajdy typograficzne na betonie, licznik slajdów w Jost.
 - **Produkcja:** Render 7 slajdów z build_content.py.
 - **Plik:** `2027-01-06_car_10s_*.png` · **Status:** NEEDS_REVIEW
@@ -124,7 +124,7 @@ Napisz w wiadomości „AUDYT”, a sprawdzimy Twoją stronę bezpłatnie i wyś
 4. Jak się skontaktować.: Telefon i przycisk widoczne bez przewijania. Na telefonie: jedno dotknięcie i dzwoni.
 5. Czy to prawdziwe.: Zdjęcia Twoich realizacji, adres, godziny. Zdjęcie z banku obrazów nie przekona nikogo.
 6. Czy działa szybko.: Powyżej 3 sekund ładowania część osób wychodzi, zanim cokolwiek zobaczy.
-7. Sprawdzimy to za Ciebie.: Bezpłatny audyt strony: lista konkretnych poprawek w 2 dni robocze. Link w bio.
+7. Sprawdzimy to za Ciebie.: Bezpłatna konsultacja: 20 minut, konkretne wskazówki i stała cena. Link w bio.
 
 **Opis (PL):**
 
@@ -133,7 +133,7 @@ Zapisz i sprawdź swoją stronę z tą listą.
 
 Najczęściej brakuje ceny i widocznego telefonu. To dwie zmiany, które zwykle da się zrobić w jeden dzień.
 
-Chcesz, żebyśmy spojrzeli na Twoją stronę? Bezpłatny audyt: link w bio.
+Chcesz, żebyśmy spojrzeli na Twoją stronę? Bezpłatna konsultacja: link w bio.
 
 #stronainternetowa #webdesign #ux #stronadlafirmy
 ```
@@ -263,7 +263,7 @@ Cenę znasz przed startem. Policz swoją w kalkulatorze: link w bio.
 - **Pomysł:** Redesign bez utraty pozycji w Google: 4 kroki.
 - **Hook:** Boisz się, że nowa strona zniknie z Google?
 - **Przekaz:** Da się zmienić stronę i zachować to, co działa.
-- **CTA:** Bezpłatny audyt: link w bio.
+- **CTA:** Bezpłatna konsultacja: link w bio.
 - **Wizual:** Okładka ze zdjęciem mostu od spodu, slajdy typograficzne.
 - **Produkcja:** Render z build_content.py.
 - **Plik:** `2027-01-13_car_redesign_*.png` · **Status:** NEEDS_REVIEW
@@ -274,7 +274,7 @@ Cenę znasz przed startem. Policz swoją w kalkulatorze: link w bio.
 3. Te same adresy.: Gdzie się da, zostawiamy adresy podstron. Gdzie nie, ustawiamy przekierowania 301.
 4. Treść zostaje.: Dobre teksty przenosimy i poprawiamy, zamiast pisać wszystko od nowa.
 5. Po starcie: kontrola.: Zgłaszamy nową mapę strony do Google i sprawdzamy, czy wszystko się indeksuje.
-6. Twoja strona ma 5+ lat?: Zamów bezpłatny audyt. Powiemy, co zostawić, a co zmienić.
+6. Twoja strona ma 5+ lat?: Umów bezpłatną konsultację. Powiemy, co zostawić, a co zmienić.
 
 **Opis (PL):**
 
@@ -283,7 +283,7 @@ Najczęstsza obawa przed nową stroną: „a co z Google?”.
 
 Redesign nie musi oznaczać startu od zera. Zostawiamy adresy, przenosimy treści, które działają, i ustawiamy przekierowania tam, gdzie adres musi się zmienić.
 
-Masz starą stronę i chcesz wiedzieć, co z nią zrobić? Bezpłatny audyt: link w bio.
+Masz starą stronę i chcesz wiedzieć, co z nią zrobić? Bezpłatna konsultacja: link w bio.
 
 #redesign #seo #stronainternetowa #webdesign
 ```
@@ -503,7 +503,7 @@ Porównujesz oferty na stronę? Sprawdź, czy w cenie są te rzeczy. U nas są z
 | Czas | Kadr | Tekst na ekranie |
 |---|---|---|
 | 0:00–0:03 | Kalendarz, notes. | Jak powstaje strona w 3 tygodnie? |
-| 0:03–0:09 | Rozmowa wideo (bez twarzy klienta), notatki. | Dzień 1: 20 minut rozmowy i audyt. |
+| 0:03–0:09 | Rozmowa wideo (bez twarzy klienta), notatki. | Dzień 1: 20 minut bezpłatnej konsultacji. |
 | 0:09–0:15 | Moodboard na ekranie. | Dzień 3: kierunek i stała cena. |
 | 0:15–0:23 | Przyspieszone nagranie projektowania i kodu. | Tydzień 1–2: projekt i dwie rundy poprawek. |
 | 0:23–0:28 | Strona na telefonie, przycisk „opublikuj”. | Tydzień 3: start, SEO, instrukcja zmian. |
@@ -633,28 +633,28 @@ W bezpłatnym audycie sprawdzamy także formularz. Link w bio.
 ```
 
 ---
-## 2027-01-28 · POST · Bezpłatny audyt strony.
+## 2027-01-28 · POST · Bezpłatna konsultacja.
 
 - **Cel:** Bezpośrednia oferta lead magnetu.
 - **Odbiorcy:** Firmy ze starą stroną.
-- **Pomysł:** Bezpłatny audyt strony: co dostajesz.
-- **Hook:** Bezpłatny audyt strony.
+- **Pomysł:** Bezpłatna konsultacja: co dostajesz.
+- **Hook:** Bezpłatna konsultacja.
 - **Przekaz:** Lista konkretnych poprawek w 2 dni robocze, bez zobowiązań.
-- **CTA:** Wiadomość „AUDYT” lub link w bio.
+- **CTA:** Wiadomość „STRONA” lub link w bio.
 - **Wizual:** Zdjęcie wieżowca z dołu, nagłówek, narożniki kadru.
 - **Produkcja:** Render z build_content.py.
-- **Plik:** `2027-01-28_post_audyt.png` · **Status:** NEEDS_REVIEW
+- **Plik:** `2027-01-28_post_konsultacja.png` · **Status:** NEEDS_REVIEW
 
 **Opis (PL):**
 
 ```
-Wyślij adres swojej strony, a w ciągu 2 dni roboczych dostaniesz listę konkretnych poprawek: co spowalnia stronę, czego brakuje na telefonie, co utrudnia kontakt.
+20 minut rozmowy o Twojej firmie i klientach. Powiemy, jakiej strony potrzebujesz, co zrobić z obecną i ile to będzie kosztować. Stała cena, przed startem.
 
 Bez zobowiązań i bez sprzedawania na siłę. Jeśli wystarczą drobne zmiany, tak powiemy.
 
-Link w bio albo wiadomość „AUDYT”.
+Link w bio albo wiadomość „STRONA”.
 
-#audytstrony #stronainternetowa #redesign
+#konsultacja #stronainternetowa #redesign
 ```
 
 ---

@@ -76,7 +76,7 @@ def page(path, title, desc, body, photo=None, dark_top=True):
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="{r or './'}" aria-label="ORTO, strona główna">{LOGO}</a>
-    <nav class="nav" id="nav" aria-label="Główna">{nav}<a class="btn btn-sm btn-solid nav-cta" href="{r}kontakt/?temat=audyt">Bezpłatny audyt</a></nav>
+    <nav class="nav" id="nav" aria-label="Główna">{nav}<a class="btn btn-sm btn-solid nav-cta" href="{r}kontakt/?temat=konsultacja">Bezpłatna konsultacja</a></nav>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span class="sr">Menu</span><i></i><i></i></button>
   </div>
 </header>
@@ -151,7 +151,7 @@ INCLUDED = [
 ]
 
 STEPS = [
-    ('Dzień 1', 'Rozmowa i audyt', '20 minut rozmowy. Potem dostajesz listę rzeczy, przez które Twoja obecna strona dziś traci klientów.'),
+    ('Dzień 1', 'Bezpłatna konsultacja', '20 minut rozmowy o Twojej firmie i klientach. Mówimy, jakiej strony potrzebujesz i ile będzie kosztować.'),
     ('Dzień 3', 'Kierunek i wycena', 'Moodboard, struktura i stała cena. Wiesz, co dostaniesz i za ile, zanim cokolwiek zapłacisz.'),
     ('Tydzień 1–2', 'Projekt i produkcja', 'Najpierw pierwszy ekran, potem całość. Dwie rundy poprawek w cenie.'),
     ('Tydzień 3', 'Start', 'Publikacja, podstawy SEO, wizytówka Google, krótka instrukcja zmian. Dalej opieka techniczna, jeśli chcesz.'),
@@ -171,7 +171,7 @@ def home():
     <p class="meta hero-meta rv">Strony firmowe · Redesign · Sklepy · Opieka</p>
     <h1 class="h1 hero-h rv">Firma w dobrym <span class="tone">kadrze.</span></h1>
     <p class="lead rv">Projektujemy i budujemy strony internetowe dla firm, które chcą wyglądać w sieci tak dobrze, jak naprawdę pracują.</p>
-    <div class="btns rv"><a class="btn btn-light" href="kontakt/?temat=audyt">Zamów bezpłatny audyt strony {ARROW}</a><a class="btn btn-line" href="realizacje/">Zobacz realizacje</a></div>
+    <div class="btns rv"><a class="btn btn-light" href="kontakt/?temat=konsultacja">Umów bezpłatną konsultację {ARROW}</a><a class="btn btn-line" href="realizacje/">Zobacz realizacje</a></div>
     <dl class="facts rv"><div><dt>10</dt><dd>projektów stron</dd></div><div><dt>37</dt><dd>podstron</dd></div><div><dt>od {P['landing']}</dt><dd>zł za stronę</dd></div></dl>
   </div>
 </section>
@@ -256,12 +256,12 @@ def uslugi():
 </section>'''
     body = pagehead('p618', 'Strony', 'i ceny.', 'Stała cena przed startem. Domena w cenie. Każda strona działa na telefonie i ma podstawy SEO.') + f'''
 <section class="sec" id="strony"><div class="wrap split">
-  <div><h2 class="h2 rv">Pakiety</h2><p class="rv">Projekt od zera pod Twoją branżę, bez gotowych szablonów. Nie wiesz, który pakiet wybrać? Zacznij od bezpłatnego audytu, podpowiemy.</p></div>
+  <div><h2 class="h2 rv">Pakiety</h2><p class="rv">Projekt od zera pod Twoją branżę, bez gotowych szablonów. Nie wiesz, który pakiet wybrać? Zacznij od bezpłatnej konsultacji, podpowiemy.</p></div>
   <div class="prows rv">{srows}</div>
 </div></section>
 <section class="sec sec-paper" id="redesign"><div class="wrap split">
   <div><h2 class="h2 rv">Redesign</h2><p class="rv">Masz stronę, ale wstydzisz się ją wysłać klientowi? Robimy ją od nowa i zostawiamy to, co już pracuje.</p></div>
-  <div class="prose rv"><p>Zachowujemy adres strony i domenę, przenosimy treści, które się sprawdzają, i ustawiamy przekierowania, żeby nie stracić pozycji w Google. Zmieniamy wygląd, szybkość, wersję na telefon i drogę klienta do kontaktu.</p><p>Cena redesignu jest taka sama jak pakietu o podobnej liczbie podstron. Audyt obecnej strony robimy bezpłatnie.</p></div>
+  <div class="prose rv"><p>Zachowujemy adres strony i domenę, przenosimy treści, które się sprawdzają, i ustawiamy przekierowania, żeby nie stracić pozycji w Google. Zmieniamy wygląd, szybkość, wersję na telefon i drogę klienta do kontaktu.</p><p>Cena redesignu jest taka sama jak pakietu o podobnej liczbie podstron. Na bezpłatnej konsultacji powiemy, co w obecnej stronie zmienić.</p></div>
 </div></section>
 <section class="sec" id="dodatki"><div class="wrap split">
   <div><h2 class="h2 rv">Dodatki</h2><p class="rv">Dobierasz tylko to, czego potrzebujesz. Wszystko wpisujemy do wyceny przed startem.</p></div>
@@ -335,7 +335,7 @@ def kontakt():
     body = pagehead('p605', 'Kontakt', '', 'Napisz, czego potrzebujesz. Odpowiadamy zwykle w ciągu jednego dnia roboczego.') + f'''
 <section class="sec"><div class="wrap split">
   <div class="rv"><h2 class="h2">Co dalej?</h2>
-    <p>Po wiadomości umawiamy 20-minutową rozmowę. Jeśli zamawiasz audyt strony, w ciągu 2 dni roboczych dostaniesz listę konkretnych poprawek, bez zobowiązań.</p>
+    <p>Po wiadomości umawiamy 20-minutową rozmowę. Konsultacja jest bezpłatna i do niczego nie zobowiązuje: po niej dostajesz propozycję zakresu i stałą cenę.</p>
     <p class="cinfo"><span class="meta">E-mail</span><a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a></p>
     <p class="cinfo" data-contact-wrap="phone" hidden><span class="meta">Telefon</span><span data-contact="phone"></span></p>
   </div>
@@ -344,7 +344,7 @@ def kontakt():
     <div class="f2"><label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email"></label><label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel"></label></div>
     <p class="hint" id="contact-hint">Podaj e-mail lub telefon, jak wolisz.</p>
     <fieldset class="chips"><legend>Czego potrzebujesz?</legend>
-      <label><input type="checkbox" name="temat" value="audyt"> Bezpłatny audyt</label><label><input type="checkbox" name="temat" value="nowa strona"> Nowa strona</label><label><input type="checkbox" name="temat" value="redesign"> Redesign</label><label><input type="checkbox" name="temat" value="sklep"> Sklep</label><label><input type="checkbox" name="temat" value="opieka"> Opieka i zmiany</label>
+      <label><input type="checkbox" name="temat" value="konsultacja"> Bezpłatna konsultacja</label><label><input type="checkbox" name="temat" value="nowa strona"> Nowa strona</label><label><input type="checkbox" name="temat" value="redesign"> Redesign</label><label><input type="checkbox" name="temat" value="sklep"> Sklep</label><label><input type="checkbox" name="temat" value="opieka"> Opieka i zmiany</label>
     </fieldset>
     <label><span>Adres obecnej strony <span class="opt-l">(opcjonalnie)</span></span><input name="link" inputmode="url" placeholder="np. mojafirma.pl"></label>
     <label>Wiadomość<textarea name="wiadomosc" rows="5"></textarea></label>
@@ -354,7 +354,7 @@ def kontakt():
     <p class="status" id="lead-status" role="status" aria-live="polite"></p>
   </form>
 </div></section>'''
-    return page('kontakt/', 'Kontakt i bezpłatny audyt strony | ORTO', 'Napisz do ORTO: nowa strona, redesign, sklep albo opieka. Zamów bezpłatny audyt obecnej strony, odpowiadamy w ciągu dnia roboczego.', body, photo='p605')
+    return page('kontakt/', 'Kontakt i bezpłatna konsultacja | ORTO', 'Napisz do ORTO: nowa strona, redesign, sklep albo opieka. Umów bezpłatną konsultację, odpowiadamy w ciągu dnia roboczego.', body, photo='p605')
 
 
 def polityka():
