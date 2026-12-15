@@ -38,14 +38,25 @@ def svg(w, h, body, title='Szkico'):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-label="{title}">'
             f'<title>{title}</title>{body}</svg>\n')
 
+import math
+def sketch(cx, cy, r):
+    """Niedomknięty okrąg: start na 1:30, ~340°, koniec lekko na zewnątrz, jak pociągnięcie ołówkiem."""
+    pts = []
+    a0, a1 = math.radians(150), math.radians(150 + 400)
+    n = 48
+    for i in range(n + 1):
+        a = a0 + (a1 - a0) * i / n
+        rr = r * (1 + 0.24 * max(0, (i / n - 0.86) / 0.14) ** 2)  # koniec wychodzi poza okrąg
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    return 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts)
+
 def sign(cx, cy, s, fg, accent, k=1.0):
-    """Znak: kadr (4 narożniki) + soczewka (okrąg) + pion (oś). s = bok kadru."""
+    """Znak Szkico: kadr (4 narożniki) + okrąg narysowany jednym ruchem jak szkic (niedomknięty, końce lekko się mijają). s = bok kadru."""
     t = s * 0.055 * k; a = s * 0.22; r = s * 0.3; h = s / 2
     L, T, R, B = cx - h, cy - h, cx + h, cy + h
     corners = (f'M{L} {T+a}V{T}H{L+a} M{R-a} {T}H{R}V{T+a} M{R} {B-a}V{B}H{R-a} M{L+a} {B}H{L}V{B-a}')
     return (f'<path d="{corners}" fill="none" stroke="{fg}" stroke-width="{t:.1f}" stroke-linecap="square"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{fg}" stroke-width="{t:.1f}"/>'
-            f'<line x1="{cx}" y1="{cy-r-s*0.12}" x2="{cx}" y2="{cy+r+s*0.12}" stroke="{fg}" stroke-width="{t*0.45:.1f}"/>'
+            f'<path d="{sketch(cx, cy, r)}" fill="none" stroke="{fg}" stroke-width="{t*0.85:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
             f'<circle cx="{R - s*0.12}" cy="{T + s*0.12}" r="{s*0.035}" fill="{accent}"/>')
 
 INK, PAPER, RED = '#111213', '#F7F7F5', '#C2362F'
