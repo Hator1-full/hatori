@@ -1,0 +1,18 @@
+# Сценарии Reels Szkico (журнал, навык /reel-scenario)
+
+## Сделано (тема · формула · моушн · CTA)
+- reel-beat, beat-* (8 шт.) · слово на экран в бит · flip-монтаж сайтов · «Napisz STRONA»
+- reel-vo-3s «Masz 3 sekundy» · голос, до/после · лупа на телефоне · «Napisz STRONA»
+- reel-vo-szkic «Od szkicu do strony» · голос · карандаш рисует макет · «Napisz STRONA»
+- reel-ad-cena «Strona firmowa za 6 000 zł?» · цена-сравнение · счётчик цифр, красная линия · «Napisz STRONA»
+- reel-flow (не опубликован, владелец: «один и тот же рилс») · сквозная точка · эскиз → сайт → цена → чат · «Napisz STRONA»
+
+## В работе
+### reel-priv — «POV: szukasz cennika»
+- Формула: POV / жиза, юмор. Без «STRONA», без эскиза, без логотипа-финала со слоганом.
+- 0–1 с: «POV: chcesz poznać cenę» поверх обобщённой ленты постов (серые карточки, без логотипов соцсетей).
+- 1–6 с: лента разгоняется (motion blur), счётчик «przewinięte posty» растёт, под постами всплывают комментарии «Cena?», «Ile to kosztuje?», «Na priv» — их всё больше, они заваливают экран.
+- 6–7 с: всё замирает, одно слово крупно: «Serio?»
+- 7–12 с: свайп — тот же бизнес на своём сайте (Połysk, projekt koncepcyjny): один тап «Cennik» → карточки цен раскладываются колодой (Mycie 199 zł, Wnętrze 349 zł, Korekta 899 zł…).
+- 12–14 с: «Klient zna cenę w 2 sekundy.» + CTA «Wyślij komuś, kto ma cennik „na priv”».
+- Звук: тики при прокрутке → пауза-тишина на «Serio?» → свайп → мягкие попы на карточках.
