@@ -36,6 +36,10 @@ for f in out.rglob('*'):
 for n in sorted(shots):
     shutil.copy2(PORT / n, out / 'portfolio' / n)
 (out / 'CNAME').write_text(domain + '\n')
+# nagłówki bezpieczeństwa: jedno źródło w vercel.json, dla Cloudflare Pages/Netlify zapisane jako _headers
+import json
+H = json.loads((ROOT / 'vercel.json').read_text())['headers'][0]['headers']
+(out / '_headers').write_text('/*\n' + ''.join(f"  {h['key']}: {h['value']}\n" for h in H))
 (out / '.nojekyll').write_text('')
 left = [str(f.relative_to(out)) for f in out.rglob('*.html') if 'hatori/szkico' in f.read_text()]
 print(f'ok: {out} · {len(shots)} zrzutów · domena {domain}' + (f' · UWAGA stare adresy w {left}' if left else ''))
