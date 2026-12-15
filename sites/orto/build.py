@@ -13,6 +13,7 @@ CFG = (HERE / 'data/config.js').read_text()
 P = {k: int(v) for k, v in re.findall(r'(\w+):\s*(\d+)\s*[,\n]', CFG.split('prices:')[1].split('}')[0])}
 DEMO = 'demo: true' in CFG
 EMAIL = re.search(r"email:\s*'([^']*)'", CFG)[1]
+PHONE = re.search(r"phone:\s*'([^']*)'", CFG)[1]
 LOGO = (HERE.parents[1] / 'studio/brand/logo/orto-lockup-current.svg').read_text().strip()
 LOGO = LOGO.replace('<svg ', '<svg class="logo" ', 1)
 
@@ -47,7 +48,7 @@ def page(path, title, desc, body, photo=None, dark_top=True):
     ld = {
         '@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'ORTO',
         'description': 'Projektowanie i tworzenie stron internetowych dla firm: strony firmowe, redesign, sklepy, opieka.',
-        'url': BASE, 'email': EMAIL, 'areaServed': 'PL', 'image': BASE + 'img/og.jpg',
+        'url': BASE, 'email': EMAIL, 'telephone': PHONE.replace(' ', ''), 'areaServed': 'PL', 'image': BASE + 'img/og.jpg',
         'priceRange': f'od {P["landing"]} zł',
     }
     pre = f'<link rel="preload" href="{r}img/{photo}-m.webp" as="image" media="(max-width:800px)"><link rel="preload" href="{r}img/{photo}.webp" as="image" media="(min-width:801px)">' if photo else ''
@@ -93,7 +94,7 @@ def page(path, title, desc, body, photo=None, dark_top=True):
   <div class="wrap ftr-low"><span>© 2026 ORTO</span><span class="meta">Zdjęcia: Unsplash (licencja Unsplash). Projekty w realizacjach są koncepcyjne.</span></div>
 </footer>
 <div class="cookie" id="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-t" hidden>
-  <p id="cookie-t"><b>Pliki cookies.</b> Używamy tylko niezbędnych. Analityczne włączymy wyłącznie za Twoją zgodą. <a href="{r}polityka-prywatnosci/">Szczegóły</a></p>
+  <p id="cookie-t"><b>Pliki cookies.</b> Używamy tylko niezbędnych. Analityczne i marketingowe włączymy wyłącznie za Twoją zgodą. <a href="{r}polityka-prywatnosci/">Szczegóły</a></p>
   <div class="cookie-opts" id="cookie-opts" hidden>
     <label><input type="checkbox" checked disabled> Niezbędne (zawsze włączone)</label>
     <label><input type="checkbox" id="ck-an"> Analityczne</label>
@@ -360,8 +361,8 @@ def kontakt():
 def polityka():
     body = f'''<section class="sec sec-top"><div class="wrap prose legal">
 <h1 class="h2">Polityka prywatności</h1>
-<p class="meta">Wersja robocza z 14.12.2026. Przed publikacją uzupełnij dane administratora.</p>
-<h2>Administrator danych</h2><p>Administratorem danych jest [nazwa firmy, adres, NIP: do uzupełnienia], kontakt: <a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p class="meta">Obowiązuje od 15.12.2026.</p>
+<h2>Administrator danych</h2><p>Administratorem danych jest ORTO (strony internetowe). Kontakt w sprawie danych: <a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a>, tel. <a href="tel:{PHONE.replace(" ", "")}">{PHONE}</a>.</p>
 <h2>Jakie dane zbieramy i po co</h2><p>Dane z formularza kontaktowego (imię, firma, e-mail lub telefon, treść wiadomości, adres strony) przetwarzamy wyłącznie, aby odpowiedzieć na zapytanie i przygotować ofertę (art. 6 ust. 1 lit. b i f RODO). Nie sprzedajemy danych i nie wysyłamy newslettera bez osobnej zgody.</p>
 <h2>Jak długo</h2><p>Do zakończenia rozmowy o współpracy, a jeśli do niej nie dojdzie, najdłużej 12 miesięcy. Dane klientów przechowujemy tak długo, jak wymagają tego przepisy podatkowe.</p>
 <h2>Komu przekazujemy dane</h2><p>Dostawcy poczty e-mail i, jeśli jest włączony, dostawcy formularza (Web3Forms), wyłącznie w celu dostarczenia wiadomości. Strona jest hostowana na GitHub Pages.</p>

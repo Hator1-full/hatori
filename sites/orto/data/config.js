@@ -4,10 +4,10 @@
    Puste pole = element się nie pokazuje. */
 window.ORTO = {
   name: 'ORTO',
-  demo: true, // true = strona robocza (noindex, dane kontaktowe do uzupełnienia)
+  demo: false, // true = strona robocza (noindex w Google)
   contact: {
-    email: 'kontakt@orto.studio',      // DO UZUPEŁNIENIA: prawdziwy adres
-    phone: '',                         // np. '+48 600 000 000'
+    email: 'derbypyshit@gmail.com',
+    phone: '+48 796 764 404',
     instagram: '',                     // np. 'https://www.instagram.com/orto.studio/' po rejestracji
     city: 'Polska, praca zdalnie i na miejscu',
     hours: 'pon.–pt. 9:00–17:00'
