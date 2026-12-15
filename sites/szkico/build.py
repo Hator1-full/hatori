@@ -3,6 +3,7 @@
 Treści stron są niżej w PAGES. Ceny bierze z data/config.js (jedno miejsce)."""
 import json, re, sys
 from pathlib import Path
+from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'studio/tools'))
@@ -339,6 +340,7 @@ def kontakt():
     <p>Po wiadomości umawiamy 20-minutową rozmowę. Konsultacja jest bezpłatna i do niczego nie zobowiązuje: po niej dostajesz propozycję zakresu i stałą cenę.</p>
     <p class="cinfo"><span class="meta">E-mail</span><a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a></p>
     <p class="cinfo" data-contact-wrap="phone" hidden><span class="meta">Telefon</span><span data-contact="phone"></span></p>
+    <a class="btn btn-line btn-line-dark wa" href="https://wa.me/{re.sub(r'\D', '', PHONE)}?text={quote('Dzień dobry, chcę umówić bezpłatną konsultację.')}" target="_blank" rel="noopener">Napisz na WhatsApp</a>
   </div>
   <form class="form rv" id="lead" novalidate>
     <div class="f2"><label>Imię<input name="imie" autocomplete="given-name" required></label><label>Firma<input name="firma" autocomplete="organization"></label></div>
