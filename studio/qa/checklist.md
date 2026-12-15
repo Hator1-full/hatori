@@ -9,7 +9,7 @@
 - [ ] Cookie-баннер: «Odrzucam» → нет `gtag` и `fbq`; «Akceptuję» → есть; «Ustawienia cookies» в подвале открывает выбор
 - [ ] Калькулятор считает, `?zestaw=` заполняет форму; форма: ошибки, отправка (Web3Forms или mailto), строка «Źródło» с UTM
 - [ ] Цены совпадают с `data/config.js` и CLAUDE.md
-- [ ] Перед сдачей: реальный e-mail/ключ формы, снять noindex (DEMO в build.py), sitemap/robots
+- [ ] Перед сдачей: реальный e-mail/ключ формы, снять noindex (`demo: true` в data/config.js), sitemap/robots
 
 ## Тексты
 - [ ] `python3 studio/tools/copy_lint.py <файлы>` без ошибок; `nbsp.py` для польских текстов
