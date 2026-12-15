@@ -81,7 +81,7 @@ files['szkico-sign-mono.svg'] = svg(S, S, sign(0, 0, S, INK, INK), 'Szkico znak'
 # favicon: grubsza linia, znak większy w kwadracie
 files['szkico-favicon.svg'] = svg(S, S, f'<rect width="{S}" height="{S}" fill="{INK}"/>' + sign(S*0.08, S*0.08, S*0.84, PAPER, RED, SW*1.35), 'Szkico')
 # awatar Instagram (koło): znak w środkowych ~62%
-files['szkico-avatar.svg'] = svg(S, S, f'<rect width="{S}" height="{S}" fill="{INK}"/>' + sign(S*0.21, S*0.19, S*0.62, PAPER, RED), 'Szkico')
+files['szkico-avatar.svg'] = svg(S, S, f'<rect width="{S}" height="{S}" fill="{INK}"/>' + sign(S*0.21, S*0.21, S*0.58, PAPER, RED), 'Szkico')
 # lockup: znak wysoki na ok. 1,55 wysokości x-height... znak = wysokość wordmarku * 1.25
 sz = H * 1.3; gap = H * 0.32
 lw = sz + gap + W
