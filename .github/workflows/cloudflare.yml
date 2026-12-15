@@ -2,7 +2,7 @@ name: Publikacja szkico.pl na Cloudflare Pages
 
 # Strona studia: szkico.pl (Cloudflare Pages, projekt „szkico”). Buduje to samo co wcześniej Vercel:
 # studio/tools/export_szkico.py → out/ (razem z _headers: nagłówki bezpieczeństwa z vercel.json).
-# Sekret repozytorium CLOUDFLARE_API_TOKEN ustawia właściciel (Settings → Secrets and variables → Actions).
+# Sekret repozytorium CLOUDFLARE_API_TOKEN ustawia właściciel (Settings → Secrets and variables → Actions). Ustawiony 15.12.2026.
 on:
   push:
     branches: [main]
