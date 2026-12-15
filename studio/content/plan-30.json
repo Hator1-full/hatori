@@ -24,7 +24,8 @@
       "visual": "Ciemne zdjęcie architektury z dołu, narożniki kadru, dwutonowy nagłówek, czerwona kropka REC.",
       "production": "Render szablonu: node studio/tools/render.js (build_content.py). Bez dodatkowych materiałów.",
       "file": "2027-01-04_post_intro.png",
-      "status": "MANUAL"
+      "status": "PUBLISHED",
+      "published_at": "2026-12-15"
     },
     {
       "id": "w1-reel-telefon",
