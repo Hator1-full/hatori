@@ -141,7 +141,7 @@ SERVICES = [
     ('redesign', 'Redesign starej strony', 'Nowy wygląd, szybkość i wersja na telefon. Zachowujemy adres i to, co działa w Google.', price('wizytowka')),
     ('strony', 'Sklep internetowy', 'Katalog, koszyk, płatności i dostawy. Produkty i ceny dodajesz sam.', price('sklep')),
     ('dodatki', 'SEO i treści', 'Teksty, które odpowiadają na pytania klientów, i konfiguracja pod Google.', price('seo')),
-    ('google', 'Więcej klientów z Google', 'Profil Firmy w Google, zestaw do zbierania opinii i automatyczna odpowiedź na każde zapytanie.', price('zapytania')),
+    ('google', 'Więcej klientów z Google', 'Profil Firmy w Google, zestaw do zbierania opinii i automatyczny SMS lub e-mail po każdym zapytaniu.', price('zapytania')),
     ('dodatki', 'Opieka i zmiany', 'Aktualizacje, kopie zapasowe i drobne poprawki, gdy nie masz na nie czasu.', price('opieka', suffix='/mies.')),
 ]
 
@@ -175,6 +175,7 @@ def home():
     <p class="meta hero-meta rv">Strony firmowe · Redesign · Sklepy · Opieka</p>
     <h1 class="h1 hero-h rv">Od szkicu <span class="tone">do strony.</span></h1>
     <p class="lead rv">Projektujemy i budujemy strony internetowe dla firm, które chcą wyglądać w sieci tak dobrze, jak naprawdę pracują.</p>
+    <a class="hook rv" href="uslugi/#google"><span><b>Więcej klientów z Google</b> Profil w Mapach, opinie i SMS do klienta po każdym zapytaniu</span><em>{price('zapytania')}</em></a>
     <div class="btns rv"><a class="btn btn-light" href="kontakt/?temat=konsultacja">Umów bezpłatną konsultację {ARROW}</a><a class="btn btn-line" href="realizacje/">Zobacz realizacje</a></div>
     <dl class="facts rv"><div><dt>10</dt><dd>projektów stron</dd></div><div><dt>37</dt><dd>podstron</dd></div><div><dt>od {P['landing']}</dt><dd>zł za stronę</dd></div></dl>
   </div>
@@ -230,7 +231,7 @@ PACKS = [('landing', 'Landing page', 'Jedna strona pod jedną usługę lub kampa
 
 GOOGLE = [('Profil Firmy w Google', 'Zakładamy lub porządkujemy wizytówkę w Mapach: kategorie, godziny, usługi, zdjęcia i link do strony. Weryfikację potwierdzasz kodem od Google.', price('google', '')),
           ('Zestaw do opinii', 'Krótki link do wystawienia opinii, kod QR do druku na ladę lub paragon i gotowe wiadomości SMS i WhatsApp z prośbą o opinię.', price('opinie', '')),
-          ('Odpowiedź na każde zapytanie', 'Wiadomość z formularza trafia do arkusza Google, a klient od razu dostaje e-mail z potwierdzeniem. Żadne zapytanie nie ginie.', price('zapytania', ''))]
+          ('Odpowiedź na każde zapytanie', 'Wiadomość z formularza trafia do arkusza Google, a klient od razu dostaje SMS lub e-mail z potwierdzeniem. Żadne zapytanie nie ginie. <span class="nw">SMS-y</span> opłacasz u operatora, kilkanaście groszy za sztukę.', price('zapytania', ''))]
 GKEYS = ['google', 'opinie', 'zapytania']
 
 

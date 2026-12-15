@@ -94,6 +94,12 @@ h3{font-weight:560;font-size:21px;line-height:1.25}
 .hero-h{max-width:10.5em}
 .hero .lead{margin-top:26px}
 .hero .btns{margin-top:34px}
+.hook{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:28px;max-width:40em;padding:14px 18px;min-height:52px;border-radius:2px;background:rgba(17,18,19,.9);border:1px solid rgba(247,247,245,.14);color:var(--paper);font-size:16px;line-height:1.45;transition:background .25s}
+.hook b{font-weight:600;margin-right:6px}
+.hook>span{flex:1 1 18em;color:#CFD1D3}.hook>span b{color:var(--paper)}
+.hook em{font-style:normal;font-weight:600;font-size:19px;color:var(--red-dark);white-space:nowrap}
+@media (hover:hover){.hook:hover{background:rgba(28,29,31,.92)}}
+.hero .hook+.btns{margin-top:22px}
 .facts{display:flex;gap:clamp(24px,5vw,64px);margin-top:clamp(36px,6vw,64px);padding-top:22px;border-top:1px solid var(--line-dark);max-width:640px}
 .facts dt{font-size:clamp(30px,3.4vw,44px);font-weight:500;line-height:1}
 .facts dd{font:400 13px/1.4 Jost,sans-serif;color:var(--fog);margin-top:6px}
@@ -299,3 +305,4 @@ h3{font-weight:560;font-size:21px;line-height:1.25}
 .meta,.facts dd,.srow-p,.prow [data-price],.opt em{font-variant-numeric:tabular-nums;letter-spacing:0}
 .hero-h .tone{white-space:nowrap}
 .wa{margin-top:22px}
+.nw{white-space:nowrap}
