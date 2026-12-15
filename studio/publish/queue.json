@@ -324,7 +324,21 @@
     "https://hator1-full.github.io/hatori/media/ig/2027-01-23_car_case_slodowa_05.jpg"
    ],
    "status": "NEEDS_REVIEW",
-   "note": "Słodowa to prawdziwa firma ze Śremu: bez jej zgody nie publikujemy case study."
+   "note": "Słodowa to prawdziwa firma ze Śremu: bez jej zgody nie publikujemy case study.",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w3-car-case-slodowa_story.jpg"
+  },
+  {
+   "id": "reel-ad-cena",
+   "date": "2026-12-15",
+   "at": "2026-12-15T22:00",
+   "caption": "Strona firmowa za 6 000 zł? U nas 1 199 zł.\n\nLanding page 499 zł, wizytówka 799 zł, strona firmowa 1 199 zł. Cenę znasz przed startem, domena jest w cenie, a strona działa na telefonie.\n\nNapisz STRONA w wiadomości, a umówimy bezpłatną konsultację (20 minut).\n\nŚrednia cena strony firmowej wg cenauslug.pl, 2026. Pokazane projekty to projekty koncepcyjne Szkico.\n\n#stronainternetowa #stronywww #tworzeniestron #stronadlafirmy #webdesign #szkico",
+   "type": "REELS",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/reel-ad-cena.mp4"
+   ],
+   "cover": "https://hator1-full.github.io/hatori/media/ig/reel-ad-cena_cover.jpg",
+   "status": "READY_TO_PUBLISH",
+   "story": "https://hator1-full.github.io/hatori/media/ig/reel-ad-cena_story.jpg"
   }
  ]
 }
