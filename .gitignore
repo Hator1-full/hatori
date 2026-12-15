@@ -8,3 +8,4 @@ studio/crm/leads.csv
 !.env.example
 studio/content/out/*.mp4
 studio/content/out/*_cover.jpg
+out/

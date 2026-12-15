@@ -1,0 +1,4 @@
+[build]
+  command = "python3 studio/tools/export_szkico.py out"
+  publish = "out"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- sites/szkico sites/portfolio studio/tools/export_szkico.py"
