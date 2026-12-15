@@ -4,7 +4,7 @@
 
 | Блок | Статус | Что есть | Проверено |
 |---|---|---|---|
-| Нейминг | APPROVED (15.12.2026) | **Szkico** вместо рабочего ORTO; вордмарк SZKICO, сигнет «круг-эскиз» | домены: szkico.pl свободен (реестр dns.pl), szkico.com / szkico.studio — без DNS; **Instagram и UPRP — проверяет владелец** |
+| Нейминг | APPROVED (15.12.2026) | **Szkico** вместо рабочего ORTO; вордмарк szkico, сигнет «S-росчерк» (анимация szkico-anim.svg) | домены: szkico.pl свободен (реестр dns.pl), szkico.com / szkico.studio — без DNS; **Instagram и UPRP — проверяет владелец** |
 | Оформление Instagram | NEEDS_REVIEW | `brand/instagram/`: аватар, 5 обложек хайлайтов, био (`bio.txt`), макет профиля | макет просмотрен |
 | Айдентика KADR | APPROVED (по ответам владельца) | токены, 10 SVG-логотипов, 3 доски направлений, 23 фото с лицензиями | контраст всех пар ≥ 5.1 |
 | Брендбук | NEEDS_REVIEW | `brand/brandbook/szkico-brandbook.pdf`, 8 страниц | просмотрен постранично |
