@@ -52,7 +52,7 @@
       "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
       "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w1-reel-telefon (15 s).",
       "file": "2027-01-05_reel_telefon.mp4",
-      "status": "MANUAL",
+      "status": "PUBLISHED",
       "reel": [
         {
           "type": "title",
@@ -92,7 +92,8 @@
             "Pogadajmy."
           ]
         }
-      ]
+      ],
+      "published_at": "2026-12-15"
     },
     {
       "id": "w1-car-10s",
