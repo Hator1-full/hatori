@@ -1,0 +1,69 @@
+<!doctype html><html lang="pl"><meta charset="utf-8">
+<!-- Post do lokalnej grupy na Facebooku: ?s=1 (hak + realizacje) / ?s=2 (cennik). Render: node studio/tools/grupa_post.js -->
+<style>
+@font-face{font-family:Jost;src:url(../../../sites/szkico/fonts/jost-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F,U+1E00-1EFF,U+20AC}
+@font-face{font-family:Jost;src:url(../../../sites/szkico/fonts/jost-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#111213;--paper:#F7F7F5;--concrete:#E6E6E3;--muted:#56585B;--fog:#A4A7AA;--red:#B02E28;--red-d:#E8675F}
+body{width:1080px;height:1350px;overflow:hidden;font-family:Jost,sans-serif;-webkit-font-smoothing:antialiased}
+.s{position:relative;width:1080px;height:1350px;padding:72px 80px;display:none}
+.on{display:block}
+.logo{height:44px;display:block}
+/* 1 */
+.s1{background:var(--paper);color:var(--ink)}
+.s1 h1{margin-top:88px;font-weight:500;font-size:96px;line-height:1.04;letter-spacing:-.025em}
+.s1 h1 .g{color:var(--muted)}
+.s1 .lead{margin-top:32px;font-size:34px;line-height:1.38;color:var(--muted);max-width:21em}
+.s1 .lead b{color:var(--ink);font-weight:500}
+.screens{position:absolute;left:80px;right:80px;bottom:0;height:610px;display:flex;gap:28px;align-items:flex-end}
+.screens figure{flex:1;height:100%;overflow:hidden;border-radius:4px 4px 0 0;background:var(--concrete)}
+.screens figure:nth-child(2){height:88%}.screens figure:nth-child(3){height:76%}
+.screens img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cap{position:absolute;right:80px;top:72px;font-size:22px;color:var(--muted);line-height:44px}
+.price{position:absolute;left:80px;bottom:658px;display:flex;align-items:baseline;gap:18px;font-size:30px;color:var(--muted)}
+.price b{font-size:64px;font-weight:600;color:var(--red);letter-spacing:-.02em}
+/* 2 */
+.s2{background:var(--ink);color:var(--paper)}
+.s2 h2{margin-top:72px;font-weight:500;font-size:68px;line-height:1.06;letter-spacing:-.02em}
+.s2 h2 .g{color:var(--fog)}
+.s2 h3{margin-top:52px;font-weight:500;font-size:26px;color:var(--fog)}
+.rows{margin-top:12px}
+.r{display:flex;align-items:baseline;gap:24px;padding:19px 0;border-top:1px solid rgba(247,247,245,.13);font-size:34px}
+.r span{flex:1}.r small{font-size:24px;color:var(--fog);margin-left:10px}
+.r b{font-weight:500;white-space:nowrap}
+.rows.g .r b{color:var(--red-d)}
+.foot{position:absolute;left:80px;right:80px;bottom:72px;display:flex;justify-content:space-between;align-items:flex-end;font-size:26px;color:var(--fog);line-height:1.45}
+.foot .url{font-size:44px;font-weight:500;color:var(--paper)}
+</style>
+<body>
+<section class="s s1" id="s1">
+  <img class="logo" src="../../brand/logo/szkico-lockup-dark.svg" alt="szkico">
+  <p class="cap">Projekty koncepcyjne Szkico</p>
+  <h1>Masz firmę w&nbsp;Śremie?<br><span class="g">Zrobimy jej stronę.</span></h1>
+  <p class="lead">Klienci szukają Cię najpierw w&nbsp;Google i&nbsp;na telefonie. <b>Pokaż im cennik, zdjęcia i&nbsp;numer, zanim pójdą do konkurencji.</b></p>
+  <p class="price">Strona od <b>499 zł</b> domena w&nbsp;cenie</p>
+  <div class="screens">
+    <figure><img src="../../../sites/portfolio/polysk-detailing-m.webp" alt=""></figure>
+    <figure><img src="../../../sites/portfolio/oktan-m.webp" alt=""></figure>
+    <figure><img src="../../../sites/portfolio/zlota-godzina-m.webp" alt=""></figure>
+  </div>
+</section>
+<section class="s s2" id="s2">
+  <img class="logo" src="../../brand/logo/szkico-lockup-light.svg" alt="szkico">
+  <h2>Stała cena,<br><span class="g">znana przed startem.</span></h2>
+  <h3>Strony</h3>
+  <div class="rows">
+    <div class="r"><span>Landing page <small>jedna strona</small></span><b>499 zł</b></div>
+    <div class="r"><span>Wizytówka <small>oferta, cennik, kontakt</small></span><b>799 zł</b></div>
+    <div class="r"><span>Strona firmowa <small>do 5 podstron</small></span><b>1 199 zł</b></div>
+    <div class="r"><span>Sklep internetowy</span><b>od 1 999 zł</b></div>
+  </div>
+  <h3>Więcej klientów z&nbsp;Google</h3>
+  <div class="rows g">
+    <div class="r"><span>Profil Firmy w&nbsp;Google <small>Mapy</small></span><b>399 zł</b></div>
+    <div class="r"><span>Zestaw do zbierania opinii</span><b>299 zł</b></div>
+    <div class="r"><span>SMS do klienta po każdym zapytaniu</span><b>249 zł</b></div>
+  </div>
+  <div class="foot"><div>Bezpłatna konsultacja, 20 minut<br>Napisz „STRONA” w&nbsp;wiadomości</div><div class="url">szkico.pl</div></div>
+</section>
+<script>document.getElementById('s'+(new URLSearchParams(location.search).get('s')||1)).classList.add('on')</script>
