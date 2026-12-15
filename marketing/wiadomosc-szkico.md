@@ -23,7 +23,7 @@ Szkico, strony internetowe
 
 ## Krótka wersja (Instagram / SMS)
 
-Dzień dobry! Klient przed telefonem chce znać cenę, adres i godziny. [Państwa firmy nie znalazłem w Google ze stroną z cennikiem.] Robimy strony pod konkretną firmę, od 499 zł, domena w cenie. Przykłady: https://szkico.pl
+Dzień dobry! Klient przed telefonem chce znać cenę, adres i godziny. [W Google nie ma Państwa strony z cennikiem.] Robimy strony pod konkretną firmę, od 499 zł, domena w cenie. Przykłady: https://szkico.pl
 Zapraszam na bezpłatną 20-minutową konsultację. Pasuje w tym tygodniu?
 
 ## Przypomnienie (po 3–4 dniach bez odpowiedzi)
