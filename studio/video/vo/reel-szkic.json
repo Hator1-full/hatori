@@ -3,38 +3,45 @@
  "lines": [
   {
    "id": "b1",
-   "text": "Tak powstaje strona dla Twojej firmy."
+   "text": "Tak powstaje strona dla Twojej firmy.",
+   "tag": "[curious]"
   },
   {
    "id": "b2",
-   "text": "Najpierw szkic."
+   "text": "Najpierw szkic.",
+   "tag": "[confident]"
   },
   {
    "id": "b3",
-   "text": "Każdy blok ma swoje miejsce. Oferta, cena, kontakt."
+   "text": "Każdy blok ma swoje miejsce. Oferta, cena, kontakt.",
+   "tag": "[confident]"
   },
   {
    "id": "b4",
-   "text": "Potem projekt."
+   "text": "Potem projekt.",
+   "tag": "[excited]"
   },
   {
    "id": "b5",
-   "text": "I gotowa strona. Na telefonie i na komputerze."
+   "text": "I gotowa strona. Na telefonie i na komputerze.",
+   "tag": "[excited]"
   },
   {
    "id": "b6",
-   "text": "Cenę znasz przed startem. Wizytówka od siedmiuset dziewięćdziesięciu dziewięciu złotych, domena w cenie."
+   "text": "Cenę znasz przed startem. Wizytówka od siedmiuset dziewięćdziesięciu dziewięciu złotych, domena w cenie.",
+   "tag": "[confident]"
   },
   {
    "id": "b7",
-   "text": "Szkico. Od szkicu do strony."
+   "text": "Szkico. Od szkicu do strony.",
+   "tag": "[confident]"
   }
  ],
  "settings": {
   "stability": 0.5,
   "similarity_boost": 0.8,
-  "style": 0.15,
-  "use_speaker_boost": true,
-  "speed": 1.05
- }
+  "use_speaker_boost": true
+ },
+ "model": "eleven_v3",
+ "tempo": 1.12
 }

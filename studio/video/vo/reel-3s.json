@@ -3,46 +3,55 @@
  "lines": [
   {
    "id": "a1",
-   "text": "Masz trzy sekundy."
+   "text": "Masz trzy sekundy.",
+   "tag": "[excited]"
   },
   {
    "id": "a2",
-   "text": "Tyle klient daje Twojej stronie, zanim wyjdzie."
+   "text": "Tyle klient daje Twojej stronie, zanim wyjdzie.",
+   "tag": "[serious]"
   },
   {
    "id": "a3",
-   "text": "Nie widzi ceny."
+   "text": "Nie widzi ceny.",
+   "tag": "[annoyed]"
   },
   {
    "id": "a4",
-   "text": "Nie widzi telefonu."
+   "text": "Nie widzi telefonu.",
+   "tag": "[annoyed]"
   },
   {
    "id": "a5",
-   "text": "Tekst jest za mały."
+   "text": "Tekst jest za mały.",
+   "tag": "[annoyed]"
   },
   {
    "id": "a6",
-   "text": "Wychodzi. Do konkurencji."
+   "text": "Wychodzi. Do konkurencji.",
+   "tag": "[sighs]"
   },
   {
    "id": "a7",
-   "text": "A tak wygląda strona, która go zatrzymuje."
+   "text": "A tak wygląda strona, która go zatrzymuje.",
+   "tag": "[excited]"
   },
   {
    "id": "a8",
-   "text": "Cena od razu. Telefon jednym kliknięciem."
+   "text": "Cena od razu. Telefon jednym kliknięciem.",
+   "tag": "[confident]"
   },
   {
    "id": "a9",
-   "text": "Napisz STRONA i umów bezpłatną konsultację."
+   "text": "Napisz STRONA i umów bezpłatną konsultację.",
+   "tag": "[friendly]"
   }
  ],
  "settings": {
   "stability": 0.5,
   "similarity_boost": 0.8,
-  "style": 0.15,
-  "use_speaker_boost": true,
-  "speed": 1.05
- }
+  "use_speaker_boost": true
+ },
+ "model": "eleven_v3",
+ "tempo": 1.12
 }

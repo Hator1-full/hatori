@@ -13,6 +13,10 @@ const furl = p => pathToFileURL(path.resolve(ROOT, p)).href;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const nb = s => esc(s).replace(/(^|[\s(„])([aiouwzAIOUWZ]) /g, '$1$2&nbsp;');
 
+// miks: lektor -16 LUFS na frazę, muzyka -21 LUFS (właściciel 15.12: przy -30 za cicha, brak energii), pod głosem ducking;
+// kontrola: głos min. VO_OVER LU nad podkładem w każdej frazie
+const MUSIC_LUFS = -21, VO_OVER = 9;
+
 function timeline(name, gaps) {
   const spec = JSON.parse(fs.readFileSync(path.join(ROOT, `studio/video/vo/reel-${name}.json`), 'utf8'));
   let t = 0; const L = {};
@@ -83,7 +87,9 @@ function draw(el,p){if(!el._L){el._L=el.getTotalLength();el.style.strokeDasharra
 // kamera: puls na bitach + wstrząsy na uderzeniach (IMP: [czas, siła])
 function camera(t,B,IMP,extra){let p=0;for(const b of B){if(b<=t)p=Math.max(p,Math.exp(-(t-b)/.1));}
   let x=0,y=0,r=0;for(const [ti,a] of IMP){if(t>=ti&&t<ti+.6){const d=Math.exp(-(t-ti)/.13)*a;x+=Math.sin((t-ti)*95)*22*d;y+=Math.cos((t-ti)*77)*16*d;r+=Math.sin((t-ti)*60)*.6*d;}}
-  document.getElementById('cam').style.transform='translate('+x+'px,'+y+'px) rotate('+r+'deg) scale('+((1+.012*p)*(extra||1))+')';}
+  document.getElementById('cam').style.transform='translate('+x+'px,'+y+'px) rotate('+r+'deg) scale('+((1+.022*p)*(extra||1))+')';}
+// powolny najazd w każdej frazie (obraz cały czas żyje), reset na początku nowej frazy = cięcie w rytm lektora
+function push(t,L){let ss=0;for(const k in L)if(L[k].s<=t)ss=L[k].s;return 1+.04*Math.min(1,(t-ss)/2.4);}
 function flash(t,FL){let o=0;for(const [ti,a,c] of FL){if(t>=ti){const v=a*Math.exp(-(t-ti)/.12);if(v>o){o=v;document.getElementById('flash').style.background=c||'#fff';}}}document.getElementById('flash').style.opacity=o;}
 // wejście „z uderzeniem”: skala z góry + rozmycie
 function slam(el,t,t0,t1,from){if(t<t0||(t1&&t>=t1)){el.style.opacity=0;return;}const k=eo(seg(t,t0,t0+.16));el.style.opacity=1;el.style.transform='scale('+(1+(from||.45)*(1-k))+')';el.style.filter=k<1?'blur('+(1-k)*14+'px)':'none';}
@@ -194,7 +200,7 @@ async function reel3s(b, tmp) {
     const Q2=[[W.cena.s,[16,718,140,97]],[W.tel.s,[16,576,358,52]]];spot(sp2,t,Q2,OUT-.3);lens(lz2,t,Q2,OUT-.3);
     p2.style.transform='scale('+(1+.4*(1-in2))+')';p2.style.filter=in2<1?'blur('+(1-in2)*16+'px)':'none';
     slam(k0,t,L.a7.s,W.cena.s-.05,.2);slam(k4,t,W.cena.s-.05,W.tel.s-.05,.2);slam(k5,t,W.tel.s-.05,OUT+1,.2);
-    camera(t,[],IMP);flash(t,FL);
+    camera(t,B,IMP,push(t,L));flash(t,FL);
     caption(t,L,['a1','a2','a8']);endcard(t,OUT+.1);
   };</script></body></html>`;
   // dźwięk po sensie (uwaga właściciela 15.12: losowy zestaw SFX = chaos): tykanie zegara przy odliczaniu,
@@ -233,8 +239,8 @@ async function reelSzkic(b, tmp) {
   #desk{left:60px;top:560px;width:960px;height:600px;z-index:4;overflow:hidden;border-radius:6px;box-shadow:0 40px 90px rgba(0,0,0,.45);opacity:0}
   #desk img{width:960px}
   #price{left:100px;right:100px;top:640px;z-index:12;color:#F7F7F5}
-  #price .k{font-size:46px;color:#A4A7AA}#price .v{font-size:260px;font-weight:700;letter-spacing:-.045em;line-height:1.05;transform-origin:0 60%}
-  #price .r{font-size:58px;font-weight:600;margin-top:24px}#price .r2{font-size:58px;font-weight:600;color:#E8675F}
+  #price .k{font-size:46px;color:#A4A7AA}#price .v{width:fit-content;font-size:260px;font-weight:700;letter-spacing:-.045em;line-height:1.05;transform-origin:0 60%}
+  #price .r{font-size:58px;font-weight:600;margin-top:24px;transform-origin:0 50%;width:fit-content}#price .r2{font-size:58px;font-weight:600;color:#E8675F;transform-origin:0 50%;width:fit-content}
   </style></head><body>
   <div class="abs" id="dark"></div>
   <img class="abs logo" id="lgd" src="${furl('studio/brand/logo/szkico-lockup-dark.svg')}"><img class="abs logo" id="lgl" style="opacity:0" src="${furl('studio/brand/logo/szkico-lockup-light.svg')}">
@@ -294,7 +300,7 @@ async function reelSzkic(b, tmp) {
     pv.textContent=Math.round(799*eo(seg(t,L.b6.s+.25,L.b6.s+1.5)));
     const pk=seg(t,L.b6.s+1.5,L.b6.s+1.68);document.querySelector('#price .v').style.transform='scale('+(1+.12*(pk>0?1-eo(pk):0))+')';
     slam(r1,t,L.b6.s+1.75,0,.3);slam(r2,t,wordAt('Domena'),0,.4);
-    camera(t,[],IMP);flash(t,FL);
+    camera(t,t<PR?B:[],IMP,t<PR?push(t,L):1);flash(t,FL);
     caption(t,L,['b6']);endcard(t,OUT+.1);
   };
   const tipEl=()=>document.getElementById('tip');
@@ -328,7 +334,7 @@ async function render(name) {
         const bad = [], vis = e => e && getComputedStyle(e).opacity > .05;
         const n = document.getElementById('num'), r = document.getElementById('ringw');
         if (vis(n) && vis(r)) { const a = n.getBoundingClientRect(), c = r.getBoundingClientRect(); const g = n.firstChild && document.createRange(); if (g) { g.selectNodeContents(n); const q = g.getBoundingClientRect(); const ink = [q.width * .8, q.height * .72]; if (Math.hypot(ink[0] / 2, ink[1] / 2) > c.width / 2 - 14) bad.push('cyfra poza okręgiem'); } }
-        document.querySelectorAll('.head,.cap,#price,#minus').forEach(e => { if (!vis(e) || /blur/.test(e.style.filter)) return; const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(); if (q.width && (q.right > 1050 || q.left < 30 || q.bottom > 1900)) bad.push((e.id || e.className) + ' poza kadrem'); });
+        document.querySelectorAll('.head,.cap,#price,#minus').forEach(e => { if (!vis(e) || /blur/.test(e.style.filter)) return; const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(); if (q.width && (q.right > 1050 || q.left < 30 || q.bottom > 1900)) bad.push((e.id || e.className) + ' poza kadrem [' + [q.left, q.right, q.bottom].map(Math.round) + ']'); });
         return bad;
       })).forEach(x => problems.add(`${x} @${(i / FPS).toFixed(1)}s`));
       await p.screenshot({ path: path.join(frames, String(i).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 92 });
@@ -344,7 +350,7 @@ async function render(name) {
     const lufs = args => { const o = spawnSync('ffmpeg', ['-hide_banner', ...args, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' }).stderr; const m = [...o.matchAll(/I:\s+(-?[\d.]+) LUFS/g)]; return m.length ? +m[m.length - 1][1] : -70; };
     const musL = lufs(['-ss', String(ms), '-t', String(R.T), '-i', path.join(V, 'music', mf)]);
     const ins = ['-i', path.join(V, 'music', mf)], fx = [];
-    fx.push(`[1:a]atrim=${ms}:${ms + R.T},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.15,afade=t=out:st=${R.T - 1.2}:d=1.2,volume=${(-30 - musL).toFixed(1)}dB[mus]`);
+    fx.push(`[1:a]atrim=${ms}:${ms + R.T},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.15,afade=t=out:st=${R.T - 1.2}:d=1.2,volume=${(MUSIC_LUFS - musL).toFixed(1)}dB[mus]`);
     const vo = Object.values(R.L);
     vo.forEach((l, i) => { ins.push('-i', l.mp3); fx.push(`[${i + 2}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${(-16 - lufs(['-i', l.mp3])).toFixed(1)}dB,adelay=${Math.round(l.s * 1000)}:all=1,apad[v${i}]`); });
     fx.push(`${vo.map((_, i) => `[v${i}]`).join('')}amix=inputs=${vo.length}:normalize=0:duration=longest,atrim=0:${R.T},asplit=3[voc][key][vchk]`);
@@ -360,8 +366,8 @@ async function render(name) {
       '-map', '[vchk]', '-t', D, vw, '-map', '[bchk]', '-t', D, bw]);
     const rep = vo.map(l => { const d = Math.max(.4, l.e - l.s); const v = lufs(['-ss', String(l.s), '-t', String(d), '-i', vw]), b = lufs(['-ss', String(l.s), '-t', String(d), '-i', bw]); return [l.text.slice(0, 28), v, b, +(v - b).toFixed(1)]; });
     const worst = Math.min(...rep.map(r => r[3]));
-    console.log('Głos vs podkład (LU, min 12):', rep.map(r => r[3]).join(' '), '| SFX:', R.sfx.length);
-    if (worst < 12) throw new Error('Podkład za głośny pod głosem: ' + JSON.stringify(rep.filter(r => r[3] < 12)));
+    console.log(`Głos vs podkład (LU, min ${VO_OVER}):`, rep.map(r => r[3]).join(' '), '| SFX:', R.sfx.length);
+    if (worst < VO_OVER) throw new Error('Podkład za głośny pod głosem: ' + JSON.stringify(rep.filter(r => r[3] < VO_OVER)));
     fs.copyFileSync(path.join(frames, '0000.jpg'), out.replace(/\.mp4$/, '_cover.jpg'));
     console.log('→', path.relative(ROOT, out), (N / FPS).toFixed(1) + 's', 'kadry:', frames);
   } finally { await b.close(); }
