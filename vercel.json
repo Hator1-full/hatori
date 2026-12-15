@@ -2,6 +2,5 @@
   "buildCommand": "python3 studio/tools/export_szkico.py out",
   "outputDirectory": "out",
   "installCommand": "",
-  "framework": null,
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- sites/szkico sites/portfolio studio/tools/export_szkico.py"
+  "framework": null
 }
