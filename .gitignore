@@ -6,3 +6,5 @@ studio/crm/leads.csv
 .env
 .env.*
 !.env.example
+studio/content/out/*.mp4
+studio/content/out/*_cover.jpg

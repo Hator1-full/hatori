@@ -1,0 +1,57 @@
+name: Publikacja Instagram ORTO
+
+# Codziennie publikuje pozycje z studio/publish/queue.json, których data <= dziś (Europe/Warsaw).
+# Sekrety repozytorium: IG_USER_ID, IG_ACCESS_TOKEN (Instagram API, konto profesjonalne).
+# Bez sekretów działa w trybie próbnym. Zatrzymanie: Actions → ten workflow → Disable workflow.
+on:
+  schedule:
+    - cron: "13 17 * * *"     # 18:13 czasu polskiego zimą, 19:13 latem
+    - cron: "37 6 1,15 * *"   # 1. i 15. dnia miesiąca: przedłużenie tokenu
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Tylko pokaż, co by poszło"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.schedule != '37 6 1,15 * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publikacja
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python3 studio/tools/ig_publish.py ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Zapis statusów
+        if: always()
+        run: |
+          git config user.name "orto-bot"
+          git config user.email "orto-bot@users.noreply.github.com"
+          git add studio/publish/queue.json sites/media/ig
+          git diff --cached --quiet && exit 0
+          git commit -m "Instagram: statusy publikacji"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+
+  refresh-token:
+    if: github.event.schedule == '37 6 1,15 * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Przedłużenie tokenu (60 dni)
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT_SECRETS }}
+        run: |
+          NEW=$(python3 studio/tools/ig_publish.py --refresh-token --print)
+          echo "::add-mask::$NEW"
+          if [ -n "$GH_TOKEN" ]; then gh secret set IG_ACCESS_TOKEN --body "$NEW" --repo "$GITHUB_REPOSITORY"; else echo "Brak GH_PAT_SECRETS: token przedłużony po stronie Instagram, sekret bez zmian."; fi

@@ -5,7 +5,7 @@ description: Собрать Reels 1080×1920 со звуком из демо-с�
 
 # /create-reel
 
-1. `node studio/tools/make_reel.js sites/<сайт> "<ниша в родительном падеже>" studio/video/out/reel-<сайт>.mp4`.
+1. `node studio/tools/reel.js plan studio/content/plan-30.json <id> (сцены в поле `reel` пункта плана)`.
 2. Звук обязателен: музыка `studio/video/music/` + SFX `studio/video/sfx/` (CC0, источники в `studio/video/CREDITS.md`). Новые звуки — скачивать из готовых CC0-паков, не генерировать.
 3. Проверить: `ffprobe` (1080×1920, h264+aac), громкость `ebur128` ≈ −14 LUFS, кадры 0 с / середина / финал глазами: первый кадр не пустой, подписи не налезают.
 4. Демо-сайт в ролике подписан «Projekt koncepcyjny».

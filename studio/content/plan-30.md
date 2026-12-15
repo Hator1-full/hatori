@@ -7,26 +7,26 @@ Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = pr
 | Data | Format | Temat | Cel | Status | Plik |
 |---|---|---|---|---|---|
 | 2027-01-04 | post | Firma w dobrym kadrze. | Przedstawić markę i ofertę; pierwszy post w siatce profilu. | NEEDS_REVIEW | `2027-01-04_post_intro.png` |
-| 2027-01-05 | reel | Otwórz teraz swoją stronę na telefonie. | Zasięg i rozpoznanie problemu: właściciel sam sprawdza swoją stronę. | DRAFT | `2027-01-05_reel_telefon_cover.png` |
+| 2027-01-05 | reel | Otwórz teraz swoją stronę na telefonie. | Zasięg i rozpoznanie problemu: właściciel sam sprawdza swoją stronę. | DRAFT | `2027-01-05_reel_telefon.mp4` |
 | 2027-01-06 | carousel | Klient daje Twojej stronie 10 sekund. | Zapisania i udostępnienia; edukacja, która pozycjonuje eksperta. | NEEDS_REVIEW | `2027-01-06_car_10s_*.png` |
 | 2027-01-07 | reel | Strona dla wynajmu aut sportowych. 15 sekund. | Pokazać jakość realizacji (portfolio w ruchu). | NEEDS_REVIEW | `2027-01-07_reel_oktan.mp4` |
 | 2027-01-09 | carousel | Jak sprzedać wynajem auta za 1 190 zł na dobę? | Zaufanie: pokazać sposób myślenia (zadanie → rozwiązanie). | NEEDS_REVIEW | `2027-01-09_car_case_oktan_*.png` |
-| 2027-01-12 | reel | Za co płacisz, kupując stronę za 1 199 zł? | Usunąć barierę ceny; przyciągnąć osoby gotowe do zakupu. | DRAFT | `2027-01-12_reel_cena_cover.png` |
+| 2027-01-12 | reel | Za co płacisz, kupując stronę za 1 199 zł? | Usunąć barierę ceny; przyciągnąć osoby gotowe do zakupu. | DRAFT | `2027-01-12_reel_cena.mp4` |
 | 2027-01-13 | carousel | Boisz się, że nowa strona zniknie z Google? | Usunąć obawę przed redesignem (utrata Google). | NEEDS_REVIEW | `2027-01-13_car_redesign_*.png` |
 | 2027-01-14 | post | Ile kosztuje strona? Bez „zależy”. | Konkretna oferta z cenami; post do przypięcia. | NEEDS_REVIEW | `2027-01-14_post_cennik.png` |
-| 2027-01-15 | reel | Klient detailingu pyta o cenę w wiadomości? Niech strona odpowie. | Pozyskać niszę auto (detailing). | DRAFT | `2027-01-15_reel_polysk_cover.png` |
+| 2027-01-15 | reel | Klient detailingu pyta o cenę w wiadomości? Niech strona odpowie. | Pozyskać niszę auto (detailing). | DRAFT | `2027-01-15_reel_polysk.mp4` |
 | 2027-01-16 | carousel | Ponad jedna trzecia biur nieruchomości nie ma własnej strony. | Pozyskać niszę nieruchomości. | NEEDS_REVIEW | `2027-01-16_car_nieruchomosci_*.png` |
-| 2027-01-19 | reel | Masz wizytówkę w Google, ale nie masz strony? | Edukacja lokalna: strona + wizytówka Google. | DRAFT | `2027-01-19_reel_google_cover.png` |
+| 2027-01-19 | reel | Masz wizytówkę w Google, ale nie masz strony? | Edukacja lokalna: strona + wizytówka Google. | DRAFT | `2027-01-19_reel_google.mp4` |
 | 2027-01-20 | carousel | Pracujecie lepiej, niż wyglądacie w sieci? | Pozyskać niszę budownictwo / produkcja. | NEEDS_REVIEW | `2027-01-20_car_budowlanka_*.png` |
 | 2027-01-21 | post | W każdej stronie, bez dopłat. | Wartość oferty: co jest w cenie każdej strony. | NEEDS_REVIEW | `2027-01-21_post_wcenie.png` |
-| 2027-01-22 | reel | Od rozmowy do gotowej strony w 3 tygodnie. | Zmniejszyć niepewność: jak wygląda współpraca. | DRAFT | `2027-01-22_reel_proces_cover.png` |
+| 2027-01-22 | reel | Od rozmowy do gotowej strony w 3 tygodnie. | Zmniejszyć niepewność: jak wygląda współpraca. | DRAFT | `2027-01-22_reel_proces.mp4` |
 | 2027-01-23 | carousel | Goście szukali menu na zdjęciach z Facebooka. | Case gastronomia; zaufanie. | NEEDS_REVIEW | `2027-01-23_car_case_slodowa_*.png` |
-| 2027-01-26 | reel | 3 błędy, przez które gość wybiera lokal obok. | Zasięg w niszy gastronomii. | DRAFT | `2027-01-26_reel_restauracje_cover.png` |
+| 2027-01-26 | reel | 3 błędy, przez które gość wybiera lokal obok. | Zasięg w niszy gastronomii. | DRAFT | `2027-01-26_reel_restauracje.mp4` |
 | 2027-01-27 | carousel | Twój formularz kontaktowy może nie działać od miesięcy. | Edukacja: konwersja strony. | NEEDS_REVIEW | `2027-01-27_car_formularz_*.png` |
 | 2027-01-28 | post | Bezpłatna konsultacja. | Bezpośrednia oferta lead magnetu. | NEEDS_REVIEW | `2027-01-28_post_konsultacja.png` |
-| 2027-01-29 | reel | Policz cenę strony w 20 sekund. | Zaprosić na stronę ORTO (kalkulator). | DRAFT | `2027-01-29_reel_kalkulator_cover.png` |
+| 2027-01-29 | reel | Policz cenę strony w 20 sekund. | Zaprosić na stronę ORTO (kalkulator). | DRAFT | `2027-01-29_reel_kalkulator.mp4` |
 | 2027-01-30 | carousel | Zanim zamówisz stronę, zapytaj o to. | Obsłużyć obiekcje przed zakupem. | NEEDS_REVIEW | `2027-01-30_car_faq_*.png` |
-| 2027-02-02 | reel | Zmieniasz cenę i czekasz tydzień na programistę? | Różnica konkurencyjna: niezależność klienta. | DRAFT | `2027-02-02_reel_zmiany_cover.png` |
+| 2027-02-02 | reel | Zmieniasz cenę i czekasz tydzień na programistę? | Różnica konkurencyjna: niezależność klienta. | DRAFT | `2027-02-02_reel_zmiany.mp4` |
 
 ## Stories
 - Tydzień 1 (pon/śr/pt): Ankieta: „Twoja strona ma cennik?” Tak / Nie → odpowiedź z wynikami i link do karuzeli · Zakulisie: biurko, projekt na ekranie, pytanie „co projektować dalej: restauracja czy detailing?” · Przypomnienie o bezpłatnej konsultacji: naklejka linku do kontaktu
@@ -70,23 +70,21 @@ Zacznij od bezpłatnej konsultacji: link w bio.
 - **Hook:** Otwórz teraz swoją stronę na telefonie.
 - **Przekaz:** Jeśli w 10 sekund nie widać ceny, telefonu i tego, co robisz, klient wraca do Google.
 - **CTA:** Napisz „STRONA” w wiadomości.
-- **Wizual:** Okładka: zdjęcie wieżowca z dołu, nagłówek w górnej połowie, format 9:16.
-- **Produkcja:** Nagrać ekran telefonu (stara strona dowolnej firmy z własnego telefonu, bez pokazywania nazwy cudzej firmy, albo makieta) + ekran koncepcji z portfolio. Montaż w CapCut/Premiere wg scenariusza, napisy z pliku SRT.
-- **Plik:** `2027-01-05_reel_telefon_cover.png` · **Status:** DRAFT
+- **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
+- **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w1-reel-telefon (15 s).
+- **Plik:** `2027-01-05_reel_telefon.mp4` · **Status:** DRAFT
 
-**Scenariusz / storyboard:**
+**Scenariusz (sceny reel.js):**
 
-| Czas | Kadr | Tekst na ekranie |
+| Czas | Scena | Tekst na ekranie |
 |---|---|---|
-| 0:00–0:02 | Ręka trzyma telefon, na ekranie stara strona. | Otwórz teraz swoją stronę na telefonie. |
-| 0:02–0:06 | Zbliżenie na mały tekst, który trzeba powiększać palcami. | Musisz powiększać tekst? Pierwszy minus. |
-| 0:06–0:10 | Przewijanie, szukanie numeru telefonu. | Nie widać telefonu bez przewijania? Drugi. |
-| 0:10–0:14 | Ekran ładuje się, licznik sekund. | Ładuje się dłużej niż 3 sekundy? Trzeci. |
-| 0:14–0:20 | Cięcie: ta sama firma na nowej, czytelnej stronie (koncepcja z portfolio). | Trzy minusy = klient wraca do Google. |
-| 0:20–0:24 | Logo ORTO, napis CTA. | Napisz „STRONA”, umówimy bezpłatną konsultację. |
+| 0–2.5 s | title | Otwórz swoją stronę / na telefonie. |
+| 2.5–7 s | list | Trzy minusy / i klient wraca do Google. · Trzeba powiększać tekst, Nie widać telefonu, Ładuje się ponad 3 sekundy |
+| 7–12 s | phone sites/polysk-detailing |  · Tak wygląda strona, która przechodzi test. |
+| 12–15 s | end | Twoja nie przechodzi? / Pogadajmy. |
 
-Lektor: Brak lektora: napisy na ekranie + dźwięk interfejsu. · Muzyka: Minimalny, rytmiczny podkład elektroniczny 100–110 BPM z biblioteki Instagrama (bez praw autorskich do odsprzedaży). · SFX: Klik ekranu przy każdym minusie, krótki „whoosh” przy cięciu na nową stronę.
-Montaż: Cięcia co 2–4 s, napisy Jost 64–72 px w bezpiecznym polu (od 250 px z góry i 420 px z dołu), kolor napisu #F7F7F5 na półprzezroczystym grafitowym pasku.
+Lektor: Bez lektora: napisy na ekranie. · Muzyka: HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music). · SFX: Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.
+Montaż: Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.
 
 **Opis (PL):**
 
@@ -147,21 +145,21 @@ Chcesz, żebyśmy spojrzeli na Twoją stronę? Bezpłatna konsultacja: link w bi
 - **Hook:** Strona dla wynajmu aut sportowych. 15 sekund.
 - **Przekaz:** Projekt koncepcyjny: rezerwacja z kalendarzem, flota, cennik.
 - **CTA:** Zobacz stronę: link w bio.
-- **Wizual:** Okładka: zdjęcie auta w ciemności, nagłówek, format 9:16.
-- **Produkcja:** GOTOWE: render node + ffmpeg (studio/tools/make_reel.py).
+- **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
+- **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w1-reel-oktan (16 s).
 - **Plik:** `2027-01-07_reel_oktan.mp4` · **Status:** NEEDS_REVIEW
 
-**Scenariusz / storyboard:**
+**Scenariusz (sceny reel.js):**
 
-| Czas | Kadr | Tekst na ekranie |
+| Czas | Scena | Tekst na ekranie |
 |---|---|---|
-| 0:00–0:03 | Pierwszy ekran OKTAN na pełnym ekranie, narożniki kadru. | Strona dla wynajmu aut sportowych. |
-| 0:03–0:09 | Płynne przewijanie wersji na komputer. | Flota, cennik, warunki: 5 podstron. |
-| 0:09–0:13 | Przejście na wersję telefonu. | Na telefonie wszystko pod kciukiem. |
-| 0:13–0:16 | Plansza końcowa ORTO. | Projekt koncepcyjny. Twoja branża następna? |
+| 0–3 s | title | Strona dla / wynajmu aut sportowych. |
+| 3–9 s | site sites/oktan |  · Na komputerze: pierwszy ekran, flota, cennik. |
+| 9–13 s | phone sites/oktan |  · Na telefonie wszystko pod kciukiem. |
+| 13–16 s | end | Twoja branża / następna? |
 
-Lektor: Brak. Napisy. · Muzyka: Ciemny, basowy podkład z biblioteki Instagrama, 90–100 BPM. · SFX: Subtelny szum przewijania, uderzenie basu na cięciu do telefonu.
-Montaż: Gotowy plik: studio/video/out/reel-oktan.mp4 (render ffmpeg z prawdziwych zrzutów strony, napisy wtopione + SRT). Muzykę dodać w aplikacji Instagram przy publikacji.
+Lektor: Bez lektora: napisy na ekranie. · Muzyka: HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music). · SFX: Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.
+Montaż: Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.
 
 **Opis (PL):**
 
@@ -219,23 +217,21 @@ To projekt koncepcyjny. Działającą stronę zobaczysz w zakładce Realizacje (
 - **Hook:** Za co płacisz, kupując stronę za 1 199 zł?
 - **Przekaz:** Projekt, kod, mobilna wersja, SEO, cookies, domena: wszystko w cenie.
 - **CTA:** Kalkulator ceny: link w bio.
-- **Wizual:** Okładka: betonowa architektura, nagłówek.
-- **Produkcja:** Nagrać ekran (sites/orto/uslugi/#kalkulator + strona z portfolio), montaż wg scenariusza.
-- **Plik:** `2027-01-12_reel_cena_cover.png` · **Status:** DRAFT
+- **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
+- **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w2-reel-cena (14 s).
+- **Plik:** `2027-01-12_reel_cena.mp4` · **Status:** DRAFT
 
-**Scenariusz / storyboard:**
+**Scenariusz (sceny reel.js):**
 
-| Czas | Kadr | Tekst na ekranie |
+| Czas | Scena | Tekst na ekranie |
 |---|---|---|
-| 0:00–0:03 | Liczba 1 199 zł na pełnym ekranie. | Strona firmowa: 1 199 zł. Za co płacisz? |
-| 0:03–0:08 | Ekran projektu w przeglądarce. | Projekt od zera, nie szablon. |
-| 0:08–0:13 | Ta sama strona na telefonie. | Wersja na telefon, sprawdzana na 5 szerokościach. |
-| 0:13–0:18 | Kod i Lighthouse (wynik szybkości). | Szybkie ładowanie i podstawy SEO. |
-| 0:18–0:23 | Baner cookies, formularz. | Cookies zgodne z RODO i działający formularz. |
-| 0:23–0:27 | Plansza z ceną i CTA. | Domena w cenie. Kalkulator: link w bio. |
+| 0–2.5 s | title | Za co płacisz / przy 1 199 zł? |
+| 2.5–6.5 s | site sites/orto |  · Projekt pod Twoją firmę, bez gotowego szablonu. |
+| 6.5–11 s | list | W cenie, / bez dopłat. · Wersja na telefon, Podstawy SEO, Cookies i RODO, Działający formularz, Domena |
+| 11–14 s | end | Stała cena / przed startem. |
 
-Lektor: Opcjonalnie lektor (spokojny głos męski lub żeński) czytający napisy. · Muzyka: Lekki, minimalny beat 100 BPM. · SFX: „Tick” przy każdym nowym elemencie listy.
-Montaż: Nagranie ekranu strony ORTO i projektu z portfolio; napisy z SRT.
+Lektor: Bez lektora: napisy na ekranie. · Muzyka: HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music). · SFX: Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.
+Montaż: Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.
 
 **Opis (PL):**
 
@@ -328,21 +324,22 @@ Przypinamy ten post. Dokładną wycenę policzysz w kalkulatorze: link w bio.
 - **Hook:** Klient detailingu pyta o cenę w wiadomości? Niech strona odpowie.
 - **Przekaz:** Cennik według klasy auta oszczędza czas na odpisywanie.
 - **CTA:** Zobacz koncepcję: link w bio.
-- **Wizual:** Okładka: wnętrze klasycznego auta.
-- **Produkcja:** Nagrać ekran https://hator1-full.github.io/hatori/polysk-detailing/ na telefonie.
-- **Plik:** `2027-01-15_reel_polysk_cover.png` · **Status:** DRAFT
+- **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
+- **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w2-reel-polysk (17 s).
+- **Plik:** `2027-01-15_reel_polysk.mp4` · **Status:** DRAFT
 
-**Scenariusz / storyboard:**
+**Scenariusz (sceny reel.js):**
 
-| Czas | Kadr | Tekst na ekranie |
+| Czas | Scena | Tekst na ekranie |
 |---|---|---|
-| 0:00–0:03 | Ekran telefonu z wiadomościami „ile za korektę lakieru?”. | Ile razy dziennie odpisujesz „cena zależy od auta”? |
-| 0:03–0:10 | Nagranie ekranu: przełącznik Mały / Średni / SUV zmienia ceny. | Strona może odpowiedzieć za Ciebie. |
-| 0:10–0:15 | Galeria przed i po. | Cena, efekt, termin. Bez pytania. |
-| 0:15–0:18 | Plansza ORTO. | Projekt koncepcyjny Połysk. Link w bio. |
+| 0–2.5 s | title | Klient pyta o cenę / w wiadomości? |
+| 2.5–5 s | text | Niech strona / odpowie za Ciebie. |
+| 5–10 s | site sites/polysk-detailing |  · Cennik z przełącznikiem rozmiaru auta. |
+| 10–14 s | phone sites/polysk-detailing |  · Ten sam cennik na telefonie. |
+| 14–17 s | end | Mniej pytań, / więcej rezerwacji. |
 
-Lektor: Brak. Napisy. · Muzyka: Energiczny, czysty beat. · SFX: Klik przełącznika.
-Montaż: Nagranie ekranu strony polysk-detailing (koncepcja), napisy.
+Lektor: Bez lektora: napisy na ekranie. · Muzyka: HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music). · SFX: Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.
+Montaż: Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.
 
 **Opis (PL):**
 
@@ -398,21 +395,21 @@ Napisz „BIURO”, a przygotujemy bezpłatny projekt pierwszego ekranu Twojej s
 - **Hook:** Masz wizytówkę w Google, ale nie masz strony?
 - **Przekaz:** Klient z Map klika „Witryna”. Jeśli jej nie ma, klika konkurencję.
 - **CTA:** Link w bio.
-- **Wizual:** Okładka: narożnik budynku z dołu.
-- **Produkcja:** Makieta Map w Figma/HTML + nagranie ekranu.
-- **Plik:** `2027-01-19_reel_google_cover.png` · **Status:** DRAFT
+- **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
+- **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w3-reel-google (14.5 s).
+- **Plik:** `2027-01-19_reel_google.mp4` · **Status:** DRAFT
 
-**Scenariusz / storyboard:**
+**Scenariusz (sceny reel.js):**
 
-| Czas | Kadr | Tekst na ekranie |
+| Czas | Scena | Tekst na ekranie |
 |---|---|---|
-| 0:00–0:03 | Ekran Map Google, lista firm. | Klient szuka usługi w Mapach. |
-| 0:03–0:08 | Kciuk wybiera firmę, przycisk „Witryna” nieaktywny. | Klika „Witryna”… i nic. |
-| 0:08–0:13 | Przejście do konkurencji ze stroną i cennikiem. | Po trzech sekundach jest już u konkurencji. |
-| 0:13–0:18 | Plansza: Wizytówka od 799 zł. | Wizytówka od 799 zł. Link w bio. |
+| 0–2.5 s | title | Masz wizytówkę w Google, / ale nie masz strony? |
+| 2.5–7 s | list | Klient klika / „Witryna” i… · nie ma strony, trafia do konkurencji, tam widzi ceny i kontakt |
+| 7–11.5 s | phone sites/komis-auto |  · Strona, na którą klient trafia z Google. |
+| 11.5–14.5 s | end | Wizytówka / od 799 zł. |
 
-Lektor: Brak. · Muzyka: Spokojny beat. · SFX: Dźwięk dotknięcia.
-Montaż: Nagranie ekranu na makiecie Map (bez prawdziwych nazw firm).
+Lektor: Bez lektora: napisy na ekranie. · Muzyka: HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music). · SFX: Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.
+Montaż: Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.
 
 **Opis (PL):**
 
@@ -494,23 +491,21 @@ Porównujesz oferty na stronę? Sprawdź, czy w cenie są te rzeczy. U nas są z
 - **Hook:** Od rozmowy do gotowej strony w 3 tygodnie.
 - **Przekaz:** Dzień 1 rozmowa, dzień 3 wycena, tydzień 1–2 projekt, tydzień 3 start.
 - **CTA:** Link w bio.
-- **Wizual:** Okładka: kopuła ze stalowej siatki.
-- **Produkcja:** Nagrać ekran i biurko podczas prawdziwego projektu.
-- **Plik:** `2027-01-22_reel_proces_cover.png` · **Status:** DRAFT
+- **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
+- **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w3-reel-proces (16 s).
+- **Plik:** `2027-01-22_reel_proces.mp4` · **Status:** DRAFT
 
-**Scenariusz / storyboard:**
+**Scenariusz (sceny reel.js):**
 
-| Czas | Kadr | Tekst na ekranie |
+| Czas | Scena | Tekst na ekranie |
 |---|---|---|
-| 0:00–0:03 | Kalendarz, notes. | Jak powstaje strona w 3 tygodnie? |
-| 0:03–0:09 | Rozmowa wideo (bez twarzy klienta), notatki. | Dzień 1: 20 minut bezpłatnej konsultacji. |
-| 0:09–0:15 | Moodboard na ekranie. | Dzień 3: kierunek i stała cena. |
-| 0:15–0:23 | Przyspieszone nagranie projektowania i kodu. | Tydzień 1–2: projekt i dwie rundy poprawek. |
-| 0:23–0:28 | Strona na telefonie, przycisk „opublikuj”. | Tydzień 3: start, SEO, instrukcja zmian. |
-| 0:28–0:31 | Plansza ORTO. | Twoja kolej? Link w bio. |
+| 0–2.5 s | title | Od rozmowy / do strony w 3 tygodnie. |
+| 2.5–8.5 s | list | Krok / po kroku. · Dzień 1: bezpłatna konsultacja, Tydzień 1: projekt strony głównej, Tydzień 2: wszystkie podstrony, Tydzień 3: poprawki i start |
+| 8.5–13 s | site sites/oktan |  · Efekt: gotowa strona, stała cena. |
+| 13–16 s | end | Zaczynamy / od rozmowy. |
 
-Lektor: Opcjonalnie lektor. · Muzyka: Spokojny lo-fi. · SFX: Klawiatura, klik.
-Montaż: Nagrania zakulisowe z własnej pracy (ekran, biurko), timelapse.
+Lektor: Bez lektora: napisy na ekranie. · Muzyka: HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music). · SFX: Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.
+Montaż: Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.
 
 **Opis (PL):**
 
@@ -568,22 +563,21 @@ Projekt koncepcyjny: link w bio.
 - **Hook:** 3 błędy, przez które gość wybiera lokal obok.
 - **Przekaz:** Menu w PDF, brak godzin, brak rezerwacji.
 - **CTA:** Link w bio.
-- **Wizual:** Okładka: bar kawowy.
-- **Produkcja:** Ujęcia w lokalu + nagranie ekranu koncepcji Słodowa.
-- **Plik:** `2027-01-26_reel_restauracje_cover.png` · **Status:** DRAFT
+- **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
+- **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w4-reel-restauracje (13.5 s).
+- **Plik:** `2027-01-26_reel_restauracje.mp4` · **Status:** DRAFT
 
-**Scenariusz / storyboard:**
+**Scenariusz (sceny reel.js):**
 
-| Czas | Kadr | Tekst na ekranie |
+| Czas | Scena | Tekst na ekranie |
 |---|---|---|
-| 0:00–0:03 | Kawiarnia, ekspres. | 3 błędy, przez które gość idzie do lokalu obok. |
-| 0:03–0:08 | Telefon otwiera PDF menu, powiększanie. | Jeden: menu w PDF albo na zdjęciu. |
-| 0:08–0:13 | Szukanie godzin otwarcia. | Dwa: godzin nie ma albo są nieaktualne. |
-| 0:13–0:18 | Brak przycisku rezerwacji. | Trzy: żeby zarezerwować, trzeba dzwonić. |
-| 0:18–0:22 | Plansza ORTO. | Naprawimy to w tydzień. Link w bio. |
+| 0–2.5 s | title | 3 błędy, przez które / gość wybiera lokal obok. |
+| 2.5–7.5 s | list | Strona lokalu / bez tego traci gości. · Menu w PDF do powiększania, Godziny trudne do znalezienia, Brak przycisku rezerwacji |
+| 7.5–10.5 s | text | Menu, godziny i rezerwacja / na pierwszym ekranie. |
+| 10.5–13.5 s | end | Twój lokal / następny? |
 
-Lektor: Brak. · Muzyka: Ciepły, akustyczny beat. · SFX: Dźwięk ekspresu na początku.
-Montaż: Ujęcia z lokalu (własne lub licencjonowane) + nagranie ekranu.
+Lektor: Bez lektora: napisy na ekranie. · Muzyka: HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music). · SFX: Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.
+Montaż: Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.
 
 **Opis (PL):**
 
@@ -666,21 +660,21 @@ Link w bio albo wiadomość „STRONA”.
 - **Hook:** Policz cenę strony w 20 sekund.
 - **Przekaz:** Kalkulator na stronie ORTO wysyła zestawienie jednym kliknięciem.
 - **CTA:** Link w bio.
-- **Wizual:** Okładka: falująca fasada.
-- **Produkcja:** Nagranie ekranu Playwright (recordVideo) + napisy.
-- **Plik:** `2027-01-29_reel_kalkulator_cover.png` · **Status:** DRAFT
+- **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
+- **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w4-reel-kalkulator (15 s).
+- **Plik:** `2027-01-29_reel_kalkulator.mp4` · **Status:** DRAFT
 
-**Scenariusz / storyboard:**
+**Scenariusz (sceny reel.js):**
 
-| Czas | Kadr | Tekst na ekranie |
+| Czas | Scena | Tekst na ekranie |
 |---|---|---|
-| 0:00–0:03 | Ekran kalkulatora. | Ile będzie kosztować Twoja strona? |
-| 0:03–0:10 | Wybór pakietu, dodatkowe podstrony +2. | Wybierz pakiet i podstrony. |
-| 0:10–0:15 | Zaznaczenie SEO, suma się zmienia. | Dodatki według potrzeb. |
-| 0:15–0:20 | Klik „Wyślij to zestawienie”, formularz wypełniony. | Jedno kliknięcie i mamy Twoje zestawienie. |
+| 0–2.5 s | title | Policz cenę strony / w 20 sekund. |
+| 2.5–8 s | site sites/orto/uslugi |  · Kalkulator na stronie: pakiet, podstrony, dodatki. |
+| 8–12 s | list | Ceny / od 499 zł. · Landing page 499 zł, Wizytówka 799 zł, Strona firmowa 1 199 zł |
+| 12–15 s | end | Wyślij zestawienie, / odpiszemy w dzień. |
 
-Lektor: Brak. · Muzyka: Lekki beat. · SFX: Kliki.
-Montaż: Nagranie ekranu sites/orto/uslugi/#kalkulator na telefonie (można nagrać skryptem Playwright).
+Lektor: Bez lektora: napisy na ekranie. · Muzyka: HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music). · SFX: Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.
+Montaż: Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.
 
 **Opis (PL):**
 
@@ -736,21 +730,21 @@ Zapisz na później.
 - **Hook:** Zmieniasz cenę i czekasz tydzień na programistę?
 - **Przekaz:** U nas ceny zmieniasz sam w jednym pliku lub panelu.
 - **CTA:** Link w bio.
-- **Wizual:** Okładka: most od spodu.
-- **Produkcja:** Nagranie ekranu.
-- **Plik:** `2027-02-02_reel_zmiany_cover.png` · **Status:** DRAFT
+- **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
+- **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w5-reel-zmiany (13 s).
+- **Plik:** `2027-02-02_reel_zmiany.mp4` · **Status:** DRAFT
 
-**Scenariusz / storyboard:**
+**Scenariusz (sceny reel.js):**
 
-| Czas | Kadr | Tekst na ekranie |
+| Czas | Scena | Tekst na ekranie |
 |---|---|---|
-| 0:00–0:03 | Wiadomość „proszę zmienić cenę” bez odpowiedzi. | Czekasz tydzień, żeby zmienić jedną cenę? |
-| 0:03–0:12 | Nagranie ekranu: edycja pliku/panelu, zapis. | U nas zmieniasz ją sam. |
-| 0:12–0:16 | Odświeżenie strony, nowa cena. | Gotowe. |
-| 0:16–0:19 | Plansza ORTO. | W każdej stronie bez dopłat. |
+| 0–2.5 s | title | Zmieniasz cenę i czekasz / tydzień na programistę? |
+| 2.5–5.5 s | text | Ceny, menu, godziny / zmieniasz sam. |
+| 5.5–10 s | site sites/orto/uslugi |  · Ceny na stronie biorą się z jednego pliku. |
+| 10–13 s | end | Większe zmiany: / 50 zł za godzinę. |
 
-Lektor: Brak. · Muzyka: Lekki beat. · SFX: Klik zapisu.
-Montaż: Nagranie ekranu edycji config.js / panelu CMS na stronie demo.
+Lektor: Bez lektora: napisy na ekranie. · Muzyka: HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music). · SFX: Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.
+Montaż: Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.
 
 **Opis (PL):**
 
