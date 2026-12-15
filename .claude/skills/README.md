@@ -33,3 +33,17 @@ Claude Code подхватывает их автоматически из `.clau
 Вызов вручную: `/frontend-design`, `/theme-factory`, `/web-artifacts-builder`, `/webapp-testing`, `/ui-ux-pro-max`, `/design-system`, `/web-design-guidelines`, `/business-card`, `/canvas-design`, `/banner-design`, `/brand`, `/ponytail`, `/ponytail-review`, `/ponytail-audit`.
 
 **Как они работают вместе:** `ui-ux-pro-max` + `frontend-design` задают направление и дизайн-систему → `design-system` превращает её в токены → вёрстка → `web-design-guidelines` проверяет UX и доступность → `webapp-testing` смотрит результат в браузере.
+
+## Студия ORTO (свои скиллы, 15.12.2026)
+
+| Скилл | Для чего |
+|---|---|
+| `brand-foundation` | основа бренда: позиционирование, токены, логотипы |
+| `monthly-plan` · `weekly-content` | контент-план месяца и подготовка недели |
+| `create-reel` · `create-carousel` · `create-post` | Reels со звуком, карусели, посты |
+| `create-ad` | кампании и креативы Meta Ads (без запуска) |
+| `website-audit` · `instagram-audit` | разбор сайта/профиля клиента для бесплатной консультации |
+| `lead-research` · `lead-report` | поиск лидов по публичным данным и отчёт CRM |
+| `quality-check` · `export-week` | проверка перед показом и пакет недели к публикации |
+
+Агенты: `.claude/agents/copy-pl.md` (польские тексты), `.claude/agents/qa.md` (проверка).

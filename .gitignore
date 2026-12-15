@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 studio/qa/orto-screens/
+studio/crm/leads.csv
+.env
+.env.*
+!.env.example
