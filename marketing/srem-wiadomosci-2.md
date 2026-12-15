@@ -10,7 +10,7 @@ Wszystkie strony mają po 3 podstrony. W wiadomościach podajemy widełki **od 7
 | Kwiaciarnia Molucella | kwiaciarnia + kwiatomat 24/7 | ul. 1 Maja 37A ⚠️ | 604 719 708 | [Messenger](https://m.me/KwiaciarniaMolucella), [Instagram @kwiaciarnia_molucella](https://www.instagram.com/kwiaciarnia_molucella/) | https://hator1-full.github.io/srem-demo/molucella/ |
 | Pan Serniczek | cukiernia i kawiarnia | ul. Piłsudskiego 1D lok. 2 | 725 877 117 ⚠️ | Facebook / Instagram (wyszukać „Pan Serniczek Śrem”), SMS | https://hator1-full.github.io/srem-demo/pan-serniczek/ |
 | ToTu TATU | tatuaż i piercing | ul. Chłapowskiego 28/39a ⚠️ | brak publicznego | [Instagram @totu.tatu](https://www.instagram.com/totu.tatu/), [TikTok](https://www.tiktok.com/@totu.tatu), [Booksy](https://booksy.com/pl-pl/25175_to-tu-tatu_tatuaz-i-piercing_17223_srem) | https://hator1-full.github.io/srem-demo/totu-tatu/ |
-| Kącik Piękna | paznokcie (manicure, żel, pedicure) i makijaż | ul. Zamenhofa 3/4 | 603 599 061 | [Messenger](https://m.me/KacikPieknaMakeup), SMS | https://hator1-full.github.io/srem-demo/kacik-piekna/ |
+| Kącik Piękna | paznokcie: manicure, żel, przedłużanie, pedicure | ul. Zamenhofa 3/4 | 603 599 061 | [Messenger](https://m.me/KacikPieknaMakeup), SMS | https://hator1-full.github.io/srem-demo/kacik-piekna/ |
 
 ⚠️ Do sprawdzenia przed wysłaniem (źródła się różnią):
 - **Gabinet Kosmetologii**: Panorama Firm podaje 503 307 **607**, inne źródła 503 307 **601** (na stronie jest 601).
@@ -69,7 +69,7 @@ Pozdrawiam
 ### Kącik Piękna (Messenger / SMS)
 
 Dzień dobry! Przygotowałem przykładową stronę internetową dla Kącika Piękna: start, cennik i kontakt.
-Wpisałem Państwa prawdziwy cennik paznokci, a do tego jest kalkulator: klientka wybiera usługę, długość i dodatki (french, zdobienia), widzi cenę i rysunek paznokcia, a potem od razu pyta o termin SMS-em. Makijaż też ma swoje miejsce.
+Wpisałem Państwa prawdziwy cennik paznokci, a do tego jest kalkulator: klientka wybiera usługę, długość i dodatki (french, zdobienia), widzi cenę i rysunek paznokcia, a potem od razu pyta o termin SMS-em.
 Proszę zobaczyć: https://hator1-full.github.io/srem-demo/kacik-piekna/
 Jeśli strona się spodoba, dodam zdjęcia Państwa prac i uruchomię ją pod własnym adresem. Koszt: od 799 do 1 199 zł, zależnie od liczby podstron i funkcji (np. kalkulator, formularz, galeria). Domena w cenie.
 Pozdrawiam
