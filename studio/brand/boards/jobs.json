@@ -1,7 +1,7 @@
 [
 {"html":"studio/brand/boards/board.html","out":"studio/brand/boards/A-kadr.png","w":1600,"h":1000,"data":{
  "dir":"Kierunek A · KADR (wybrany)","photo":"p983.webp","marks":true,
- "headline":"Firma w dobrym<br><span>kadrze.</span>","meta":"16:9 · 00:00:04 · ISO 400",
+ "headline":"Od szkicu<br><span>do strony.</span>","meta":"16:9 · 00:00:04 · ISO 400",
  "fonts":"Jost 400–600 (także metki)",
  "idea":"Wizjer: narożniki kadru zamiast ramek, kino i architektura, jeden akcent: czerwień lampy ciemni.",
  "vars":{"bg":"#E6E6E3","fg":"#111213","fg2":"#56585B","mu":"#56585B","ln":"rgba(17,18,19,.12)","ac":"#C2362F","h2":"#A4A7AA","disp":"'Jost Variable'","dw":"560","ds":"104px","dt":"-0.01em","nt":"0.11em","tt":"none"},

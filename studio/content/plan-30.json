@@ -11,15 +11,15 @@
       "photo": "p983",
       "goal": "Przedstawić markę i ofertę; pierwszy post w siatce profilu.",
       "audience": "Właściciele firm w Polsce, wszystkie nisze.",
-      "idea": "Manifest marki: dobra firma, słaba strona.",
-      "hook": "Firma w dobrym kadrze.",
+      "idea": "Manifest marki: od pierwszego szkicu do gotowej strony.",
+      "hook": "Od szkicu do strony.",
       "message": "Robimy strony dla firm, które w sieci wyglądają gorzej, niż pracują.",
       "headline": [
-        "Firma w dobrym",
-        "kadrze."
+        "Od szkicu",
+        "do strony."
       ],
       "kicker": "Szkico · strony internetowe",
-      "caption": "Wiele dobrych firm wygląda w internecie gorzej niż w rzeczywistości. Strona sprzed lat, która nie działa na telefonie. Cennik „na zapytanie”. Zdjęcia, których nikt nie wybierał.\n\nORTO to studio, które projektuje i buduje strony internetowe. Jedna osoba prowadzi projekt od rozmowy po publikację, a cenę znasz przed startem.\n\nPokażemy tu realizacje, proces i konkretne rady, co poprawić na stronie, żeby klient szybciej zadzwonił.\n\nZacznij od bezpłatnej konsultacji: link w bio.\n\n#stronyinternetowe #stronadlafirmy #projektowaniestron #webdesign",
+      "caption": "Wiele dobrych firm wygląda w internecie gorzej niż w rzeczywistości. Strona sprzed lat, która nie działa na telefonie. Cennik „na zapytanie”. Zdjęcia, których nikt nie wybierał.\n\nSzkico to studio, które projektuje i buduje strony internetowe: od pierwszego szkicu do gotowej strony. Jedna osoba prowadzi projekt od rozmowy po publikację, a cenę znasz przed startem.\n\nPokażemy tu realizacje, proces i konkretne rady, co poprawić na stronie, żeby klient szybciej zadzwonił.\n\nZacznij od bezpłatnej konsultacji: link w bio.\n\n#stronyinternetowe #stronadlafirmy #projektowaniestron #webdesign",
       "cta": "Link w bio: bezpłatna konsultacja.",
       "visual": "Ciemne zdjęcie architektury z dołu, narożniki kadru, dwutonowy nagłówek, czerwona kropka REC.",
       "production": "Render szablonu: node studio/tools/render.js (build_content.py). Bez dodatkowych materiałów.",

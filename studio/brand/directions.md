@@ -4,7 +4,7 @@
 
 ## Позиционирование (PL — основная версия)
 
-**Hasło:** Firma w dobrym kadrze.
+**Hasło:** Od szkicu do strony. (do 15.12.2026 przy nazwie ORTO: „Firma w dobrym kadrze.”)
 
 **Jedno zdanie:** Szkico projektuje i buduje strony internetowe dla firm, które chcą wyglądać w sieci tak dobrze, jak naprawdę pracują.
 

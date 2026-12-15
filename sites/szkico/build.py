@@ -86,7 +86,7 @@ def page(path, title, desc, body, photo=None, dark_top=True):
 </main>
 <footer class="ftr">
   <div class="wrap ftr-grid">
-    <div class="ftr-brand">{LOGO}<p>Strony internetowe dla firm.<br>Firma w dobrym kadrze.</p></div>
+    <div class="ftr-brand">{LOGO}<p>Strony internetowe dla firm.<br>Od szkicu do strony.</p></div>
     <div><p class="meta">Mapa</p><a href="{r or './'}">Start</a>{''.join(f'<a href="{r}{h}">{t}</a>' for h, t in NAV)}</div>
     <div><p class="meta">Kontakt</p><a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a><span data-contact="phone"></span><a data-contact="instagram" href="#" hidden>Instagram</a><span data-contact="hours"></span></div>
     <div><p class="meta">Informacje</p><a href="{r}polityka-prywatnosci/">Polityka prywatności</a><button type="button" class="linkbtn" data-cookie-settings>Ustawienia cookies</button></div>
@@ -170,7 +170,7 @@ def home():
   <div class="wrap hero-in kadr-wrap">
     <div class="kadr kadr-hero" aria-hidden="true"><i class="rec"></i></div>
     <p class="meta hero-meta rv">Strony firmowe · Redesign · Sklepy · Opieka</p>
-    <h1 class="h1 hero-h rv">Firma w dobrym <span class="tone">kadrze.</span></h1>
+    <h1 class="h1 hero-h rv">Od szkicu <span class="tone">do strony.</span></h1>
     <p class="lead rv">Projektujemy i budujemy strony internetowe dla firm, które chcą wyglądać w sieci tak dobrze, jak naprawdę pracują.</p>
     <div class="btns rv"><a class="btn btn-light" href="kontakt/?temat=konsultacja">Umów bezpłatną konsultację {ARROW}</a><a class="btn btn-line" href="realizacje/">Zobacz realizacje</a></div>
     <dl class="facts rv"><div><dt>10</dt><dd>projektów stron</dd></div><div><dt>37</dt><dd>podstron</dd></div><div><dt>od {P['landing']}</dt><dd>zł za stronę</dd></div></dl>
