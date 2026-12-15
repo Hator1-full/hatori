@@ -1,11 +1,48 @@
-{"voice": "hIssydxXZ1WuDorjx6Ic", "lines": [
- {"id": "a1", "text": "Masz trzy sekundy."},
- {"id": "a2", "text": "Tyle klient daje Twojej stronie, zanim wyjdzie."},
- {"id": "a3", "text": "Nie widzi ceny."},
- {"id": "a4", "text": "Nie widzi telefonu."},
- {"id": "a5", "text": "Tekst jest za mały."},
- {"id": "a6", "text": "Wychodzi. Do konkurencji."},
- {"id": "a7", "text": "A tak wygląda strona, która go zatrzymuje."},
- {"id": "a8", "text": "Cena od razu. Telefon jednym kliknięciem."},
- {"id": "a9", "text": "Napisz STRONA i umów bezpłatną konsultację."}
-]}
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic",
+ "lines": [
+  {
+   "id": "a1",
+   "text": "Masz trzy sekundy."
+  },
+  {
+   "id": "a2",
+   "text": "Tyle klient daje Twojej stronie, zanim wyjdzie."
+  },
+  {
+   "id": "a3",
+   "text": "Nie widzi ceny."
+  },
+  {
+   "id": "a4",
+   "text": "Nie widzi telefonu."
+  },
+  {
+   "id": "a5",
+   "text": "Tekst jest za mały."
+  },
+  {
+   "id": "a6",
+   "text": "Wychodzi. Do konkurencji."
+  },
+  {
+   "id": "a7",
+   "text": "A tak wygląda strona, która go zatrzymuje."
+  },
+  {
+   "id": "a8",
+   "text": "Cena od razu. Telefon jednym kliknięciem."
+  },
+  {
+   "id": "a9",
+   "text": "Napisz STRONA i umów bezpłatną konsultację."
+  }
+ ],
+ "settings": {
+  "stability": 0.32,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true,
+  "speed": 1.1
+ }
+}

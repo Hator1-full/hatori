@@ -29,5 +29,12 @@
    "id": "b7",
    "text": "Szkico. Od szkicu do strony."
   }
- ]
+ ],
+ "settings": {
+  "stability": 0.32,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true,
+  "speed": 1.1
+ }
 }
