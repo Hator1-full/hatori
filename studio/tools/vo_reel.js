@@ -186,13 +186,14 @@ async function reel3s(b, tmp) {
     camera(t,B,IMP,t>=L.a7.s&&t<OUT?1+.03*seg(t,L.a7.s,OUT):1);flash(t,FL);
     caption(t,L,['a1','a2','a8']);endcard(t,OUT+.1);
   };</script></body></html>`;
-  const sfx = [['drum_impact', 0.0, -6], ['tick', 0.0, -8], ['tick', N2, -7], ['drum_impact', N2, -6], ['tick', N1, -6], ['drum_impact', N1, -4],
-    ['glitch_a', H - .22, -6], ['electro_hit', H, -6],
-    ['metal_hit', L.a3.s + .05, -7], ['metal_hit', L.a4.s + .05, -7], ['metal_hit', L.a5.s + .05, -7],
+  // każde zdarzenie ma swój dźwięk (uwaga właściciela: nie powtarzać tych samych SFX)
+  const sfx = [['drum_impact', 0.0, -6], ['ticking', 0.0, -10], ['ticking', 1.4, -10], ['snare_comp', N2, -6], ['snare_delay', N1, -5],
+    ['glitch_a', H - .22, -6], ['laser', H, -8],
+    ['metal_hit', L.a3.s + .05, -7], ['rim_shot', L.a4.s + .05, -6], ['snap_a', L.a5.s + .05, -5],
     ['glitch_b', W.wych.s, -8], ['whoosh_fast_2', W.wych.e - .1, -6], ['impact_big', MINUS, -3],
     ['riser_flash', L.a7.s - 2.5, -8], ['cine_impact', L.a7.s, -3], ['boom_808', L.a7.s, -5],
     ['electro_hit', W.cena.s, -7], ['pop_click', W.tel.s + .05, -5],
-    ['whoosh_flyby_1', OUT - .25, -7], ['sonic_boom', OUT + .85, -6], ['pop_click', OUT + 1.35, -6]];
+    ['whoosh_flyby_1', OUT - .25, -7], ['sonic_boom', OUT + .85, -6], ['jingle', OUT + 1.35, -7]];
   return { html, L, T, sfx, music: ['komiku-action-techno.mp3', MS, -7] };
 }
 
@@ -290,12 +291,13 @@ async function reelSzkic(b, tmp) {
   const tipEl=()=>document.getElementById('tip');
   function wordAt(w){const x=L.b6.words.find(v=>v.w.startsWith(w));return x?x.s-.05:L.b6.e-1;}
   </script></body></html>`;
-  const sfx = [['kick_boom', 0.0, -4], ...SK.map((s, i) => ['tick', s, i % 2 ? -11 : -9]), ['drum_impact', L.b2.s, -6],
-    ['pop_click', W.of.s, -6], ['pop_click', W.ce.s, -6], ['pop_click', W.ko.s, -5],
-    ['electro_hit', L.b4.s - .03, -6], ...FB.slice(1).map(s => ['tick', s, -10]),
-    ['riser_synth', REV - 2.5, -7], ['impact_big', REV, -3], ['whoosh_flyby_1', W.kom.s - .35, -6], ['boom_808', PR, -6],
-    ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => ['tick', L.b6.s + .25 + i * .12, -12]), ['cine_impact', L.b6.s + 1.5, -4],
-    ['glitch_a', OUT - .1, -9], ['sonic_boom', OUT + .85, -6], ['pop_click', OUT + 1.35, -6]];
+  const PAL = ['rim_shot', 'snare_e2', 'snap_b', 'snare_comp', 'box_open', 'snare_e4', 'cowbell_808', 'snare_edm', 'tambourine', 'triangle'];
+  const sfx = [['kick_boom', 0.0, -4], ...SK.map((s, i) => [PAL[i % PAL.length], s, -12]), ['clap', L.b2.s, -6],
+    ['snap_a', W.of.s, -5], ['snap_c', W.ce.s, -5], ['jingle', W.ko.s, -8],
+    ['electro_hit', L.b4.s - .03, -6], ['laser', FB[2], -10], ['snare_delay', FB[5], -9], ['glitch_a', FB[8], -10],
+    ['riser_synth', REV - 2.5, -7], ['impact_big', REV, -3], ['scratch', W.kom.s - .3, -6], ['boom_808', PR, -6],
+    ['ticking', L.b6.s + .2, -8], ['bell_stab', L.b6.s + 1.5, -6], ['cine_impact', L.b6.s + 1.5, -6], ['drum_impact', L.b6.s + 1.75, -8],
+    ['whoosh_air_1', OUT - .1, -8], ['logo_sting', OUT + .1, -5], ['pop_click', OUT + 1.35, -6]];
   return { html, L, T, sfx, music: ['szegvari-synthwave-electropop.mp3', MS, -8] };
 }
 

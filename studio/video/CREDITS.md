@@ -29,3 +29,8 @@
 | `sfx/glitch_a`, `sfx/glitch_b` | badoink — sfx 90 glitch (570363), bichoraro — glitch9 (666833) |
 | `sfx/pop_click` | dnger — queue pop (573053) |
 | `sfx/electro_hit` | danlucaz — eletro hit 9 (568379) |
+| `sfx/rim_shot`, `snare_e2`, `snare_e4`, `snare_edm`, `snare_comp`, `snare_delay` | heigh-hoo 19437, ianstargem 270276/275224, waveplaysfx 231674, klimaxtheshuffler 253131, day_tripper13 157005 |
+| `sfx/cowbell_808`, `triangle`, `tambourine`, `clap` | djdzyre 274246, jcdecha 235464, quickmusik 459868, beta99 167140 |
+| `sfx/snap_a`, `snap_b`, `snap_c` | 348509, jackieaz 388958, drfx 416928 |
+| `sfx/scratch`, `ticking`, `bell_stab`, `jingle` | slimclic 391305, bravehearthjk 462420, pryere 271252, jcdecha 235474 |
+| `sfx/logo_sting`, `laser`, `box_open` | matrixxx 454638, staticpony1 473938, lzwasyc 371876 |
