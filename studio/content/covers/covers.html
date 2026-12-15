@@ -1,0 +1,44 @@
+<!doctype html><html lang="pl"><meta charset="utf-8">
+<!-- Okładki Reels 1080×1920. Wszystko ważne w środku 3:4 (y 240–1680), bo tak przycina siatka profilu. ?c=beat|3s|szkic. Render: node studio/tools/reel_covers.js -->
+<style>
+@font-face{font-family:Jost;src:url(../../../sites/szkico/fonts/jost-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F}
+@font-face{font-family:Jost;src:url(../../../sites/szkico/fonts/jost-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Jost,sans-serif;-webkit-font-smoothing:antialiased}
+.c{display:none;position:relative;width:1080px;height:1920px}.on{display:block}
+.logo{position:absolute;left:80px;top:300px;height:48px}
+.paper{background:#F7F7F5;color:#111213}.ink{background:#111213;color:#F7F7F5}
+h1{position:absolute;left:80px;right:80px;font-weight:500;letter-spacing:-.025em;line-height:1.04}
+.g{color:#56585B}.ink .g{color:#A4A7AA}
+.red{color:#B02E28}.ink .red{color:#E8675F}
+/* beat */
+#beat h1{top:520px;font-size:150px}
+#beat p{position:absolute;left:80px;top:1440px;font-size:40px;color:#56585B}
+/* 3s */
+#s3 h1{top:420px;font-size:120px}
+.ring{position:absolute;left:290px;top:830px;width:500px;height:500px;border-radius:50%;border:6px solid #3A3B3E;display:flex;align-items:center;justify-content:center}
+.ring::after{content:"";position:absolute;left:50%;top:-15px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#E8675F}
+.ring b{font-size:330px;font-weight:600;line-height:1;transform:translateY(-6px)}
+#s3 p{position:absolute;left:80px;right:80px;top:1440px;font-size:46px;color:#CFD1D3;text-align:center}
+/* szkic */
+#sz h1{top:400px;font-size:120px}
+.pair{position:absolute;left:80px;right:80px;top:720px;display:flex;gap:40px}
+.pair figure{flex:1}
+.pair svg,.pair img{display:block;width:100%;height:820px;border-radius:4px}
+.pair img{object-fit:cover;object-position:top}
+.pair figcaption{margin-top:20px;font-size:36px;color:#56585B}
+</style>
+<section class="c paper" id="beat"><img class="logo" src="../../brand/logo/szkico-lockup-dark.svg" alt="">
+  <h1>Robimy strony, które <span class="red">zatrzymują</span> klienta.</h1>
+  <p>Wizytówka od 799 zł · szkico.pl</p></section>
+<section class="c ink" id="s3"><img class="logo" src="../../brand/logo/szkico-lockup-light.svg" alt="">
+  <h1>Masz 3 sekundy.</h1>
+  <div class="ring"><b>3</b></div>
+  <p>Tyle klient daje Twojej stronie.</p></section>
+<section class="c paper" id="sz"><img class="logo" src="../../brand/logo/szkico-lockup-dark.svg" alt="">
+  <h1>Od szkicu <span class="g">do&nbsp;strony.</span></h1>
+  <div class="pair">
+    <figure><svg viewBox="0 0 440 820" fill="none" stroke="#111213" stroke-width="3" stroke-linecap="round"><rect x="2" y="2" width="436" height="816" rx="4" stroke-width="2.5"/><path d="M30 60h120M380 52h30M380 64h30M380 76h30"/><path d="M30 170h300M30 220h250" stroke-width="10"/><path d="M30 290h360M30 320h330M30 350h280" stroke-width="3"/><rect x="30" y="400" width="380" height="64" rx="3"/><rect x="30" y="484" width="380" height="64" rx="3"/><path d="M40 600l360 190M400 600L40 790"/><rect x="30" y="590" width="380" height="210" rx="3"/></svg><figcaption>Szkic</figcaption></figure>
+    <figure><img src="../../../sites/portfolio/polysk-detailing-m.webp" alt=""><figcaption>Strona · projekt koncepcyjny</figcaption></figure>
+  </div></section>
+<script>const m={beat:'beat','3s':'s3',szkic:'sz'};document.getElementById(m[new URLSearchParams(location.search).get('c')]||'beat').classList.add('on')</script>
