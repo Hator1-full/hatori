@@ -124,7 +124,7 @@ def page(path, title, desc, body, photo=None, dark_top=True):
 def pagehead(photo, h1a, h1b, lead, r='../'):
     return f'''<section class="phead">
   <picture class="bg"><source media="(max-width:800px)" srcset="{r}img/{photo}-m.webp"><img src="{r}img/{photo}.webp" alt="" width="1600" height="1067"></picture>
-  <div class="wrap phead-in kadr-wrap"><div class="kadr" aria-hidden="true"></div>
+  <div class="wrap phead-in">
     <h1 class="h1 rv">{h1a} <span class="tone">{h1b}</span></h1>
     <p class="lead rv">{lead}</p>
   </div>
@@ -169,8 +169,8 @@ def home():
     inc = ''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in INCLUDED)
     body = f'''<section class="hero">
   <picture class="bg"><source media="(max-width:800px)" srcset="img/p983-m.webp"><img src="img/p983.webp" alt="" width="1600" height="1067" fetchpriority="high"></picture>
-  <div class="wrap hero-in kadr-wrap">
-    <div class="kadr kadr-hero" aria-hidden="true"><i class="rec"></i></div>
+  <div class="wrap hero-in">
+    
     <p class="meta hero-meta rv">Strony firmowe · Redesign · Sklepy · Opieka</p>
     <h1 class="h1 hero-h rv">Od szkicu <span class="tone">do strony.</span></h1>
     <p class="lead rv">Projektujemy i budujemy strony internetowe dla firm, które chcą wyglądać w sieci tak dobrze, jak naprawdę pracują.</p>
@@ -205,7 +205,7 @@ def home():
 </section>
 <section class="cta">
   <picture class="bg"><source media="(max-width:800px)" srcset="img/p893-m.webp"><img src="img/p893.webp" alt="" width="1600" height="1067" loading="lazy"></picture>
-  <div class="wrap cta-in kadr-wrap"><div class="kadr" aria-hidden="true"></div>
+  <div class="wrap cta-in">
     <h2 class="h2 rv">Ile kosztuje Twoja strona? <span class="tone">Policz w minutę.</span></h2>
     <p class="lead rv">Wybierz pakiet i dodatki, a kalkulator pokaże cenę. Zestawienie wyślesz nam jednym kliknięciem.</p>
     <div class="btns rv"><a class="btn btn-light" href="uslugi/#kalkulator">Otwórz kalkulator</a><a class="btn btn-line" href="kontakt/">Napisz do nas</a></div>

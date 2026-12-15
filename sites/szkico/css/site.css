@@ -48,20 +48,8 @@ h3{font-weight:560;font-size:21px;line-height:1.25}
   .btn:hover .arr{transform:translateX(4px)}
 }
 
-/* narożniki kadru: element marki */
-.kadr-wrap{position:relative}
-.kadr{position:absolute;inset:0;pointer-events:none;color:rgba(247,247,245,.85);--k:30px;--t:1.5px;
-  background:
-    linear-gradient(currentColor,currentColor) top left/var(--k) var(--t),
-    linear-gradient(currentColor,currentColor) top left/var(--t) var(--k),
-    linear-gradient(currentColor,currentColor) top right/var(--k) var(--t),
-    linear-gradient(currentColor,currentColor) top right/var(--t) var(--k),
-    linear-gradient(currentColor,currentColor) bottom left/var(--k) var(--t),
-    linear-gradient(currentColor,currentColor) bottom left/var(--t) var(--k),
-    linear-gradient(currentColor,currentColor) bottom right/var(--k) var(--t),
-    linear-gradient(currentColor,currentColor) bottom right/var(--t) var(--k);
-  background-repeat:no-repeat;margin:0 calc(var(--pad) - 16px)}
-.rec{position:absolute;right:22px;top:20px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+/* treść nad zdjęciem w tle */
+.hero-in,.phead-in,.cta-in{position:relative}
 
 /* nagłówek */
 .hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,color .3s,box-shadow .3s}
@@ -102,7 +90,6 @@ h3{font-weight:560;font-size:21px;line-height:1.25}
 
 .hero{min-height:min(100svh,940px);display:flex;align-items:flex-end}
 .hero-in{width:100%;padding-top:132px;padding-bottom:clamp(36px,6vw,72px)}
-.kadr-hero{inset:100px 0 18px}
 .hero-meta{margin-bottom:22px}
 .hero-h{max-width:10.5em}
 .hero .lead{margin-top:26px}
@@ -113,7 +100,6 @@ h3{font-weight:560;font-size:21px;line-height:1.25}
 
 .phead{padding:clamp(140px,18vw,220px) 0 clamp(48px,7vw,88px)}
 .phead-in{padding-top:28px;padding-bottom:28px}
-.phead .kadr{inset:-12px 0}
 .phead .lead{margin-top:22px}
 
 .cta{padding:clamp(80px,12vw,150px) 0}
@@ -304,18 +290,11 @@ h3{font-weight:560;font-size:21px;line-height:1.25}
 .rv{opacity:0;filter:blur(8px);transform:translateY(14px);transition:opacity .8s var(--ease),filter .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;filter:none;transform:none}
 .no-js .rv{opacity:1;filter:none;transform:none}
-.hero .kadr-hero{animation:focus 1.4s var(--ease) both}
-.rec{animation:rec 1.2s steps(1) 2 .9s}
-@keyframes focus{from{inset:70px -30px -12px;opacity:0}to{opacity:1}}
-@keyframes rec{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rv{opacity:1;filter:none;transform:none;transition:none}
-  .hero .kadr-hero,.rec{animation:none}
   *{transition-duration:.01ms!important}
 }
-@media (max-width:860px){.kadr{--k:20px}}
-@media (max-width:560px){.kadr{display:none}.kadr-hero{display:block;inset:104px 0 10px}}
 
 .meta,.facts dd,.srow-p,.prow [data-price],.opt em{font-variant-numeric:tabular-nums;letter-spacing:0}
 .hero-h .tone{white-space:nowrap}
