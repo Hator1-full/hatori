@@ -1,0 +1,73 @@
+{
+ "id": "reel-ad-srem",
+ "words": [
+  [
+   "Strona www",
+   0,
+   "#F7F7F5"
+  ],
+  [
+   "dla firmy",
+   2,
+   "#111213"
+  ],
+  [
+   "od 499 zł",
+   4,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Domena",
+   5,
+   "#111213"
+  ],
+  [
+   "w cenie",
+   6,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Śrem",
+   16,
+   "#F7F7F5"
+  ],
+  [
+   "i",
+   17,
+   "#111213"
+  ],
+  [
+   "okolice",
+   18,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Napisz",
+   20,
+   "#111213"
+  ],
+  [
+   "STRONA",
+   21,
+   "#F7F7F5",
+   1
+  ]
+ ],
+ "sites": [
+  "oktan",
+  "polysk-detailing",
+  "komis-auto",
+  "zlota-godzina"
+ ],
+ "stop": "polysk-detailing",
+ "mk": "Strony dla firm z okolicy",
+ "mn": "Projekty koncepcyjne Szkico",
+ "cover": {
+  "h": "Strona www dla firmy <span class=\"red\">od&nbsp;499&nbsp;zł.</span>",
+  "p": "Śrem i okolice · domena w cenie · szkico.pl",
+  "t": ""
+ }
+}

@@ -31,6 +31,7 @@ def api(method, path, **params):
 
 
 def reachable(url):
+    if os.environ.get('IG_SKIP_REACH'): return True  # sesja Claude nie widzi github.io; Instagram sam zgłosi brak pliku
     try:
         with urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=30) as r:
             return r.status == 200
