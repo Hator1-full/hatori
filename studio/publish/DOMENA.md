@@ -1,5 +1,7 @@
 # Szkico na domenie szkico.pl
 
+**Działa od 15.12.2026: https://szkico.pl** (OVH: domena + DNS, Vercel: hosting). Poniżej instrukcja na wypadek ponownej konfiguracji.
+
 Hosting: Vercel (albo Netlify) prosto z repo hatori, bez osobnego repozytorium.
 Przy każdym pushu na main, który zmienia sites/szkico, strona buduje się sama
 (`vercel.json` / `netlify.toml`: `python3 studio/tools/export_szkico.py out`, adresy → https://szkico.pl/).

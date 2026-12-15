@@ -17,7 +17,7 @@ Szkico продаёт **только создание сайтов**: новые
 | `qa/` | чек-лист перед показом |
 | `tools/` | генераторы и проверки (ниже) |
 
-Сайт студии: `sites/szkico/` (генератор `build.py`, данные и цены `data/config.js`), адрес https://hator1-full.github.io/hatori/szkico/
+Сайт студии: `sites/szkico/` (генератор `build.py`, данные и цены `data/config.js`), адрес https://szkico.pl/
 
 ## Команды
 ```bash

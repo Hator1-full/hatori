@@ -23,6 +23,12 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Wersjonowanie plików CSS/JS (żeby przeglądarki nie brały starych z pamięci)
         run: python3 design/tools/cache_bust.py sites/
+      - name: Szkico jest na szkico.pl, stary adres tylko przekierowuje
+        run: |
+          for f in $(cd sites/szkico && find . -name index.html -o -name 404.html); do
+            u="https://szkico.pl/${f#./}"; u="${u%index.html}"; u="${u%404.html}"
+            printf '<!DOCTYPE html><html lang="pl"><meta charset="utf-8"><title>Szkico</title><meta name="robots" content="noindex"><link rel="canonical" href="%s"><meta http-equiv="refresh" content="0;url=%s"><script>location.replace("%s"+location.search+location.hash)</script><a href="%s">szkico.pl</a></html>\n' "$u" "$u" "$u" "$u" > "sites/szkico/$f"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: sites

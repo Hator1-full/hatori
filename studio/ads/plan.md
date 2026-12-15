@@ -19,7 +19,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Strona firmowa od 499 zł
 - **Opis:** Bezpłatna konsultacja
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nowa-strona&utm_content=A
+- **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nowa-strona&utm_content=A
 
 ### Kreacja B · `nowa-strona_B_4x5.png`
 
@@ -27,7 +27,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Zobacz nasze projekty
 - **Opis:** Konsultacja bez zobowiązań
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nowa-strona&utm_content=B
+- **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nowa-strona&utm_content=B
 
 ### Kreacja C · `nowa-strona_C_4x5.png`
 
@@ -35,7 +35,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Stała cena od 499 zł
 - **Opis:** Domena w cenie
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nowa-strona&utm_content=C
+- **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nowa-strona&utm_content=C
 
 ---
 ## Szkico · Redesign · Konsultacja
@@ -50,7 +50,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Nowy wygląd, ten sam adres
 - **Opis:** Bezpłatna konsultacja
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=redesign&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_redesign&utm_content=A
+- **Link:** https://szkico.pl/kontakt/?temat=redesign&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_redesign&utm_content=A
 
 ### Kreacja B · `redesign_B_4x5.png`
 
@@ -58,7 +58,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Sprawdź swoją stronę
 - **Opis:** Konsultacja w 20 minut
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=redesign&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_redesign&utm_content=B
+- **Link:** https://szkico.pl/kontakt/?temat=redesign&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_redesign&utm_content=B
 
 ### Kreacja C · `redesign_C_4x5.png`
 
@@ -66,7 +66,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Redesign od 799 zł
 - **Opis:** Adres i domena zostają
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=redesign&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_redesign&utm_content=C
+- **Link:** https://szkico.pl/kontakt/?temat=redesign&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_redesign&utm_content=C
 
 ---
 ## Szkico · Nieruchomości · Konsultacja
@@ -81,7 +81,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Strona z katalogiem ofert
 - **Opis:** Bezpłatna konsultacja
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nieruchomosci&utm_content=A
+- **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nieruchomosci&utm_content=A
 
 ### Kreacja B · `nieruchomosci_B_4x5.png`
 
@@ -89,7 +89,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Strona biura od 1 199 zł
 - **Opis:** Katalog ofert w cenie
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nieruchomosci&utm_content=B
+- **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nieruchomosci&utm_content=B
 
 ### Kreacja C · `nieruchomosci_C_4x5.png`
 
@@ -97,7 +97,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Zobacz, jak działa katalog
 - **Opis:** Projekt koncepcyjny
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nieruchomosci&utm_content=C
+- **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nieruchomosci&utm_content=C
 
 ---
 ## Szkico · Budownictwo i produkcja · Konsultacja
@@ -112,7 +112,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Strona z realizacjami
 - **Opis:** Bezpłatna konsultacja
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_budowlanka&utm_content=A
+- **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_budowlanka&utm_content=A
 
 ### Kreacja B · `budowlanka_B_4x5.png`
 
@@ -120,7 +120,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Strona firmowa od 1 199 zł
 - **Opis:** Formularz wyceny w cenie
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_budowlanka&utm_content=B
+- **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_budowlanka&utm_content=B
 
 ### Kreacja C · `budowlanka_C_4x5.png`
 
@@ -128,7 +128,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Policz swoją stronę
 - **Opis:** Konsultacja bez zobowiązań
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_budowlanka&utm_content=C
+- **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_budowlanka&utm_content=C
 
 ---
 ## Szkico · Branża auto · Konsultacja
@@ -143,7 +143,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** 4 koncepcje dla branży auto
 - **Opis:** Bezpłatna konsultacja
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_auto&utm_content=A
+- **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_auto&utm_content=A
 
 ### Kreacja B · `auto_B_4x5.png`
 
@@ -151,7 +151,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Zobacz projekt OKTAN
 - **Opis:** Projekt koncepcyjny
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_auto&utm_content=B
+- **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_auto&utm_content=B
 
 ### Kreacja C · `auto_C_4x5.png`
 
@@ -159,4 +159,4 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Strona detailingu od 799 zł
 - **Opis:** Cennik z przełącznikiem
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_auto&utm_content=C
+- **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_auto&utm_content=C

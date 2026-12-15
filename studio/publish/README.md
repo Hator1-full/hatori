@@ -7,7 +7,7 @@
 4. **Reels**: `studio/tools/reel.js` собирает их по сценам. В нём уже зашиты правила: первый кадр — обложка, без рамки и точки REC, шрифт Jost, музыка и SFX, громкость −14 LUFS.
 
 ## Что сделать владельцу (один раз, ~20 минут)
-1. Instagram Szkico → Настройки → «Тип аккаунта» → **профессиональный** (Business или Creator). В профиль поставить ссылку: https://hator1-full.github.io/hatori/szkico/
+1. Instagram Szkico → Настройки → «Тип аккаунта» → **профессиональный** (Business или Creator). В профиль поставить ссылку: https://szkico.pl/
 2. https://developers.facebook.com → My Apps → Create app → тип **Business** → добавить продукт **Instagram** → «API setup with Instagram login».
 3. Там же: «Add account» → войти в Instagram Szkico → **Generate token**. Разрешения: `instagram_business_basic`, `instagram_business_content_publish`. Скопировать токен (живёт 60 дней) и **Instagram user ID** (показан рядом с аккаунтом). Пока приложение в режиме Development, публиковать в свой аккаунт можно без проверки Meta.
 4. GitHub → репозиторий `hatori` → Settings → Secrets and variables → Actions → **New repository secret**:
