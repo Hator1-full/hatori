@@ -8,7 +8,7 @@
    "media": [
     "https://hator1-full.github.io/hatori/media/ig/2027-01-04_post_intro.jpg"
    ],
-   "status": "READY_TO_PUBLISH"
+   "status": "MANUAL"
   },
   {
    "id": "w1-reel-telefon",
@@ -19,7 +19,7 @@
     "https://hator1-full.github.io/hatori/media/ig/2027-01-05_reel_telefon.mp4"
    ],
    "cover": "https://hator1-full.github.io/hatori/media/ig/2027-01-05_reel_telefon_cover.jpg",
-   "status": "READY_TO_PUBLISH"
+   "status": "MANUAL"
   },
   {
    "id": "w1-car-10s",
@@ -35,7 +35,7 @@
     "https://hator1-full.github.io/hatori/media/ig/2027-01-06_car_10s_06.jpg",
     "https://hator1-full.github.io/hatori/media/ig/2027-01-06_car_10s_07.jpg"
    ],
-   "status": "READY_TO_PUBLISH"
+   "status": "MANUAL"
   },
   {
    "id": "w1-reel-oktan",
@@ -46,7 +46,7 @@
     "https://hator1-full.github.io/hatori/media/ig/2027-01-07_reel_oktan.mp4"
    ],
    "cover": "https://hator1-full.github.io/hatori/media/ig/2027-01-07_reel_oktan_cover.jpg",
-   "status": "READY_TO_PUBLISH"
+   "status": "MANUAL"
   },
   {
    "id": "w1-car-case-oktan",
@@ -60,7 +60,7 @@
     "https://hator1-full.github.io/hatori/media/ig/2027-01-09_car_case_oktan_04.jpg",
     "https://hator1-full.github.io/hatori/media/ig/2027-01-09_car_case_oktan_05.jpg"
    ],
-   "status": "READY_TO_PUBLISH"
+   "status": "MANUAL"
   },
   {
    "id": "w2-reel-cena",
@@ -71,7 +71,7 @@
     "https://hator1-full.github.io/hatori/media/ig/2027-01-12_reel_cena.mp4"
    ],
    "cover": "https://hator1-full.github.io/hatori/media/ig/2027-01-12_reel_cena_cover.jpg",
-   "status": "READY_TO_PUBLISH"
+   "status": "MANUAL"
   },
   {
    "id": "w2-car-redesign",
@@ -86,7 +86,7 @@
     "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_05.jpg",
     "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_06.jpg"
    ],
-   "status": "READY_TO_PUBLISH"
+   "status": "MANUAL"
   },
   {
    "id": "w2-post-cennik",
@@ -96,7 +96,7 @@
    "media": [
     "https://hator1-full.github.io/hatori/media/ig/2027-01-14_post_cennik.jpg"
    ],
-   "status": "READY_TO_PUBLISH"
+   "status": "MANUAL"
   },
   {
    "id": "w2-reel-polysk",
@@ -107,7 +107,7 @@
     "https://hator1-full.github.io/hatori/media/ig/2027-01-15_reel_polysk.mp4"
    ],
    "cover": "https://hator1-full.github.io/hatori/media/ig/2027-01-15_reel_polysk_cover.jpg",
-   "status": "READY_TO_PUBLISH"
+   "status": "MANUAL"
   },
   {
    "id": "w2-car-nieruchomosci",

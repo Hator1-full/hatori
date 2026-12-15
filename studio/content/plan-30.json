@@ -24,7 +24,7 @@
       "visual": "Ciemne zdjęcie architektury z dołu, narożniki kadru, dwutonowy nagłówek, czerwona kropka REC.",
       "production": "Render szablonu: node studio/tools/render.js (build_content.py). Bez dodatkowych materiałów.",
       "file": "2027-01-04_post_intro.png",
-      "status": "READY_TO_PUBLISH"
+      "status": "MANUAL"
     },
     {
       "id": "w1-reel-telefon",
@@ -51,7 +51,7 @@
       "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
       "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w1-reel-telefon (15 s).",
       "file": "2027-01-05_reel_telefon.mp4",
-      "status": "READY_TO_PUBLISH",
+      "status": "MANUAL",
       "reel": [
         {
           "type": "title",
@@ -162,7 +162,7 @@
       "visual": "Okładka ze zdjęciem, slajdy typograficzne na betonie, licznik slajdów w Jost.",
       "production": "Render 7 slajdów z build_content.py.",
       "file": "2027-01-06_car_10s_*.png",
-      "status": "READY_TO_PUBLISH"
+      "status": "MANUAL"
     },
     {
       "id": "w1-reel-oktan",
@@ -189,7 +189,7 @@
       "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
       "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w1-reel-oktan (16 s).",
       "file": "2027-01-07_reel_oktan.mp4",
-      "status": "READY_TO_PUBLISH",
+      "status": "MANUAL",
       "reel": [
         {
           "type": "title",
@@ -277,7 +277,7 @@
       "visual": "Zrzuty strony OKTAN na betonie, typografia.",
       "production": "Render 5 slajdów z build_content.py (zrzuty z sites/portfolio).",
       "file": "2027-01-09_car_case_oktan_*.png",
-      "status": "READY_TO_PUBLISH"
+      "status": "MANUAL"
     },
     {
       "id": "w2-reel-cena",
@@ -304,7 +304,7 @@
       "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
       "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w2-reel-cena (14 s).",
       "file": "2027-01-12_reel_cena.mp4",
-      "status": "READY_TO_PUBLISH",
+      "status": "MANUAL",
       "reel": [
         {
           "type": "title",
@@ -410,7 +410,7 @@
       "visual": "Okładka ze zdjęciem mostu od spodu, slajdy typograficzne.",
       "production": "Render z build_content.py.",
       "file": "2027-01-13_car_redesign_*.png",
-      "status": "READY_TO_PUBLISH"
+      "status": "MANUAL"
     },
     {
       "id": "w2-post-cennik",
@@ -432,7 +432,7 @@
       "visual": "Grafitowe tło, cennik w wierszach z cienkimi liniami, logo.",
       "production": "Render z build_content.py.",
       "file": "2027-01-14_post_cennik.png",
-      "status": "READY_TO_PUBLISH"
+      "status": "MANUAL"
     },
     {
       "id": "w2-reel-polysk",
@@ -459,7 +459,7 @@
       "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
       "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w2-reel-polysk (17 s).",
       "file": "2027-01-15_reel_polysk.mp4",
-      "status": "READY_TO_PUBLISH",
+      "status": "MANUAL",
       "reel": [
         {
           "type": "title",

@@ -9,3 +9,4 @@ studio/crm/leads.csv
 studio/content/out/*.mp4
 studio/content/out/*_cover.jpg
 out/
+studio/export/
