@@ -1,5 +1,7 @@
 # Szkico — студия создания сайтов
 
+(до 15.12.2026 — рабочее название ORTO; старый адрес сайта `/orto/` перенаправляет на `/szkico/`)
+
 Szkico продаёт **только создание сайтов**: новые сайты, редизайн, магазины, опека. Instagram, Reels и реклама — каналы продвижения студии. Статус работ: `PROJECT_STATUS.md`. Правила и правки владельца: корневой `CLAUDE.md`.
 
 ## Структура
@@ -20,6 +22,8 @@ Szkico продаёт **только создание сайтов**: новые
 ## Команды
 ```bash
 python3 studio/tools/make_logo.py                 # логотипы SVG
+node studio/tools/make_og.js                      # og.jpg, apple-touch-icon, favicon сайта
+node studio/tools/make_ig_profile.js              # аватар, хайлайты, bio.txt, макет профиля Instagram
 python3 studio/tools/contrast.py                  # контраст пар цветов
 cd sites/szkico && python3 build.py && cd ../..     # сборка сайта
 python3 design/tools/cache_bust.py sites/         # после правок CSS/JS
