@@ -46,7 +46,7 @@
       "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
       "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
       "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
-      "caption": "Zrób ten test teraz, zajmie 10 sekund.\n\n1. Czy tekst da się przeczytać bez powiększania?\n2. Czy telefon albo przycisk kontaktu widać bez przewijania?\n3. Czy strona ładuje się szybciej niż w 3 sekundy?\n\nJeśli choć jedna odpowiedź brzmi „nie”, tracisz część klientów, zanim w ogóle przeczytają ofertę.\n\nNapisz w wiadomości „STRONA”, a umówimy bezpłatną konsultację i powiemy, co poprawić.\n\n#stronainternetowa #redesign #stronadlafirmy #małabiznes",
+      "caption": "Zrób ten test teraz, zajmie 10 sekund.\n\n1. Czy tekst da się przeczytać bez powiększania?\n2. Czy telefon albo przycisk kontaktu widać bez przewijania?\n3. Czy strona ładuje się szybciej niż w 3 sekundy?\n\nJeśli choć jedna odpowiedź brzmi „nie”, tracisz część klientów, zanim w ogóle przeczytają ofertę.\n\nNapisz w wiadomości „STRONA”, a umówimy bezpłatną konsultację i powiemy, co poprawić.\n\n#stronainternetowa #redesign #stronadlafirmy #małybiznes",
       "cta": "Napisz „STRONA” w wiadomości.",
       "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
       "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w1-reel-telefon (15 s).",
