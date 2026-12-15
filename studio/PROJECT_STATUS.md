@@ -17,7 +17,7 @@
 | Скиллы, агенты, хук | DRAFT | 13 скиллов, 2 агента, хук проверки JSON/текстов | хук проверен на верном и битом JSON |
 
 ## Нужно от владельца
-1. Ключ Web3Forms (по желанию: сейчас форма открывает почту на derbypyshit@gmail.com) → `sites/szkico/data/config.js`.
+1. Ключ Web3Forms (по желанию: сейчас форма открывает почту на kontakt@szkico.pl) → `sites/szkico/data/config.js`.
 1a. Instagram: профессиональный аккаунт, токен и ID в секреты GitHub — `studio/publish/README.md`.
 2. Купить домен szkico.pl (и по желанию szkico.com), проверить имя в UPRP, завести Instagram (`szkico` / `szkico.pl` / `szkico.studio`), Facebook, Meta Business. После покупки домена — вынести сайт в отдельный репозиторий с CNAME.
 5. ID Meta Pixel и GA4 (если нужны), одобрение рекламного бюджета (предложение: ≈ 420 zł на 7 дней теста).

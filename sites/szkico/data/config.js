@@ -6,7 +6,7 @@ window.SZKICO = {
   name: 'Szkico',
   demo: false, // true = strona robocza (noindex w Google)
   contact: {
-    email: 'derbypyshit@gmail.com',
+    email: 'kontakt@szkico.pl',
     phone: '+48 796 764 404',
     instagram: '',                     // np. 'https://www.instagram.com/szkico.studio/' po rejestracji
     city: 'Polska, praca zdalnie i na miejscu',
