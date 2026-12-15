@@ -5,9 +5,10 @@
 - reel-vo-3s «Masz 3 sekundy» · голос, до/после · лупа на телефоне · «Napisz STRONA»
 - reel-vo-szkic «Od szkicu do strony» · голос · карандаш рисует макет · «Napisz STRONA»
 - reel-ad-cena «Strona firmowa za 6 000 zł?» · цена-сравнение · счётчик цифр, красная линия · «Napisz STRONA»
+- reel-priv «POV: chcesz poznać cenę» (HyperFrames, `studio/video/hf/reel-priv`, ждёт оценки) · POV-юмор · лента разгоняется + комментарии «Cena?», стоп «Serio?», тап в Cennik + переключатель размера · «Wyślij komuś, kto ma cennik „na priv”»
 - reel-flow (не опубликован, владелец: «один и тот же рилс») · сквозная точка · эскиз → сайт → цена → чат · «Napisz STRONA»
 
-## В работе
+## Сценарии сделанных
 ### reel-priv — «POV: szukasz cennika»
 - Формула: POV / жиза, юмор. Без «STRONA», без эскиза, без логотипа-финала со слоганом.
 - 0–1 с: «POV: chcesz poznać cenę» поверх обобщённой ленты постов (серые карточки, без логотипов соцсетей).

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>POV: chcesz poznać cenę</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:'Jost';font-style:normal;font-weight:100 900;font-display:block;src:url(assets/fonts/jost-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20C0,U+A720-A7FF}
+@font-face{font-family:'Jost';font-style:normal;font-weight:100 900;font-display:block;src:url(assets/fonts/jost-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#E6E6E3;font-family:'Jost',sans-serif;color:#111213}
+#reel{position:relative;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+/* A: lenta */
+#feedwrap{left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#feed{position:absolute;left:90px;top:560px;width:900px}
+.post{background:#F7F7F5;border-radius:4px;margin-bottom:28px;padding:30px;box-shadow:0 10px 30px rgba(17,18,19,.07)}
+.ph{display:flex;align-items:center;gap:20px}
+.av{width:64px;height:64px;border-radius:50%;background:#111213;color:#F7F7F5;font-size:32px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.nm{font-size:32px;font-weight:600;line-height:1.2}.tm{font-size:26px;color:#56585B}
+.tx{font-size:34px;margin:22px 0 20px}
+.post img{display:block;width:840px;height:340px;object-fit:cover;border-radius:2px}
+.cm{font-size:28px;color:#56585B;margin-top:18px}
+#head{left:0;top:0;width:1080px;height:540px;background:#E6E6E3;box-shadow:0 1px 0 rgba(17,18,19,.12);padding:250px 90px 0}
+#h1{font-size:96px;font-weight:650;line-height:1.04;letter-spacing:-.02em}
+#h1 .r{color:#B02E28}
+#cnt{margin-top:22px;font-size:32px;color:#56585B;font-variant-numeric:tabular-nums}
+.bub{position:absolute;font-size:40px;font-weight:500;background:#F7F7F5;color:#111213;padding:18px 30px;border-radius:28px 28px 28px 6px;box-shadow:0 14px 34px rgba(17,18,19,.2);white-space:nowrap}
+.bub.d{background:#111213;color:#F7F7F5;border-radius:28px 28px 6px 28px}
+#ov{left:0;top:0;width:1080px;height:1920px;background:#111213}
+#serio{left:0;top:760px;width:1080px;text-align:center;font-size:300px;font-weight:650;color:#F7F7F5;letter-spacing:-.03em;line-height:1.1}
+.m{display:inline-block;overflow:hidden;vertical-align:top}.m>span{display:inline-block}
+/* B: strona */
+#sb{left:0;top:0;width:1080px;height:1920px;background:#111213;color:#F7F7F5}
+#tb{position:absolute;left:90px;top:250px;max-width:860px;font-size:84px;font-weight:650;line-height:1.06;letter-spacing:-.015em}
+#tb .g{color:#A4A7AA}
+#phone{position:absolute;left:250px;top:530px;width:580px;height:1000px;border-radius:54px;background:#0E0F10;box-shadow:0 0 0 1px rgba(247,247,245,.13)}
+#scr{position:absolute;left:14px;top:14px;width:552px;height:972px;border-radius:42px;overflow:hidden;background:#F7F7F5;color:#111213}
+#bar{position:absolute;left:0;top:0;width:552px;height:104px;display:flex;align-items:center;justify-content:space-between;padding:20px 30px 0;font-size:24px;z-index:3;background:#F7F7F5}
+#bar b{font-size:34px;font-weight:700;letter-spacing:-.01em}#bar span{margin-left:22px;color:#56585B}#bar #mc{color:#111213;font-weight:600}
+#ring{position:absolute;width:110px;height:110px;border-radius:50%;background:#E8675F;left:325px;top:12px;z-index:4;opacity:0}
+#home{position:absolute;left:0;top:104px;width:552px;height:868px}
+#home img{width:552px;height:420px;object-fit:cover;display:block}
+#home h3{font-size:50px;font-weight:650;line-height:1.08;padding:34px 30px 0}
+#home p{font-size:26px;color:#56585B;padding:18px 30px 0;line-height:1.4}
+#cen{position:absolute;left:0;top:104px;width:552px;height:868px;padding:26px 30px;background:#F7F7F5}
+#cen h3{font-size:54px;font-weight:650}
+#seg{position:relative;display:flex;margin:26px 0 18px;background:#E6E6E3;border-radius:2px;height:72px}
+#seg i{position:absolute;left:0;top:0;width:164px;height:72px;background:#111213;border-radius:2px}
+#seg span{position:relative;flex:1;text-align:center;line-height:72px;font-size:28px;font-weight:500}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:30px 0;box-shadow:0 1px 0 rgba(17,18,19,.12)}
+.row span{font-size:30px}.row b{font-size:40px;font-weight:650;font-variant-numeric:tabular-nums}
+#note{left:0;top:1560px;width:1080px;text-align:center;font-size:30px;color:#A4A7AA}
+/* finał */
+#se{left:0;top:0;width:1080px;height:1920px;background:#111213;color:#F7F7F5;padding:560px 90px 0}
+#e1{font-size:104px;font-weight:650;line-height:1.04;letter-spacing:-.02em}#e1 .g{color:#A4A7AA;display:block}
+#e2{font-size:50px;line-height:1.3;color:#C9CACB;margin-top:56px;max-width:860px}
+#e3{height:70px;margin-top:90px}
+</style></head><body>
+<div id="reel" data-composition-id="reel-priv" data-start="0" data-duration="14" data-width="1080" data-height="1920">
+
+<div id="feedwrap" class="abs clip" data-start="0" data-duration="7.6" data-track-index="0"><div id="feed">
+  <div class="post"><div class="ph"><div class="av">P</div><div><p class="nm">Połysk Detailing</p><p class="tm">2 dni temu</p></div></div><p class="tx">Wolne terminy w&nbsp;tym tygodniu.</p><img src="assets/img/mycie-800.webp" alt=""><p class="cm">24 komentarze</p></div>
+  <div class="post"><div class="ph"><div class="av">P</div><div><p class="nm">Połysk Detailing</p><p class="tm">4 dni temu</p></div></div><p class="tx">Efekt po korekcie lakieru.</p><img src="assets/img/korekta-lakieru-800.webp" alt=""><p class="cm">31 komentarzy</p></div>
+  <div class="post"><div class="ph"><div class="av">P</div><div><p class="nm">Połysk Detailing</p><p class="tm">tydzień temu</p></div></div><p class="tx">SUV po myciu detailingowym.</p><img src="assets/img/mycie-suv-800.webp" alt=""><p class="cm">18 komentarzy</p></div>
+  <div class="post"><div class="ph"><div class="av">P</div><div><p class="nm">Połysk Detailing</p><p class="tm">2 tygodnie temu</p></div></div><p class="tx">Felgi i&nbsp;opony jak nowe.</p><img src="assets/img/opony-800.webp" alt=""><p class="cm">27 komentarzy</p></div>
+  <div class="post"><div class="ph"><div class="av">P</div><div><p class="nm">Połysk Detailing</p><p class="tm">3 tygodnie temu</p></div></div><p class="tx">Zapraszamy, mamy wolny piątek.</p><img src="assets/img/mycie-800.webp" alt=""><p class="cm">22 komentarze</p></div>
+  <div class="post"><div class="ph"><div class="av">P</div><div><p class="nm">Połysk Detailing</p><p class="tm">miesiąc temu</p></div></div><p class="tx">Lakier jak lustro.</p><img src="assets/img/korekta-lakieru-800.webp" alt=""><p class="cm">40 komentarzy</p></div>
+  <div class="post"><div class="ph"><div class="av">P</div><div><p class="nm">Połysk Detailing</p><p class="tm">miesiąc temu</p></div></div><p class="tx">Kolejne auto gotowe.</p><img src="assets/img/mycie-suv-800.webp" alt=""><p class="cm">19 komentarzy</p></div>
+  <div class="post"><div class="ph"><div class="av">P</div><div><p class="nm">Połysk Detailing</p><p class="tm">2 miesiące temu</p></div></div><p class="tx">Sezon zimowy, zapisy trwają.</p><img src="assets/img/opony-800.webp" alt=""><p class="cm">35 komentarzy</p></div>
+  <div class="post"><div class="ph"><div class="av">P</div><div><p class="nm">Połysk Detailing</p><p class="tm">3 miesiące temu</p></div></div><p class="tx">Dziękujemy za zaufanie.</p><img src="assets/img/mycie-800.webp" alt=""><p class="cm">12 komentarzy</p></div>
+</div></div>
+<div id="bubs" class="abs clip" style="left:0;top:0;width:1080px;height:1920px" data-start="0" data-duration="7.6" data-track-index="1"></div>
+<div id="head" class="abs clip" data-start="0" data-duration="7.6" data-track-index="2">
+  <h1 id="h1">POV: chcesz poznać <span class="r">cenę</span></h1><p id="cnt">Przewinięte posty: 0</p></div>
+<div id="ov" class="abs clip" data-start="6.1" data-duration="1.5" data-track-index="3"></div>
+<div id="serio" class="abs clip" data-start="6.1" data-duration="1.5" data-track-index="4"><span class="m"><span>S</span></span><span class="m"><span>e</span></span><span class="m"><span>r</span></span><span class="m"><span>i</span></span><span class="m"><span>o</span></span><span class="m"><span>?</span></span></div>
+
+<div id="sb" class="abs clip" data-start="6.9" data-duration="5.9" data-track-index="5">
+  <h2 id="tb">Na stronie <span class="g">cena jest od&nbsp;razu.</span></h2>
+  <div id="phone"><div id="scr">
+    <div id="bar"><b>Połysk</b><p><span>Usługi</span><span id="mc">Cennik</span><span>Kontakt</span></p></div><div id="ring"></div>
+    <div id="home"><img src="assets/img/korekta-lakieru-800.webp" alt=""><h3>Lakier jak lustro. Wnętrze jak nowe.</h3><p>Studio detailingu w&nbsp;Poznaniu. Ręcznie, bez pośpiechu.</p></div>
+    <div id="cen"><h3>Cennik</h3><div id="seg"><i></i><span>Małe</span><span>Średnie</span><span>SUV</span></div>
+      <div class="row"><span>Mycie detailingowe</span><b data-p="199,249,299">199 zł</b></div>
+      <div class="row"><span>Czyszczenie wnętrza</span><b data-p="349,399,469">349 zł</b></div>
+      <div class="row"><span>Korekta jednoetapowa</span><b data-p="899,1099,1299">899 zł</b></div>
+      <div class="row"><span>Korekta wieloetapowa</span><b data-p="1699,1999,2399">1 699 zł</b></div>
+    </div>
+  </div></div>
+  <p id="note" class="abs">Projekt koncepcyjny Szkico</p>
+</div>
+
+<div id="se" class="abs clip" data-start="11.8" data-duration="2.2" data-track-index="6">
+  <h2 id="e1">Klient zna cenę, <span class="g">zanim zapyta.</span></h2>
+  <p id="e2">Wyślij to komuś, kto ma cennik „na&nbsp;priv”.</p>
+  <img id="e3" src="assets/szkico-lockup-light.svg" alt="szkico">
+</div>
+
+<audio id="mu1" class="clip" data-start="0" data-duration="6.15" data-media-start="30" data-track-index="10" data-volume="0.55" src="assets/music.mp3"></audio>
+<audio id="mu2" class="clip" data-start="6.95" data-duration="7.05" data-media-start="37" data-track-index="11" data-volume="0.55" src="assets/music.mp3"></audio>
+<audio id="x1" class="clip" data-start="1.2" data-duration="1.4" data-track-index="12" data-volume="0.25" src="assets/sfx/ticking.wav"></audio>
+<audio id="x2" class="clip" data-start="2.8" data-duration="1.4" data-track-index="12" data-volume="0.3" src="assets/sfx/ticking.wav"></audio>
+<audio id="x3" class="clip" data-start="1.4" data-duration="0.14" data-track-index="13" data-volume="0.5" src="assets/sfx/pop_soft_1.wav"></audio>
+<audio id="x4" class="clip" data-start="2.6" data-duration="0.35" data-track-index="14" data-volume="0.45" src="assets/sfx/pop_click.wav"></audio>
+<audio id="x5" class="clip" data-start="4.1" data-duration="0.4" data-track-index="15" data-volume="0.4" src="assets/sfx/snap_a.wav"></audio>
+<audio id="x6" class="clip" data-start="5.2" data-duration="0.92" data-track-index="16" data-volume="0.4" src="assets/sfx/riser_short_1.wav"></audio>
+<audio id="x7" class="clip" data-start="6.1" data-duration="2.2" data-track-index="17" data-volume="0.6" src="assets/sfx/cine_impact.wav"></audio>
+<audio id="x8" class="clip" data-start="6.85" data-duration="0.32" data-track-index="18" data-volume="0.45" src="assets/sfx/whoosh_fast_2.wav"></audio>
+<audio id="x9" class="clip" data-start="8.0" data-duration="0.2" data-track-index="19" data-volume="0.6" src="assets/sfx/tick.wav"></audio>
+<audio id="x10" class="clip" data-start="9.9" data-duration="0.16" data-track-index="20" data-volume="0.5" src="assets/sfx/snap_c.wav"></audio>
+<audio id="x11" class="clip" data-start="10.7" data-duration="0.14" data-track-index="21" data-volume="0.5" src="assets/sfx/pop_soft_1.wav"></audio>
+<audio id="x12" class="clip" data-start="11.75" data-duration="0.48" data-track-index="22" data-volume="0.5" src="assets/sfx/whoosh_air_1.wav"></audio>
+<audio id="x13" class="clip" data-start="12.3" data-duration="1.7" data-track-index="23" data-volume="0.35" src="assets/sfx/bell_stab.wav"></audio>
+</div>
+<script>
+// komentarze: stałe pozycje (deterministycznie), coraz gęściej
+const B=[[110,640,'Cena?'],[470,760,'Ile to kosztuje?'],[150,900,'Cena na priv?'],[420,1010,'Odpisaliśmy na priv',1],[90,1110,'Ile za SUV-a?'],[520,1190,'Cena?'],[200,1300,'A korekta ile?'],[560,640,'Priv'],[120,770,'Jaki koszt?'],[420,1300,'Odpisaliśmy na priv',1],[330,850,'Cena?'],[80,1010,'Ile?'],[460,1100,'Też pytam o cenę'],[260,1210,'Cena?'],[540,900,'Ile?'],[90,1390,'Cena?!']];
+const bw=document.getElementById('bubs');
+B.forEach(([x,y,t,d],i)=>{const e=document.createElement('p');e.className='bub'+(d?' d':'');e.id='b'+i;e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';e.style.rotate=((i%3)-1)*3+'deg';bw.appendChild(e)});
+const tl=gsap.timeline({paused:true});
+// A: lenta przyspiesza
+tl.from('#h1',{y:24,duration:.5,ease:'expo.out'},0);
+tl.from('#cnt',{opacity:0,duration:.4,ease:'power2.out'},0.35);
+tl.from('#feed',{y:260,duration:.7,ease:'power3.out'},0.1);
+tl.to('#feed',{y:-5200,duration:5.3,ease:'power3.in'},0.8);
+tl.to('#feed',{filter:'blur(7px)',duration:1.4,ease:'power2.in'},4.7);
+const cnt={n:0};tl.to(cnt,{n:47,duration:5.3,ease:'power3.in',onUpdate:()=>{document.getElementById('cnt').textContent='Przewinięte posty: '+Math.round(cnt.n)}},0.8);
+B.forEach((_,i)=>{const t=1.4+4.55*Math.pow(i/(B.length-1),.75);tl.from('#b'+i,{scale:0,opacity:0,duration:.4,ease:'back.out(2.2)',transformOrigin:'left bottom'},t)});
+// stop: „Serio?”
+tl.from('#ov',{opacity:0,duration:.18,ease:'power2.out'},6.1);
+tl.from('#serio .m>span',{yPercent:115,duration:.55,stagger:.035,ease:'expo.out'},6.18);
+// B: przejście kołem, strona, tap w „Cennik”, przełącznik rozmiaru
+tl.fromTo('#sb',{clipPath:'circle(0px at 540px 1000px)'},{clipPath:'circle(1300px at 540px 1000px)',duration:.6,ease:'expo.inOut'},6.9);
+tl.from('#tb',{y:50,opacity:0,duration:.6,ease:'expo.out'},7.25);
+tl.from('#phone',{y:420,rotationX:18,transformPerspective:1600,duration:.8,ease:'power4.out'},7.15);
+tl.fromTo('#ring',{scale:.2,opacity:.0},{scale:1,opacity:.35,duration:.25,ease:'power2.out'},7.95);
+tl.to('#ring',{scale:1.6,opacity:0,duration:.35,ease:'power2.in'},8.2);
+tl.fromTo('#cen',{xPercent:100},{xPercent:0,duration:.5,ease:'expo.inOut'},8.15);
+tl.to('#home',{xPercent:-30,opacity:.4,duration:.5,ease:'expo.inOut'},8.15);
+tl.from('#cen .row',{y:50,opacity:0,duration:.5,stagger:.12,ease:'power3.out'},8.5);
+tl.from('#seg',{opacity:0,y:20,duration:.4,ease:'back.out(1.6)'},8.45);
+tl.from('#note',{opacity:0,duration:.5,ease:'power1.out'},8.6);
+tl.set('#seg span',{color:'#111213'},6.9);tl.set('#seg span:nth-child(2)',{color:'#F7F7F5'},6.9);
+tl.to('#seg i',{x:164,duration:.4,ease:'back.out(1.4)'},9.9);tl.set('#seg span:nth-child(2)',{color:'#111213'},10.05);tl.set('#seg span:nth-child(3)',{color:'#F7F7F5'},10.05);
+tl.to('#seg i',{x:328,duration:.4,ease:'back.out(1.4)'},10.7);tl.set('#seg span:nth-child(3)',{color:'#111213'},10.85);tl.set('#seg span:nth-child(4)',{color:'#F7F7F5'},10.85);
+const fmt=n=>{const s=String(Math.round(n));return (s.length>3?s.slice(0,-3)+' '+s.slice(-3):s)+' zł'};
+const sz={s:0},rows=[...document.querySelectorAll('#cen b')].map(b=>[b,b.dataset.p.split(',').map(Number)]);
+const upd=()=>rows.forEach(([b,p])=>{const i=Math.min(1,Math.floor(sz.s)),f=sz.s-i;b.textContent=fmt(p[i]+(p[Math.min(2,i+1)]-p[i])*f)});
+tl.to(sz,{s:1,duration:.5,ease:'power2.inOut',onUpdate:upd},9.95);tl.to(sz,{s:2,duration:.5,ease:'power2.inOut',onUpdate:upd},10.75);
+// finał: panel wjeżdża od dołu
+tl.to('#sb',{y:-420,duration:.6,ease:'expo.inOut'},11.8);
+tl.fromTo('#se',{yPercent:100},{yPercent:0,duration:.6,ease:'expo.inOut'},11.8);
+tl.from('#e1',{y:60,opacity:0,duration:.6,ease:'expo.out'},12.2);
+tl.from('#e2',{y:30,opacity:0,duration:.5,ease:'power3.out'},12.55);
+tl.from('#e3',{opacity:0,x:-30,duration:.5,ease:'power2.out'},12.85);
+window.__timelines=window.__timelines||{};window.__timelines['reel-priv']=tl;
+</script></body></html>
