@@ -9,7 +9,7 @@ const FONT = `@font-face{font-family:Jost;src:url(${R}/sites/szkico/fonts/jost-l
 @font-face{font-family:Jost;src:url(${R}/sites/szkico/fonts/jost-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900}`;
 const INK = '#111213', PAPER = '#F7F7F5', RED = '#C2362F', CONC = '#E6E6E3';
 // Wyróżnione relacje: krótkie nazwy (Instagram ucina ok. 15 znaków)
-const HL = [['cennik', 'tag', 'Cennik'], ['realizacje', 'monitor-smartphone', 'Realizacje'], ['proces', 'pencil-line', 'Jak pracujemy'], ['faq', 'circle-help', 'Pytania'], ['kontakt', 'message-circle', 'Kontakt']];
+const HL = [['cennik', 'tag', 'Cennik'], ['realizacje', 'monitor-smartphone', 'Realizacje'], ['proces', 'pencil-line', 'Proces'], ['faq', 'circle-help', 'Pytania'], ['kontakt', 'message-circle', 'Kontakt']];
 const BIO = {
   name: 'Szkico · strony internetowe',
   category: 'Projektant stron internetowych',
