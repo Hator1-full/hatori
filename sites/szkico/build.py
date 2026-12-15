@@ -15,6 +15,7 @@ P = {k: int(v) for k, v in re.findall(r'(\w+):\s*(\d+)\s*[,\n]', CFG.split('pric
 DEMO = 'demo: true' in CFG
 EMAIL = re.search(r"email:\s*'([^']*)'", CFG)[1]
 PHONE = re.search(r"phone:\s*'([^']*)'", CFG)[1]
+WA = "https://wa.me/" + re.sub(r"\D", "", PHONE) + "?text=" + quote("Dzień dobry, chcę umówić bezpłatną konsultację.")
 LOGO = (HERE.parents[1] / 'studio/brand/logo/szkico-lockup-current.svg').read_text().strip()
 LOGO = LOGO.replace('<svg ', '<svg class="logo" ', 1)
 
@@ -89,7 +90,7 @@ def page(path, title, desc, body, photo=None, dark_top=True):
   <div class="wrap ftr-grid">
     <div class="ftr-brand">{LOGO}<p>Strony internetowe dla firm.<br>Od szkicu do strony.</p></div>
     <div><p class="meta">Mapa</p><a href="{r or './'}">Start</a>{''.join(f'<a href="{r}{h}">{t}</a>' for h, t in NAV)}</div>
-    <div><p class="meta">Kontakt</p><a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a><span data-contact="phone"></span><a data-contact="instagram" href="#" hidden>Instagram</a><span data-contact="hours"></span></div>
+    <div><p class="meta">Kontakt</p><a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a><span data-contact="phone"></span><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a data-contact="instagram" href="#" hidden>Instagram</a><span data-contact="hours"></span></div>
     <div><p class="meta">Informacje</p><a href="{r}polityka-prywatnosci/">Polityka prywatności</a><button type="button" class="linkbtn" data-cookie-settings>Ustawienia cookies</button></div>
   </div>
   <div class="wrap ftr-low"><span>© 2026 Szkico</span><span class="meta">Zdjęcia: Unsplash (licencja Unsplash). Projekty w realizacjach są koncepcyjne.</span></div>
@@ -340,7 +341,7 @@ def kontakt():
     <p>Po wiadomości umawiamy 20-minutową rozmowę. Konsultacja jest bezpłatna i do niczego nie zobowiązuje: po niej dostajesz propozycję zakresu i stałą cenę.</p>
     <p class="cinfo"><span class="meta">E-mail</span><a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a></p>
     <p class="cinfo" data-contact-wrap="phone" hidden><span class="meta">Telefon</span><span data-contact="phone"></span></p>
-    <a class="btn btn-line btn-line-dark wa" href="https://wa.me/{re.sub(r'\D', '', PHONE)}?text={quote('Dzień dobry, chcę umówić bezpłatną konsultację.')}" target="_blank" rel="noopener">Napisz na WhatsApp</a>
+    <a class="btn btn-line btn-line-dark wa" href="{WA}" target="_blank" rel="noopener">Napisz na WhatsApp</a>
   </div>
   <form class="form rv" id="lead" novalidate>
     <div class="f2"><label>Imię<input name="imie" autocomplete="given-name" required></label><label>Firma<input name="firma" autocomplete="organization"></label></div>
