@@ -15,7 +15,7 @@ window.SZKICO = {
   form: {
     // Web3Forms: darmowy klucz na web3forms.com (klucz publiczny, nie jest sekretem).
     // Pusty = formularz otwiera program pocztowy z gotową wiadomością (mailto).
-    web3formsKey: ''
+    web3formsKey: '20615d60-95e8-4ded-94f1-333569410a7d'
   },
   analytics: {
     // Ładuje się WYŁĄCZNIE po zgodzie „analityczne” w banerze cookies.
