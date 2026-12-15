@@ -132,7 +132,7 @@ async function reel3s(b, tmp) {
     <div class="os-top"><u>Strona główna</u><u>O firmie</u><u>Galeria</u><u>Kontakt</u></div>
     <div class="os-ban">WITAMY NA STRONIE<br>NASZEJ FIRMY</div><div class="os-img"></div>
     <p id="tx">Nasza firma działa na rynku od wielu lat. Oferujemy szeroki zakres usług na najwyższym poziomie, z dbałością o każdy szczegół oraz indywidualnym podejściem do każdego klienta. Zapraszamy do zapoznania się z naszą ofertą.</p>
-    <p class="os-pr" id="pr">Cennik: ceny ustalane indywidualnie. Prosimy o kontakt.</p>
+    <p class="os-pr" id="pr">Cennik: ceny ustalane indywidualnie. <span id="kt">Prosimy o kontakt.</span></p>
     <p>Posiadamy wieloletnie doświadczenie oraz nowoczesny sprzęt. Realizujemy zlecenia dla klientów indywidualnych i firm. Zachęcamy do odwiedzenia zakładki Galeria, gdzie prezentujemy wybrane realizacje z ostatnich lat.</p>
     <div class="os-img" style="height:120px"></div>
     <p>Szczegóły oferty oraz dane kontaktowe znajdą Państwo w zakładce Kontakt. Odpowiadamy na wiadomości w ciągu kilku dni roboczych.</p>
@@ -148,7 +148,7 @@ async function reel3s(b, tmp) {
   const L=${JSON.stringify(L)},W=${JSON.stringify(W)},B=${JSON.stringify(B)},IMP=${JSON.stringify(IMP)},FL=${JSON.stringify(FL)};
   const H=${H},N2=${N2},N1=${N1},MINUS=${MINUS},OUT=${OUT};
   let T1={};const R=id=>{const r=document.getElementById(id).getBoundingClientRect(),o=document.getElementById('i1').getBoundingClientRect();return [(r.x-o.x)/1.2,(r.y-o.y)/1.2,r.width/1.2,r.height/1.2]};
-  window.setup=()=>{T1.pr=R('pr');T1.tx=R('tx');T1.nav=[150,2,232,24];
+  window.setup=()=>{T1.pr=R('pr');T1.tx=R('tx');T1.nav=R('kt');
     c1.setAttribute('d',roughOval(...T1.pr));c2.setAttribute('d',roughOval(...T1.nav));c3.setAttribute('d',roughOval(...T1.tx));
     d1.setAttribute('d',roughOval(16,718,140,97));d2.setAttribute('d',roughOval(16,576,358,52));};
   // najazd na fragment telefonu: punkt (x,y w px strony 390) ląduje w środku ekranu telefonu
@@ -166,7 +166,12 @@ async function reel3s(b, tmp) {
     num.style.filter='none';
     // PRZED: twarde cięcie, najazdy na problemy
     const show1=t>=H&&t<W.wych.e+.28;p1.style.opacity=show1?1:0;
-    zoomIn(i1,[0,0],0,1);
+    // najazd na problem, o którym mówi lektor (wewnątrz ekranu: nie zasłania napisów)
+    // wiersze są na całą szerokość: najazd od lewej (czyta się od początku), menu od prawej (tam „Kontakt”)
+    const Z1=[[L.a3.s,T1.pr,0],[L.a4.s,T1.nav,mid(T1.nav)[0]],[L.a5.s,T1.tx,0]];let zp=[0,0],zk=0;
+    for(const [s0,r,x] of Z1)if(t>=s0-.1){zp=[x,mid(r)[1]];zk=eio(seg(t,s0-.1,s0+.25));}
+    if(t>=W.wych.s)zk*=1-eo(seg(t,W.wych.s,W.wych.s+.3));
+    zoomIn(i1,zp,zk,2.1);
     const enter=eo(seg(t,H,H+.16));const go=eio(seg(t,W.wych.e,W.wych.e+.25));
     p1.style.transform='translateX('+(-go*1400)+'px) scale('+(1+.3*(1-enter))+')';
     p1.style.filter=go>0?'blur('+go*18+'px)':(enter<1?'blur('+(1-enter)*12+'px)':'none');
@@ -175,7 +180,10 @@ async function reel3s(b, tmp) {
     slam(minus,t,MINUS,L.a7.s-.05,.6);
     // PO: drop
     const in2=eo(seg(t,L.a7.s,L.a7.s+.2));p2.style.opacity=t>=L.a7.s&&t<OUT+.95?1:0;
-    zoomIn(i2,[0,0],0,1);
+    const Z2=[[W.cena.s,[86,766]]];let zq=[0,0],zj=0;
+    for(const [s0,q] of Z2)if(t>=s0-.1){zq=q;zj=eio(seg(t,s0-.1,s0+.25));}
+    if(t>=W.tel.s-.15)zj*=1-eo(seg(t,W.tel.s-.15,W.tel.s+.2));
+    zoomIn(i2,zq,zj,1.9);
     p2.style.transform='scale('+(1+.4*(1-in2))+')';p2.style.filter=in2<1?'blur('+(1-in2)*16+'px)':'none';
     draw(d1,eo(seg(t,W.cena.s+.05,W.cena.s+.4)));draw(d2,eo(seg(t,W.tel.s+.05,W.tel.s+.4)));
     slam(k0,t,L.a7.s,W.cena.s-.05,.2);slam(k4,t,W.cena.s-.05,W.tel.s-.05,.2);slam(k5,t,W.tel.s-.05,OUT+1,.2);
