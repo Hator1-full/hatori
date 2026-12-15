@@ -1,0 +1,72 @@
+{
+ "key": "fe07013382",
+ "text": "Cenę znasz przed startem. Wizytówka od siedmiuset dziewięćdziesięciu dziewięciu złotych, domena w cenie.",
+ "dur": 5.433,
+ "words": [
+  {
+   "w": "Cenę",
+   "s": 0.0,
+   "e": 0.383
+  },
+  {
+   "w": "znasz",
+   "s": 0.441,
+   "e": 0.755
+  },
+  {
+   "w": "przed",
+   "s": 0.789,
+   "e": 0.987
+  },
+  {
+   "w": "startem.",
+   "s": 1.022,
+   "e": 1.521
+  },
+  {
+   "w": "Wizytówka",
+   "s": 1.544,
+   "e": 2.194
+  },
+  {
+   "w": "od",
+   "s": 2.368,
+   "e": 2.519
+  },
+  {
+   "w": "siedmiuset",
+   "s": 2.554,
+   "e": 3.019
+  },
+  {
+   "w": "dziewięćdziesięciu",
+   "s": 3.042,
+   "e": 3.657
+  },
+  {
+   "w": "dziewięciu",
+   "s": 3.68,
+   "e": 4.005
+  },
+  {
+   "w": "złotych,",
+   "s": 4.04,
+   "e": 4.4
+  },
+  {
+   "w": "domena",
+   "s": 4.423,
+   "e": 4.737
+  },
+  {
+   "w": "w",
+   "s": 4.76,
+   "e": 4.795
+  },
+  {
+   "w": "cenie.",
+   "s": 4.83,
+   "e": 5.433
+  }
+ ]
+}

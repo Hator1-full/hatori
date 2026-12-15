@@ -1,0 +1,42 @@
+{
+ "key": "8f31d590ad",
+ "text": "Tyle klient daje Twojej stronie, zanim wyjdzie.",
+ "dur": 2.136,
+ "words": [
+  {
+   "w": "Tyle",
+   "s": 0.0,
+   "e": 0.232
+  },
+  {
+   "w": "klient",
+   "s": 0.267,
+   "e": 0.58
+  },
+  {
+   "w": "daje",
+   "s": 0.604,
+   "e": 0.778
+  },
+  {
+   "w": "Twojej",
+   "s": 0.801,
+   "e": 1.045
+  },
+  {
+   "w": "stronie,",
+   "s": 1.08,
+   "e": 1.44
+  },
+  {
+   "w": "zanim",
+   "s": 1.463,
+   "e": 1.683
+  },
+  {
+   "w": "wyjdzie.",
+   "s": 1.73,
+   "e": 2.136
+  }
+ ]
+}

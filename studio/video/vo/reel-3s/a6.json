@@ -1,0 +1,22 @@
+{
+ "key": "b816586e90",
+ "text": "Wychodzi. Do konkurencji.",
+ "dur": 2.74,
+ "words": [
+  {
+   "w": "Wychodzi.",
+   "s": 0.0,
+   "e": 0.639
+  },
+  {
+   "w": "Do",
+   "s": 1.149,
+   "e": 1.265
+  },
+  {
+   "w": "konkurencji.",
+   "s": 1.312,
+   "e": 2.74
+  }
+ ]
+}
