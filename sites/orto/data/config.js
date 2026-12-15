@@ -19,7 +19,9 @@ window.ORTO = {
   },
   analytics: {
     // Ładuje się WYŁĄCZNIE po zgodzie „analityczne” w banerze cookies.
-    ga4: ''   // np. 'G-XXXXXXX'
+    ga4: '',   // np. 'G-XXXXXXX'
+    // Ładuje się WYŁĄCZNIE po zgodzie „marketingowe”. Zdarzenie Lead po wysłaniu formularza.
+    metaPixel: ''   // np. '123456789012345' (Menedżer zdarzeń Meta)
   },
   // Ceny w zł (zatwierdzony cennik). Klucze: kalkulator i teksty (data-price="...").
   prices: {

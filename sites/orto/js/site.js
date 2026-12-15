@@ -39,7 +39,17 @@
       window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
       gtag('js', new Date()); gtag('config', C.analytics.ga4, { anonymize_ip: true });
     }
+    // Meta Pixel: tylko po zgodzie „marketingowe”
+    if (c && c.marketing && C.analytics && C.analytics.metaPixel && !window.fbq) {
+      const n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      n.queue = []; n.loaded = true; n.version = '2.0'; window._fbq = n;
+      const s = document.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.appendChild(s);
+      fbq('init', C.analytics.metaPixel); fbq('track', 'PageView');
+    }
   };
+  // źródło wejścia z reklamy (utm) zapamiętane na czas wizyty, trafia do treści zapytania
+  const utm = new URLSearchParams(location.search);
+  if (utm.get('utm_campaign')) sessionStorage.setItem('orto-utm', ['utm_source', 'utm_campaign', 'utm_content'].map(k => utm.get(k) || '-').join(' / '));
   const save = c => { localStorage.setItem(KEY, JSON.stringify({ ...c, t: Date.now() })); box.hidden = true; apply(c); };
   const show = () => { const c = read() || {}; an.checked = !!c.analytics; mk.checked = !!c.marketing; box.hidden = false; };
   box.addEventListener('click', e => {
@@ -92,18 +102,19 @@
       if (bad) { st.classList.add('err'); st.textContent = st.textContent || 'Uzupełnij zaznaczone pola.'; bad.focus(); return; }
       if (f.botcheck.value) return;
       const tematy = $$('[name=temat]:checked', f).map(i => i.value).join(', ') || 'nie wybrano';
-      const text = `Imię: ${f.imie.value}\nFirma: ${f.firma.value}\nE-mail: ${email}\nTelefon: ${tel}\nTemat: ${tematy}\nObecna strona: ${f.link.value}\n\n${f.wiadomosc.value}`;
+      const text = `Imię: ${f.imie.value}\nFirma: ${f.firma.value}\nE-mail: ${email}\nTelefon: ${tel}\nTemat: ${tematy}\nObecna strona: ${f.link.value}\nŹródło: ${sessionStorage.getItem('orto-utm') || 'bezpośrednio'}\n\n${f.wiadomosc.value}`;
       const key = C.form && C.form.web3formsKey;
+      const lead = () => { if (window.fbq) fbq('track', 'Lead'); if (window.gtag) gtag('event', 'generate_lead'); };
       if (!key) {
         location.href = `mailto:${ct.email}?subject=${encodeURIComponent('Zapytanie ze strony: ' + tematy)}&body=${encodeURIComponent(text)}`;
-        st.classList.add('ok'); st.textContent = 'Otwieramy Twój program pocztowy z gotową wiadomością.'; return;
+        lead(); st.classList.add('ok'); st.textContent = 'Otwieramy Twój program pocztowy z gotową wiadomością.'; return;
       }
       const btn = f.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = 'Wysyłanie…';
       try {
         const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ access_key: key, subject: 'ORTO: ' + tematy, from_name: 'Strona ORTO', message: text, botcheck: '' }) });
         if (!r.ok) throw 0;
-        f.reset(); st.classList.add('ok'); st.textContent = 'Dziękujemy. Odpowiemy zwykle w ciągu jednego dnia roboczego.';
+        f.reset(); lead(); st.classList.add('ok'); st.textContent = 'Dziękujemy. Odpowiemy zwykle w ciągu jednego dnia roboczego.';
       } catch { st.classList.add('err'); st.textContent = `Nie udało się wysłać. Napisz bezpośrednio: ${ct.email}`; }
       btn.disabled = false;
     });

@@ -1,0 +1,284 @@
+{
+ "status": "DRAFT — nic nie jest uruchomione. Start kampanii i każdy wydatek tylko po wyraźnej zgodzie właściciela.",
+ "landing": "https://hator1-full.github.io/hatori/orto/kontakt/",
+ "offer": "Bezpłatna konsultacja (20 minut): jakiej strony potrzebujesz, co zrobić z obecną, stała cena.",
+ "campaigns": [
+  {
+   "id": "nowa-strona",
+   "name": "ORTO · Nowa strona · Konsultacja",
+   "objective": "Leady (formularz na stronie, zdarzenie Lead po zgodzie na cookies) albo Ruch na start, gdy brak piksela",
+   "audience": "Polska, 28–60 lat, właściciele i kadra małych firm: zainteresowania „Małe firmy”, „Przedsiębiorczość”, „Własna działalność”; administratorzy stron na Facebooku. Wykluczyć osoby, które już wysłały formularz.",
+   "placements": "Feed Instagram i Facebook (4:5), Stories i Reels (9:16)",
+   "photo": "p1076",
+   "shot": "slodowa",
+   "temat": "nowa strona",
+   "creatives": [
+    {
+     "id": "A",
+     "layout": "photo",
+     "kicker": "Strony internetowe dla firm",
+     "headline": [
+      "Firma w dobrym",
+      "kadrze."
+     ],
+     "primary": "Klienci oceniają firmę po stronie, zanim zadzwonią. Projektujemy i budujemy strony, które wyglądają tak dobrze, jak naprawdę pracujesz. Stała cena od 499 zł, start w 2–3 tygodnie.",
+     "title": "Strona firmowa od 499 zł",
+     "desc": "Bezpłatna konsultacja",
+     "cta": "Dowiedz się więcej"
+    },
+    {
+     "id": "B",
+     "layout": "shot",
+     "t": [
+      "Strona, która",
+      "pracuje na telefonie."
+     ],
+     "b": "Słodowa bar, projekt koncepcyjny ORTO.",
+     "primary": "Większość klientów wejdzie na Twoją stronę z telefonu. Menu, cennik i kontakt muszą być pod kciukiem. Zobacz, jak to robimy, i umów bezpłatną konsultację.",
+     "title": "Zobacz nasze projekty",
+     "desc": "Konsultacja bez zobowiązań",
+     "cta": "Dowiedz się więcej"
+    },
+    {
+     "id": "C",
+     "layout": "prices",
+     "kicker": "Cennik ORTO",
+     "headline": [
+      "Ile kosztuje strona?",
+      "Bez „zależy”."
+     ],
+     "primary": "Landing 499 zł, wizytówka 799 zł, strona firmowa 1 199 zł. Domena w cenie, cena ustalona przed startem. Na bezpłatnej konsultacji dobierzemy pakiet.",
+     "title": "Stała cena od 499 zł",
+     "desc": "Domena w cenie",
+     "cta": "Dowiedz się więcej"
+    }
+   ]
+  },
+  {
+   "id": "redesign",
+   "name": "ORTO · Redesign · Konsultacja",
+   "objective": "Leady",
+   "audience": "Polska, 30–60 lat, właściciele firm usługowych i produkcyjnych. Lepiej działa niestandardowa grupa: odwiedzający stronę ORTO z ostatnich 30 dni (po zgodzie na cookies).",
+   "placements": "Feed 4:5, Stories 9:16",
+   "photo": "p892",
+   "shot": "polysk-detailing",
+   "temat": "redesign",
+   "creatives": [
+    {
+     "id": "A",
+     "layout": "photo",
+     "kicker": "Redesign strony",
+     "headline": [
+      "Strona sprzed lat",
+      "odstrasza klientów."
+     ],
+     "primary": "Strona, która nie działa na telefonie i ładuje się wieki, traci klientów każdego dnia. Zmieniamy wygląd, szybkość i drogę do kontaktu, a adres i pozycje w Google zostają.",
+     "title": "Nowy wygląd, ten sam adres",
+     "desc": "Bezpłatna konsultacja",
+     "cta": "Dowiedz się więcej"
+    },
+    {
+     "id": "B",
+     "layout": "list",
+     "kicker": "Test w 10 sekund",
+     "headline": [
+      "Twoja strona",
+      "ma 5+ lat?"
+     ],
+     "list": [
+      "Tekst czytelny na telefonie",
+      "Telefon widoczny od razu",
+      "Ceny bez „na zapytanie”",
+      "Ładuje się w 3 sekundy",
+      "Formularz, który działa"
+     ],
+     "primary": "Sprawdź swoją stronę z tą listą. Jeśli brakuje dwóch punktów, tracisz klientów. Na bezpłatnej konsultacji powiemy, co zostawić, a co zmienić.",
+     "title": "Sprawdź swoją stronę",
+     "desc": "Konsultacja w 20 minut",
+     "cta": "Dowiedz się więcej"
+    },
+    {
+     "id": "C",
+     "layout": "shot",
+     "t": [
+      "Redesign zachowuje",
+      "pozycje w Google."
+     ],
+     "b": "Połysk, projekt koncepcyjny ORTO.",
+     "primary": "Zostawiamy adresy, przenosimy treści, które działają, ustawiamy przekierowania. Klient widzi nową stronę, Google widzi ten sam adres. Cena jak pakietu o podobnej liczbie podstron.",
+     "title": "Redesign od 799 zł",
+     "desc": "Adres i domena zostają",
+     "cta": "Dowiedz się więcej"
+    }
+   ]
+  },
+  {
+   "id": "nieruchomosci",
+   "name": "ORTO · Nieruchomości · Konsultacja",
+   "objective": "Leady",
+   "audience": "Polska, duże i średnie miasta, 28–60 lat. Zainteresowania: „Agent nieruchomości”, „Pośrednictwo w obrocie nieruchomościami”, „Real estate”. Lista zainteresowań do sprawdzenia w Menedżerze reklam.",
+   "placements": "Feed 4:5, Stories 9:16",
+   "photo": "p887",
+   "shot": "oktan",
+   "temat": "nowa strona",
+   "creatives": [
+    {
+     "id": "A",
+     "layout": "photo",
+     "kicker": "Strony dla biur nieruchomości",
+     "headline": [
+      "Oferty, które",
+      "widać w telefonie."
+     ],
+     "primary": "Klient przegląda mieszkania wieczorem na telefonie. Strona biura z katalogiem ofert, filtrami i szybkim kontaktem do agenta. Stała cena, start w 2–3 tygodnie.",
+     "title": "Strona z katalogiem ofert",
+     "desc": "Bezpłatna konsultacja",
+     "cta": "Dowiedz się więcej"
+    },
+    {
+     "id": "B",
+     "layout": "list",
+     "kicker": "Biuro nieruchomości",
+     "headline": [
+      "Co musi mieć",
+      "strona biura?"
+     ],
+     "list": [
+      "Katalog ofert z filtrami",
+      "Zdjęcia, które się szybko ładują",
+      "Kontakt do agenta przy ofercie",
+      "Wersja po angielsku",
+      "Samodzielne dodawanie ofert"
+     ],
+     "primary": "Pięć rzeczy, bez których strona biura nieruchomości nie sprzedaje. Robimy je w każdym projekcie. Umów bezpłatną konsultację.",
+     "title": "Strona biura od 1 199 zł",
+     "desc": "Katalog ofert w cenie",
+     "cta": "Dowiedz się więcej"
+    },
+    {
+     "id": "C",
+     "layout": "shot",
+     "t": [
+      "Katalog, filtry,",
+      "rezerwacja."
+     ],
+     "b": "OKTAN, projekt koncepcyjny ORTO (wynajem aut). Ten sam układ działa dla ofert mieszkań.",
+     "primary": "Tak wygląda katalog z filtrami i rezerwacją w naszym projekcie koncepcyjnym. Ten sam układ przenosimy na oferty mieszkań i domów.",
+     "title": "Zobacz, jak działa katalog",
+     "desc": "Projekt koncepcyjny",
+     "cta": "Dowiedz się więcej"
+    }
+   ]
+  },
+  {
+   "id": "budowlanka",
+   "name": "ORTO · Budownictwo i produkcja · Konsultacja",
+   "objective": "Leady",
+   "audience": "Polska, 30–60 lat. Zainteresowania: „Budownictwo”, „Generalny wykonawca”, „Produkcja”, „Stolarstwo”. Właściciele firm.",
+   "placements": "Feed 4:5, Stories 9:16",
+   "photo": "p617",
+   "shot": "komis-auto",
+   "temat": "nowa strona",
+   "creatives": [
+    {
+     "id": "A",
+     "layout": "photo",
+     "kicker": "Strony dla firm budowlanych",
+     "headline": [
+      "Realizacje mówią",
+      "więcej niż slogan."
+     ],
+     "primary": "Inwestor chce zobaczyć, co już zbudowałeś. Strona z realizacjami, zakresem usług i szybkim zapytaniem o wycenę. Stała cena, start w 2–3 tygodnie.",
+     "title": "Strona z realizacjami",
+     "desc": "Bezpłatna konsultacja",
+     "cta": "Dowiedz się więcej"
+    },
+    {
+     "id": "B",
+     "layout": "list",
+     "kicker": "Budownictwo i produkcja",
+     "headline": [
+      "Strona, która",
+      "zbiera zapytania."
+     ],
+     "list": [
+      "Galeria realizacji",
+      "Zakres usług i obszar działania",
+      "Formularz wyceny ze zdjęciem",
+      "Certyfikaty i referencje",
+      "Wersja po angielsku lub niemiecku"
+     ],
+     "primary": "Strona firmy budowlanej ma zbierać zapytania o wycenę. Tak ją projektujemy. Umów bezpłatną konsultację i dostań stałą cenę przed startem.",
+     "title": "Strona firmowa od 1 199 zł",
+     "desc": "Formularz wyceny w cenie",
+     "cta": "Dowiedz się więcej"
+    },
+    {
+     "id": "C",
+     "layout": "shot",
+     "t": [
+      "12 podstron,",
+      "jedna stała cena."
+     ],
+     "b": "Brzozowa Auto, projekt koncepcyjny ORTO.",
+     "primary": "Duża strona też może mieć stałą cenę. W tym projekcie koncepcyjnym jest 12 podstron, katalog i formularze. Policzymy Twoją na konsultacji.",
+     "title": "Policz swoją stronę",
+     "desc": "Konsultacja bez zobowiązań",
+     "cta": "Dowiedz się więcej"
+    }
+   ]
+  },
+  {
+   "id": "auto",
+   "name": "ORTO · Branża auto · Konsultacja",
+   "objective": "Leady",
+   "audience": "Polska, 25–55 lat. Zainteresowania: „Detailing”, „Komis samochodowy”, „Warsztat samochodowy”, „Wynajem samochodów”. Właściciele firm.",
+   "placements": "Feed 4:5, Stories i Reels 9:16 (można użyć reel-oktan.mp4)",
+   "photo": "p352",
+   "shot": "oktan",
+   "temat": "nowa strona",
+   "creatives": [
+    {
+     "id": "A",
+     "layout": "photo",
+     "kicker": "Strony dla branży auto",
+     "headline": [
+      "Detailing, komis,",
+      "wynajem, warsztat."
+     ],
+     "primary": "Mamy cztery gotowe koncepcje stron dla branży motoryzacyjnej: wynajem aut sportowych, komis, detailing, warsztat. Zobacz je i umów bezpłatną konsultację.",
+     "title": "4 koncepcje dla branży auto",
+     "desc": "Bezpłatna konsultacja",
+     "cta": "Dowiedz się więcej"
+    },
+    {
+     "id": "B",
+     "layout": "shot",
+     "t": [
+      "Wynajem aut",
+      "z kalendarzem."
+     ],
+     "b": "OKTAN, projekt koncepcyjny ORTO.",
+     "primary": "Kalendarz wolnych terminów, cennik za dobę i rezerwacja w trzech krokach. Tak wygląda strona wynajmu w naszym projekcie koncepcyjnym.",
+     "title": "Zobacz projekt OKTAN",
+     "desc": "Projekt koncepcyjny",
+     "cta": "Dowiedz się więcej"
+    },
+    {
+     "id": "C",
+     "layout": "shot",
+     "t": [
+      "Cennik detailingu",
+      "pod rozmiar auta."
+     ],
+     "b": "Połysk, projekt koncepcyjny ORTO.",
+     "primary": "Klient wybiera rozmiar auta i od razu widzi cenę. Mniej pytań w wiadomościach, więcej rezerwacji. Zrobimy to dla Twojej firmy.",
+     "title": "Strona detailingu od 799 zł",
+     "desc": "Cennik z przełącznikiem",
+     "cta": "Dowiedz się więcej",
+     "shot": "polysk-detailing"
+    }
+   ]
+  }
+ ]
+}
