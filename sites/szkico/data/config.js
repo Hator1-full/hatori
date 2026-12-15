@@ -8,7 +8,7 @@ window.SZKICO = {
   contact: {
     email: 'kontakt@szkico.pl',
     phone: '+48 796 764 404',
-    instagram: '',                     // np. 'https://www.instagram.com/szkico.studio/' po rejestracji
+    instagram: 'https://www.instagram.com/szkico.pl/',                     // np. 'https://www.instagram.com/szkico.studio/' po rejestracji
     city: 'Polska, praca zdalnie i na miejscu',
     hours: 'pon.–pt. 9:00–17:00'
   },
