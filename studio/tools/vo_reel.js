@@ -6,7 +6,7 @@
 // cięcia i akcenty w rytm, potrząsanie kamery na uderzeniach, najazdy, błyski, glitch, inne SFX w każdej rolce,
 // elementy nigdy nie wychodzą poza swoje kontenery (cyfra mieści się w okręgu).
 const { chromium } = require('playwright');
-const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), { execFileSync } = require('node:child_process');
+const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), { execFileSync, spawnSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '../..'), FPS = 30, TAIL = 2.0;
 const furl = p => pathToFileURL(path.resolve(ROOT, p)).href;
@@ -105,8 +105,8 @@ async function reel3s(b, tmp) {
   const H = L.a3.s - 0.08;                                  // koniec haczyka
   const N2 = snap(B.filter(x => x > 0.5 && x < H - 1), L.a2.s), N1 = snap(B.filter(x => x > N2 + .3 && x < H - .3), (L.a2.s + L.a2.e) / 2);
   const MINUS = W.wych.e + .12, OUT = L.a9.s - .2;
-  const IMP = [[0.02, .5], [N2, .7], [N1, .9], [H, .8], [L.a3.s + .05, .5], [L.a4.s + .05, .5], [L.a5.s + .05, .5], [MINUS, 1.3], [L.a7.s, 1.6], [W.cena.s, .6], [W.tel.s, .6], [OUT + .95, .9]];
-  const FL = [[H, .5, '#E8675F'], [MINUS, .35, '#C2362F'], [L.a7.s, 1, '#fff'], [OUT + .95, .5, '#fff']];
+  const IMP = [[MINUS, .5], [L.a7.s, .6]];
+  const FL = [[L.a7.s, .5, '#fff']];
   const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${furl('design/fonts/jost/jost.css')}"><style>${CSS}
   body{--sub:#A4A7AA;--hl:#E8675F}
   #ringw{left:180px;top:610px;width:720px;height:720px;z-index:3}
@@ -163,38 +163,32 @@ async function reel3s(b, tmp) {
     const nk=eo(seg(t,n0,n0+.18));num.style.transform='scale('+(1+.08*(1-nk))+')';
     const out=t<H?1:0;num.style.opacity=out;ringw.style.opacity=out;h0.style.opacity=out;
     const C=2*Math.PI*340;rg.style.strokeDasharray=C;rg.style.strokeDashoffset=C*seg(t,0,H);
-    const gj=glitch(num,t,H-.2,H);if(!gj)num.style.filter='none';ringw.style.transform='translateX('+gj+'px)';
+    num.style.filter='none';
     // PRZED: twarde cięcie, najazdy na problemy
     const show1=t>=H&&t<W.wych.e+.28;p1.style.opacity=show1?1:0;
-    const zin=x=>eo(seg(t,x,x+.22));
-    if(t<L.a4.s)zoomIn(i1,mid(T1.pr),zin(L.a3.s-.05),1.9);
-    else if(t<L.a5.s)zoomIn(i1,mid(T1.nav),zin(L.a4.s-.05),2.1);
-    else zoomIn(i1,mid(T1.tx),zin(L.a5.s-.05)*(1-eo(seg(t,L.a6.s,L.a6.s+.2))),2.2);
+    zoomIn(i1,[0,0],0,1);
     const enter=eo(seg(t,H,H+.16));const go=eio(seg(t,W.wych.e,W.wych.e+.25));
     p1.style.transform='translateX('+(-go*1400)+'px) scale('+(1+.3*(1-enter))+')';
-    const gj2=glitch(p1,t,W.wych.s,W.wych.e);if(!gj2)p1.style.filter=go>0?'blur('+go*18+'px)':(enter<1?'blur('+(1-enter)*12+'px)':'none');else p1.style.transform+=' translateX('+gj2+'px)';
+    p1.style.filter=go>0?'blur('+go*18+'px)':(enter<1?'blur('+(1-enter)*12+'px)':'none');
     draw(c1,eo(seg(t,L.a3.s+.05,L.a3.s+.4)));draw(c2,eo(seg(t,L.a4.s+.05,L.a4.s+.4)));draw(c3,eo(seg(t,L.a5.s+.05,L.a5.s+.4)));
     slam(k1,t,L.a3.s,L.a4.s,.2);slam(k2,t,L.a4.s,L.a5.s,.2);slam(k3,t,L.a5.s,W.wych.e,.2);
     slam(minus,t,MINUS,L.a7.s-.05,.6);
     // PO: drop
     const in2=eo(seg(t,L.a7.s,L.a7.s+.2));p2.style.opacity=t>=L.a7.s&&t<OUT+.95?1:0;
-    if(t<W.tel.s-.05)zoomIn(i2,[86,766],eo(seg(t,W.cena.s-.05,W.cena.s+.17)),1.6);
-    else zoomIn(i2,[195,640],eo(seg(t,W.tel.s-.05,W.tel.s+.17))*(1-eo(seg(t,OUT,OUT+.3))),1.12);
+    zoomIn(i2,[0,0],0,1);
     p2.style.transform='scale('+(1+.4*(1-in2))+')';p2.style.filter=in2<1?'blur('+(1-in2)*16+'px)':'none';
     draw(d1,eo(seg(t,W.cena.s+.05,W.cena.s+.4)));draw(d2,eo(seg(t,W.tel.s+.05,W.tel.s+.4)));
     slam(k0,t,L.a7.s,W.cena.s-.05,.2);slam(k4,t,W.cena.s-.05,W.tel.s-.05,.2);slam(k5,t,W.tel.s-.05,OUT+1,.2);
-    camera(t,B,IMP,t>=L.a7.s&&t<OUT?1+.03*seg(t,L.a7.s,OUT):1);flash(t,FL);
+    camera(t,[],IMP);flash(t,FL);
     caption(t,L,['a1','a2','a8']);endcard(t,OUT+.1);
   };</script></body></html>`;
-  // każde zdarzenie ma swój dźwięk (uwaga właściciela: nie powtarzać tych samych SFX)
-  const sfx = [['drum_impact', 0.0, -6], ['ticking', 0.0, -10], ['ticking', 1.4, -10], ['snare_comp', N2, -6], ['snare_delay', N1, -5],
-    ['glitch_a', H - .22, -6], ['laser', H, -8],
-    ['metal_hit', L.a3.s + .05, -7], ['rim_shot', L.a4.s + .05, -6], ['snap_a', L.a5.s + .05, -5],
-    ['glitch_b', W.wych.s, -8], ['whoosh_fast_2', W.wych.e - .1, -6], ['impact_big', MINUS, -3],
-    ['riser_flash', L.a7.s - 2.5, -8], ['cine_impact', L.a7.s, -3], ['boom_808', L.a7.s, -5],
-    ['electro_hit', W.cena.s, -7], ['pop_click', W.tel.s + .05, -5],
-    ['whoosh_flyby_1', OUT - .25, -7], ['sonic_boom', OUT + .85, -6], ['jingle', OUT + 1.35, -7]];
-  return { html, L, T, sfx, music: ['komiku-action-techno.mp3', MS, -7] };
+  // dźwięk po sensie (uwaga właściciela 15.12: losowy zestaw SFX = chaos): tykanie zegara przy odliczaniu,
+  // whoosh przy zmianie sceny, jedno uderzenie na „-1 klient”, riser + uderzenie na nową stronę, akcent na logo, pop na przycisku
+  const sfx = [['tick', 0.05, -12], ['tick', N2, -13], ['tick', N1, -13],
+    ['whoosh_air_1', H - .15, -10], ['whoosh_fast_2', W.wych.e - .12, -10], ['boom_808', MINUS, -9],
+    ['riser_short_1', L.a7.s - .95, -12], ['cine_impact', L.a7.s, -9],
+    ['whoosh_air_1', OUT - .1, -11], ['drum_impact', OUT + .9, -10], ['pop_soft_1', OUT + 1.32, -8]];
+  return { html, L, T, sfx, music: ['komiku-action-techno.mp3', MS] };
 }
 
 // ——— REEL 2: „Od szkicu do strony” — szkic rysuje się w rytm, potem staje się stroną (synthwave) ———
@@ -211,8 +205,8 @@ async function reelSzkic(b, tmp) {
   const SK = Bk.map((_, i) => sk[Math.min(sk.length - 1, i * step)]);
   const FB = Bk.map((_, i) => +(L.b4.s - .05 + i * (L.b5.s - .3 - L.b4.s) / Bk.length).toFixed(3));
   const REV = L.b5.s - .02, PR = L.b6.s - .12, OUT = L.b7.s - .25;
-  const IMP = [[L.b2.s, .5], [W.of.s, .35], [W.ce.s, .35], [W.ko.s, .35], [L.b4.s, .6], [REV, 1.5], [W.kom.s, .7], [PR, 1.0], [L.b6.s + 1.5, 1.1], [OUT + .95, .9]];
-  const FL = [[REV, 1, '#fff'], [PR, .35, '#fff'], [L.b6.s + 1.5, .25, '#E8675F'], [OUT + .95, .45, '#fff']];
+  const IMP = [[REV, .6]];
+  const FL = [[REV, .5, '#fff']];
   const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${furl('design/fonts/jost/jost.css')}"><style>${CSS}
   body{background:#F7F7F5;color:#111213;--sub:#5E6165;--hl:#B02E28}
   #dark{inset:0;background:#111213;opacity:0;z-index:1}
@@ -285,20 +279,17 @@ async function reelSzkic(b, tmp) {
     pv.textContent=Math.round(799*eo(seg(t,L.b6.s+.25,L.b6.s+1.5)));
     const pk=seg(t,L.b6.s+1.5,L.b6.s+1.68);document.querySelector('#price .v').style.transform='scale('+(1+.12*(pk>0?1-eo(pk):0))+')';
     slam(r1,t,L.b6.s+1.75,0,.3);slam(r2,t,wordAt('Domena'),0,.4);
-    camera(t,B,IMP);flash(t,FL);
+    camera(t,[],IMP);flash(t,FL);
     caption(t,L,['b6']);endcard(t,OUT+.1);
   };
   const tipEl=()=>document.getElementById('tip');
   function wordAt(w){const x=L.b6.words.find(v=>v.w.startsWith(w));return x?x.s-.05:L.b6.e-1;}
   </script></body></html>`;
-  const PAL = ['rim_shot', 'snare_e2', 'snap_b', 'snare_comp', 'box_open', 'snare_e4', 'cowbell_808', 'snare_edm', 'tambourine', 'triangle'];
-  const sfx = [['kick_boom', 0.0, -4], ...SK.map((s, i) => [PAL[i % PAL.length], s, -12]), ['clap', L.b2.s, -6],
-    ['snap_a', W.of.s, -5], ['snap_c', W.ce.s, -5], ['jingle', W.ko.s, -8],
-    ['electro_hit', L.b4.s - .03, -6], ['laser', FB[2], -10], ['snare_delay', FB[5], -9], ['glitch_a', FB[8], -10],
-    ['riser_synth', REV - 2.5, -7], ['impact_big', REV, -3], ['scratch', W.kom.s - .3, -6], ['boom_808', PR, -6],
-    ['ticking', L.b6.s + .2, -8], ['bell_stab', L.b6.s + 1.5, -6], ['cine_impact', L.b6.s + 1.5, -6], ['drum_impact', L.b6.s + 1.75, -8],
-    ['whoosh_air_1', OUT - .1, -8], ['logo_sting', OUT + .1, -5], ['pop_click', OUT + 1.35, -6]];
-  return { html, L, T, sfx, music: ['szegvari-synthwave-electropop.mp3', MS, -8] };
+  const sfx = [['swipe_1', L.b2.s - .1, -12], ['pop_soft_1', W.of.s, -12], ['pop_soft_1', W.ce.s, -12], ['pop_soft_1', W.ko.s, -12],
+    ['whoosh_air_1', L.b4.s - .2, -11], ['riser_short_1', REV - .95, -12], ['cine_impact', REV, -9], ['whoosh_flyby_1', W.kom.s - .4, -11],
+    ['whoosh_fast_2', PR - .2, -11], ['ticking', L.b6.s + .2, -14], ['drum_impact', L.b6.s + 1.5, -10],
+    ['whoosh_air_1', OUT - .1, -11], ['boom_808', OUT + .9, -11], ['pop_soft_1', OUT + 1.32, -8]];
+  return { html, L, T, sfx, music: ['szegvari-synthwave-electropop.mp3', MS] };
 }
 
 async function render(name) {
@@ -331,20 +322,31 @@ async function render(name) {
     const ts = s => new Date(s * 1000).toISOString().slice(11, 23).replace('.', ',');
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out.replace(/\.mp4$/, '.srt'), Object.values(R.L).map((l, i) => `${i + 1}\n${ts(l.s)} --> ${ts(l.e + .3)}\n${l.text}\n`).join('\n'));
-    // dźwięk: lektor, muzyka (ściszana pod głosem), SFX
-    const V = path.join(ROOT, 'studio/video'), [mf, ms, mdb] = R.music;
+    // DŹWIĘK (uwaga właściciela 15.12: „głos cichy, muzyka głośna”): lektor jest najważniejszy.
+    // Każda fraza lektora → -16 LUFS, muzyka → -30 LUFS i dodatkowo ściszana pod głosem, SFX pod głosem.
+    // Kontrola: w każdej frazie podkład (muzyka+SFX) musi być ≥ 12 LU ciszej niż głos, inaczej błąd.
+    const V = path.join(ROOT, 'studio/video'), [mf, ms] = R.music;
+    const lufs = args => { const o = spawnSync('ffmpeg', ['-hide_banner', ...args, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' }).stderr; const m = [...o.matchAll(/I:\s+(-?[\d.]+) LUFS/g)]; return m.length ? +m[m.length - 1][1] : -70; };
+    const musL = lufs(['-ss', String(ms), '-t', String(R.T), '-i', path.join(V, 'music', mf)]);
     const ins = ['-i', path.join(V, 'music', mf)], fx = [];
-    fx.push(`[1:a]atrim=${ms}:${ms + R.T},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,afade=t=out:st=${R.T - 1.2}:d=1.2,volume=${mdb}dB[mus]`);
+    fx.push(`[1:a]atrim=${ms}:${ms + R.T},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.15,afade=t=out:st=${R.T - 1.2}:d=1.2,volume=${(-30 - musL).toFixed(1)}dB[mus]`);
     const vo = Object.values(R.L);
-    vo.forEach((l, i) => { ins.push('-i', l.mp3); fx.push(`[${i + 2}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(l.s * 1000)}:all=1,apad[v${i}]`); });
-    fx.push(`${vo.map((_, i) => `[v${i}]`).join('')}amix=inputs=${vo.length}:normalize=0:duration=longest,atrim=0:${R.T},volume=2dB,asplit=2[voc][key]`);
-    fx.push(`[mus][key]sidechaincompress=threshold=0.02:ratio=5:attack=15:release=250[duck]`);
+    vo.forEach((l, i) => { ins.push('-i', l.mp3); fx.push(`[${i + 2}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${(-16 - lufs(['-i', l.mp3])).toFixed(1)}dB,adelay=${Math.round(l.s * 1000)}:all=1,apad[v${i}]`); });
+    fx.push(`${vo.map((_, i) => `[v${i}]`).join('')}amix=inputs=${vo.length}:normalize=0:duration=longest,atrim=0:${R.T},asplit=3[voc][key][vchk]`);
+    fx.push(`[mus][key]sidechaincompress=threshold=0.03:ratio=8:attack=10:release=350[duck]`);
     const k = vo.length + 2;
-    R.sfx.forEach(([f, t, db], i) => { ins.push('-i', path.join(V, 'sfx', f + '.wav')); fx.push(`[${k + i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(Math.max(0, t) * 1000)}:all=1,volume=${db}dB[s${i}]`); });
-    fx.push(`[voc][duck]${R.sfx.map((_, i) => `[s${i}]`).join('')}amix=inputs=${R.sfx.length + 2}:normalize=0:duration=first,loudnorm=I=-14:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.72:level=false:attack=2:release=60[a]`);
+    R.sfx.forEach(([f, t, db], i) => { ins.push('-i', path.join(V, 'sfx', f + '.wav')); fx.push(`[${k + i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(Math.max(0, t) * 1000)}:all=1,volume=${db - 8}dB[s${i}]`); });
+    fx.push(`[duck]${R.sfx.map((_, i) => `[s${i}]`).join('')}amix=inputs=${R.sfx.length + 1}:normalize=0:duration=first,asplit=2[bed][bchk]`);
+    fx.push(`[voc][bed]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.72:level=false:attack=2:release=60[a]`);
+    const vw = path.join(tmp, 'v.wav'), bw = path.join(tmp, 'b.wav'), D = String(N / FPS);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(frames, '%04d.jpg'), ...ins,
-      '-filter_complex', fx.join(';'), '-map', '0:v', '-map', '[a]', '-t', String(N / FPS),
-      '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', out]);
+      '-filter_complex', fx.join(';'), '-map', '0:v', '-map', '[a]', '-t', D,
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', out,
+      '-map', '[vchk]', '-t', D, vw, '-map', '[bchk]', '-t', D, bw]);
+    const rep = vo.map(l => { const d = Math.max(.4, l.e - l.s); const v = lufs(['-ss', String(l.s), '-t', String(d), '-i', vw]), b = lufs(['-ss', String(l.s), '-t', String(d), '-i', bw]); return [l.text.slice(0, 28), v, b, +(v - b).toFixed(1)]; });
+    const worst = Math.min(...rep.map(r => r[3]));
+    console.log('Głos vs podkład (LU, min 12):', rep.map(r => r[3]).join(' '), '| SFX:', R.sfx.length);
+    if (worst < 12) throw new Error('Podkład za głośny pod głosem: ' + JSON.stringify(rep.filter(r => r[3] < 12)));
     fs.copyFileSync(path.join(frames, '0000.jpg'), out.replace(/\.mp4$/, '_cover.jpg'));
     console.log('→', path.relative(ROOT, out), (N / FPS).toFixed(1) + 's', 'kadry:', frames);
   } finally { await b.close(); }
