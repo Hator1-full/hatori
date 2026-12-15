@@ -5,7 +5,8 @@
 - reel-vo-3s «Masz 3 sekundy» · голос, до/после · лупа на телефоне · «Napisz STRONA»
 - reel-vo-szkic «Od szkicu do strony» · голос · карандаш рисует макет · «Napisz STRONA»
 - reel-ad-cena «Strona firmowa za 6 000 zł?» · цена-сравнение · счётчик цифр, красная линия · «Napisz STRONA»
-- reel-priv «POV: chcesz poznać cenę» (HyperFrames, `studio/video/hf/reel-priv`, ждёт оценки) · POV-юмор · лента разгоняется + комментарии «Cena?», стоп «Serio?», тап в Cennik + переключатель размера · «Wyślij komuś, kto ma cennik „na priv”»
+- reel-priv «POV: chcesz poznać cenę» (HyperFrames, `studio/video/hf/reel-priv`, ждёт оценки) · POV-юмор · лента разгоняется + комментарии «Cena?», стоп «Serio?», тап в Cennik (v2: хук «POV: pytasz o cenę, a oni „na priv”», комментарии печатаются: аватар → точки → буквы; первый набирается в поле внизу) + переключатель размера · «Wyślij komuś, kto ma cennik „na priv”»
+- reel-speed «Strona ładuje się 8 sekund?» (HyperFrames, `studio/video/hf/reel-speed`, ждёт оценки) · гонка A vs B · отсчёт 3-2-1, два телефона: новая собирается за 1,1 с и клиент звонит, старая грузится кусками, прыгает кнопка, cookie, клиент уходит (телефон падает) → 53% (Google, 2016) сеткой 100 квадратов → 3 приёма скорости · «Sprawdź w PageSpeed Insights. Zapisz»
 - reel-flow (не опубликован, владелец: «один и тот же рилс») · сквозная точка · эскиз → сайт → цена → чат · «Napisz STRONA»
 
 ## Сценарии сделанных

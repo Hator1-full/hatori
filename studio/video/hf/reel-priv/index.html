@@ -18,12 +18,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E6E6E3;font-fam
 .tx{font-size:34px;margin:22px 0 20px}
 .post img{display:block;width:840px;height:340px;object-fit:cover;border-radius:2px}
 .cm{font-size:28px;color:#56585B;margin-top:18px}
-#head{left:0;top:0;width:1080px;height:540px;background:#E6E6E3;box-shadow:0 1px 0 rgba(17,18,19,.12);padding:250px 90px 0}
-#h1{font-size:96px;font-weight:650;line-height:1.04;letter-spacing:-.02em}
+#head{left:0;top:0;width:1080px;height:560px;background:#E6E6E3;box-shadow:0 1px 0 rgba(17,18,19,.12);padding:250px 90px 0}
+#h1{font-size:88px;font-weight:650;line-height:1.04;letter-spacing:-.02em}
 #h1 .r{color:#B02E28}
 #cnt{margin-top:22px;font-size:32px;color:#56585B;font-variant-numeric:tabular-nums}
 .bub{position:absolute;font-size:40px;font-weight:500;background:#F7F7F5;color:#111213;padding:18px 30px;border-radius:28px 28px 28px 6px;box-shadow:0 14px 34px rgba(17,18,19,.2);white-space:nowrap}
 .bub.d{background:#111213;color:#F7F7F5;border-radius:28px 28px 6px 28px}
+.bub{display:flex;align-items:center;gap:16px;padding:14px 28px 14px 14px;transform-origin:left bottom}.avi{width:52px;height:52px;border-radius:50%;flex:none;font-style:normal;font-size:26px;font-weight:600;color:#F7F7F5;display:flex;align-items:center;justify-content:center}.bub.d .avi{background:#F7F7F5;color:#111213}
+.dots{display:flex;gap:8px;padding:0 6px}.dots b{width:12px;height:12px;border-radius:50%;background:currentColor;opacity:.55}
+#inp{left:90px;top:1460px;width:900px;height:104px;border-radius:52px;background:#F7F7F5;box-shadow:0 14px 34px rgba(17,18,19,.18);display:flex;align-items:center;gap:18px;padding:0 26px;font-size:38px}#inp .avi{background:#2A2C2F}#iph{color:#8A8D90}#ity{font-weight:500}#icar{width:3px;height:44px;background:#111213}#isend{margin-left:auto;font-size:32px;font-weight:600;color:#B02E28}
 #ov{left:0;top:0;width:1080px;height:1920px;background:#111213}
 #serio{left:0;top:760px;width:1080px;text-align:center;font-size:300px;font-weight:650;color:#F7F7F5;letter-spacing:-.03em;line-height:1.1}
 .m{display:inline-block;overflow:hidden;vertical-align:top}.m>span{display:inline-block}
@@ -69,7 +72,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E6E6E3;font-fam
 </div></div>
 <div id="bubs" class="abs clip" style="left:0;top:0;width:1080px;height:1920px" data-start="0" data-duration="7.6" data-track-index="1"></div>
 <div id="head" class="abs clip" data-start="0" data-duration="7.6" data-track-index="2">
-  <h1 id="h1">POV: chcesz poznać <span class="r">cenę</span></h1><p id="cnt">Przewinięte posty: 0</p></div>
+  <h1 id="h1">POV: pytasz o&nbsp;cenę, <span class="r">a&nbsp;oni „na&nbsp;priv”</span></h1><p id="cnt">Przewinięte posty: 0</p></div>
+<div id="inp" class="abs clip" data-start="0" data-duration="6.1" data-track-index="7"><i class="avi">K</i><span id="iph">Dodaj komentarz…</span><span id="ity"></span><span id="icar"></span><span id="isend">Opublikuj</span></div>
 <div id="ov" class="abs clip" data-start="6.1" data-duration="1.5" data-track-index="3"></div>
 <div id="serio" class="abs clip" data-start="6.1" data-duration="1.5" data-track-index="4"><span class="m"><span>S</span></span><span class="m"><span>e</span></span><span class="m"><span>r</span></span><span class="m"><span>i</span></span><span class="m"><span>o</span></span><span class="m"><span>?</span></span></div>
 
@@ -114,7 +118,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E6E6E3;font-fam
 // komentarze: stałe pozycje (deterministycznie), coraz gęściej
 const B=[[110,640,'Cena?'],[470,760,'Ile to kosztuje?'],[150,900,'Cena na priv?'],[420,1010,'Odpisaliśmy na priv',1],[90,1110,'Ile za SUV-a?'],[520,1190,'Cena?'],[200,1300,'A korekta ile?'],[560,640,'Priv'],[120,770,'Jaki koszt?'],[420,1300,'Odpisaliśmy na priv',1],[330,850,'Cena?'],[80,1010,'Ile?'],[460,1100,'Też pytam o cenę'],[260,1210,'Cena?'],[540,900,'Ile?'],[90,1390,'Cena?!']];
 const bw=document.getElementById('bubs');
-B.forEach(([x,y,t,d],i)=>{const e=document.createElement('p');e.className='bub'+(d?' d':'');e.id='b'+i;e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';e.style.rotate=((i%3)-1)*3+'deg';bw.appendChild(e)});
+const AV=['K','M','A','T','J','E','O','W','B','N','R','Z','D','L','S','G'],AC=['#2A2C2F','#56585B','#7A5C3E','#3E5A6B','#5B3E6B','#3F6B4E'];
+B.forEach(([x,y,t,d],i)=>{const e=document.createElement('p');e.className='bub'+(d?' d':'');e.id='b'+i;e.style.left=x+'px';e.style.top=y+'px';e.style.rotate=((i%3)-1)*2+'deg';
+  e.innerHTML='<i class="avi" style="background:'+(d?'':AC[i%AC.length])+'">'+(d?'P':AV[i])+'</i><span class="tx" data-t="'+t+'"></span><span class="dots"><b></b><b></b><b></b></span>';bw.appendChild(e)});
 const tl=gsap.timeline({paused:true});
 // A: lenta przyspiesza
 tl.from('#h1',{y:24,duration:.5,ease:'expo.out'},0);
@@ -123,7 +129,19 @@ tl.from('#feed',{y:260,duration:.7,ease:'power3.out'},0.1);
 tl.to('#feed',{y:-5200,duration:5.3,ease:'power3.in'},0.8);
 tl.to('#feed',{filter:'blur(7px)',duration:1.4,ease:'power2.in'},4.7);
 const cnt={n:0};tl.to(cnt,{n:47,duration:5.3,ease:'power3.in',onUpdate:()=>{document.getElementById('cnt').textContent='Przewinięte posty: '+Math.round(cnt.n)}},0.8);
-B.forEach((_,i)=>{const t=1.4+4.55*Math.pow(i/(B.length-1),.75);tl.from('#b'+i,{scale:0,opacity:0,duration:.4,ease:'back.out(2.2)',transformOrigin:'left bottom'},t)});
+// komentarz nr 0 pisany w polu na dole, potem „publikuje się” i leci na miejsce
+const typeIn=(el,txt,t,cps)=>{const o={n:0};tl.to(o,{n:txt.length,duration:txt.length/cps,ease:'none',onUpdate:()=>{el.textContent=txt.slice(0,Math.round(o.n))}},t)};
+tl.set('#iph',{display:'none'},0.15);typeIn(document.getElementById('ity'),B[0][2],0.15,14);
+tl.to('#icar',{opacity:0,duration:.01,repeat:9,yoyo:true,repeatDelay:.25},0.15);
+tl.set('#ity',{textContent:''},1.15);tl.set('#iph',{display:'inline'},1.15);
+tl.set('#b0 .dots',{display:'none'},0);tl.set('#b0 .tx',{textContent:B[0][2]},0);
+tl.fromTo('#b0',{y:1460-B[0][1],x:-20,scale:.9,opacity:0},{y:0,x:0,scale:1,opacity:1,duration:.55,ease:'expo.out'},1.12);
+// kolejne: avatar + kropki „pisze…”, potem litery, coraz szybciej
+B.forEach((b,i)=>{if(!i)return;const t=1.5+4.4*Math.pow((i-1)/(B.length-2),.8),cps=14+i*2.2,w=Math.max(.12,.4-i*.018);
+  tl.from('#b'+i,{scale:0,opacity:0,duration:.3,ease:'back.out(2)'},t);
+  tl.fromTo('#b'+i+' .dots b',{y:0},{y:-8,duration:.12,stagger:.06,yoyo:true,repeat:1,ease:'sine.inOut'},t+.05);
+  tl.set('#b'+i+' .dots',{display:'none'},t+w);typeIn(document.querySelector('#b'+i+' .tx'),b[2],t+w,cps)});
+tl.to('#inp',{y:200,opacity:0,duration:.4,ease:'power2.in'},5.6);
 // stop: „Serio?”
 tl.from('#ov',{opacity:0,duration:.18,ease:'power2.out'},6.1);
 tl.from('#serio .m>span',{yPercent:115,duration:.55,stagger:.035,ease:'expo.out'},6.18);
