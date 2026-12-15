@@ -13,7 +13,7 @@ const HL = [['cennik', 'tag', 'Cennik'], ['realizacje', 'monitor-smartphone', 'R
 const BIO = {
   name: 'Szkico · strony internetowe',
   category: 'Projektant stron internetowych',
-  lines: ['Projektujemy i budujemy strony dla firm.', 'Od szkicu do strony, cena znana przed startem.', 'Landing od 499 zł · domena w cenie', '↓ Bezpłatna konsultacja 20 min'],
+  lines: ['Projektujemy i budujemy strony dla firm.', 'Od szkicu do strony, cena znana z góry.', 'Landing od 499 zł · domena w cenie', '↓ Bezpłatna konsultacja 20 min'],
   link: 'szkico.pl'
 };
 async function shot(b, html, w, h, out) {
