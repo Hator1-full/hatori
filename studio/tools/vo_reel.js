@@ -406,7 +406,7 @@ async function render(name) {
     const vo = Object.values(R.L);
     vo.forEach((l, i) => { ins.push('-i', l.mp3); fx.push(`[${i + 2}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${(-16 - lufs(['-i', l.mp3])).toFixed(1)}dB,adelay=${Math.round(l.s * 1000)}:all=1,apad[v${i}]`); });
     fx.push(`${vo.map((_, i) => `[v${i}]`).join('')}amix=inputs=${vo.length}:normalize=0:duration=longest,atrim=0:${R.T},asplit=3[voc][key][vchk]`);
-    fx.push(`[mus][key]sidechaincompress=threshold=0.03:ratio=6:attack=12:release=300[duck]`);
+    fx.push(`[mus][key]sidechaincompress=threshold=0.02:ratio=8:attack=12:release=300[duck]`);
     const k = vo.length + 2;
     R.sfx.forEach(([f, t, db], i) => { ins.push('-i', path.join(V, 'sfx', f + '.wav')); fx.push(`[${k + i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(Math.max(0, t) * 1000)}:all=1,volume=${db - 8}dB[s${i}]`); });
     fx.push(`[duck]${R.sfx.map((_, i) => `[s${i}]`).join('')}amix=inputs=${R.sfx.length + 1}:normalize=0:duration=first,asplit=2[bed][bchk]`);
