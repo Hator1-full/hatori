@@ -1,0 +1,14 @@
+/* ORTO, tokeny marki (źródło: studio/brand/tokens.json). Kontrast par: python3 studio/tools/contrast.py */
+:root{
+  --ink:#111213; --ink2:#1C1D1F; --concrete:#E6E6E3; --paper:#F7F7F5;
+  --muted:#56585B; --fog:#A4A7AA;
+  --red:#C2362F;        /* tylko grafika: kropka REC, narożniki kadru */
+  --red-text:#B02E28;   /* tekst/linki na jasnym */
+  --red-dark:#E8675F;   /* tekst/linki na ciemnym */
+  --line:rgba(17,18,19,.12); --line-dark:rgba(247,247,245,.13);
+  --f-display:'Jost Variable','Jost',system-ui,sans-serif;
+  --f-text:'Jost Variable','Jost',system-ui,sans-serif;
+  --f-meta:'Jost',sans-serif;
+  --r-photo:0; --r-btn:2px; --r-field:2px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}

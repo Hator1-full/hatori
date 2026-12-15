@@ -1,0 +1,387 @@
+"""Generator stron ORTO: wspólny nagłówek, stopka, baner cookies i SEO dla wszystkich podstron.
+    python3 sites/orto/build.py && python3 design/tools/cache_bust.py sites/
+Treści stron są niżej w PAGES. Ceny bierze z data/config.js (jedno miejsce)."""
+import json, re, sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / 'studio/tools'))
+from nbsp import fix_text  # noqa: E402
+
+BASE = 'https://hator1-full.github.io/hatori/orto/'
+CFG = (HERE / 'data/config.js').read_text()
+P = {k: int(v) for k, v in re.findall(r'(\w+):\s*(\d+)\s*[,\n]', CFG.split('prices:')[1].split('}')[0])}
+DEMO = 'demo: true' in CFG
+EMAIL = re.search(r"email:\s*'([^']*)'", CFG)[1]
+PHONE = re.search(r"phone:\s*'([^']*)'", CFG)[1]
+LOGO = (HERE.parents[1] / 'studio/brand/logo/orto-lockup-current.svg').read_text().strip()
+LOGO = LOGO.replace('<svg ', '<svg class="logo" ', 1)
+
+def zl(n):
+    return f'{n:,}'.replace(',', ' ') + ' zł'
+
+def price(key, prefix='od ', suffix=''):
+    return f'<span data-price="{key}" data-prefix="{prefix}" data-suffix="{suffix}">{prefix}{zl(P[key])}{suffix}</span>'
+
+WORKS = [
+    ('oktan', 'OKTAN', 'Wynajem aut sportowych, Warszawa', '5 podstron', 'https://hator1-full.github.io/hatori/oktan/'),
+    ('slodowa', 'Słodowa bar', 'Bar i burgery, Śrem', '3 strony', 'https://hator1-full.github.io/srem-demo/slodowa/'),
+    ('polysk-detailing', 'Połysk', 'Detailing, Poznań', '4 podstrony', 'https://hator1-full.github.io/hatori/polysk-detailing/'),
+    ('komis-auto', 'Brzozowa Auto', 'Komis samochodowy', '12 podstron', 'https://hator1-full.github.io/hatori/komis-auto/'),
+    ('siejak-hair', 'Siejak HAIR', 'Salon fryzjerski dla kobiet, Śrem', '3 strony', 'https://hator1-full.github.io/srem-demo/siejak-hair/'),
+    ('zlota-godzina', 'Złota Godzina', 'Fotograf plenerowy', '6 podstron', 'https://hator1-full.github.io/hatori/zlota-godzina/'),
+    ('bokobrody', 'Bokobrody', 'Barbershop, Śrem', '1 strona', 'https://hator1-full.github.io/srem-demo/bokobrody/'),
+    ('skrzycki', 'Auto Centrum Skrzycki', 'Mechanik i opony, Śrem', '1 strona', 'https://hator1-full.github.io/srem-demo/skrzycki/'),
+    ('motoweiss', 'Motoweiss', 'Sklep i warsztat, Śrem', '1 strona', 'https://hator1-full.github.io/srem-demo/motoweiss/'),
+    ('h3lo-visual', 'h3lo.visual', 'Filmowiec motoryzacyjny', '1 strona', 'https://hator1-full.github.io/h3lo-visual/'),
+]
+NAV = [('uslugi/', 'Usługi'), ('realizacje/', 'Realizacje'), ('studio/', 'Studio'), ('kontakt/', 'Kontakt')]
+ARROW = '<svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+EXT = '<span class="sr"> (otwiera się w nowej karcie)</span>'
+
+
+def page(path, title, desc, body, photo=None, dark_top=True):
+    depth = path.count('/') - (0 if path.endswith('/') else 0)
+    r = '../' * path.count('/')
+    url = BASE + path
+    nav = ''.join(f'<a href="{r}{h}"{" aria-current=page" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
+    ld = {
+        '@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'ORTO',
+        'description': 'Projektowanie i tworzenie stron internetowych dla firm: strony firmowe, redesign, sklepy, opieka.',
+        'url': BASE, 'email': EMAIL, 'telephone': PHONE.replace(' ', ''), 'areaServed': 'PL', 'image': BASE + 'img/og.jpg',
+        'priceRange': f'od {P["landing"]} zł',
+    }
+    pre = f'<link rel="preload" href="{r}img/{photo}-m.webp" as="image" media="(max-width:800px)"><link rel="preload" href="{r}img/{photo}.webp" as="image" media="(min-width:801px)">' if photo else ''
+    html = f'''<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+{'<meta name="robots" content="noindex, nofollow">' if DEMO else ''}
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:site_name" content="ORTO">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}img/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}img/og.jpg">
+<meta name="theme-color" content="#111213">
+<link rel="icon" href="{r}img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{r}img/apple-touch-icon.png">
+<link rel="preload" href="{r}fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+{pre}
+<link rel="stylesheet" href="{r}css/site.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body class="{'top-dark' if dark_top else 'top-light'}">
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="{r or './'}" aria-label="ORTO, strona główna">{LOGO}</a>
+    <nav class="nav" id="nav" aria-label="Główna">{nav}<a class="btn btn-sm btn-solid nav-cta" href="{r}kontakt/?temat=konsultacja">Bezpłatna konsultacja</a></nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span class="sr">Menu</span><i></i><i></i></button>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-grid">
+    <div class="ftr-brand">{LOGO}<p>Strony internetowe dla firm.<br>Firma w dobrym kadrze.</p></div>
+    <div><p class="meta">Mapa</p><a href="{r or './'}">Start</a>{''.join(f'<a href="{r}{h}">{t}</a>' for h, t in NAV)}</div>
+    <div><p class="meta">Kontakt</p><a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a><span data-contact="phone"></span><a data-contact="instagram" href="#" hidden>Instagram</a><span data-contact="hours"></span></div>
+    <div><p class="meta">Informacje</p><a href="{r}polityka-prywatnosci/">Polityka prywatności</a><button type="button" class="linkbtn" data-cookie-settings>Ustawienia cookies</button></div>
+  </div>
+  <div class="wrap ftr-low"><span>© 2026 ORTO</span><span class="meta">Zdjęcia: Unsplash (licencja Unsplash). Projekty w realizacjach są koncepcyjne.</span></div>
+</footer>
+<div class="cookie" id="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-t" hidden>
+  <p id="cookie-t"><b>Pliki cookies.</b> Używamy tylko niezbędnych. Analityczne i marketingowe włączymy wyłącznie za Twoją zgodą. <a href="{r}polityka-prywatnosci/">Szczegóły</a></p>
+  <div class="cookie-opts" id="cookie-opts" hidden>
+    <label><input type="checkbox" checked disabled> Niezbędne (zawsze włączone)</label>
+    <label><input type="checkbox" id="ck-an"> Analityczne</label>
+    <label><input type="checkbox" id="ck-mk"> Marketingowe</label>
+  </div>
+  <div class="cookie-btns">
+    <button type="button" class="btn btn-sm btn-solid" data-ck="all">Akceptuję</button>
+    <button type="button" class="btn btn-sm btn-solid" data-ck="none">Odrzucam</button>
+    <button type="button" class="btn btn-sm btn-line" data-ck="set" aria-expanded="false" aria-controls="cookie-opts">Ustawienia</button>
+  </div>
+</div>
+<script src="{r}data/config.js"></script>
+<script src="{r}js/site.js"></script>
+</body>
+</html>
+'''
+    out = HERE / (path + 'index.html' if path.endswith('/') or not path else path)
+    if not path:
+        out = HERE / 'index.html'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(fix_text(html, html=True))
+    return url
+
+
+def pagehead(photo, h1a, h1b, lead, r='../'):
+    return f'''<section class="phead">
+  <picture class="bg"><source media="(max-width:800px)" srcset="{r}img/{photo}-m.webp"><img src="{r}img/{photo}.webp" alt="" width="1600" height="1067"></picture>
+  <div class="wrap phead-in kadr-wrap"><div class="kadr" aria-hidden="true"></div>
+    <h1 class="h1 rv">{h1a} <span class="tone">{h1b}</span></h1>
+    <p class="lead rv">{lead}</p>
+  </div>
+</section>'''
+
+
+def shot(slug, name, r):
+    return f'''<span class="shot"><img src="{r}../portfolio/{slug}-d.webp" alt="Strona {name}: widok na komputerze" width="960" height="600" loading="lazy"></span>
+<span class="phone"><img src="{r}../portfolio/{slug}-m.webp" alt="Strona {name}: widok na telefonie" width="390" height="844" loading="lazy"></span>'''
+
+
+SERVICES = [
+    ('strony', 'Nowa strona firmowa', 'Projekt od zera pod Twoją branżę: od jednej strony po osiem podstron. Bez gotowych szablonów.', price('landing')),
+    ('redesign', 'Redesign starej strony', 'Nowy wygląd, szybkość i wersja na telefon. Zachowujemy adres i to, co działa w Google.', price('wizytowka')),
+    ('strony', 'Sklep internetowy', 'Katalog, koszyk, płatności i dostawy. Produkty i ceny dodajesz sam.', price('sklep')),
+    ('dodatki', 'SEO i treści', 'Teksty, które odpowiadają na pytania klientów, i konfiguracja pod Google.', price('seo')),
+    ('dodatki', 'Opieka i zmiany', 'Aktualizacje, kopie zapasowe i drobne poprawki, gdy nie masz na nie czasu.', price('opieka', suffix='/mies.')),
+]
+
+INCLUDED = [
+    ('Wersja na telefon', 'Projektujemy najpierw na ekran telefonu, sprawdzamy na pięciu szerokościach.'),
+    ('Podstawy SEO', 'Tytuły, opisy, mapa strony, dane firmy dla Google, szybkie ładowanie.'),
+    ('Cookies i RODO', 'Baner zgód, który naprawdę blokuje analitykę, i polityka prywatności.'),
+    ('Samodzielne zmiany', 'Ceny, godziny i kontakt w jednym pliku lub panelu, z instrukcją.'),
+    ('Działający formularz', 'Zapytania trafiają na Twój e-mail albo WhatsApp, nie w próżnię.'),
+    ('Domena', 'Rejestracja lub przeniesienie domeny w cenie strony.'),
+]
+
+STEPS = [
+    ('Dzień 1', 'Bezpłatna konsultacja', '20 minut rozmowy o Twojej firmie i klientach. Mówimy, jakiej strony potrzebujesz i ile będzie kosztować.'),
+    ('Dzień 3', 'Kierunek i wycena', 'Moodboard, struktura i stała cena. Wiesz, co dostaniesz i za ile, zanim cokolwiek zapłacisz.'),
+    ('Tydzień 1–2', 'Projekt i produkcja', 'Najpierw pierwszy ekran, potem całość. Dwie rundy poprawek w cenie.'),
+    ('Tydzień 3', 'Start', 'Publikacja, podstawy SEO, wizytówka Google, krótka instrukcja zmian. Dalej opieka techniczna, jeśli chcesz.'),
+]
+
+
+def home():
+    r = ''
+    rows = ''.join(f'''<a class="srow rv" href="uslugi/#{i}"><h3>{t}</h3><p>{d}</p><span class="srow-p">{p}</span></a>''' for i, t, d, p in SERVICES)
+    feat = ''.join(f'''<a class="work rv" href="{u}" target="_blank" rel="noopener">{shot(s, n, '')}<span class="work-cap"><b>{n}</b><span>{w}</span><span class="meta">Projekt koncepcyjny · {pg}</span></span>{EXT}</a>''' for s, n, w, pg, u in WORKS[:3])
+    steps = ''.join(f'<li class="rv"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p></li>' for a, b, c in STEPS)
+    inc = ''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in INCLUDED)
+    body = f'''<section class="hero">
+  <picture class="bg"><source media="(max-width:800px)" srcset="img/p983-m.webp"><img src="img/p983.webp" alt="" width="1600" height="1067" fetchpriority="high"></picture>
+  <div class="wrap hero-in kadr-wrap">
+    <div class="kadr kadr-hero" aria-hidden="true"><i class="rec"></i></div>
+    <p class="meta hero-meta rv">Strony firmowe · Redesign · Sklepy · Opieka</p>
+    <h1 class="h1 hero-h rv">Firma w dobrym <span class="tone">kadrze.</span></h1>
+    <p class="lead rv">Projektujemy i budujemy strony internetowe dla firm, które chcą wyglądać w sieci tak dobrze, jak naprawdę pracują.</p>
+    <div class="btns rv"><a class="btn btn-light" href="kontakt/?temat=konsultacja">Umów bezpłatną konsultację {ARROW}</a><a class="btn btn-line" href="realizacje/">Zobacz realizacje</a></div>
+    <dl class="facts rv"><div><dt>10</dt><dd>projektów stron</dd></div><div><dt>37</dt><dd>podstron</dd></div><div><dt>od {P['landing']}</dt><dd>zł za stronę</dd></div></dl>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <h2 class="h2 rv">Strony dla firm. <span class="tone">Od projektu po opiekę.</span></h2>
+    <div class="srows">{rows}</div>
+  </div>
+</section>
+<section class="sec sec-dark">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2 rv">Wybrane realizacje</h2><p class="rv">Projekty koncepcyjne dla prawdziwych branż. Pokazują, jak pracujemy, zanim podpiszemy umowę.</p></div>
+    <div class="works">{feat}</div>
+    <a class="btn btn-line rv" href="realizacje/">Wszystkie realizacje (10)</a>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2 rv">W każdej stronie <span class="tone">bez dopłat.</span></h2>
+    <ul class="inc">{inc}</ul>
+  </div>
+</section>
+<section class="sec sec-paper">
+  <div class="wrap">
+    <h2 class="h2 rv">Jak pracujemy</h2>
+    <ol class="steps">{steps}</ol>
+  </div>
+</section>
+<section class="cta">
+  <picture class="bg"><source media="(max-width:800px)" srcset="img/p893-m.webp"><img src="img/p893.webp" alt="" width="1600" height="1067" loading="lazy"></picture>
+  <div class="wrap cta-in kadr-wrap"><div class="kadr" aria-hidden="true"></div>
+    <h2 class="h2 rv">Ile kosztuje Twoja strona? <span class="tone">Policz w minutę.</span></h2>
+    <p class="lead rv">Wybierz pakiet i dodatki, a kalkulator pokaże cenę. Zestawienie wyślesz nam jednym kliknięciem.</p>
+    <div class="btns rv"><a class="btn btn-light" href="uslugi/#kalkulator">Otwórz kalkulator</a><a class="btn btn-line" href="kontakt/">Napisz do nas</a></div>
+  </div>
+</section>'''
+    return page('', 'ORTO: strony internetowe dla firm', f'Projektujemy i budujemy strony internetowe dla firm w Polsce: strony firmowe, redesign, sklepy. Stała cena od {P["landing"]} zł, domena w cenie.', body, photo='p983')
+
+
+def opt(group, val, label, cost, unit='', checked=False, kind='radio', note=None):
+    c = ' checked' if checked else ''
+    em = note or ('—' if not cost else zl(cost) + unit)
+    return f'<label class="opt"><input type="{kind}" name="{group}" value="{val}" data-cost="{cost}" data-unit="{unit}"{c}><span>{label}<em>{em}</em></span></label>'
+
+
+PACKS = [('landing', 'Landing page', 'Jedna strona pod jedną usługę lub kampanię reklamową.'),
+         ('wizytowka', 'Wizytówka', 'Oferta, cennik, godziny, kontakt z mapą. Do 3 sekcji.'),
+         ('firmowa', 'Strona firmowa', 'Do 5 podstron: oferta, realizacje, o firmie, kontakt z formularzem.'),
+         ('premium', 'Premium', 'Do 8 podstron, animacje, rozbudowane SEO i pomoc w tekstach.'),
+         ('sklep', 'Sklep', 'Katalog produktów, koszyk, płatności, dostawy. Produkty dodajesz sam.')]
+
+
+def uslugi():
+    srows = ''.join(f'<div class="prow"><b>{n}</b><span>{d}</span>{price(k, "od " if k == "sklep" else "")}</div>' for k, n, d in PACKS)
+    adds = [('Dodatkowa podstrona', 'Np. osobna strona dla każdej usługi.', price('podstrona', '')),
+            ('Animacje', 'Płynne wejścia sekcji, efekty przy przewijaniu.', price('animacje')),
+            ('SEO', 'Słowa kluczowe, opisy, wizytówka Google, dane strukturalne.', price('seo')),
+            ('Treści', 'Teksty pisane pod klienta i pod Google.', price('tresci')),
+            ('Opieka', 'Aktualizacje, kopie zapasowe, drobne poprawki.', price('opieka', suffix='/mies.')),
+            ('Zmiany na godziny', 'Gdy potrzebujesz czegoś raz na jakiś czas.', price('zmiany', '', '/godz.'))]
+    arows = ''.join(f'<div class="prow"><b>{a}</b><span>{b}</span>{c}</div>' for a, b, c in adds)
+    packs = ''.join(opt('s', n, n + (' (od)' if k == 'sklep' else ''), P[k], checked=(k == 'firmowa')) for k, n, _ in PACKS)
+    inc = ''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in INCLUDED)
+    calc = f'''<section class="sec sec-paper" id="kalkulator">
+  <div class="wrap calc">
+    <div><h2 class="h2 rv">Kalkulator <span class="tone">ceny strony</span></h2>
+      <p class="rv">Wybierz pakiet i dodatki. Pozycje „od” to cena startowa: ostateczną kwotę podajemy po rozmowie, zawsze przed rozpoczęciem pracy.</p></div>
+    <form class="calc-f" id="calc" aria-describedby="calc-sum">
+      <fieldset><legend>Pakiet</legend>{packs}</fieldset>
+      <fieldset><legend>Dodatkowe podstrony</legend>
+        <div class="step"><button type="button" class="step-b" data-step="-1" aria-label="Mniej podstron">−</button><input type="number" name="pod" id="pod" value="0" min="0" max="30" inputmode="numeric" data-cost="{P['podstrona']}" data-label="Dodatkowe podstrony" aria-label="Liczba dodatkowych podstron"><button type="button" class="step-b" data-step="1" aria-label="Więcej podstron">+</button><span class="meta">× {zl(P['podstrona'])}</span></div>
+      </fieldset>
+      <fieldset><legend>Dodatki</legend>{opt('x', 'Animacje', 'Animacje', P['animacje'], kind='checkbox', note='od ' + zl(P['animacje']))}{opt('x', 'SEO', 'SEO', P['seo'], kind='checkbox', note='od ' + zl(P['seo']))}{opt('x', 'Treści', 'Treści', P['tresci'], kind='checkbox', note='od ' + zl(P['tresci']))}</fieldset>
+      <fieldset><legend>Po starcie</legend>{opt('o', '', 'Bez opieki', 0, checked=True)}{opt('o', 'Opieka', 'Opieka techniczna', P['opieka'], '/mies.', note='od ' + zl(P['opieka']) + '/mies.')}</fieldset>
+      <div class="calc-sum" id="calc-sum" aria-live="polite">
+        <div><span class="meta">Strona (jednorazowo)</span><b id="c-once">0 zł</b></div>
+        <div><span class="meta">Miesięcznie</span><b id="c-month">0 zł</b></div>
+        <a class="btn btn-solid" id="c-send" href="../kontakt/">Wyślij to zestawienie {ARROW}</a>
+      </div>
+    </form>
+  </div>
+</section>'''
+    body = pagehead('p618', 'Strony', 'i ceny.', 'Stała cena przed startem. Domena w cenie. Każda strona działa na telefonie i ma podstawy SEO.') + f'''
+<section class="sec" id="strony"><div class="wrap split">
+  <div><h2 class="h2 rv">Pakiety</h2><p class="rv">Projekt od zera pod Twoją branżę, bez gotowych szablonów. Nie wiesz, który pakiet wybrać? Zacznij od bezpłatnej konsultacji, podpowiemy.</p></div>
+  <div class="prows rv">{srows}</div>
+</div></section>
+<section class="sec sec-paper" id="redesign"><div class="wrap split">
+  <div><h2 class="h2 rv">Redesign</h2><p class="rv">Masz stronę, ale wstydzisz się ją wysłać klientowi? Robimy ją od nowa i zostawiamy to, co już pracuje.</p></div>
+  <div class="prose rv"><p>Zachowujemy adres strony i domenę, przenosimy treści, które się sprawdzają, i ustawiamy przekierowania, żeby nie stracić pozycji w Google. Zmieniamy wygląd, szybkość, wersję na telefon i drogę klienta do kontaktu.</p><p>Cena redesignu jest taka sama jak pakietu o podobnej liczbie podstron. Na bezpłatnej konsultacji powiemy, co w obecnej stronie zmienić.</p></div>
+</div></section>
+<section class="sec" id="dodatki"><div class="wrap split">
+  <div><h2 class="h2 rv">Dodatki</h2><p class="rv">Dobierasz tylko to, czego potrzebujesz. Wszystko wpisujemy do wyceny przed startem.</p></div>
+  <div class="prows rv">{arows}</div>
+</div></section>
+<section class="sec sec-paper" id="w-cenie"><div class="wrap"><h2 class="h2 rv">W każdej stronie <span class="tone">bez dopłat.</span></h2><ul class="inc">{inc}</ul></div></section>
+{calc}
+<section class="sec"><div class="wrap split">
+  <h2 class="h2 rv">Pytania</h2>
+  <div class="faq rv">
+    <details><summary>Czy domena jest w cenie?</summary><p>Tak, przy każdej stronie. Pomagamy też przenieść istniejącą domenę.</p></details>
+    <details><summary>Co z hostingiem?</summary><p>Dobieramy hosting do projektu i omawiamy jego koszt przed startem. Prosta strona może działać bez miesięcznych opłat za serwer.</p></details>
+    <details><summary>Czy sam zmienię ceny albo godziny otwarcia?</summary><p>Tak. Dane, które zmieniają się najczęściej, trzymamy w jednym pliku lub prostym panelu. Dostajesz krótką instrukcję.</p></details>
+    <details><summary>Ile trwa zrobienie strony?</summary><p>Wizytówka zwykle 1–2 tygodnie, strona firmowa 2–3 tygodnie od momentu, gdy mamy treści i zdjęcia.</p></details>
+    <details><summary>Czy muszę mieć zdjęcia i teksty?</summary><p>Nie. Na start możemy użyć licencjonowanych zdjęć, a teksty napisać za Ciebie (dodatek „Treści”).</p></details>
+    <details><summary>Jak wygląda płatność?</summary><p>50% zaliczki na start, reszta po akceptacji projektu i przed publikacją. Opieka płatna z góry za miesiąc.</p></details>
+  </div>
+</div></section>'''
+
+    return page('uslugi/', 'Strony internetowe: pakiety i ceny | ORTO', f'Landing od {P["landing"]} zł, wizytówka {P["wizytowka"]} zł, strona firmowa {P["firmowa"]} zł, sklep od {P["sklep"]} zł. Redesign, dodatki i kalkulator ceny.', body, photo='p618')
+
+
+CASES = [
+    ('oktan', 'OKTAN', 'Wynajem aut sportowych', 'Wynajem drogich aut wymaga zaufania od pierwszego ekranu i prostej rezerwacji.', 'Pięć podstron: flota w poziomej galerii, cennik, warunki z FAQ i rezerwacja z kalendarzem wolnych dni. Formularz liczy dopłatę za odbiór poza godzinami pracy.'),
+    ('polysk-detailing', 'Połysk', 'Detailing samochodowy', 'Klient detailingu chce znać cenę dla swojego auta, a nie „od… do…”.', 'Przełącznik cen według wielkości auta, galeria przed i po, czytelne pakiety. Ceny bez pytania w wiadomości prywatnej.'),
+    ('slodowa', 'Słodowa', 'Bar i burgery', 'Lokal jest jednocześnie burgerownią i barem. Goście szukali menu w zdjęciach na Facebooku.', 'Trzy strony: start, menu z przełącznikiem Burgery / Bar i kontakt ze statusem „otwarte teraz”. Butelkowa zieleń i złoto z wnętrza lokalu.'),
+]
+
+
+def realizacje():
+    r = '../'
+    cases = ''.join(f'''<article class="case rv">
+  <a class="case-img" href="{next(u for s0, _, _, _, u in WORKS if s0 == s)}" target="_blank" rel="noopener">{shot(s, n, r)}{EXT}</a>
+  <div class="case-txt"><p class="meta">{w} · projekt koncepcyjny</p><h2 class="h2">{n}</h2>
+    <h3>Zadanie</h3><p>{z}</p><h3>Rozwiązanie</h3><p>{d}</p></div>
+</article>''' for s, n, w, z, d in CASES)
+    rows = ''.join(f'''<a class="wrow rv" href="{u}" target="_blank" rel="noopener"><span class="wrow-img"><img src="../../portfolio/{s}-d.webp" alt="" width="960" height="600" loading="lazy"></span><b>{n}</b><span>{w}</span><span class="meta">{pg}</span>{EXT}</a>''' for s, n, w, pg, u in WORKS)
+    body = pagehead('p887', 'Realizacje', '', 'Wszystkie projekty poniżej są koncepcyjne: przygotowaliśmy je dla prawdziwych branż, żeby pokazać sposób pracy. Każdy otwiera się jako działająca strona.') + f'''
+<section class="sec"><div class="wrap cases">{cases}</div></section>
+<section class="sec sec-paper"><div class="wrap">
+  <h2 class="h2 rv">Wszystkie projekty <span class="tone">10 stron, 37 podstron.</span></h2>
+  <div class="wrows">{rows}</div>
+</div></section>'''
+    body = body.replace('src="../../../portfolio', 'src="../../portfolio')
+    return page('realizacje/', 'Realizacje: projekty stron internetowych | ORTO', 'Projekty koncepcyjne stron dla wynajmu aut, detailingu, gastronomii, salonów i komisów. Zobacz działające strony i opis rozwiązań.', body, photo='p887')
+
+
+def studio():
+    rules = [('Konkret zamiast przymiotników', 'Piszemy, co dostaniesz, kiedy i za ile. Bez „kompleksowych rozwiązań”.'),
+             ('Pokazujemy, nie obiecujemy', 'Nie gwarantujemy pozycji w Google z góry. Robimy to, co od nas zależy, i pokazujemy efekty.'),
+             ('Strona, którą sam zmienisz', 'Ceny, godziny i zdjęcia zmieniasz bez programisty. Nie uzależniamy Cię od siebie.'),
+             ('Liczy się zapytanie', 'Każda strona prowadzi do telefonu, formularza albo rezerwacji. Ładny wygląd to środek, nie cel.')]
+    rr = ''.join(f'<div class="srow srow-static rv"><h3>{a}</h3><p>{b}</p></div>' for a, b in rules)
+    steps = ''.join(f'<li class="rv"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p></li>' for a, b, c in STEPS)
+    body = pagehead('p952', 'Studio', 'ORTO.', 'Dobra firma często wygląda w internecie gorzej niż w rzeczywistości. Ustawiamy ten kadr na nowo, zaczynając od strony.') + f'''
+<section class="sec"><div class="wrap split">
+  <h2 class="h2 rv">Po co jesteśmy</h2>
+  <div class="prose rv"><p>Stara strona, która nie działa na telefonie, przypadkowe zdjęcia, cennik „na zapytanie”. Tak wygląda w sieci wiele firm, które w rzeczywistości pracują świetnie. Klient widzi jednak tylko to, co na ekranie.</p>
+  <p>ORTO projektuje i buduje strony internetowe. Jedna osoba prowadzi projekt od rozmowy, przez projekt i kod, po publikację, dlatego nic nie ginie między grafikiem a programistą, a Ty wiesz, do kogo dzwonić.</p>
+  <p>Pracujemy głównie z firmami z Polski: nieruchomości, budownictwo i produkcja, motoryzacja, gastronomia i usługi lokalne.</p></div>
+</div></section>
+<section class="sec sec-paper"><div class="wrap split"><h2 class="h2 rv">Zasady</h2><div class="srows">{rr}</div></div></section>
+<section class="sec"><div class="wrap"><h2 class="h2 rv">Proces</h2><ol class="steps">{steps}</ol>
+  <p class="rv note">Od Ciebie potrzebujemy: dostępu do obecnej strony lub domeny, logo (jeśli jest), informacji o ofercie i cenach. Resztę przygotujemy razem.</p></div></section>
+<section class="sec sec-dark"><div class="wrap split"><h2 class="h2 rv">Czego nie robimy</h2>
+  <div class="prose rv"><p>Nie sprzedajemy gotowego szablonu jako projektu na wyłączność. Nie piszemy wymyślonych opinii ani statystyk. Nie obiecujemy pierwszego miejsca w Google w tydzień. Nie zostawiamy klienta z plikami, których nikt poza nami nie umie zmienić.</p></div></div></section>'''
+    return page('studio/', 'Studio ORTO: kim jesteśmy i jak pracujemy', 'ORTO projektuje i buduje strony internetowe dla firm. Zasady współpracy, proces krok po kroku i czego nie robimy.', body, photo='p952')
+
+
+def kontakt():
+    body = pagehead('p605', 'Kontakt', '', 'Napisz, czego potrzebujesz. Odpowiadamy zwykle w ciągu jednego dnia roboczego.') + f'''
+<section class="sec"><div class="wrap split">
+  <div class="rv"><h2 class="h2">Co dalej?</h2>
+    <p>Po wiadomości umawiamy 20-minutową rozmowę. Konsultacja jest bezpłatna i do niczego nie zobowiązuje: po niej dostajesz propozycję zakresu i stałą cenę.</p>
+    <p class="cinfo"><span class="meta">E-mail</span><a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <p class="cinfo" data-contact-wrap="phone" hidden><span class="meta">Telefon</span><span data-contact="phone"></span></p>
+  </div>
+  <form class="form rv" id="lead" novalidate>
+    <div class="f2"><label>Imię<input name="imie" autocomplete="given-name" required></label><label>Firma<input name="firma" autocomplete="organization"></label></div>
+    <div class="f2"><label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email"></label><label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel"></label></div>
+    <p class="hint" id="contact-hint">Podaj e-mail lub telefon, jak wolisz.</p>
+    <fieldset class="chips"><legend>Czego potrzebujesz?</legend>
+      <label><input type="checkbox" name="temat" value="konsultacja"> Bezpłatna konsultacja</label><label><input type="checkbox" name="temat" value="nowa strona"> Nowa strona</label><label><input type="checkbox" name="temat" value="redesign"> Redesign</label><label><input type="checkbox" name="temat" value="sklep"> Sklep</label><label><input type="checkbox" name="temat" value="opieka"> Opieka i zmiany</label>
+    </fieldset>
+    <label><span>Adres obecnej strony <span class="opt-l">(opcjonalnie)</span></span><input name="link" inputmode="url" placeholder="np. mojafirma.pl"></label>
+    <label>Wiadomość<textarea name="wiadomosc" rows="5"></textarea></label>
+    <label class="hp" aria-hidden="true">Nie wypełniaj<input name="botcheck" tabindex="-1" autocomplete="off"></label>
+    <label class="consent"><input type="checkbox" name="zgoda" required><span>Zgadzam się na kontakt w sprawie mojego zapytania. Szczegóły w <a href="../polityka-prywatnosci/">polityce prywatności</a>.</span></label>
+    <button class="btn btn-solid" type="submit">Wyślij wiadomość {ARROW}</button>
+    <p class="status" id="lead-status" role="status" aria-live="polite"></p>
+  </form>
+</div></section>'''
+    return page('kontakt/', 'Kontakt i bezpłatna konsultacja | ORTO', 'Napisz do ORTO: nowa strona, redesign, sklep albo opieka. Umów bezpłatną konsultację, odpowiadamy w ciągu dnia roboczego.', body, photo='p605')
+
+
+def polityka():
+    body = f'''<section class="sec sec-top"><div class="wrap prose legal">
+<h1 class="h2">Polityka prywatności</h1>
+<p class="meta">Obowiązuje od 15.12.2026.</p>
+<h2>Administrator danych</h2><p>Administratorem danych jest ORTO (strony internetowe). Kontakt w sprawie danych: <a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a>, tel. <a href="tel:{PHONE.replace(" ", "")}">{PHONE}</a>.</p>
+<h2>Jakie dane zbieramy i po co</h2><p>Dane z formularza kontaktowego (imię, firma, e-mail lub telefon, treść wiadomości, adres strony) przetwarzamy wyłącznie, aby odpowiedzieć na zapytanie i przygotować ofertę (art. 6 ust. 1 lit. b i f RODO). Nie sprzedajemy danych i nie wysyłamy newslettera bez osobnej zgody.</p>
+<h2>Jak długo</h2><p>Do zakończenia rozmowy o współpracy, a jeśli do niej nie dojdzie, najdłużej 12 miesięcy. Dane klientów przechowujemy tak długo, jak wymagają tego przepisy podatkowe.</p>
+<h2>Komu przekazujemy dane</h2><p>Dostawcy poczty e-mail i, jeśli jest włączony, dostawcy formularza (Web3Forms), wyłącznie w celu dostarczenia wiadomości. Strona jest hostowana na GitHub Pages.</p>
+<h2>Pliki cookies i pamięć przeglądarki</h2><p>Strona zapisuje w pamięci przeglądarki (localStorage) Twój wybór dotyczący cookies pod kluczem <code>orto-consent</code>. Narzędzia analityczne (Google Analytics 4) ładujemy dopiero po zgodzie na kategorię „analityczne”. Piksel Meta (Facebook, Instagram) ładujemy dopiero po zgodzie na kategorię „marketingowe”; służy do mierzenia skuteczności naszych reklam (wyświetlenie strony i wysłanie formularza). Jeśli wejdziesz na stronę z naszej reklamy, w treści zapytania zapisujemy jej oznaczenie (np. nazwę kampanii), żeby wiedzieć, która reklama działa. Zgodę zmienisz w każdej chwili: <button type="button" class="linkbtn" data-cookie-settings>Ustawienia cookies</button>.</p>
+<h2>Twoje prawa</h2><p>Masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia, sprzeciwu oraz skargi do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</p>
+</div></section>'''
+    return page('polityka-prywatnosci/', 'Polityka prywatności | ORTO', 'Jak ORTO przetwarza dane z formularza kontaktowego i jakich plików cookies używa strona.', body, dark_top=False)
+
+
+def notfound():
+    body = '''<section class="sec sec-top"><div class="wrap nf"><p class="meta">404</p><h1 class="h1">Poza kadrem.</h1><p class="lead">Tej strony nie ma albo zmieniła adres.</p><div class="btns"><a class="btn btn-solid" href="/hatori/orto/">Strona główna</a><a class="btn btn-line btn-line-dark" href="/hatori/orto/kontakt/">Kontakt</a></div></div></section>'''
+    url = page('404/', 'Nie znaleziono strony | ORTO', 'Ta strona nie istnieje.', body, dark_top=False)
+    (HERE / '404.html').write_text((HERE / '404/index.html').read_text().replace('href="../', 'href="/hatori/orto/').replace('src="../', 'src="/hatori/orto/'))
+    (HERE / '404/index.html').unlink(); (HERE / '404').rmdir()
+
+
+if __name__ == '__main__':
+    urls = [home(), uslugi(), realizacje(), studio(), kontakt(), polityka()]
+    notfound()
+    (HERE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+    (HERE / 'robots.txt').write_text(('User-agent: *\nDisallow: /\n' if DEMO else 'User-agent: *\nAllow: /\n') + f'Sitemap: {BASE}sitemap.xml\n')
+    print('zbudowano', len(urls), 'stron + 404')

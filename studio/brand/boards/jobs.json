@@ -1,0 +1,23 @@
+[
+{"html":"studio/brand/boards/board.html","out":"studio/brand/boards/A-kadr.png","w":1600,"h":1000,"data":{
+ "dir":"Kierunek A · KADR (wybrany)","photo":"p983.webp","marks":true,
+ "headline":"Firma w dobrym<br><span>kadrze.</span>","meta":"16:9 · 00:00:04 · ISO 400",
+ "fonts":"Jost 400–600 (także metki)",
+ "idea":"Wizjer: narożniki kadru zamiast ramek, kino i architektura, jeden akcent: czerwień lampy ciemni.",
+ "vars":{"bg":"#E6E6E3","fg":"#111213","fg2":"#56585B","mu":"#56585B","ln":"rgba(17,18,19,.12)","ac":"#C2362F","h2":"#A4A7AA","disp":"'Jost Variable'","dw":"560","ds":"104px","dt":"-0.01em","nt":"0.11em","tt":"none"},
+ "colors":[["#111213","#F7F7F5","Grafit"],["#E6E6E3","#111213","Beton"],["#56585B","#F7F7F5","Ołówek"],["#C2362F","#F7F7F5","Ciemnia"]]}},
+{"html":"studio/brand/boards/board.html","out":"studio/brand/boards/B-redakcja.png","w":1600,"h":1000,"data":{
+ "dir":"Kierunek B · REDAKCJA","photo":"p942.webp","marks":false,
+ "headline":"Dobra firma.<br><span>Dobrze opowiedziana.</span>","meta":"str. 12 · Projekt i treść",
+ "fonts":"Poltawski Nowy · Jost",
+ "idea":"Magazyn i polski modernizm: kolumny, paginy, czarno-białe zdjęcia z podpisami, butelkowa zieleń.",
+ "vars":{"bg":"#F4F4F1","fg":"#141414","fg2":"#4E4E4A","mu":"#4E4E4A","ln":"rgba(20,20,20,.12)","ac":"#1F4D3A","h2":"#C9D3CD","disp":"'Poltawski Nowy Variable'","dw":"600","ds":"96px","dt":"-0.015em","nt":"0.04em","tt":"none"},
+ "colors":[["#141414","#F4F4F1","Czerń"],["#F4F4F1","#141414","Papier"],["#1F4D3A","#F4F4F1","Butelka"],["#8C8C86","#141414","Szarość"]]}},
+{"html":"studio/brand/boards/board.html","out":"studio/brand/boards/C-noc.png","w":1600,"h":1000,"data":{
+ "dir":"Kierunek C · NOC","photo":"p352.webp","marks":false,
+ "headline":"Widać cię<br><span>także po zmroku.</span>","meta":"9:16 · długi czas naświetlania",
+ "fonts":"Oswald 500 · Jost",
+ "idea":"Nocne kino i światło lamp sodowych: granatowa czerń, chłodna szarość, bursztyn jako jedyny akcent.",
+ "vars":{"bg":"#0C1117","fg":"#EDEFF2","fg2":"#8A94A0","mu":"#8A94A0","ln":"rgba(237,239,242,.13)","ac":"#E0A645","h2":"#E0A645","disp":"'Oswald Variable'","dw":"500","ds":"112px","dt":"0.005em","nt":"0.08em","tt":"uppercase"},
+ "colors":[["#0C1117","#EDEFF2","Noc"],["#1A222C","#EDEFF2","Asfalt"],["#8A94A0","#0C1117","Mgła"],["#E0A645","#0C1117","Sód"]]}}
+]
