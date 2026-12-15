@@ -19,10 +19,10 @@ DRY = '--dry-run' in sys.argv or not (TOKEN and UID)
 
 
 def api(method, path, **params):
-    params['access_token'] = TOKEN
     data = urllib.parse.urlencode(params).encode()
     url = f'{BASE}/{path}' if method == 'POST' else f'{BASE}/{path}?{data.decode()}'
-    req = urllib.request.Request(url, data=data if method == 'POST' else None, method=method)
+    # token w nagłówku (działa też z sekretem sesji Claude: IG_ACCESS_TOKEN=proxy-injected, proxy podstawia prawdziwy)
+    req = urllib.request.Request(url, data=data if method == 'POST' else None, method=method, headers={'Authorization': f'Bearer {TOKEN}'})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.load(r)
@@ -59,7 +59,14 @@ def publish(it):
     else:
         cid = api('POST', f'{UID}/media', media_type='REELS', video_url=it['media'][0], cover_url=it['cover'], caption=cap, share_to_feed='true')['id']
     wait(cid)
-    return api('POST', f'{UID}/media_publish', creation_id=cid)['id']
+    mid = api('POST', f'{UID}/media_publish', creation_id=cid)['id']
+    if it.get('story'):  # zapowiedź w relacjach; błąd relacji nie cofa publikacji posta
+        try:
+            sid = api('POST', f'{UID}/media', media_type='STORIES', image_url=it['story'])['id']; wait(sid, 120)
+            it['story_id'] = api('POST', f'{UID}/media_publish', creation_id=sid)['id']
+        except Exception as e:
+            it['story_error'] = str(e)[:300]
+    return mid
 
 
 def refresh():
@@ -73,8 +80,9 @@ def main():
     if '--refresh-token' in sys.argv:
         return refresh()
     q = json.loads(QUEUE.read_text())
-    today = NOW.date().isoformat()
-    due = [i for i in q['items'] if i['status'] == 'READY_TO_PUBLISH' and i['date'] <= today]
+    now = NOW.strftime('%Y-%m-%dT%H:%M')  # pole "at" (godzina, czas PL); bez niego 18:13
+    due = [i for i in q['items'] if i['status'] == 'READY_TO_PUBLISH' and i.get('at', i['date'] + 'T18:13') <= now]
+    due.sort(key=lambda i: i.get('at', i['date'] + 'T18:13'))
     limit = int(os.environ.get('IG_MAX_PER_RUN', '1'))
     print(f"{NOW:%Y-%m-%d %H:%M} · w kolejce na dziś lub zaległe: {len(due)} · tryb: {'próbny' if DRY else 'publikacja'}")
     failed = False

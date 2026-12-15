@@ -1,0 +1,72 @@
+{
+ "id": "reel-beat-kalkulator",
+ "words": [
+  [
+   "Klient",
+   0,
+   "#F7F7F5"
+  ],
+  [
+   "chce",
+   2,
+   "#111213"
+  ],
+  [
+   "znać",
+   4,
+   "#F7F7F5"
+  ],
+  [
+   "cenę",
+   5,
+   "#111213"
+  ],
+  [
+   "od razu",
+   6,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Kalkulator",
+   16,
+   "#F7F7F5"
+  ],
+  [
+   "na",
+   17,
+   "#111213"
+  ],
+  [
+   "stronie",
+   18,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Mniej",
+   20,
+   "#111213"
+  ],
+  [
+   "pytań",
+   21,
+   "#F7F7F5",
+   1
+  ]
+ ],
+ "sites": [
+  "oktan",
+  "polysk-detailing",
+  "komis-auto",
+  "zlota-godzina"
+ ],
+ "stop": "polysk-detailing",
+ "mk": "Cena widoczna od razu",
+ "mn": "Projekty koncepcyjne Szkico",
+ "cover": {
+  "h": "Klient chce znać <span class=\"red\">cenę</span> od razu.",
+  "p": "Kalkulator na stronie · szkico.pl",
+  "t": "ink"
+ }
+}

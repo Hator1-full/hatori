@@ -1,0 +1,72 @@
+{
+ "id": "reel-beat-cena",
+ "words": [
+  [
+   "Ile",
+   0,
+   "#F7F7F5"
+  ],
+  [
+   "kosztuje",
+   2,
+   "#111213"
+  ],
+  [
+   "strona",
+   4,
+   "#F7F7F5"
+  ],
+  [
+   "dla",
+   5,
+   "#111213"
+  ],
+  [
+   "firmy?",
+   6,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Firmowa",
+   16,
+   "#F7F7F5"
+  ],
+  [
+   "za",
+   17,
+   "#111213"
+  ],
+  [
+   "1 199 zł",
+   18,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Domena",
+   20,
+   "#111213"
+  ],
+  [
+   "w cenie",
+   21,
+   "#F7F7F5",
+   1
+  ]
+ ],
+ "sites": [
+  "oktan",
+  "polysk-detailing",
+  "komis-auto",
+  "zlota-godzina"
+ ],
+ "stop": "oktan",
+ "mk": "Ceny stałe, znane przed startem",
+ "mn": "Projekty koncepcyjne Szkico",
+ "cover": {
+  "h": "Ile kosztuje <span class=\"red\">strona</span> dla firmy?",
+  "p": "Strona firmowa 1 199 zł · szkico.pl",
+  "t": ""
+ }
+}

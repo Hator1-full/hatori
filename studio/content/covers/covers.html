@@ -2,7 +2,7 @@
 <!-- Okładki Reels 1080×1920. Wszystko ważne w środku 3:4 (y 240–1680), bo tak przycina siatka profilu. ?c=beat|3s|szkic. Render: node studio/tools/reel_covers.js -->
 <style>
 @font-face{font-family:Jost;src:url(../../../sites/szkico/fonts/jost-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F}
-@font-face{font-family:Jost;src:url(../../../sites/szkico/fonts/jost-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Jost;src:url(../../../sites/szkico/fonts/jost-latin-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1920px;overflow:hidden;font-family:Jost,sans-serif;-webkit-font-smoothing:antialiased}
 .c{display:none;position:relative;width:1080px;height:1920px}.on{display:block}
@@ -27,6 +27,9 @@ h1{position:absolute;left:80px;right:80px;font-weight:500;letter-spacing:-.025em
 .pair svg,.pair img{display:block;width:100%;height:820px;border-radius:4px}
 .pair img{object-fit:cover;object-position:top}
 .pair figcaption{margin-top:20px;font-size:36px;color:#56585B}
+/* gen: okładka z parametrów ?c=gen&h=…&p=…&t=ink (Reels w bit) */
+#gen h1{top:520px;font-size:140px}
+#gen p{position:absolute;left:80px;right:80px;top:1440px;font-size:40px;color:#56585B}.ink#gen p{color:#A4A7AA}
 </style>
 <section class="c paper" id="beat"><img class="logo" src="../../brand/logo/szkico-lockup-dark.svg" alt="">
   <h1>Robimy strony, które <span class="red">zatrzymują</span> klienta.</h1>
@@ -41,4 +44,8 @@ h1{position:absolute;left:80px;right:80px;font-weight:500;letter-spacing:-.025em
     <figure><svg viewBox="0 0 440 820" fill="none" stroke="#111213" stroke-width="3" stroke-linecap="round"><rect x="2" y="2" width="436" height="816" rx="4" stroke-width="2.5"/><path d="M30 60h120M380 52h30M380 64h30M380 76h30"/><path d="M30 170h300M30 220h250" stroke-width="10"/><path d="M30 290h360M30 320h330M30 350h280" stroke-width="3"/><rect x="30" y="400" width="380" height="64" rx="3"/><rect x="30" y="484" width="380" height="64" rx="3"/><path d="M40 600l360 190M400 600L40 790"/><rect x="30" y="590" width="380" height="210" rx="3"/></svg><figcaption>Szkic</figcaption></figure>
     <figure><img src="../../../sites/portfolio/polysk-detailing-m.webp" alt=""><figcaption>Strona · projekt koncepcyjny</figcaption></figure>
   </div></section>
-<script>const m={beat:'beat','3s':'s3',szkic:'sz'};document.getElementById(m[new URLSearchParams(location.search).get('c')]||'beat').classList.add('on')</script>
+<section class="c paper" id="gen"><img class="logo" src="../../brand/logo/szkico-lockup-dark.svg" alt=""><h1></h1><p></p></section>
+<script>const q=new URLSearchParams(location.search),m={beat:'beat','3s':'s3',szkic:'sz',gen:'gen'};
+if(q.get('c')==='gen'){const g=document.getElementById('gen');g.querySelector('h1').innerHTML=q.get('h');g.querySelector('p').innerHTML=q.get('p')||'';
+ if(q.get('t')==='ink'){g.className='c ink';g.querySelector('.logo').src='../../brand/logo/szkico-lockup-light.svg'}}
+document.getElementById(m[q.get('c')]||'beat').classList.add('on')</script>

@@ -1,6 +1,273 @@
 {
  "items": [
   {
+   "id": "reel-vo-3s",
+   "date": "2026-12-16",
+   "caption": "Masz 3 sekundy, żeby klient został na Twojej stronie.\n\nW tym czasie musi zobaczyć, co robisz, ile to kosztuje i jak się z Tobą skontaktować. Jeśli tego nie znajdzie, wraca do Google i wybiera konkurencję.\n\nSprawdzimy Twoją stronę na bezpłatnej konsultacji (20 minut). Napisz STRONA w wiadomości.\n\nPokazane projekty to projekty koncepcyjne Szkico.\n\n#stronainternetowa #stronywww #webdesign #ux #stronadlafirmy #małafirma #szkico",
+   "type": "REELS",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/reel-vo-3s.mp4"
+   ],
+   "cover": "https://hator1-full.github.io/hatori/media/ig/reel-vo-3s_cover.jpg",
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-16T12:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/reel-vo-3s_story.jpg"
+  },
+  {
+   "id": "w1-car-case-oktan",
+   "date": "2026-12-16",
+   "caption": "Droga usługa potrzebuje strony, która od razu buduje zaufanie.\n\nW projekcie OKTAN zaczęliśmy od pytania: co klient musi zobaczyć, żeby zarezerwować auto bez dzwonienia? Odpowiedź: cenę, wolne terminy i warunki napisane po ludzku.\n\nTo projekt koncepcyjny. Działającą stronę zobaczysz w zakładce Realizacje (link w bio).\n\n#casestudy #stronainternetowa #webdesign #ux",
+   "type": "CAROUSEL",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-09_car_case_oktan_01.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-09_car_case_oktan_02.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-09_car_case_oktan_03.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-09_car_case_oktan_04.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-09_car_case_oktan_05.jpg"
+   ],
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-16T17:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w1-car-case-oktan_story.jpg"
+  },
+  {
+   "id": "w1-reel-oktan",
+   "date": "2026-12-16",
+   "caption": "OKTAN, wynajem aut sportowych. Projekt koncepcyjny, który pokazuje, jak pracujemy.\n\nCo jest w środku:\n· flota w poziomej galerii,\n· cennik i warunki z odpowiedziami na pytania,\n· rezerwacja z kalendarzem wolnych dni.\n\nStrona działa, możesz ją otworzyć: link w bio, zakładka Realizacje.\n\n#stronainternetowa #wynajemaut #webdesign #projektowaniestron",
+   "type": "REELS",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/reel-beat-oktan.mp4"
+   ],
+   "cover": "https://hator1-full.github.io/hatori/media/ig/reel-beat-oktan_cover.jpg",
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-16T20:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w1-reel-oktan_story.jpg"
+  },
+  {
+   "id": "w2-reel-cena",
+   "date": "2026-12-17",
+   "caption": "Strona firmowa za 1 199 zł. Co dokładnie dostajesz?\n\n· projekt od zera pod Twoją branżę,\n· do 5 podstron,\n· wersję na telefon,\n· podstawy SEO i szybkie ładowanie,\n· baner cookies i politykę prywatności,\n· działający formularz,\n· domenę.\n\nCenę znasz przed startem. Policz swoją w kalkulatorze: link w bio.\n\n#cenastrony #stronainternetowa #stronadlafirmy",
+   "type": "REELS",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/reel-beat-cena.mp4"
+   ],
+   "cover": "https://hator1-full.github.io/hatori/media/ig/reel-beat-cena_cover.jpg",
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-17T12:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w2-reel-cena_story.jpg"
+  },
+  {
+   "id": "w2-car-redesign",
+   "date": "2026-12-17",
+   "caption": "Najczęstsza obawa przed nową stroną: „a co z Google?”.\n\nRedesign nie musi oznaczać startu od zera. Zostawiamy adresy, przenosimy treści, które działają, i ustawiamy przekierowania tam, gdzie adres musi się zmienić.\n\nMasz starą stronę i chcesz wiedzieć, co z nią zrobić? Bezpłatna konsultacja: link w bio.\n\n#redesign #seo #stronainternetowa #webdesign",
+   "type": "CAROUSEL",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_01.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_02.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_03.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_04.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_05.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_06.jpg"
+   ],
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-17T17:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w2-car-redesign_story.jpg"
+  },
+  {
+   "id": "w2-reel-polysk",
+   "date": "2026-12-17",
+   "caption": "Detailing ma jeden problem: każdy pyta o cenę, a ona zależy od auta.\n\nW koncepcji dla studia Połysk ceny zmieniają się po wybraniu wielkości auta. Klient widzi swoją kwotę od razu, a Ty piszesz mniej wiadomości.\n\nProjekt koncepcyjny, strona działa: link w bio.\n\n#detailing #stronainternetowa #autodetailing #webdesign",
+   "type": "REELS",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/reel-beat-polysk.mp4"
+   ],
+   "cover": "https://hator1-full.github.io/hatori/media/ig/reel-beat-polysk_cover.jpg",
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-17T20:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w2-reel-polysk_story.jpg"
+  },
+  {
+   "id": "reel-vo-szkic",
+   "date": "2026-12-18",
+   "caption": "Od szkicu do strony.\n\nKażdy projekt zaczynamy od szkicu: gdzie oferta, gdzie cena, gdzie kontakt. Dopiero potem kolory i zdjęcia, dzięki temu klient od razu wie, co zrobić.\n\nStrona działa na telefonie i komputerze, a cenę znasz przed startem. Landing od 499 zł, domena w cenie.\n\nNapisz STRONA, a umówimy bezpłatną konsultację.\n\nNa filmie projekt koncepcyjny Szkico.\n\n#stronainternetowa #tworzeniestron #webdesign #projektowaniestron #stronadlafirmy #szkico",
+   "type": "REELS",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/reel-vo-szkic.mp4"
+   ],
+   "cover": "https://hator1-full.github.io/hatori/media/ig/reel-vo-szkic_cover.jpg",
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-18T12:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/reel-vo-szkic_story.jpg"
+  },
+  {
+   "id": "w2-post-cennik",
+   "date": "2026-12-18",
+   "caption": "Ceny pakietów, bez „zależy”.\n\nLanding page 499 zł\nWizytówka 799 zł\nStrona firmowa 1 199 zł\nPremium 1 899 zł\nSklep od 1 999 zł\n\nW każdej: wersja na telefon, podstawy SEO, cookies i RODO, formularz, domena.\n\nPrzypinamy ten post. Dokładną wycenę policzysz w kalkulatorze: link w bio.\n\n#cennik #stronainternetowa #stronadlafirmy",
+   "type": "IMAGE",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-14_post_cennik.jpg"
+   ],
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-18T17:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w2-post-cennik_story.jpg"
+  },
+  {
+   "id": "w3-reel-google",
+   "date": "2026-12-18",
+   "caption": "Wizytówka w Google to dopiero połowa. Gdy klient klika „Witryna” i nic się nie dzieje, wraca do wyników i wybiera kogoś innego.\n\nNajprostsza strona z cennikiem, godzinami i telefonem wystarczy, żeby go zatrzymać. Wizytówka od 799 zł, domena w cenie. Profil Firmy w Google ustawimy od 399 zł.\n\n#wizytówkagoogle #firmalokalna #stronainternetowa",
+   "type": "REELS",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/reel-beat-google.mp4"
+   ],
+   "cover": "https://hator1-full.github.io/hatori/media/ig/reel-beat-google_cover.jpg",
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-18T20:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w3-reel-google_story.jpg"
+  },
+  {
+   "id": "w3-reel-proces",
+   "date": "2026-12-19",
+   "caption": "Jak wygląda współpraca krok po kroku:\n\nDzień 1: rozmowa i lista problemów obecnej strony.\nDzień 3: kierunek i stała cena.\nTydzień 1–2: projekt i dwie rundy poprawek.\nTydzień 3: publikacja, SEO, instrukcja zmian.\n\nBez niespodzianek w fakturze. Link w bio.\n\n#procesprojektowy #webdesign #stronainternetowa",
+   "type": "REELS",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/reel-beat-proces.mp4"
+   ],
+   "cover": "https://hator1-full.github.io/hatori/media/ig/reel-beat-proces_cover.jpg",
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-19T12:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w3-reel-proces_story.jpg"
+  },
+  {
+   "id": "w2-car-nieruchomosci",
+   "date": "2026-12-19",
+   "caption": "Według danych z Google Maps (Scrap.io, lipiec 2026) około 38% biur nieruchomości w Polsce nie ma własnej strony.\n\nTo szansa: sprzedający szuka agenta w Google i wybiera tego, którego zobaczy.\n\nNapisz „BIURO”, a przygotujemy bezpłatny projekt pierwszego ekranu Twojej strony.\n\n#nieruchomości #biuronieruchomości #agentnieruchomości #stronainternetowa",
+   "type": "CAROUSEL",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-16_car_nieruchomosci_01.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-16_car_nieruchomosci_02.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-16_car_nieruchomosci_03.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-16_car_nieruchomosci_04.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-16_car_nieruchomosci_05.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-16_car_nieruchomosci_06.jpg"
+   ],
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-19T17:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w2-car-nieruchomosci_story.jpg"
+  },
+  {
+   "id": "w4-reel-restauracje",
+   "date": "2026-12-19",
+   "caption": "Trzy rzeczy, które sprawdzamy na każdej stronie lokalu:\n\n1. Menu tekstem, nie w PDF ani na zdjęciu.\n2. Aktualne godziny otwarcia.\n3. Rezerwacja albo telefon jednym dotknięciem.\n\nTwój lokal ma któryś z tych problemów? Wizytówka z menu od 799 zł.\n\n#restauracja #kawiarnia #gastronomia #stronainternetowa",
+   "type": "REELS",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/reel-beat-menu.mp4"
+   ],
+   "cover": "https://hator1-full.github.io/hatori/media/ig/reel-beat-menu_cover.jpg",
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-19T20:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w4-reel-restauracje_story.jpg"
+  },
+  {
+   "id": "w4-reel-kalkulator",
+   "date": "2026-12-20",
+   "caption": "Nie lubisz pytać o cenę? Policz ją sam.\n\nNa naszej stronie wybierasz pakiet, liczbę podstron i dodatki, a kalkulator pokazuje kwotę. Zestawienie wysyłasz jednym kliknięciem.\n\nLink w bio.\n\n#cenastrony #stronainternetowa #kalkulator",
+   "type": "REELS",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/reel-beat-kalkulator.mp4"
+   ],
+   "cover": "https://hator1-full.github.io/hatori/media/ig/reel-beat-kalkulator_cover.jpg",
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-20T12:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w4-reel-kalkulator_story.jpg"
+  },
+  {
+   "id": "w3-car-budowlanka",
+   "date": "2026-12-20",
+   "caption": "W budownictwie i produkcji klient sprawdza wykonawcę, zanim odbierze telefon. Najmocniejszy argument to realizacje, ale tylko wtedy, gdy są dobrze opisane.\n\nPrzed, w trakcie, po. Skala i termin. Do tego wersja angielska, jeśli pracujecie z zagranicą.\n\nUmów 20 minut rozmowy: link w bio.\n\n#budownictwo #firmabudowlana #produkcja #stronainternetowa",
+   "type": "CAROUSEL",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-20_car_budowlanka_01.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-20_car_budowlanka_02.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-20_car_budowlanka_03.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-20_car_budowlanka_04.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-20_car_budowlanka_05.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-20_car_budowlanka_06.jpg"
+   ],
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-20T17:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w3-car-budowlanka_story.jpg"
+  },
+  {
+   "id": "w5-reel-zmiany",
+   "date": "2026-12-20",
+   "caption": "Strona ma pracować dla Ciebie, a nie uzależniać od wykonawcy.\n\nCeny, godziny otwarcia i dane kontaktowe trzymamy w jednym miejscu, które zmieniasz sam. Dostajesz krótką instrukcję. Opieka od 69 zł miesięcznie, zmiany 50 zł za godzinę.\n\n#stronainternetowa #cms #stronadlafirmy",
+   "type": "REELS",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/reel-beat-zmiany.mp4"
+   ],
+   "cover": "https://hator1-full.github.io/hatori/media/ig/reel-beat-zmiany_cover.jpg",
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-20T20:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w5-reel-zmiany_story.jpg"
+  },
+  {
+   "id": "w3-post-wcenie",
+   "date": "2026-12-21",
+   "caption": "Porównujesz oferty na stronę? Sprawdź, czy w cenie są te rzeczy. U nas są zawsze:\n\n· wersja na telefon sprawdzana na 5 szerokościach,\n· podstawy SEO,\n· baner cookies i polityka prywatności,\n· możliwość samodzielnej zmiany cen i godzin,\n· formularz, który naprawdę wysyła zapytania,\n· domena.\n\n#stronainternetowa #rodo #seo #stronadlafirmy",
+   "type": "IMAGE",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-21_post_wcenie.jpg"
+   ],
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-21T17:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w3-post-wcenie_story.jpg"
+  },
+  {
+   "id": "w4-car-formularz",
+   "date": "2026-12-22",
+   "caption": "Zrób dziś test: wypełnij formularz na swojej stronie i sprawdź skrzynkę.\n\nZaskakująco często zapytania lądują w spamie albo w ogóle nie dochodzą, bo zmieniło się hasło do poczty lub wtyczka przestała działać.\n\nW bezpłatnym audycie sprawdzamy także formularz. Link w bio.\n\n#formularzkontaktowy #stronainternetowa #ux",
+   "type": "CAROUSEL",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-27_car_formularz_01.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-27_car_formularz_02.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-27_car_formularz_03.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-27_car_formularz_04.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-27_car_formularz_05.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-27_car_formularz_06.jpg"
+   ],
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-22T17:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w4-car-formularz_story.jpg"
+  },
+  {
+   "id": "w4-post-konsultacja",
+   "date": "2026-12-23",
+   "caption": "20 minut rozmowy o Twojej firmie i klientach. Powiemy, jakiej strony potrzebujesz, co zrobić z obecną i ile to będzie kosztować. Stała cena, przed startem.\n\nBez zobowiązań i bez sprzedawania na siłę. Jeśli wystarczą drobne zmiany, tak powiemy.\n\nLink w bio albo wiadomość „STRONA”.\n\n#konsultacja #stronainternetowa #redesign",
+   "type": "IMAGE",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-28_post_konsultacja.jpg"
+   ],
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-23T17:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w4-post-konsultacja_story.jpg"
+  },
+  {
+   "id": "w4-car-faq",
+   "date": "2026-12-24",
+   "caption": "Pytania, które warto zadać każdemu, kto ma robić Twoją stronę. Odpowiedzi powinny być konkretne.\n\nNajważniejsze: na kogo jest zarejestrowana domena i czy dostaniesz wszystkie pliki, jeśli zmienisz wykonawcę.\n\nZapisz na później.\n\n#stronainternetowa #porady #stronadlafirmy",
+   "type": "CAROUSEL",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-30_car_faq_01.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-30_car_faq_02.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-30_car_faq_03.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-30_car_faq_04.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-30_car_faq_05.jpg",
+    "https://hator1-full.github.io/hatori/media/ig/2027-01-30_car_faq_06.jpg"
+   ],
+   "status": "READY_TO_PUBLISH",
+   "at": "2026-12-24T17:13",
+   "story": "https://hator1-full.github.io/hatori/media/ig/w4-car-faq_story.jpg"
+  },
+  {
    "id": "w1-post-intro",
    "date": "2027-01-04",
    "caption": "Wiele dobrych firm wygląda w internecie gorzej niż w rzeczywistości. Strona sprzed lat, która nie działa na telefonie. Cennik „na zapytanie”. Zdjęcia, których nikt nie wybierał.\n\nSzkico to studio, które projektuje i buduje strony internetowe: od pierwszego szkicu do gotowej strony. Jedna osoba prowadzi projekt od rozmowy po publikację, a cenę znasz przed startem.\n\nPokażemy tu realizacje, proces i konkretne rady, co poprawić na stronie, żeby klient szybciej zadzwonił.\n\nZacznij od bezpłatnej konsultacji: link w bio.\n\n#stronyinternetowe #stronadlafirmy #projektowaniestron #webdesign",
@@ -42,140 +309,6 @@
    "published_at": "2026-12-15T21:40+01:00"
   },
   {
-   "id": "w1-reel-oktan",
-   "date": "2027-01-07",
-   "caption": "OKTAN, wynajem aut sportowych. Projekt koncepcyjny, który pokazuje, jak pracujemy.\n\nCo jest w środku:\n· flota w poziomej galerii,\n· cennik i warunki z odpowiedziami na pytania,\n· rezerwacja z kalendarzem wolnych dni.\n\nStrona działa, możesz ją otworzyć: link w bio, zakładka Realizacje.\n\n#stronainternetowa #wynajemaut #webdesign #projektowaniestron",
-   "type": "REELS",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-07_reel_oktan.mp4"
-   ],
-   "cover": "https://hator1-full.github.io/hatori/media/ig/2027-01-07_reel_oktan_cover.jpg",
-   "status": "MANUAL"
-  },
-  {
-   "id": "w1-car-case-oktan",
-   "date": "2027-01-09",
-   "caption": "Droga usługa potrzebuje strony, która od razu buduje zaufanie.\n\nW projekcie OKTAN zaczęliśmy od pytania: co klient musi zobaczyć, żeby zarezerwować auto bez dzwonienia? Odpowiedź: cenę, wolne terminy i warunki napisane po ludzku.\n\nTo projekt koncepcyjny. Działającą stronę zobaczysz w zakładce Realizacje (link w bio).\n\n#casestudy #stronainternetowa #webdesign #ux",
-   "type": "CAROUSEL",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-09_car_case_oktan_01.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-09_car_case_oktan_02.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-09_car_case_oktan_03.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-09_car_case_oktan_04.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-09_car_case_oktan_05.jpg"
-   ],
-   "status": "MANUAL"
-  },
-  {
-   "id": "w2-reel-cena",
-   "date": "2027-01-12",
-   "caption": "Strona firmowa za 1 199 zł. Co dokładnie dostajesz?\n\n· projekt od zera pod Twoją branżę,\n· do 5 podstron,\n· wersję na telefon,\n· podstawy SEO i szybkie ładowanie,\n· baner cookies i politykę prywatności,\n· działający formularz,\n· domenę.\n\nCenę znasz przed startem. Policz swoją w kalkulatorze: link w bio.\n\n#cenastrony #stronainternetowa #stronadlafirmy",
-   "type": "REELS",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-12_reel_cena.mp4"
-   ],
-   "cover": "https://hator1-full.github.io/hatori/media/ig/2027-01-12_reel_cena_cover.jpg",
-   "status": "MANUAL"
-  },
-  {
-   "id": "w2-car-redesign",
-   "date": "2027-01-13",
-   "caption": "Najczęstsza obawa przed nową stroną: „a co z Google?”.\n\nRedesign nie musi oznaczać startu od zera. Zostawiamy adresy, przenosimy treści, które działają, i ustawiamy przekierowania tam, gdzie adres musi się zmienić.\n\nMasz starą stronę i chcesz wiedzieć, co z nią zrobić? Bezpłatna konsultacja: link w bio.\n\n#redesign #seo #stronainternetowa #webdesign",
-   "type": "CAROUSEL",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_01.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_02.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_03.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_04.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_05.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-13_car_redesign_06.jpg"
-   ],
-   "status": "MANUAL"
-  },
-  {
-   "id": "w2-post-cennik",
-   "date": "2027-01-14",
-   "caption": "Ceny pakietów, bez „zależy”.\n\nLanding page 499 zł\nWizytówka 799 zł\nStrona firmowa 1 199 zł\nPremium 1 899 zł\nSklep od 1 999 zł\n\nW każdej: wersja na telefon, podstawy SEO, cookies i RODO, formularz, domena.\n\nPrzypinamy ten post. Dokładną wycenę policzysz w kalkulatorze: link w bio.\n\n#cennik #stronainternetowa #stronadlafirmy",
-   "type": "IMAGE",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-14_post_cennik.jpg"
-   ],
-   "status": "MANUAL"
-  },
-  {
-   "id": "w2-reel-polysk",
-   "date": "2027-01-15",
-   "caption": "Detailing ma jeden problem: każdy pyta o cenę, a ona zależy od auta.\n\nW koncepcji dla studia Połysk ceny zmieniają się po wybraniu wielkości auta. Klient widzi swoją kwotę od razu, a Ty piszesz mniej wiadomości.\n\nProjekt koncepcyjny, strona działa: link w bio.\n\n#detailing #stronainternetowa #autodetailing #webdesign",
-   "type": "REELS",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-15_reel_polysk.mp4"
-   ],
-   "cover": "https://hator1-full.github.io/hatori/media/ig/2027-01-15_reel_polysk_cover.jpg",
-   "status": "MANUAL"
-  },
-  {
-   "id": "w2-car-nieruchomosci",
-   "date": "2027-01-16",
-   "caption": "Według danych z Google Maps (Scrap.io, lipiec 2026) około 38% biur nieruchomości w Polsce nie ma własnej strony.\n\nTo szansa: sprzedający szuka agenta w Google i wybiera tego, którego zobaczy.\n\nNapisz „BIURO”, a przygotujemy bezpłatny projekt pierwszego ekranu Twojej strony.\n\n#nieruchomości #biuronieruchomości #agentnieruchomości #stronainternetowa",
-   "type": "CAROUSEL",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-16_car_nieruchomosci_01.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-16_car_nieruchomosci_02.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-16_car_nieruchomosci_03.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-16_car_nieruchomosci_04.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-16_car_nieruchomosci_05.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-16_car_nieruchomosci_06.jpg"
-   ],
-   "status": "READY_TO_PUBLISH"
-  },
-  {
-   "id": "w3-reel-google",
-   "date": "2027-01-19",
-   "caption": "Wizytówka w Google to dopiero połowa. Gdy klient klika „Witryna” i nic się nie dzieje, wraca do wyników i wybiera kogoś innego.\n\nNajprostsza strona z cennikiem, godzinami i telefonem wystarczy, żeby go zatrzymać. Wizytówka od 799 zł, domena w cenie.\n\n#wizytówkagoogle #firmalokalna #stronainternetowa",
-   "type": "REELS",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-19_reel_google.mp4"
-   ],
-   "cover": "https://hator1-full.github.io/hatori/media/ig/2027-01-19_reel_google_cover.jpg",
-   "status": "READY_TO_PUBLISH"
-  },
-  {
-   "id": "w3-car-budowlanka",
-   "date": "2027-01-20",
-   "caption": "W budownictwie i produkcji klient sprawdza wykonawcę, zanim odbierze telefon. Najmocniejszy argument to realizacje, ale tylko wtedy, gdy są dobrze opisane.\n\nPrzed, w trakcie, po. Skala i termin. Do tego wersja angielska, jeśli pracujecie z zagranicą.\n\nUmów 20 minut rozmowy: link w bio.\n\n#budownictwo #firmabudowlana #produkcja #stronainternetowa",
-   "type": "CAROUSEL",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-20_car_budowlanka_01.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-20_car_budowlanka_02.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-20_car_budowlanka_03.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-20_car_budowlanka_04.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-20_car_budowlanka_05.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-20_car_budowlanka_06.jpg"
-   ],
-   "status": "READY_TO_PUBLISH"
-  },
-  {
-   "id": "w3-post-wcenie",
-   "date": "2027-01-21",
-   "caption": "Porównujesz oferty na stronę? Sprawdź, czy w cenie są te rzeczy. U nas są zawsze:\n\n· wersja na telefon sprawdzana na 5 szerokościach,\n· podstawy SEO,\n· baner cookies i polityka prywatności,\n· możliwość samodzielnej zmiany cen i godzin,\n· formularz, który naprawdę wysyła zapytania,\n· domena.\n\n#stronainternetowa #rodo #seo #stronadlafirmy",
-   "type": "IMAGE",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-21_post_wcenie.jpg"
-   ],
-   "status": "READY_TO_PUBLISH"
-  },
-  {
-   "id": "w3-reel-proces",
-   "date": "2027-01-22",
-   "caption": "Jak wygląda współpraca krok po kroku:\n\nDzień 1: rozmowa i lista problemów obecnej strony.\nDzień 3: kierunek i stała cena.\nTydzień 1–2: projekt i dwie rundy poprawek.\nTydzień 3: publikacja, SEO, instrukcja zmian.\n\nBez niespodzianek w fakturze. Link w bio.\n\n#procesprojektowy #webdesign #stronainternetowa",
-   "type": "REELS",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-22_reel_proces.mp4"
-   ],
-   "cover": "https://hator1-full.github.io/hatori/media/ig/2027-01-22_reel_proces_cover.jpg",
-   "status": "READY_TO_PUBLISH"
-  },
-  {
    "id": "w3-car-case-slodowa",
    "date": "2027-01-23",
    "caption": "Menu na zdjęciu z telefonu to najczęstszy błąd lokali w sieci: nie da się go przeczytać, wyszukać ani zaktualizować.\n\nW koncepcji dla baru Słodowa menu ma dwie zakładki, Burgery i Bar, a strona sama pokazuje, czy lokal jest teraz otwarty.\n\nProjekt koncepcyjny: link w bio.\n\n#gastronomia #restauracja #menuonline #stronainternetowa",
@@ -187,80 +320,8 @@
     "https://hator1-full.github.io/hatori/media/ig/2027-01-23_car_case_slodowa_04.jpg",
     "https://hator1-full.github.io/hatori/media/ig/2027-01-23_car_case_slodowa_05.jpg"
    ],
-   "status": "READY_TO_PUBLISH"
-  },
-  {
-   "id": "w4-reel-restauracje",
-   "date": "2027-01-26",
-   "caption": "Trzy rzeczy, które sprawdzamy na każdej stronie lokalu:\n\n1. Menu tekstem, nie w PDF ani na zdjęciu.\n2. Aktualne godziny otwarcia.\n3. Rezerwacja albo telefon jednym dotknięciem.\n\nTwój lokal ma któryś z tych problemów? Wizytówka z menu od 799 zł.\n\n#restauracja #kawiarnia #gastronomia #stronainternetowa",
-   "type": "REELS",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-26_reel_restauracje.mp4"
-   ],
-   "cover": "https://hator1-full.github.io/hatori/media/ig/2027-01-26_reel_restauracje_cover.jpg",
-   "status": "READY_TO_PUBLISH"
-  },
-  {
-   "id": "w4-car-formularz",
-   "date": "2027-01-27",
-   "caption": "Zrób dziś test: wypełnij formularz na swojej stronie i sprawdź skrzynkę.\n\nZaskakująco często zapytania lądują w spamie albo w ogóle nie dochodzą, bo zmieniło się hasło do poczty lub wtyczka przestała działać.\n\nW bezpłatnym audycie sprawdzamy także formularz. Link w bio.\n\n#formularzkontaktowy #stronainternetowa #ux",
-   "type": "CAROUSEL",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-27_car_formularz_01.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-27_car_formularz_02.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-27_car_formularz_03.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-27_car_formularz_04.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-27_car_formularz_05.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-27_car_formularz_06.jpg"
-   ],
-   "status": "READY_TO_PUBLISH"
-  },
-  {
-   "id": "w4-post-konsultacja",
-   "date": "2027-01-28",
-   "caption": "20 minut rozmowy o Twojej firmie i klientach. Powiemy, jakiej strony potrzebujesz, co zrobić z obecną i ile to będzie kosztować. Stała cena, przed startem.\n\nBez zobowiązań i bez sprzedawania na siłę. Jeśli wystarczą drobne zmiany, tak powiemy.\n\nLink w bio albo wiadomość „STRONA”.\n\n#konsultacja #stronainternetowa #redesign",
-   "type": "IMAGE",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-28_post_konsultacja.jpg"
-   ],
-   "status": "READY_TO_PUBLISH"
-  },
-  {
-   "id": "w4-reel-kalkulator",
-   "date": "2027-01-29",
-   "caption": "Nie lubisz pytać o cenę? Policz ją sam.\n\nNa naszej stronie wybierasz pakiet, liczbę podstron i dodatki, a kalkulator pokazuje kwotę. Zestawienie wysyłasz jednym kliknięciem.\n\nLink w bio.\n\n#cenastrony #stronainternetowa #kalkulator",
-   "type": "REELS",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-29_reel_kalkulator.mp4"
-   ],
-   "cover": "https://hator1-full.github.io/hatori/media/ig/2027-01-29_reel_kalkulator_cover.jpg",
-   "status": "READY_TO_PUBLISH"
-  },
-  {
-   "id": "w4-car-faq",
-   "date": "2027-01-30",
-   "caption": "Pytania, które warto zadać każdemu, kto ma robić Twoją stronę. Odpowiedzi powinny być konkretne.\n\nNajważniejsze: na kogo jest zarejestrowana domena i czy dostaniesz wszystkie pliki, jeśli zmienisz wykonawcę.\n\nZapisz na później.\n\n#stronainternetowa #porady #stronadlafirmy",
-   "type": "CAROUSEL",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-30_car_faq_01.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-30_car_faq_02.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-30_car_faq_03.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-30_car_faq_04.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-30_car_faq_05.jpg",
-    "https://hator1-full.github.io/hatori/media/ig/2027-01-30_car_faq_06.jpg"
-   ],
-   "status": "READY_TO_PUBLISH"
-  },
-  {
-   "id": "w5-reel-zmiany",
-   "date": "2027-02-02",
-   "caption": "Strona ma pracować dla Ciebie, a nie uzależniać od wykonawcy.\n\nCeny, godziny otwarcia i dane kontaktowe trzymamy w jednym miejscu, które zmieniasz sam. Dostajesz krótką instrukcję.\n\n#stronainternetowa #cms #stronadlafirmy",
-   "type": "REELS",
-   "media": [
-    "https://hator1-full.github.io/hatori/media/ig/2027-02-02_reel_zmiany.mp4"
-   ],
-   "cover": "https://hator1-full.github.io/hatori/media/ig/2027-02-02_reel_zmiany_cover.jpg",
-   "status": "READY_TO_PUBLISH"
+   "status": "NEEDS_REVIEW",
+   "note": "Słodowa to prawdziwa firma ze Śremu: bez jej zgody nie publikujemy case study."
   }
  ]
 }

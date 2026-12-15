@@ -1,0 +1,72 @@
+{
+ "id": "reel-beat-zmiany",
+ "words": [
+  [
+   "Zmieniasz",
+   0,
+   "#F7F7F5"
+  ],
+  [
+   "ceny",
+   2,
+   "#111213"
+  ],
+  [
+   "i",
+   4,
+   "#F7F7F5"
+  ],
+  [
+   "godziny",
+   5,
+   "#111213"
+  ],
+  [
+   "sam",
+   6,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Opieka",
+   16,
+   "#F7F7F5"
+  ],
+  [
+   "od",
+   17,
+   "#111213"
+  ],
+  [
+   "69 zł",
+   18,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Zmiany",
+   20,
+   "#111213"
+  ],
+  [
+   "50 zł/h",
+   21,
+   "#F7F7F5",
+   1
+  ]
+ ],
+ "sites": [
+  "oktan",
+  "polysk-detailing",
+  "komis-auto",
+  "zlota-godzina"
+ ],
+ "stop": "komis-auto",
+ "mk": "Zmiany bez programisty",
+ "mn": "Projekty koncepcyjne Szkico",
+ "cover": {
+  "h": "Ceny i&nbsp;godziny zmieniasz <span class=\"red\">sam.</span>",
+  "p": "Opieka od 69 zł/mies. · szkico.pl",
+  "t": ""
+ }
+}

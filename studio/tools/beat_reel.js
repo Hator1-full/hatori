@@ -10,17 +10,19 @@ const ROOT = path.resolve(__dirname, '../..'), FPS = 30, RF = 60;
 const furl = p => pathToFileURL(path.resolve(ROOT, p)).href;
 
 // muzyka: Action Techno od dropu (energia od pierwszej klatki), bit 0.4412 s
-const MUSIC = 'komiku-action-techno.mp3', MS = 45.496, PER = 0.4412, b = n => +(n * PER).toFixed(3);
+// Scenariusz z pliku JSON (studio/video/beat/<id>.json): node studio/tools/beat_reel.js [plik] → studio/content/out/<id>.mp4
+const S = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : {}, ID = S.id || 'reel-beat';
+const MUSIC = 'komiku-action-techno.mp3', MS = S.ms ?? 45.496, PER = 0.4412, b = n => +(n * PER).toFixed(3);
 const P = '#F7F7F5', G = '#111213', R_P = '#B02E28', R_G = '#E8675F';
 // [słowo, start w bitach, tło, akcent?]
-const WORDS = [['Robimy', 0, P], ['strony,', 2, G], ['które', 4, P], ['zatrzymują', 5, G], ['klienta', 6, P, 1],
+const WORDS = S.words || [['Robimy', 0, P], ['strony,', 2, G], ['które', 4, P], ['zatrzymują', 5, G], ['klienta', 6, P, 1],
   ['Wizytówka', 16, P], ['od', 17, G], ['799 zł', 18, P, 1], ['Potrzebujesz', 20, G], ['strony?', 21, P, 1]];
 const MONT = [8, 16], END = b(22), T = +(END + 3.4).toFixed(2);
-const SITES = ['oktan', 'polysk-detailing', 'slodowa', 'siejak-hair', 'bokobrody', 'motoweiss', 'skrzycki', 'komis-auto', 'zlota-godzina', 'h3lo-visual'];
+const SITES = S.sites || ['oktan', 'polysk-detailing', 'slodowa', 'siejak-hair', 'bokobrody', 'motoweiss', 'skrzycki', 'komis-auto', 'zlota-godzina', 'h3lo-visual'];
 // flip: najpierw strona na bit, potem pół bitu, potem co 2 klatki (jak w referencji), stop na Oktan
 const FLIP = []; { let t = b(MONT[0]); const e = b(MONT[1]) - .45;
   for (let i = 0; t < e; i++) { FLIP.push([+t.toFixed(3), SITES[i % SITES.length]]); t += i < 2 ? PER : i < 5 ? PER / 2 : i < 9 ? PER / 4 : 2 / FPS; }
-  FLIP.push([+e.toFixed(3), 'oktan']); }
+  FLIP.push([+e.toFixed(3), S.stop || SITES[0]]); }
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${furl('design/fonts/jost/jost.css')}"><style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -45,8 +47,8 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:'Jost Variable';posi
 <div class="bg p" id="bgp"></div><div class="bg g" id="bgg" style="opacity:0"></div>
 <img class="logo" id="lgd" src="${furl('studio/brand/logo/szkico-lockup-dark.svg')}"><img class="logo" id="lgl" style="opacity:0" src="${furl('studio/brand/logo/szkico-lockup-light.svg')}">
 ${WORDS.map(([w, , bg, a], i) => `<div class="wd" id="w${i}" style="color:${a ? (bg === P ? R_P : R_G) : (bg === P ? G : P)};font-size:${a ? 210 : 170}px"><span>${w}</span></div>`).join('')}
-<div id="mont"><p id="mk">10 projektów · 10 branż</p><div id="scr">${SITES.map(s => `<img id="s-${s}" src="${furl(`sites/portfolio/${s}-d.webp`)}">`).join('')}</div><p id="mn">Projekty koncepcyjne</p></div>
-<div id="end"><img class="lk" src="${furl('studio/brand/logo/szkico-lockup-light.svg')}"><p class="t" id="et">Od szkicu do strony.</p><p class="cta" id="cta">Napisz „STRONA”</p><p class="s" id="es">Bezpłatna konsultacja 20&nbsp;min · szkico.pl</p></div>
+<div id="mont"><p id="mk">${S.mk || '10 projektów · 10 branż'}</p><div id="scr">${SITES.map(s => `<img id="s-${s}" src="${furl(`sites/portfolio/${s}-d.webp`)}">`).join('')}</div><p id="mn">${S.mn || 'Projekty koncepcyjne'}</p></div>
+<div id="end"><img class="lk" src="${furl('studio/brand/logo/szkico-lockup-light.svg')}"><p class="t" id="et">${S.et || 'Od szkicu do strony.'}</p><p class="cta" id="cta">Napisz „STRONA”</p><p class="s" id="es">Bezpłatna konsultacja 20&nbsp;min · szkico.pl</p></div>
 <script>
 const clamp=x=>Math.min(1,Math.max(0,x)),seg=(t,a,z)=>clamp((t-a)/(z-a)),ex=x=>x>=1?1:1-Math.pow(2,-10*x),qio=x=>x<.5?16*x**5:1-Math.pow(-2*x+2,5)/2;
 const W=${JSON.stringify(WORDS.map(([w, s, bg, a]) => [b(s), bg === P ? 'p' : 'g', a ? 1 : 0]))},MONT=[${b(MONT[0])},${b(MONT[1])}],FLIP=${JSON.stringify(FLIP)},END=${END},PER=${PER};
@@ -89,12 +91,16 @@ window.upd=t=>{
   }
   await br.close();
   if (bad.size) throw new Error('Tekst poza kadrem: ' + [...bad].join('; '));
-  const out = path.join(ROOT, 'studio/content/out/reel-beat.mp4');
+  const out = path.join(ROOT, `studio/content/out/${ID}.mp4`);
   const m = path.join(ROOT, 'studio/video/music', MUSIC);
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(RF), '-i', path.join(fr, '%05d.jpg'), '-ss', String(MS), '-t', String(T), '-i', m,
     '-filter_complex', `[0:v]tmix=frames=2,fps=${FPS}[v];[1:a]aresample=48000,afade=t=out:st=${T - 1.2}:d=1.2,loudnorm=I=-14:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.72:level=false[a]`,
     '-map', '[v]', '-map', '[a]', '-t', String(T), '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out]);
   fs.copyFileSync(path.join(fr, '00000.jpg'), out.replace(/\.mp4$/, '_cover.jpg'));
+  if (S.cover) { // okładka do siatki profilu: cały hak w strefie 3:4 (studio/content/covers/covers.html, sekcja gen)
+    const b2 = await chromium.launch(), p2 = await b2.newPage({ viewport: { width: 1080, height: 1920 } }), u = new URLSearchParams({ c: 'gen', h: S.cover.h, p: S.cover.p || '', t: S.cover.t || '' });
+    await p2.goto(furl('studio/content/covers/covers.html') + '?' + u); await p2.evaluate(() => document.fonts.ready); await p2.waitForTimeout(300);
+    await p2.screenshot({ path: out.replace(/\.mp4$/, '_cover.jpg'), type: 'jpeg', quality: 92 }); await b2.close(); }
   const o = spawnSync('ffmpeg', ['-hide_banner', '-i', out, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
   console.log('→', path.relative(ROOT, out), T + 's', (o.match(/I:\s+-?[\d.]+ LUFS/g) || []).pop(), (o.match(/Peak:\s+-?[\d.]+/g) || []).pop(), 'kadry:', fr);
 })().catch(e => { console.error(e.stack || e); process.exit(1); });

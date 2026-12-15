@@ -1,0 +1,72 @@
+{
+ "id": "reel-beat-google",
+ "words": [
+  [
+   "Klient",
+   0,
+   "#F7F7F5"
+  ],
+  [
+   "szuka",
+   2,
+   "#111213"
+  ],
+  [
+   "Cię",
+   4,
+   "#F7F7F5"
+  ],
+  [
+   "w",
+   5,
+   "#111213"
+  ],
+  [
+   "Google",
+   6,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Profil",
+   16,
+   "#F7F7F5"
+  ],
+  [
+   "od",
+   17,
+   "#111213"
+  ],
+  [
+   "399 zł",
+   18,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Opinie",
+   20,
+   "#111213"
+  ],
+  [
+   "i SMS",
+   21,
+   "#F7F7F5",
+   1
+  ]
+ ],
+ "sites": [
+  "oktan",
+  "polysk-detailing",
+  "komis-auto",
+  "zlota-godzina"
+ ],
+ "stop": "zlota-godzina",
+ "mk": "Więcej klientów z Google",
+ "mn": "Projekty koncepcyjne Szkico",
+ "cover": {
+  "h": "Czy klient znajdzie Cię w&nbsp;<span class=\"red\">Google?</span>",
+  "p": "Profil Firmy od 399 zł · szkico.pl",
+  "t": ""
+ }
+}

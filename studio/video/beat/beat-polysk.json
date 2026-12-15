@@ -1,0 +1,72 @@
+{
+ "id": "reel-beat-polysk",
+ "words": [
+  [
+   "Detailing?",
+   0,
+   "#F7F7F5"
+  ],
+  [
+   "Klient",
+   2,
+   "#111213"
+  ],
+  [
+   "pyta",
+   4,
+   "#F7F7F5"
+  ],
+  [
+   "o",
+   5,
+   "#111213"
+  ],
+  [
+   "cenę",
+   6,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Ceny",
+   16,
+   "#F7F7F5"
+  ],
+  [
+   "wg",
+   17,
+   "#111213"
+  ],
+  [
+   "auta",
+   18,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Mniej",
+   20,
+   "#111213"
+  ],
+  [
+   "telefonów",
+   21,
+   "#F7F7F5",
+   1
+  ]
+ ],
+ "sites": [
+  "oktan",
+  "polysk-detailing",
+  "komis-auto",
+  "zlota-godzina"
+ ],
+ "stop": "polysk-detailing",
+ "mk": "Ceny wg rozmiaru auta",
+ "mn": "Projekty koncepcyjne Szkico",
+ "cover": {
+  "h": "Klient pyta o&nbsp;<span class=\"red\">cenę?</span>",
+  "p": "Projekt koncepcyjny Połysk · szkico.pl",
+  "t": "ink"
+ }
+}

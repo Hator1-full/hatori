@@ -1,24 +1,17 @@
 ---
 name: autopilot-week
-description: Автопилот Instagram Szkico — раз в неделю сделать следующую неделю контента (2 Reels, 2 карусели, 1 пост) по всем правилам, проверить и поставить в очередь автопубликации. Запускается по расписанию.
+description: Автопилот Instagram Szkico — раз в неделю анализ конкурентов и контент на следующие 7 дней (14 Reels в бит, 7 постов/каруселей, сторис к каждому), проверка и постановка в очередь автопубликации. Запускается по расписанию.
 ---
 
 # /autopilot-week
 
-Владелец разрешил автоматическую публикацию (15.12.2026): контент со статусом READY_TO_PUBLISH публикует GitHub Actions (`.github/workflows/instagram.yml`) без отдельного подтверждения. Пушить результат автопилота в `main` разрешено.
+Владелец (15.12.2026): «ежедневно заливай контент — рилсы, посты, сторисы, не забывай анализировать конкуренцию», «можно по 2 рилса в день». Публикует ежедневная задача по расписанию (12:13, 17:13, 20:13 PL) через `studio/tools/ig_publish.py`; автопилот только готовит контент и очередь. Пушить в `main` разрешено.
 
-1. `git checkout main && git pull`. Прочитать CLAUDE.md (раздел Szkico и «Правки заказчика»), `studio/strategy/copy-guide.md`, `studio/content/plan-30.json`, `studio/publish/queue.json`.
-2. Буфер: если последняя дата в плане позже, чем сегодня + 14 дней, — ничего не делать, закончить. Иначе следующая неделя = понедельник после последней даты.
-3. Добавить в `plan-30.json` 5 пунктов (id `w<N>-...`, N = номер недели плана): пн карусель, вт Reels, чт пост, пт карусель, сб Reels. Все 12 полей как у соседей, статус READY_TO_PUBLISH.
-   - Темы не повторяют прошлые hook'и; чередовать: проблема клиента, кейс из портфолио (OKTAN, Połysk, Brzozowa Auto, Złota Godzina — «projekt koncepcyjny»), цены/что входит, ниша (nieruchomości, budowlanka/produkcja, auto, gastronomia), процесс/опека.
-   - Reels: поле `reel` со сценами для `studio/tools/reel.js` (title/site/phone/text/list/end, 13–17 с, первая сцена с `photo` из `studio/brand/photos/`, последняя `end`). Сайты только из `sites/` (oktan, polysk-detailing, komis-auto, zlota-godzina, orto, szkico/uslugi).
-   - Факты только реальные: цены из `sites/szkico/data/config.js`, числа из портфолио. CTA — «Bezpłatna konsultacja» / «STRONA» в директ / link w bio. Никогда «audyt».
-   - Подписи польские, без эмодзи, ≤ 2200 знаков, 3–6 хэштегов.
-4. `python3 studio/tools/nbsp.py studio/content/plan-30.json` и `python3 studio/tools/copy_lint.py studio/content/plan-30.json` — без ошибок.
-5. `python3 studio/tools/build_content.py --only w<N>- --reels`.
-6. Просмотреть глазами каждую новую картинку и кадры каждого Reels (0 с, середина, конец): текст не налезает и не обрезан, нет рамки-уголков и точки REC, только Jost; звук есть (`ffmpeg -i ... -af ebur128` ≈ −14 LUFS). Проблема → исправить и пересобрать; не получилось → поставить пункту NEEDS_REVIEW (в очередь не попадёт).
-7. `python3 studio/tools/ig_queue.py`.
-8. Коммит и `git push origin HEAD:main` (Pages выложит медиа, публикатор возьмёт их в свой день). Обновить строку «Контент-план» в `studio/PROJECT_STATUS.md`.
-9. Отчёт в конце: что добавлено (даты, темы), что пошло в очередь, что оставлено на проверку.
-
-Общие правила (CLAUDE.md): только создание сайтов; Jost без моноширинных; без рамки и точки REC; Reels всегда с музыкой и SFX; первый кадр не пустой; правки владельца записывать в CLAUDE.md.
+1. `git checkout main && git pull`. Прочитать CLAUDE.md (Szkico, «Правки заказчика к Reels»), `studio/strategy/copy-guide.md`, `studio/strategy/konkurencja.md`, `studio/publish/queue.json`.
+2. Буфер: последняя `at` в очереди позже, чем сегодня + 7 дней — ничего не делать. Иначе готовить дни с первого пустого слота.
+3. **Конкуренты** (каждый запуск): WebSearch (standard) по польским студиям сайтов/фрилансерам (Instagram, Facebook, их сайты, цены, офферы, форматы роликов, хуки). Instagram самому не выкачивать (API конкурентов недоступен: нужен App Review). Ролики, которые владелец прислал файлами, — разобрать (`studio/video/REFERENCES.md`). Дописать в `studio/strategy/konkurencja.md` датированный раздел: что у них работает, что повторять нельзя, 3–5 идей хуков для нас. Темы недели брать оттуда.
+4. **14 Reels в бит**: сценарии `studio/video/beat/<id>.json` по образцу соседних (10 слов в битах 0,2,4,5,6 / 16,17,18 / 20,21; ударное слово с `1` ≤ 8 знаков; обычное ≤ 11; `sites` только вымышленные: oktan, polysk-detailing, komis-auto, zlota-godzina; `cover` с неразрывным пробелом после однобуквенных слов). Хуки не повторяют прошлые. Рендер `node studio/tools/beat_reel.js <json>` (по 3 параллельно), обложки `node studio/tools/beat_covers.js <json…>`. Музыку чередовать, если в `studio/video/music` есть энергичные CC0-треки с известным битом.
+5. **7 постов/каруселей**: пункты в `plan-30.json` (как соседние, READY_TO_PUBLISH) → `nbsp.py`, `copy_lint.py`, `build_content.py --only <id>` → `ig_queue.py`. Reels добавить в очередь как у `reel-vo-3s` (подпись польская, без эмодзи, 3–6 хэштегов, CTA «STRONA»/«Bezpłatna konsultacja», цены из `sites/szkico/data/config.js`).
+6. `python3 studio/tools/ig_schedule.py <первый день>` → `node studio/tools/ig_story.js` (сторис к каждому пункту).
+7. Проверить глазами: контактный лист кадров каждого Reels (0 с, середина, конец) и обложек, каждую картинку и сторис: текст в кадре, польские буквы целые (ą ć ę ł ń ó ś ź ż), только Jost, без рамки-уголков и REC, без настоящих фирм из Śrem. Проблема → исправить или статус NEEDS_REVIEW.
+8. Коммит, `git push origin HEAD:main`. Отчёт по-русски: темы, что в очереди, что на проверке, главное из анализа конкурентов.

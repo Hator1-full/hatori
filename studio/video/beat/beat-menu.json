@@ -1,0 +1,72 @@
+{
+ "id": "reel-beat-menu",
+ "words": [
+  [
+   "Lokal?",
+   0,
+   "#F7F7F5"
+  ],
+  [
+   "Menu",
+   2,
+   "#111213"
+  ],
+  [
+   "i",
+   4,
+   "#F7F7F5"
+  ],
+  [
+   "godziny",
+   5,
+   "#111213"
+  ],
+  [
+   "od ręki",
+   6,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Wizytówka",
+   16,
+   "#F7F7F5"
+  ],
+  [
+   "od",
+   17,
+   "#111213"
+  ],
+  [
+   "799 zł",
+   18,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Głodny",
+   20,
+   "#111213"
+  ],
+  [
+   "klient?",
+   21,
+   "#F7F7F5",
+   1
+  ]
+ ],
+ "sites": [
+  "oktan",
+  "polysk-detailing",
+  "komis-auto",
+  "zlota-godzina"
+ ],
+ "stop": "komis-auto",
+ "mk": "Wygodnie na telefonie",
+ "mn": "Projekty koncepcyjne Szkico",
+ "cover": {
+  "h": "Menu i&nbsp;godziny <span class=\"red\">od ręki.</span>",
+  "p": "Wizytówka od 799 zł · szkico.pl",
+  "t": ""
+ }
+}

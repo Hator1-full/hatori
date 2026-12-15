@@ -1,0 +1,72 @@
+{
+ "id": "reel-beat-oktan",
+ "words": [
+  [
+   "Wynajem",
+   0,
+   "#F7F7F5"
+  ],
+  [
+   "aut?",
+   2,
+   "#111213"
+  ],
+  [
+   "Klient",
+   4,
+   "#F7F7F5"
+  ],
+  [
+   "rezerwuje",
+   5,
+   "#111213"
+  ],
+  [
+   "online",
+   6,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Kalendarz",
+   16,
+   "#F7F7F5"
+  ],
+  [
+   "i",
+   17,
+   "#111213"
+  ],
+  [
+   "cennik",
+   18,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Chcesz",
+   20,
+   "#111213"
+  ],
+  [
+   "taką?",
+   21,
+   "#F7F7F5",
+   1
+  ]
+ ],
+ "sites": [
+  "oktan",
+  "polysk-detailing",
+  "komis-auto",
+  "zlota-godzina"
+ ],
+ "stop": "oktan",
+ "mk": "Wynajem aut sportowych",
+ "mn": "Projekty koncepcyjne Szkico",
+ "cover": {
+  "h": "Strona dla <span class=\"red\">wynajmu</span> aut.",
+  "p": "Projekt koncepcyjny OKTAN · szkico.pl",
+  "t": "ink"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "id": "reel-beat-proces",
+ "words": [
+  [
+   "Szkic",
+   0,
+   "#F7F7F5"
+  ],
+  [
+   "potem",
+   2,
+   "#111213"
+  ],
+  [
+   "projekt",
+   4,
+   "#F7F7F5"
+  ],
+  [
+   "potem",
+   5,
+   "#111213"
+  ],
+  [
+   "start",
+   6,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Stała",
+   16,
+   "#F7F7F5"
+  ],
+  [
+   "cena",
+   17,
+   "#111213"
+  ],
+  [
+   "z góry",
+   18,
+   "#F7F7F5",
+   1
+  ],
+  [
+   "Start",
+   20,
+   "#111213"
+  ],
+  [
+   "w 3 tyg.",
+   21,
+   "#F7F7F5",
+   1
+  ]
+ ],
+ "sites": [
+  "oktan",
+  "polysk-detailing",
+  "komis-auto",
+  "zlota-godzina"
+ ],
+ "stop": "komis-auto",
+ "mk": "Od szkicu do strony",
+ "mn": "Projekty koncepcyjne Szkico",
+ "cover": {
+  "h": "Jak powstaje <span class=\"red\">strona?</span>",
+  "p": "Szkic, projekt, start · szkico.pl",
+  "t": "ink"
+ }
+}
