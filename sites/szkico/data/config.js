@@ -27,6 +27,7 @@ window.SZKICO = {
   prices: {
     landing: 499, wizytowka: 799, firmowa: 1199, premium: 1899, sklep: 1999,
     podstrona: 80, animacje: 100, seo: 150, tresci: 80,
+    google: 299, opinie: 199, zapytania: 149,
     opieka: 69, zmiany: 50
   }
 };

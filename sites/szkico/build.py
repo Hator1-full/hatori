@@ -141,6 +141,7 @@ SERVICES = [
     ('redesign', 'Redesign starej strony', 'Nowy wygląd, szybkość i wersja na telefon. Zachowujemy adres i to, co działa w Google.', price('wizytowka')),
     ('strony', 'Sklep internetowy', 'Katalog, koszyk, płatności i dostawy. Produkty i ceny dodajesz sam.', price('sklep')),
     ('dodatki', 'SEO i treści', 'Teksty, które odpowiadają na pytania klientów, i konfiguracja pod Google.', price('seo')),
+    ('google', 'Więcej klientów z Google', 'Profil Firmy w Google, zestaw do zbierania opinii i automatyczna odpowiedź na każde zapytanie.', price('zapytania')),
     ('dodatki', 'Opieka i zmiany', 'Aktualizacje, kopie zapasowe i drobne poprawki, gdy nie masz na nie czasu.', price('opieka', suffix='/mies.')),
 ]
 
@@ -227,6 +228,12 @@ PACKS = [('landing', 'Landing page', 'Jedna strona pod jedną usługę lub kampa
          ('sklep', 'Sklep', 'Katalog produktów, koszyk, płatności, dostawy. Produkty dodajesz sam.')]
 
 
+GOOGLE = [('Profil Firmy w Google', 'Zakładamy lub porządkujemy wizytówkę w Mapach: kategorie, godziny, usługi, zdjęcia i link do strony. Weryfikację potwierdzasz kodem od Google.', price('google', '')),
+          ('Zestaw do opinii', 'Krótki link do wystawienia opinii, kod QR do druku na ladę lub paragon i gotowe wiadomości SMS i WhatsApp z prośbą o opinię.', price('opinie', '')),
+          ('Odpowiedź na każde zapytanie', 'Wiadomość z formularza trafia do arkusza Google, a klient od razu dostaje e-mail z potwierdzeniem. Żadne zapytanie nie ginie.', price('zapytania', ''))]
+GKEYS = ['google', 'opinie', 'zapytania']
+
+
 def uslugi():
     srows = ''.join(f'<div class="prow"><b>{n}</b><span>{d}</span>{price(k, "od " if k == "sklep" else "")}</div>' for k, n, d in PACKS)
     adds = [('Dodatkowa podstrona', 'Np. osobna strona dla każdej usługi.', price('podstrona', '')),
@@ -236,6 +243,8 @@ def uslugi():
             ('Opieka', 'Aktualizacje, kopie zapasowe, drobne poprawki.', price('opieka', suffix='/mies.')),
             ('Zmiany na godziny', 'Gdy potrzebujesz czegoś raz na jakiś czas.', price('zmiany', '', '/godz.'))]
     arows = ''.join(f'<div class="prow"><b>{a}</b><span>{b}</span>{c}</div>' for a, b, c in adds)
+    grows = ''.join(f'<div class="prow"><b>{a}</b><span>{b}</span>{c}</div>' for a, b, c in GOOGLE)
+    gopts = ''.join(opt('g', a, a, P[k], kind='checkbox') for (a, _, _), k in zip(GOOGLE, GKEYS))
     packs = ''.join(opt('s', n, n + (' (od)' if k == 'sklep' else ''), P[k], checked=(k == 'firmowa')) for k, n, _ in PACKS)
     inc = ''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in INCLUDED)
     calc = f'''<section class="sec sec-paper" id="kalkulator">
@@ -248,6 +257,7 @@ def uslugi():
         <div class="step"><button type="button" class="step-b" data-step="-1" aria-label="Mniej podstron">−</button><input type="number" name="pod" id="pod" value="0" min="0" max="30" inputmode="numeric" data-cost="{P['podstrona']}" data-label="Dodatkowe podstrony" aria-label="Liczba dodatkowych podstron"><button type="button" class="step-b" data-step="1" aria-label="Więcej podstron">+</button><span class="meta">× {zl(P['podstrona'])}</span></div>
       </fieldset>
       <fieldset><legend>Dodatki</legend>{opt('x', 'Animacje', 'Animacje', P['animacje'], kind='checkbox', note='od ' + zl(P['animacje']))}{opt('x', 'SEO', 'SEO', P['seo'], kind='checkbox', note='od ' + zl(P['seo']))}{opt('x', 'Treści', 'Treści', P['tresci'], kind='checkbox', note='od ' + zl(P['tresci']))}</fieldset>
+      <fieldset><legend>Więcej klientów z Google</legend>{gopts}</fieldset>
       <fieldset><legend>Po starcie</legend>{opt('o', '', 'Bez opieki', 0, checked=True)}{opt('o', 'Opieka', 'Opieka techniczna', P['opieka'], '/mies.', note='od ' + zl(P['opieka']) + '/mies.')}</fieldset>
       <div class="calc-sum" id="calc-sum" aria-live="polite">
         <div><span class="meta">Strona (jednorazowo)</span><b id="c-once">0 zł</b></div>
@@ -270,7 +280,11 @@ def uslugi():
   <div><h2 class="h2 rv">Dodatki</h2><p class="rv">Dobierasz tylko to, czego potrzebujesz. Wszystko wpisujemy do wyceny przed startem.</p></div>
   <div class="prows rv">{arows}</div>
 </div></section>
-<section class="sec sec-paper" id="w-cenie"><div class="wrap"><h2 class="h2 rv">W każdej stronie <span class="tone">bez dopłat.</span></h2><ul class="inc">{inc}</ul></div></section>
+<section class="sec sec-paper" id="google"><div class="wrap split">
+  <div><h2 class="h2 rv">Więcej klientów <span class="tone">z Google</span></h2><p class="rv">Klient najpierw szuka firmy w Mapach Google i patrzy na opinie. Dopiero potem wchodzi na stronę albo dzwoni. Te trzy rzeczy można zamówić razem ze stroną albo osobno.</p></div>
+  <div class="prows rv">{grows}</div>
+</div></section>
+<section class="sec" id="w-cenie"><div class="wrap"><h2 class="h2 rv">W każdej stronie <span class="tone">bez dopłat.</span></h2><ul class="inc">{inc}</ul></div></section>
 {calc}
 <section class="sec"><div class="wrap split">
   <h2 class="h2 rv">Pytania</h2>

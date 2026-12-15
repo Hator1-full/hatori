@@ -76,6 +76,7 @@
 **Цены (актуальные, ниже старого прайса — «приемлемые для клиента»)**
 - Landing page 499 zł · Wizytówka 799 zł · Strona firmowa 1 199 zł · Premium 1 899 zł · Sklep od 1 999 zł.
 - Dodatkowa podstrona 80 zł · domena w cenie · animacje od 100 zł · SEO od 150 zł · treści od 80 zł · opieka od 69 zł/mies. · zmiany 50 zł/godz.
+- Доп. услуга «Więcej klientów z Google» (15.12.2026, цены — предложение, ждут подтверждения владельца): Profil Firmy w Google 299 zł · Zestaw do opinii 199 zł (короткая ссылка на отзыв, QR на стойку/чек, шаблоны SMS/WhatsApp) · Odpowiedź na każde zapytanie 149 zł (форма → Google-таблица + автоответ клиенту через Apps Script). На /uslugi/#google, в калькуляторе и строкой на главной; цены в `sites/szkico/data/config.js` (google, opinie, zapytania). Верификацию профиля делает сам клиент (код от Google).
 - PNG-прайсы в `marketing/cennik/` кроме v4 ещё со старыми ценами (v2, en) — при обновлении пересобрать.
 
 - Польская типографика: однобуквенные слова (a, i, o, u, w, z) не оставлять в конце строки — ставить неразрывный пробел.
