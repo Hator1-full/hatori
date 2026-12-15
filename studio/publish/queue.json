@@ -337,8 +337,11 @@
     "https://hator1-full.github.io/hatori/media/ig/reel-ad-cena.mp4"
    ],
    "cover": "https://hator1-full.github.io/hatori/media/ig/reel-ad-cena_cover.jpg",
-   "status": "READY_TO_PUBLISH",
-   "story": "https://hator1-full.github.io/hatori/media/ig/reel-ad-cena_story.jpg"
+   "status": "PUBLISHED",
+   "story": "https://hator1-full.github.io/hatori/media/ig/reel-ad-cena_story.jpg",
+   "story_id": "18107242511172675",
+   "ig_media_id": "18117276164164143",
+   "published_at": "2026-12-15T22:23+01:00"
   }
  ]
 }
