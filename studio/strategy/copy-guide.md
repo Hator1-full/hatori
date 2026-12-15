@@ -1,4 +1,4 @@
-# Копирайтинг ORTO (PL) — статус: APPROVED как рабочее правило
+# Копирайтинг Szkico (PL) — статус: APPROVED как рабочее правило
 
 Голос: pewny, nowoczesny, krótki, ludzki. Mówimy „Ty” w social i reklamie, „Państwo” w ofertach i e-mailach do firm, z którymi jeszcze nie rozmawialiśmy.
 

@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
-studio/qa/orto-screens/
+studio/qa/szkico-screens/
 studio/crm/leads.csv
 .env
 .env.*

@@ -1,4 +1,4 @@
-# Meta Ads ORTO: plan kampanii
+# Meta Ads Szkico: plan kampanii
 
 **Status:** DRAFT — nic nie jest uruchomione. Start kampanii i każdy wydatek tylko po wyraźnej zgodzie właściciela.
 
@@ -7,7 +7,7 @@
 Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywać do `tracking.csv` (wypełnia człowiek, liczby tylko z Menedżera reklam).
 
 ---
-## ORTO · Nowa strona · Konsultacja
+## Szkico · Nowa strona · Konsultacja
 
 - **Cel:** Leady (formularz na stronie, zdarzenie Lead po zgodzie na cookies) albo Ruch na start, gdy brak piksela
 - **Grupa:** Polska, 28–60 lat, właściciele i kadra małych firm: zainteresowania „Małe firmy”, „Przedsiębiorczość”, „Własna działalność”; administratorzy stron na Facebooku. Wykluczyć osoby, które już wysłały formularz.
@@ -19,7 +19,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Strona firmowa od 499 zł
 - **Opis:** Bezpłatna konsultacja
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_nowa-strona&utm_content=A
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nowa-strona&utm_content=A
 
 ### Kreacja B · `nowa-strona_B_4x5.png`
 
@@ -27,7 +27,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Zobacz nasze projekty
 - **Opis:** Konsultacja bez zobowiązań
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_nowa-strona&utm_content=B
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nowa-strona&utm_content=B
 
 ### Kreacja C · `nowa-strona_C_4x5.png`
 
@@ -35,13 +35,13 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Stała cena od 499 zł
 - **Opis:** Domena w cenie
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_nowa-strona&utm_content=C
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nowa-strona&utm_content=C
 
 ---
-## ORTO · Redesign · Konsultacja
+## Szkico · Redesign · Konsultacja
 
 - **Cel:** Leady
-- **Grupa:** Polska, 30–60 lat, właściciele firm usługowych i produkcyjnych. Lepiej działa niestandardowa grupa: odwiedzający stronę ORTO z ostatnich 30 dni (po zgodzie na cookies).
+- **Grupa:** Polska, 30–60 lat, właściciele firm usługowych i produkcyjnych. Lepiej działa niestandardowa grupa: odwiedzający stronę Szkico z ostatnich 30 dni (po zgodzie na cookies).
 - **Umiejscowienia:** Feed 4:5, Stories 9:16
 
 ### Kreacja A · `redesign_A_4x5.png + redesign_A_9x16.png`
@@ -50,7 +50,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Nowy wygląd, ten sam adres
 - **Opis:** Bezpłatna konsultacja
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=redesign&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_redesign&utm_content=A
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=redesign&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_redesign&utm_content=A
 
 ### Kreacja B · `redesign_B_4x5.png`
 
@@ -58,7 +58,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Sprawdź swoją stronę
 - **Opis:** Konsultacja w 20 minut
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=redesign&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_redesign&utm_content=B
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=redesign&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_redesign&utm_content=B
 
 ### Kreacja C · `redesign_C_4x5.png`
 
@@ -66,10 +66,10 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Redesign od 799 zł
 - **Opis:** Adres i domena zostają
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=redesign&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_redesign&utm_content=C
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=redesign&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_redesign&utm_content=C
 
 ---
-## ORTO · Nieruchomości · Konsultacja
+## Szkico · Nieruchomości · Konsultacja
 
 - **Cel:** Leady
 - **Grupa:** Polska, duże i średnie miasta, 28–60 lat. Zainteresowania: „Agent nieruchomości”, „Pośrednictwo w obrocie nieruchomościami”, „Real estate”. Lista zainteresowań do sprawdzenia w Menedżerze reklam.
@@ -81,7 +81,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Strona z katalogiem ofert
 - **Opis:** Bezpłatna konsultacja
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_nieruchomosci&utm_content=A
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nieruchomosci&utm_content=A
 
 ### Kreacja B · `nieruchomosci_B_4x5.png`
 
@@ -89,7 +89,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Strona biura od 1 199 zł
 - **Opis:** Katalog ofert w cenie
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_nieruchomosci&utm_content=B
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nieruchomosci&utm_content=B
 
 ### Kreacja C · `nieruchomosci_C_4x5.png`
 
@@ -97,10 +97,10 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Zobacz, jak działa katalog
 - **Opis:** Projekt koncepcyjny
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_nieruchomosci&utm_content=C
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nieruchomosci&utm_content=C
 
 ---
-## ORTO · Budownictwo i produkcja · Konsultacja
+## Szkico · Budownictwo i produkcja · Konsultacja
 
 - **Cel:** Leady
 - **Grupa:** Polska, 30–60 lat. Zainteresowania: „Budownictwo”, „Generalny wykonawca”, „Produkcja”, „Stolarstwo”. Właściciele firm.
@@ -112,7 +112,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Strona z realizacjami
 - **Opis:** Bezpłatna konsultacja
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_budowlanka&utm_content=A
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_budowlanka&utm_content=A
 
 ### Kreacja B · `budowlanka_B_4x5.png`
 
@@ -120,7 +120,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Strona firmowa od 1 199 zł
 - **Opis:** Formularz wyceny w cenie
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_budowlanka&utm_content=B
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_budowlanka&utm_content=B
 
 ### Kreacja C · `budowlanka_C_4x5.png`
 
@@ -128,10 +128,10 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Policz swoją stronę
 - **Opis:** Konsultacja bez zobowiązań
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_budowlanka&utm_content=C
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_budowlanka&utm_content=C
 
 ---
-## ORTO · Branża auto · Konsultacja
+## Szkico · Branża auto · Konsultacja
 
 - **Cel:** Leady
 - **Grupa:** Polska, 25–55 lat. Zainteresowania: „Detailing”, „Komis samochodowy”, „Warsztat samochodowy”, „Wynajem samochodów”. Właściciele firm.
@@ -143,7 +143,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** 4 koncepcje dla branży auto
 - **Opis:** Bezpłatna konsultacja
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_auto&utm_content=A
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_auto&utm_content=A
 
 ### Kreacja B · `auto_B_4x5.png`
 
@@ -151,7 +151,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Zobacz projekt OKTAN
 - **Opis:** Projekt koncepcyjny
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_auto&utm_content=B
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_auto&utm_content=B
 
 ### Kreacja C · `auto_C_4x5.png`
 
@@ -159,4 +159,4 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 - **Nagłówek:** Strona detailingu od 799 zł
 - **Opis:** Cennik z przełącznikiem
 - **Przycisk:** Dowiedz się więcej
-- **Link:** https://hator1-full.github.io/hatori/orto/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_auto&utm_content=C
+- **Link:** https://hator1-full.github.io/hatori/szkico/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_auto&utm_content=C

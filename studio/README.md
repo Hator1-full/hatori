@@ -1,11 +1,11 @@
-# ORTO — студия создания сайтов
+# Szkico — студия создания сайтов
 
-ORTO продаёт **только создание сайтов**: новые сайты, редизайн, магазины, опека. Instagram, Reels и реклама — каналы продвижения студии. Статус работ: `PROJECT_STATUS.md`. Правила и правки владельца: корневой `CLAUDE.md`.
+Szkico продаёт **только создание сайтов**: новые сайты, редизайн, магазины, опека. Instagram, Reels и реклама — каналы продвижения студии. Статус работ: `PROJECT_STATUS.md`. Правила и правки владельца: корневой `CLAUDE.md`.
 
 ## Структура
 | Папка | Что внутри |
 |---|---|
-| `brand/` | нейминг (`naming.md`), направления (`directions.md`), токены (`tokens.json/css`), логотипы SVG (`logo/`), фото с лицензиями (`photos/`), брендбук (`brandbook/orto-brandbook.pdf`) |
+| `brand/` | нейминг (`naming.md`), направления (`directions.md`), токены (`tokens.json/css`), логотипы SVG (`logo/`), фото с лицензиями (`photos/`), брендбук (`brandbook/szkico-brandbook.pdf`) |
 | `strategy/` | рынок с источниками, сегменты, оффер и цены, воронки, гайд по текстам |
 | `content/` | план Instagram (`plan-30.json` → `plan-30.md`, пополняется автопилотом), шаблон графики (`templates/ig.html`), готовые PNG (`out/`) |
 | `video/` | Reels (`out/`), музыка и SFX CC0 (`music/`, `sfx/`, `CREDITS.md`) |
@@ -15,15 +15,15 @@ ORTO продаёт **только создание сайтов**: новые �
 | `qa/` | чек-лист перед показом |
 | `tools/` | генераторы и проверки (ниже) |
 
-Сайт студии: `sites/orto/` (генератор `build.py`, данные и цены `data/config.js`), адрес https://hator1-full.github.io/hatori/orto/
+Сайт студии: `sites/szkico/` (генератор `build.py`, данные и цены `data/config.js`), адрес https://hator1-full.github.io/hatori/szkico/
 
 ## Команды
 ```bash
 python3 studio/tools/make_logo.py                 # логотипы SVG
 python3 studio/tools/contrast.py                  # контраст пар цветов
-cd sites/orto && python3 build.py && cd ../..     # сборка сайта
+cd sites/szkico && python3 build.py && cd ../..     # сборка сайта
 python3 design/tools/cache_bust.py sites/         # после правок CSS/JS
-node studio/tools/site_check.js sites/orto [папка-скриншотов]   # автопроверка сайта
+node studio/tools/site_check.js sites/szkico [папка-скриншотов]   # автопроверка сайта
 python3 studio/tools/build_content.py [--only w1] # графика Instagram + plan-30.md
 node studio/tools/reel.js plan studio/content/plan-30.json [id]   # Reels по сценам из плана
 python3 studio/tools/ig_queue.py                  # очередь автопубликации + медиа в sites/media/ig

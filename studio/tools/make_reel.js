@@ -30,7 +30,7 @@ const { pathToFileURL } = require('node:url');
   ];
   const fontCss = ['jost/jost.css'].map(f => `<link rel="stylesheet" href="${pathToFileURL(path.join(ROOT, 'design/fonts', f)).href}">`).join('');
   const img = n => pathToFileURL(path.join(tmp, n + '.png')).href;
-  const logo = pathToFileURL(path.join(ROOT, 'studio/brand/logo/orto-lockup-light.svg')).href;
+  const logo = pathToFileURL(path.join(ROOT, 'studio/brand/logo/szkico-lockup-light.svg')).href;
   const html = `<!doctype html><html><head><meta charset="utf-8">${fontCss}<style>
   *{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#111213;overflow:hidden;font-family:'Jost Variable';color:#F7F7F5;position:relative}
   .scr{position:absolute;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -82,7 +82,7 @@ const { pathToFileURL } = require('node:url');
       $('cap').innerHTML = cur === C[0] ? '' : cur === C[3] ? '' : cur[2]; $('cap').style.opacity = fc;
       // koniec
       const f3 = seg(13, 13.4);
-      if (t >= 13) { $('big').innerHTML = 'Twoja branża<span>następna?</span>'; $('big').style.opacity = f3; $('big').style.filter = `blur(${(1 - f3) * 10}px)`; $('meta').textContent = 'Projekt koncepcyjny · ORTO'; $('meta').style.opacity = f3; }
+      if (t >= 13) { $('big').innerHTML = 'Twoja branża<span>następna?</span>'; $('big').style.opacity = f3; $('big').style.filter = `blur(${(1 - f3) * 10}px)`; $('meta').textContent = 'Projekt koncepcyjny · Szkico'; $('meta').style.opacity = f3; }
       $('cta').style.opacity = t >= 13 ? f3 : 0;
     }, [t, dims, 'return ' + ease.toString().replace(/^x => /, '')]);
     await p.screenshot({ path: path.join(frames, String(i).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 92 });

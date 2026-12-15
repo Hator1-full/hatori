@@ -1,4 +1,4 @@
-name: Publikacja Instagram ORTO
+name: Publikacja Instagram Szkico
 
 # Codziennie publikuje pozycje z studio/publish/queue.json, których data <= dziś (Europe/Warsaw).
 # Sekrety repozytorium: IG_USER_ID, IG_ACCESS_TOKEN (Instagram API, konto profesjonalne).
@@ -35,8 +35,8 @@ jobs:
       - name: Zapis statusów
         if: always()
         run: |
-          git config user.name "orto-bot"
-          git config user.email "orto-bot@users.noreply.github.com"
+          git config user.name "szkico-bot"
+          git config user.email "szkico-bot@users.noreply.github.com"
           git add studio/publish/queue.json sites/media/ig
           git diff --cached --quiet && exit 0
           git commit -m "Instagram: statusy publikacji"

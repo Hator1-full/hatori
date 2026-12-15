@@ -1,12 +1,12 @@
 // Automatyczna kontrola strony przed pokazaniem: błędy konsoli, przewijanie w poziomie, zepsute linki/obrazy,
 // małe cele dotyku, kontrast tekstu (na jednolitym tle), SEO (title/description/h1/canonical/og), zrzuty 1280 i 390.
-//   node studio/tools/site_check.js sites/orto [katalog-na-zrzuty]
+//   node studio/tools/site_check.js sites/szkico [katalog-na-zrzuty]
 // Serwuje katalog `sites/` lokalnie (ścieżki ../portfolio działają jak na GitHub Pages).
 const { chromium } = require('playwright');
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
 
 (async () => {
-  const target = path.resolve(process.argv[2] || 'sites/orto');
+  const target = path.resolve(process.argv[2] || 'sites/szkico');
   const shots = process.argv[3];
   const root = path.resolve(target, '..');
   const prefix = '/' + path.basename(target) + '/';
@@ -29,7 +29,7 @@ const http = require('node:http'), fs = require('node:fs'), path = require('node
       page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
       page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base)) errs.push('HTTP ' + r.status() + ' ' + r.url().replace(base, '')); });
       await page.goto(base + pg, { waitUntil: 'networkidle' });
-      await page.evaluate(() => { document.querySelectorAll('.rv').forEach(e => e.classList.add('in')); localStorage.setItem('orto-consent', '{"analytics":false}'); });
+      await page.evaluate(() => { document.querySelectorAll('.rv').forEach(e => e.classList.add('in')); localStorage.setItem('szkico-consent', '{"analytics":false}'); });
       await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } scrollTo(0, 0); });
       await page.addStyleTag({ content: '.rv{transition:none!important}' }); await page.waitForTimeout(150);
       errs.forEach(e => P(pg, w, 'konsola/sieć: ' + e));

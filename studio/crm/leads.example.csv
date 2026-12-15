@@ -1,4 +1,4 @@
 id,data,zrodlo,firma,branza,miasto,osoba,kontakt,strona_obecna,temat,pakiet,wartosc_zl,etap,nastepny_krok,data_kroku,podstawa,notatki
-L001,2027-01-08,meta / orto_auto / B,Przykład Detailing,auto,Poznań,Tomasz,tel. służbowy z formularza,brak,konsultacja,wizytowka,799,KONSULTACJA,"rozmowa 20 min",2027-01-10,formularz (zgoda),"dane przykładowe, nie prawdziwy klient"
+L001,2027-01-08,meta / szkico_auto / B,Przykład Detailing,auto,Poznań,Tomasz,tel. służbowy z formularza,brak,konsultacja,wizytowka,799,KONSULTACJA,"rozmowa 20 min",2027-01-10,formularz (zgoda),"dane przykładowe, nie prawdziwy klient"
 L002,2027-01-09,instagram dm,Przykład Nieruchomości,nieruchomosci,Wrocław,,biuro@przyklad.pl (adres firmowy),stara (2016),redesign,firmowa,1199,OFERTA,"wysłać ofertę",2027-01-12,klient napisał sam,"dane przykładowe"
 L003,2027-01-10,polecenie,Przykład Bud,budowlanka,Śrem,,tel. firmowy z wizytówki Google,brak,nowa strona,premium,1899,NOWY,"zapytać o zgodę na ofertę",2027-01-11,uzasadniony interes (B2B),"dane przykładowe"

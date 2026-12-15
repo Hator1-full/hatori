@@ -1,4 +1,4 @@
-"""CRM ORTO w jednym pliku CSV: ocena leadów i raport.
+"""CRM Szkico w jednym pliku CSV: ocena leadów i raport.
     python3 studio/crm/crm.py score  [studio/crm/leads.csv]   → kolumny ocena + klasa (A/B/C), zapis w miejscu
     python3 studio/crm/crm.py report [studio/crm/leads.csv]   → raport w konsoli (lejek, źródła, zaległe kroki, RODO)
 Prawdziwe leady trzymaj w studio/crm/leads.csv (w .gitignore, nie trafia do Gita). Wzór kolumn: leads.example.csv."""
@@ -44,7 +44,7 @@ def main():
     otwarte = [r for r in rows if r['etap'] not in ('WYGRANY', 'PRZEGRANY', 'ARCHIWUM')]
     won = [r for r in rows if r['etap'] == 'WYGRANY']
     val = lambda rs: sum(int(r['wartosc_zl'] or 0) for r in rs)
-    print(f'Raport CRM ORTO · {today} · {p.name}\n')
+    print(f'Raport CRM Szkico · {today} · {p.name}\n')
     print('Lejek:'); [print(f'  {e:<12} {Counter(r["etap"] for r in rows)[e]}') for e in ETAPY]
     print(f'\nW toku: {len(otwarte)} leadów, {val(otwarte)} zł · Wygrane: {len(won)}, {val(won)} zł')
     zamkn = len(won) + sum(r['etap'] == 'PRZEGRANY' for r in rows)

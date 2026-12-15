@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Szablon grafik Instagram ORTO. Dane: window.DATA (render.js). Formaty: post 1080×1350, square 1080×1080, story/reel 1080×1920.
+<!-- Szablon grafik Instagram Szkico. Dane: window.DATA (render.js). Formaty: post 1080×1350, square 1080×1080, story/reel 1080×1920.
      Układy (DATA.layout): photo · cover · slide · cta · prices · list · shot -->
 <html lang="pl"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../../../design/fonts/jost/jost.css">
@@ -64,32 +64,32 @@ const lay = D.layout;
 if (lay === 'photo' || lay === 'cover') {
   const tall = H > 1400;
   html = `<div class="bg" style="background-image:url(${P}${D.photo}.webp)"></div><div class="ph" style="position:absolute;inset:0">
-    <img class="logo" src="${L}orto-lockup-light.svg" alt="">
+    <img class="logo" src="${L}szkico-lockup-light.svg" alt="">
     <div class="body" style="${tall ? 'top:auto;bottom:520px' : ''}"><p class="meta">${D.kicker || ''}</p>${head(D.headline).replace('class="h "', `class="h" style="font-size:${size(D.headline) + (tall ? 8 : 0)}px"`)}</div></div>`;
 } else if (lay === 'slide' || lay === 'cta') {
   document.body.className = lay === 'cta' ? 'dark slide' : 'slide';
   if (D.shot) document.body.classList.add('has-shot');
-  html = `<img class="logo" src="${L}orto-lockup-${lay === 'cta' ? 'light' : 'dark'}.svg" alt="">
+  html = `<img class="logo" src="${L}szkico-lockup-${lay === 'cta' ? 'light' : 'dark'}.svg" alt="">
     ${D.shot ? `<div class="shotbox"><img class="d" src="${S}${D.shot}-d.webp"><img class="m" src="${S}${D.shot}-m.webp"></div>` : ''}
     <div class="body">${head(D.t)}<p class="b">${D.b}</p>${lay === 'cta' ? '<span class="btnlike">Link w bio</span>' : ''}</div>
     <p class="meta pg">${D.page || ''}</p>`;
 } else if (lay === 'cslide') { // okładka karuzeli
   if (D.shot) {
     document.body.className = 'slide has-shot';
-    html = `<img class="logo" src="${L}orto-lockup-dark.svg" alt=""><div class="shotbox"><img class="d" src="${S}${D.shot}-d.webp"><img class="m" src="${S}${D.shot}-m.webp"></div>
+    html = `<img class="logo" src="${L}szkico-lockup-dark.svg" alt=""><div class="shotbox"><img class="d" src="${S}${D.shot}-d.webp"><img class="m" src="${S}${D.shot}-m.webp"></div>
       <div class="body">${head(D.t)}<p class="b">${D.b}</p></div><p class="meta pg">${D.page}</p>`;
   } else {
     html = `<div class="bg" style="background-image:url(${P}${D.photo}.webp)"></div><div class="ph" style="position:absolute;inset:0">
-      <img class="logo" src="${L}orto-lockup-light.svg" alt=""><div class="body">${head(D.t).replace('class="h "', `class="h" style="font-size:${size(D.t)}px"`)}<p class="b">${D.b}</p></div><p class="meta pg" style="color:#A4A7AA">${D.page}</p></div>`;
+      <img class="logo" src="${L}szkico-lockup-light.svg" alt=""><div class="body">${head(D.t).replace('class="h "', `class="h" style="font-size:${size(D.t)}px"`)}<p class="b">${D.b}</p></div><p class="meta pg" style="color:#A4A7AA">${D.page}</p></div>`;
   }
 } else if (lay === 'prices') {
   document.body.className = 'dark';
-  html = `<img class="logo" src="${L}orto-lockup-light.svg" alt="">
+  html = `<img class="logo" src="${L}szkico-lockup-light.svg" alt="">
     <div class="body" style="top:250px;bottom:auto"><p class="meta">${D.kicker}</p>${head(D.headline).replace('class="h "', 'class="h" style="font-size:92px"')}
     <div class="rows">${D.rows.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>
     <p class="meta" style="margin-top:34px">Domena w cenie · stała cena przed startem</p></div>`;
 } else if (lay === 'list') {
-  html = `<div class="band" style="background-image:url(${P}${D.photo}.webp)"></div><img class="logo" src="${L}orto-lockup-light.svg" alt="">
+  html = `<div class="band" style="background-image:url(${P}${D.photo}.webp)"></div><img class="logo" src="${L}szkico-lockup-light.svg" alt="">
     <div class="body" style="top:448px;bottom:auto"><p class="meta">${D.kicker}</p>${head(D.headline).replace('class="h "', 'class="h" style="font-size:86px"')}
     <div class="list">${D.list.map(x => `<div>${x}</div>`).join('')}</div></div>`;
 }

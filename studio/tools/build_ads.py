@@ -35,7 +35,7 @@ for c in cfg['campaigns']:
         formats = [('post', 1350, '4x5')] + ([('story', 1920, '9x16')] if k['layout'] == 'photo' else [])
         for fmt, h, tag in formats:
             jobs.append({'html': TPL, 'out': str(OUT / f'{base}_{tag}.png'), 'w': 1080, 'h': h, 'data': data(c, k, fmt)})
-        url = f"{cfg['landing']}?temat={c['temat'].replace(' ', '+')}&utm_source=meta&utm_medium=paid_social&utm_campaign=orto_{c['id']}&utm_content={k['id']}"
+        url = f"{cfg['landing']}?temat={c['temat'].replace(' ', '+')}&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_{c['id']}&utm_content={k['id']}"
         rows.append({'kampania': c['name'], 'kreacja': base, 'pliki': ' + '.join(f'{base}_{t}.png' for _, _, t in formats),
                      'tekst_glowny': k['primary'], 'naglowek': k['title'], 'opis': k['desc'], 'cta': k['cta'], 'url': url,
                      'status': 'DRAFT', 'start': '', 'budzet_dzienny_zl': '', 'wydano_zl': '', 'wyswietlenia': '', 'klikniecia': '',
@@ -50,7 +50,7 @@ jf.unlink()
 with open(A / 'tracking.csv', 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 
-L = ['# Meta Ads ORTO: plan kampanii', '', f"**Status:** {cfg['status']}", '', f"**Oferta:** {cfg['offer']}", '',
+L = ['# Meta Ads Szkico: plan kampanii', '', f"**Status:** {cfg['status']}", '', f"**Oferta:** {cfg['offer']}", '',
      'Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywać do `tracking.csv` (wypełnia człowiek, liczby tylko z Menedżera reklam).', '']
 for c in cfg['campaigns']:
     L += ['---', f"## {c['name']}", '', f"- **Cel:** {c['objective']}", f"- **Grupa:** {c['audience']}", f"- **Umiejscowienia:** {c['placements']}", '']

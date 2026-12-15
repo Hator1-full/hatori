@@ -1,5 +1,5 @@
 {
-  "title": "Instagram ORTO: plan na 30 dni (4.01–2.02.2027)",
+  "title": "Instagram Szkico: plan na 30 dni (4.01–2.02.2027)",
   "note": "Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = przygotowanie profilu (bio, avatar, 3 przypięte posty). Częstotliwość dopasowana do studia jednoosobowego: 2 Reels + 2 karuzele + 1 post tygodniowo, Stories 3 razy w tygodniu.",
   "bio": "Strony internetowe dla firm. Projekt, kod, start w 2–3 tygodnie. Stała cena od 499 zł. Bezpłatna konsultacja: link niżej.",
   "items": [
@@ -18,7 +18,7 @@
         "Firma w dobrym",
         "kadrze."
       ],
-      "kicker": "ORTO · strony internetowe",
+      "kicker": "Szkico · strony internetowe",
       "caption": "Wiele dobrych firm wygląda w internecie gorzej niż w rzeczywistości. Strona sprzed lat, która nie działa na telefonie. Cennik „na zapytanie”. Zdjęcia, których nikt nie wybierał.\n\nORTO to studio, które projektuje i buduje strony internetowe. Jedna osoba prowadzi projekt od rozmowy po publikację, a cenę znasz przed startem.\n\nPokażemy tu realizacje, proces i konkretne rady, co poprawić na stronie, żeby klient szybciej zadzwonił.\n\nZacznij od bezpłatnej konsultacji: link w bio.\n\n#stronyinternetowe #stronadlafirmy #projektowaniestron #webdesign",
       "cta": "Link w bio: bezpłatna konsultacja.",
       "visual": "Ciemne zdjęcie architektury z dołu, narożniki kadru, dwutonowy nagłówek, czerwona kropka REC.",
@@ -215,7 +215,7 @@
         {
           "type": "end",
           "dur": 3,
-          "kicker": "Projekt koncepcyjny · ORTO",
+          "kicker": "Projekt koncepcyjny · Szkico",
           "t": [
             "Twoja branża",
             "następna?"
@@ -319,7 +319,7 @@
         {
           "type": "site",
           "dur": 4,
-          "site": "sites/orto",
+          "site": "sites/szkico",
           "cap": "Projekt pod Twoją firmę, bez gotowego szablonu."
         },
         {
@@ -494,7 +494,7 @@
         {
           "type": "end",
           "dur": 3,
-          "kicker": "Połysk · projekt koncepcyjny ORTO",
+          "kicker": "Połysk · projekt koncepcyjny Szkico",
           "t": [
             "Mniej pytań,",
             "więcej rezerwacji."
@@ -710,7 +710,7 @@
         "W każdej stronie",
         "bez dopłat."
       ],
-      "kicker": "Standard ORTO",
+      "kicker": "Standard Szkico",
       "list": [
         "Wersja na telefon",
         "Podstawy SEO",
@@ -1009,11 +1009,11 @@
       "format": "reel",
       "layout": "reel",
       "photo": "p893",
-      "goal": "Zaprosić na stronę ORTO (kalkulator).",
+      "goal": "Zaprosić na stronę Szkico (kalkulator).",
       "audience": "Osoby gotowe do zakupu.",
       "idea": "Nagranie ekranu kalkulatora: wybierasz pakiet, widzisz cenę, wysyłasz zestawienie.",
       "hook": "Policz cenę strony w 20 sekund.",
-      "message": "Kalkulator na stronie ORTO wysyła zestawienie jednym kliknięciem.",
+      "message": "Kalkulator na stronie Szkico wysyła zestawienie jednym kliknięciem.",
       "headline": [
         "Policz cenę strony",
         "w 20 sekund."
@@ -1033,7 +1033,7 @@
         {
           "type": "title",
           "dur": 2.5,
-          "kicker": "Cennik ORTO",
+          "kicker": "Cennik Szkico",
           "t": [
             "Policz cenę strony",
             "w 20 sekund."
@@ -1043,7 +1043,7 @@
         {
           "type": "site",
           "dur": 5.5,
-          "site": "sites/orto/uslugi",
+          "site": "sites/szkico/uslugi",
           "cap": "Kalkulator na stronie: pakiet, podstrony, dodatki."
         },
         {
@@ -1079,7 +1079,7 @@
       "audience": "Osoby gotowe do zakupu.",
       "idea": "5 pytań przed zamówieniem strony.",
       "hook": "Zanim zamówisz stronę, zapytaj o to.",
-      "message": "Odpowiedzi ORTO na najczęstsze pytania.",
+      "message": "Odpowiedzi Szkico na najczęstsze pytania.",
       "slides": [
         {
           "t": [
@@ -1183,7 +1183,7 @@
         {
           "type": "site",
           "dur": 4.5,
-          "site": "sites/orto/uslugi",
+          "site": "sites/szkico/uslugi",
           "cap": "Ceny na stronie biorą się z jednego pliku."
         },
         {

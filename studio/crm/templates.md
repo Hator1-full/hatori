@@ -1,4 +1,4 @@
-# Szablony wiadomości ORTO
+# Szablony wiadomości Szkico
 
 Zasady (RODO i polskie prawo, wewnętrzne, по-русски):
 - Без имени, телефона и других личных данных заказчика (как в `marketing/wiadomosc.md`).
@@ -16,7 +16,7 @@ Dzień dobry,
 zajmuję się projektowaniem stron internetowych dla firm. Czy mogę wysłać Państwu krótką propozycję dotyczącą strony firmy? Jeśli nie, proszę o informację, nie napiszę ponownie.
 
 Pozdrawiam
-ORTO
+Szkico
 
 ## 2. Instagram DM (pierwszy kontakt)
 
@@ -27,7 +27,7 @@ Dzień dobry! Projektujemy strony internetowe dla firm. Podoba nam się, jak pok
 Dziękuję za odpowiedź. Krótko:
 - strona od 499 zł, stała cena ustalona przed startem, domena w cenie;
 - wersja na telefon, podstawy SEO, cookies i RODO, formularz w każdym pakiecie;
-- przykłady: https://hator1-full.github.io/hatori/orto/realizacje/ (część to projekty koncepcyjne).
+- przykłady: https://hator1-full.github.io/hatori/szkico/realizacje/ (część to projekty koncepcyjne).
 
 Proponuję bezpłatną konsultację, 20 minut: powiem, jakiej strony Państwo potrzebują i ile będzie kosztować. Pasuje wtorek albo czwartek?
 

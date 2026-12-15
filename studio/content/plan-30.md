@@ -1,4 +1,4 @@
-# Instagram ORTO: plan na 30 dni (4.01–2.02.2027)
+# Instagram Szkico: plan na 30 dni (4.01–2.02.2027)
 
 Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = przygotowanie profilu (bio, avatar, 3 przypięte posty). Częstotliwość dopasowana do studia jednoosobowego: 2 Reels + 2 karuzele + 1 post tygodniowo, Stories 3 razy w tygodniu.
 
@@ -24,7 +24,7 @@ Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = pr
 | 2027-01-26 | reel | 3 błędy, przez które gość wybiera lokal obok. | Zasięg w niszy gastronomii. | DRAFT | `2027-01-26_reel_restauracje.mp4` |
 | 2027-01-27 | carousel | Twój formularz kontaktowy może nie działać od miesięcy. | Edukacja: konwersja strony. | NEEDS_REVIEW | `2027-01-27_car_formularz_*.png` |
 | 2027-01-28 | post | Bezpłatna konsultacja. | Bezpośrednia oferta lead magnetu. | NEEDS_REVIEW | `2027-01-28_post_konsultacja.png` |
-| 2027-01-29 | reel | Policz cenę strony w 20 sekund. | Zaprosić na stronę ORTO (kalkulator). | DRAFT | `2027-01-29_reel_kalkulator.mp4` |
+| 2027-01-29 | reel | Policz cenę strony w 20 sekund. | Zaprosić na stronę Szkico (kalkulator). | DRAFT | `2027-01-29_reel_kalkulator.mp4` |
 | 2027-01-30 | carousel | Zanim zamówisz stronę, zapytaj o to. | Obsłużyć obiekcje przed zakupem. | NEEDS_REVIEW | `2027-01-30_car_faq_*.png` |
 | 2027-02-02 | reel | Zmieniasz cenę i czekasz tydzień na programistę? | Różnica konkurencyjna: niezależność klienta. | DRAFT | `2027-02-02_reel_zmiany.mp4` |
 
@@ -52,7 +52,7 @@ Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = pr
 ```
 Wiele dobrych firm wygląda w internecie gorzej niż w rzeczywistości. Strona sprzed lat, która nie działa na telefonie. Cennik „na zapytanie”. Zdjęcia, których nikt nie wybierał.
 
-ORTO to studio, które projektuje i buduje strony internetowe. Jedna osoba prowadzi projekt od rozmowy po publikację, a cenę znasz przed startem.
+Szkico to studio, które projektuje i buduje strony internetowe. Jedna osoba prowadzi projekt od rozmowy po publikację, a cenę znasz przed startem.
 
 Pokażemy tu realizacje, proces i konkretne rady, co poprawić na stronie, żeby klient szybciej zadzwonił.
 
@@ -226,7 +226,7 @@ To projekt koncepcyjny. Działającą stronę zobaczysz w zakładce Realizacje (
 | Czas | Scena | Tekst na ekranie |
 |---|---|---|
 | 0–2.5 s | title | Za co płacisz / przy 1 199 zł? |
-| 2.5–6.5 s | site sites/orto |  · Projekt pod Twoją firmę, bez gotowego szablonu. |
+| 2.5–6.5 s | site sites/szkico |  · Projekt pod Twoją firmę, bez gotowego szablonu. |
 | 6.5–11 s | list | W cenie, / bez dopłat. · Wersja na telefon, Podstawy SEO, Cookies i RODO, Działający formularz, Domena |
 | 11–14 s | end | Stała cena / przed startem. |
 
@@ -654,11 +654,11 @@ Link w bio albo wiadomość „STRONA”.
 ---
 ## 2027-01-29 · REEL · Policz cenę strony w 20 sekund.
 
-- **Cel:** Zaprosić na stronę ORTO (kalkulator).
+- **Cel:** Zaprosić na stronę Szkico (kalkulator).
 - **Odbiorcy:** Osoby gotowe do zakupu.
 - **Pomysł:** Nagranie ekranu kalkulatora: wybierasz pakiet, widzisz cenę, wysyłasz zestawienie.
 - **Hook:** Policz cenę strony w 20 sekund.
-- **Przekaz:** Kalkulator na stronie ORTO wysyła zestawienie jednym kliknięciem.
+- **Przekaz:** Kalkulator na stronie Szkico wysyła zestawienie jednym kliknięciem.
 - **CTA:** Link w bio.
 - **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
 - **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w4-reel-kalkulator (15 s).
@@ -669,7 +669,7 @@ Link w bio albo wiadomość „STRONA”.
 | Czas | Scena | Tekst na ekranie |
 |---|---|---|
 | 0–2.5 s | title | Policz cenę strony / w 20 sekund. |
-| 2.5–8 s | site sites/orto/uslugi |  · Kalkulator na stronie: pakiet, podstrony, dodatki. |
+| 2.5–8 s | site sites/szkico/uslugi |  · Kalkulator na stronie: pakiet, podstrony, dodatki. |
 | 8–12 s | list | Ceny / od 499 zł. · Landing page 499 zł, Wizytówka 799 zł, Strona firmowa 1 199 zł |
 | 12–15 s | end | Wyślij zestawienie, / odpiszemy w dzień. |
 
@@ -695,7 +695,7 @@ Link w bio.
 - **Odbiorcy:** Osoby gotowe do zakupu.
 - **Pomysł:** 5 pytań przed zamówieniem strony.
 - **Hook:** Zanim zamówisz stronę, zapytaj o to.
-- **Przekaz:** Odpowiedzi ORTO na najczęstsze pytania.
+- **Przekaz:** Odpowiedzi Szkico na najczęstsze pytania.
 - **CTA:** Zapisz na później.
 - **Wizual:** Okładka: ciemna architektura.
 - **Produkcja:** Render z build_content.py.
@@ -740,7 +740,7 @@ Zapisz na później.
 |---|---|---|
 | 0–2.5 s | title | Zmieniasz cenę i czekasz / tydzień na programistę? |
 | 2.5–5.5 s | text | Ceny, menu, godziny / zmieniasz sam. |
-| 5.5–10 s | site sites/orto/uslugi |  · Ceny na stronie biorą się z jednego pliku. |
+| 5.5–10 s | site sites/szkico/uslugi |  · Ceny na stronie biorą się z jednego pliku. |
 | 10–13 s | end | Większe zmiany: / 50 zł za godzinę. |
 
 Lektor: Bez lektora: napisy na ekranie. · Muzyka: HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music). · SFX: Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.

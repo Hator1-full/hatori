@@ -1,4 +1,4 @@
-// Reels ORTO ze scenariusza (sceny), 1080×1920, 30 fps, muzyka + SFX. Zasady właściciela wbudowane:
+// Reels Szkico ze scenariusza (sceny), 1080×1920, 30 fps, muzyka + SFX. Zasady właściciela wbudowane:
 // pierwsza klatka = okładka (nagłówek od razu), bez ramek i kropki REC, tylko Jost, napisy pod ekranem (nie na zrzucie),
 // whoosh na każdym cięciu, riser przed planszą, uderzenie na planszy, pop na przycisku i punktach listy, ~-14 LUFS.
 //   node studio/tools/reel.js spec.json            (spec: {out, scenes:[...]}, ścieżki względem katalogu repo)
@@ -70,7 +70,7 @@ async function render(b, spec) {
   .scr.d{left:60px;right:60px;top:240px;height:1060px}
   .scr.m{left:50%;width:520px;margin-left:-260px;top:200px;height:1110px;border-radius:44px;border:10px solid #2A2C2F}
   .cap{position:absolute;left:100px;right:100px;top:1400px;font-size:62px;font-weight:540;line-height:1.1;letter-spacing:-.01em}
-  </style></head><body><img class="logo" src="${furl('studio/brand/logo/orto-lockup-light.svg')}">${body}</body></html>`;
+  </style></head><body><img class="logo" src="${furl('studio/brand/logo/szkico-lockup-light.svg')}">${body}</body></html>`;
   fs.writeFileSync(path.join(tmp, 'f.html'), html);
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.goto(pathToFileURL(path.join(tmp, 'f.html')).href, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);

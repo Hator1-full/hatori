@@ -1,4 +1,4 @@
-"""Firmowa obróbka zdjęć ORTO: przygaszony kolor, chłodne cienie, lekki kontrast, ziarno.
+"""Firmowa obróbka zdjęć Szkico: przygaszony kolor, chłodne cienie, lekki kontrast, ziarno.
     python3 -I studio/tools/grade.py wej.jpg wyj.webp [szerokość=1600]"""
 import sys, random
 from PIL import Image, ImageEnhance, ImageChops

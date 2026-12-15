@@ -1,4 +1,4 @@
-/* ORTO, tokeny marki (źródło: studio/brand/tokens.json). Kontrast par: python3 studio/tools/contrast.py */
+/* Szkico, tokeny marki (źródło: studio/brand/tokens.json). Kontrast par: python3 studio/tools/contrast.py */
 :root{
   --ink:#111213; --ink2:#1C1D1F; --concrete:#E6E6E3; --paper:#F7F7F5;
   --muted:#56585B; --fog:#A4A7AA;

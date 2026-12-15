@@ -6,14 +6,14 @@
 
 **Hasło:** Firma w dobrym kadrze.
 
-**Jedno zdanie:** ORTO projektuje i buduje strony internetowe dla firm, które chcą wyglądać w sieci tak dobrze, jak naprawdę pracują.
+**Jedno zdanie:** Szkico projektuje i buduje strony internetowe dla firm, które chcą wyglądać w sieci tak dobrze, jak naprawdę pracują.
 
 **Rozwinięcie (strona „O studiu”, oferty):**
 Dobra firma często wygląda w internecie gorzej niż w rzeczywistości: stara strona, która nie działa na telefonie, cennik „na zapytanie”, przypadkowe zdjęcia. Ustawiamy ten kadr na nowo. Jedna osoba prowadzi projekt od rozmowy po publikację, z ceną ustaloną przed startem. Strona ma prowadzić do telefonu, formularza albo rezerwacji.
 
 **Zasady komunikacji (z czego nie rezygnujemy):** konkret zamiast przymiotników · pokazujemy pracę, a nie obiecujemy wyników · jeden zespół, jedna odpowiedzialność · jasne ceny od pierwszej rozmowy.
 
-EN: *Your business, well framed.* ORTO designs and builds websites for companies that want to look online as good as they really are.
+EN: *Your business, well framed.* Szkico designs and builds websites for companies that want to look online as good as they really are.
 
 ---
 

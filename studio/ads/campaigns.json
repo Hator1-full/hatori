@@ -1,11 +1,11 @@
 {
  "status": "DRAFT — nic nie jest uruchomione. Start kampanii i każdy wydatek tylko po wyraźnej zgodzie właściciela.",
- "landing": "https://hator1-full.github.io/hatori/orto/kontakt/",
+ "landing": "https://hator1-full.github.io/hatori/szkico/kontakt/",
  "offer": "Bezpłatna konsultacja (20 minut): jakiej strony potrzebujesz, co zrobić z obecną, stała cena.",
  "campaigns": [
   {
    "id": "nowa-strona",
-   "name": "ORTO · Nowa strona · Konsultacja",
+   "name": "Szkico · Nowa strona · Konsultacja",
    "objective": "Leady (formularz na stronie, zdarzenie Lead po zgodzie na cookies) albo Ruch na start, gdy brak piksela",
    "audience": "Polska, 28–60 lat, właściciele i kadra małych firm: zainteresowania „Małe firmy”, „Przedsiębiorczość”, „Własna działalność”; administratorzy stron na Facebooku. Wykluczyć osoby, które już wysłały formularz.",
    "placements": "Feed Instagram i Facebook (4:5), Stories i Reels (9:16)",
@@ -33,7 +33,7 @@
       "Strona, która",
       "pracuje na telefonie."
      ],
-     "b": "Słodowa bar, projekt koncepcyjny ORTO.",
+     "b": "Słodowa bar, projekt koncepcyjny Szkico.",
      "primary": "Większość klientów wejdzie na Twoją stronę z telefonu. Menu, cennik i kontakt muszą być pod kciukiem. Zobacz, jak to robimy, i umów bezpłatną konsultację.",
      "title": "Zobacz nasze projekty",
      "desc": "Konsultacja bez zobowiązań",
@@ -42,7 +42,7 @@
     {
      "id": "C",
      "layout": "prices",
-     "kicker": "Cennik ORTO",
+     "kicker": "Cennik Szkico",
      "headline": [
       "Ile kosztuje strona?",
       "Bez „zależy”."
@@ -56,9 +56,9 @@
   },
   {
    "id": "redesign",
-   "name": "ORTO · Redesign · Konsultacja",
+   "name": "Szkico · Redesign · Konsultacja",
    "objective": "Leady",
-   "audience": "Polska, 30–60 lat, właściciele firm usługowych i produkcyjnych. Lepiej działa niestandardowa grupa: odwiedzający stronę ORTO z ostatnich 30 dni (po zgodzie na cookies).",
+   "audience": "Polska, 30–60 lat, właściciele firm usługowych i produkcyjnych. Lepiej działa niestandardowa grupa: odwiedzający stronę Szkico z ostatnich 30 dni (po zgodzie na cookies).",
    "placements": "Feed 4:5, Stories 9:16",
    "photo": "p892",
    "shot": "polysk-detailing",
@@ -104,7 +104,7 @@
       "Redesign zachowuje",
       "pozycje w Google."
      ],
-     "b": "Połysk, projekt koncepcyjny ORTO.",
+     "b": "Połysk, projekt koncepcyjny Szkico.",
      "primary": "Zostawiamy adresy, przenosimy treści, które działają, ustawiamy przekierowania. Klient widzi nową stronę, Google widzi ten sam adres. Cena jak pakietu o podobnej liczbie podstron.",
      "title": "Redesign od 799 zł",
      "desc": "Adres i domena zostają",
@@ -114,7 +114,7 @@
   },
   {
    "id": "nieruchomosci",
-   "name": "ORTO · Nieruchomości · Konsultacja",
+   "name": "Szkico · Nieruchomości · Konsultacja",
    "objective": "Leady",
    "audience": "Polska, duże i średnie miasta, 28–60 lat. Zainteresowania: „Agent nieruchomości”, „Pośrednictwo w obrocie nieruchomościami”, „Real estate”. Lista zainteresowań do sprawdzenia w Menedżerze reklam.",
    "placements": "Feed 4:5, Stories 9:16",
@@ -162,7 +162,7 @@
       "Katalog, filtry,",
       "rezerwacja."
      ],
-     "b": "OKTAN, projekt koncepcyjny ORTO (wynajem aut). Ten sam układ działa dla ofert mieszkań.",
+     "b": "OKTAN, projekt koncepcyjny Szkico (wynajem aut). Ten sam układ działa dla ofert mieszkań.",
      "primary": "Tak wygląda katalog z filtrami i rezerwacją w naszym projekcie koncepcyjnym. Ten sam układ przenosimy na oferty mieszkań i domów.",
      "title": "Zobacz, jak działa katalog",
      "desc": "Projekt koncepcyjny",
@@ -172,7 +172,7 @@
   },
   {
    "id": "budowlanka",
-   "name": "ORTO · Budownictwo i produkcja · Konsultacja",
+   "name": "Szkico · Budownictwo i produkcja · Konsultacja",
    "objective": "Leady",
    "audience": "Polska, 30–60 lat. Zainteresowania: „Budownictwo”, „Generalny wykonawca”, „Produkcja”, „Stolarstwo”. Właściciele firm.",
    "placements": "Feed 4:5, Stories 9:16",
@@ -220,7 +220,7 @@
       "12 podstron,",
       "jedna stała cena."
      ],
-     "b": "Brzozowa Auto, projekt koncepcyjny ORTO.",
+     "b": "Brzozowa Auto, projekt koncepcyjny Szkico.",
      "primary": "Duża strona też może mieć stałą cenę. W tym projekcie koncepcyjnym jest 12 podstron, katalog i formularze. Policzymy Twoją na konsultacji.",
      "title": "Policz swoją stronę",
      "desc": "Konsultacja bez zobowiązań",
@@ -230,7 +230,7 @@
   },
   {
    "id": "auto",
-   "name": "ORTO · Branża auto · Konsultacja",
+   "name": "Szkico · Branża auto · Konsultacja",
    "objective": "Leady",
    "audience": "Polska, 25–55 lat. Zainteresowania: „Detailing”, „Komis samochodowy”, „Warsztat samochodowy”, „Wynajem samochodów”. Właściciele firm.",
    "placements": "Feed 4:5, Stories i Reels 9:16 (można użyć reel-oktan.mp4)",
@@ -258,7 +258,7 @@
       "Wynajem aut",
       "z kalendarzem."
      ],
-     "b": "OKTAN, projekt koncepcyjny ORTO.",
+     "b": "OKTAN, projekt koncepcyjny Szkico.",
      "primary": "Kalendarz wolnych terminów, cennik za dobę i rezerwacja w trzech krokach. Tak wygląda strona wynajmu w naszym projekcie koncepcyjnym.",
      "title": "Zobacz projekt OKTAN",
      "desc": "Projekt koncepcyjny",
@@ -271,7 +271,7 @@
       "Cennik detailingu",
       "pod rozmiar auta."
      ],
-     "b": "Połysk, projekt koncepcyjny ORTO.",
+     "b": "Połysk, projekt koncepcyjny Szkico.",
      "primary": "Klient wybiera rozmiar auta i od razu widzi cenę. Mniej pytań w wiadomościach, więcej rezerwacji. Zrobimy to dla Twojej firmy.",
      "title": "Strona detailingu od 799 zł",
      "desc": "Cennik z przełącznikiem",

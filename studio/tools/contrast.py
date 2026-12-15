@@ -1,5 +1,5 @@
 """Kontrast WCAG par kolorów.  python3 studio/tools/contrast.py '#111213' '#E6E6E3' [...pary]
-Bez argumentów sprawdza pary z palety ORTO (studio/brand/tokens.json) i kończy się błędem, gdy < 4.5."""
+Bez argumentów sprawdza pary z palety Szkico (studio/brand/tokens.json) i kończy się błędem, gdy < 4.5."""
 import json, sys
 from pathlib import Path
 
