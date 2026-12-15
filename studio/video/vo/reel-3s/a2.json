@@ -1,42 +1,44 @@
 {
- "key": "9f38abed29",
+ "key": "9b0da3006a",
  "text": "Tyle klient daje Twojej stronie, zanim wyjdzie.",
- "dur": 2.09,
+ "dur": 2.287,
+ "end": 2.533878,
+ "stt": "tyle klient daje twojej stronie, zanim wyjdzie.",
  "words": [
   {
    "w": "Tyle",
    "s": 0.0,
-   "e": 0.232
+   "e": 0.244
   },
   {
    "w": "klient",
-   "s": 0.279,
-   "e": 0.534
+   "s": 0.29,
+   "e": 0.604
   },
   {
    "w": "daje",
-   "s": 0.557,
-   "e": 0.72
+   "s": 0.627,
+   "e": 0.848
   },
   {
    "w": "Twojej",
-   "s": 0.755,
-   "e": 0.964
+   "s": 0.871,
+   "e": 1.115
   },
   {
    "w": "stronie,",
-   "s": 1.01,
-   "e": 1.347
+   "s": 1.149,
+   "e": 1.509
   },
   {
    "w": "zanim",
-   "s": 1.37,
-   "e": 1.602
+   "s": 1.533,
+   "e": 1.765
   },
   {
    "w": "wyjdzie.",
-   "s": 1.637,
-   "e": 2.09
+   "s": 1.811,
+   "e": 2.287
   }
  ]
 }

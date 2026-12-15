@@ -1,7 +1,9 @@
 {
- "key": "e7999cfd8b",
+ "key": "5501fc21e5",
  "text": "Cena od razu. Telefon jednym kliknięciem.",
- "dur": 2.972,
+ "dur": 2.345,
+ "end": 2.612245,
+ "stt": "cena od razu, telefon jednym kliknięciem.",
  "words": [
   {
    "w": "Cena",
@@ -10,28 +12,28 @@
   },
   {
    "w": "od",
-   "s": 0.302,
-   "e": 0.383
+   "s": 0.29,
+   "e": 0.36
   },
   {
    "w": "razu.",
-   "s": 0.441,
-   "e": 0.871
+   "s": 0.395,
+   "e": 0.801
   },
   {
    "w": "Telefon",
-   "s": 1.01,
-   "e": 1.44
+   "s": 0.917,
+   "e": 1.324
   },
   {
    "w": "jednym",
-   "s": 1.521,
-   "e": 1.823
+   "s": 1.37,
+   "e": 1.591
   },
   {
    "w": "kliknięciem.",
-   "s": 1.881,
-   "e": 2.972
+   "s": 1.637,
+   "e": 2.345
   }
  ]
 }

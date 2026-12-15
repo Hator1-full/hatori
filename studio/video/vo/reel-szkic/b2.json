@@ -1,17 +1,19 @@
 {
- "key": "f994ec0984",
+ "key": "0345e14b64",
  "text": "Najpierw szkic.",
- "dur": 1.115,
+ "dur": 1.01,
+ "end": 1.28,
+ "stt": "Najpierw szkic.",
  "words": [
   {
    "w": "Najpierw",
    "s": 0.0,
-   "e": 0.418
+   "e": 0.43
   },
   {
    "w": "szkic.",
-   "s": 0.441,
-   "e": 1.115
+   "s": 0.453,
+   "e": 1.01
   }
  ]
 }

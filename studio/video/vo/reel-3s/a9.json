@@ -1,37 +1,39 @@
 {
- "key": "bdd1e43474",
+ "key": "c1f77df93a",
  "text": "Napisz STRONA i umów bezpłatną konsultację.",
- "dur": 2.554,
+ "dur": 2.659,
+ "end": 2.925714,
+ "stt": "Napisz „strona” i umów bezpłatną konsultację.",
  "words": [
   {
    "w": "Napisz",
    "s": 0.0,
-   "e": 0.348
+   "e": 0.464
   },
   {
    "w": "STRONA",
-   "s": 0.383,
-   "e": 0.731
+   "s": 0.511,
+   "e": 0.917
   },
   {
    "w": "i",
-   "s": 0.778,
-   "e": 0.801
+   "s": 0.952,
+   "e": 0.975
   },
   {
    "w": "umów",
-   "s": 0.882,
-   "e": 1.08
+   "s": 1.057,
+   "e": 1.289
   },
   {
    "w": "bezpłatną",
-   "s": 1.126,
-   "e": 1.544
+   "s": 1.347,
+   "e": 1.788
   },
   {
    "w": "konsultację.",
-   "s": 1.591,
-   "e": 2.554
+   "s": 1.834,
+   "e": 2.659
   }
  ]
 }

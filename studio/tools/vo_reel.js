@@ -18,10 +18,13 @@ function timeline(name, gaps) {
   let t = 0; const L = {};
   for (const ln of spec.lines) {
     const m = JSON.parse(fs.readFileSync(path.join(ROOT, `studio/video/vo/reel-${name}/${ln.id}.json`), 'utf8'));
-    t += gaps[ln.id] ?? 0.2;
-    L[ln.id] = { s: t, e: t + m.dur, text: m.text, words: m.words.map(w => ({ w: w.w, s: t + w.s, e: t + w.e })), mp3: path.join(ROOT, `studio/video/vo/reel-${name}/${ln.id}.mp3`) };
+    // pauza ≥ 0.3 s: plik frazy trwa jeszcze 0.22 s po ostatniej literze, następna fraza nie może wejść na poprzednią
+    t += Object.keys(L).length ? Math.max(0.3, gaps[ln.id] ?? 0.3) : (gaps[ln.id] ?? 0.1);
+    L[ln.id] = { fe: t + m.dur + 0.22, s: t, e: t + m.dur, text: m.text, words: m.words.map(w => ({ w: w.w, s: t + w.s, e: t + w.e })), mp3: path.join(ROOT, `studio/video/vo/reel-${name}/${ln.id}.mp3`) };
     t += m.dur;
   }
+  const ids = Object.keys(L);
+  ids.slice(1).forEach((id, i) => { if (L[id].s < L[ids[i]].fe + 0.05) throw new Error(`fraza ${id} wchodzi na ${ids[i]}`); });
   return { L, T: t + TAIL };
 }
 const wordAt = (ln, w) => (ln.words.find(x => x.w.toLowerCase().startsWith(w.toLowerCase())) || ln.words[0]);
@@ -61,6 +64,9 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:'Jost Variable';posi
 .end .t{font-size:64px;font-weight:540;color:#A4A7AA;margin-top:40px;letter-spacing:-.01em}
 .end .cta{margin-top:90px;padding:34px 56px;background:#F7F7F5;color:#111213;font-size:52px;font-weight:600;border-radius:3px}
 .end .s{margin-top:34px;font-size:38px;color:#A4A7AA}
+.lens{position:absolute;left:50px;width:980px;overflow:hidden;opacity:0;z-index:7;border-radius:2px;box-shadow:0 0 0 1px rgba(247,247,245,.16),0 30px 80px rgba(0,0,0,.55)}
+.lens>div{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0}
+.spot{position:absolute;left:0;top:0;width:0;height:0;opacity:0;border-radius:2px;box-shadow:0 0 0 3px var(--sp),0 0 0 2000px rgba(8,9,10,.62);pointer-events:none}
 .pen{fill:none;stroke-linecap:round;stroke-linejoin:round}`;
 const endCard = (t, s) => `<div class="abs end" id="end">${anim}<p class="t">${nb(t)}</p><p class="cta" id="cta">Napisz „STRONA”</p><p class="s">${nb(s)}</p></div><div class="abs" id="flash"></div>`;
 
@@ -132,15 +138,16 @@ async function reel3s(b, tmp) {
     <div class="os-top"><u>Strona główna</u><u>O firmie</u><u>Galeria</u><u>Kontakt</u></div>
     <div class="os-ban">WITAMY NA STRONIE<br>NASZEJ FIRMY</div><div class="os-img"></div>
     <p id="tx">Nasza firma działa na rynku od wielu lat. Oferujemy szeroki zakres usług na najwyższym poziomie, z dbałością o każdy szczegół oraz indywidualnym podejściem do każdego klienta. Zapraszamy do zapoznania się z naszą ofertą.</p>
-    <p class="os-pr" id="pr">Cennik: ceny ustalane indywidualnie. <span id="kt">Prosimy o kontakt.</span></p>
+    <p class="os-pr" id="pr">Cennik: ceny ustalane indywidualnie.<br><span id="kt" style="display:inline-block;margin-top:9px">Prosimy o kontakt.</span></p>
     <p>Posiadamy wieloletnie doświadczenie oraz nowoczesny sprzęt. Realizujemy zlecenia dla klientów indywidualnych i firm. Zachęcamy do odwiedzenia zakładki Galeria, gdzie prezentujemy wybrane realizacje z ostatnich lat.</p>
     <div class="os-img" style="height:120px"></div>
     <p>Szczegóły oferty oraz dane kontaktowe znajdą Państwo w zakładce Kontakt. Odpowiadamy na wiadomości w ciągu kilku dni roboczych.</p>
     <div class="os-foot">© 2009 Wszelkie prawa zastrzeżone</div></div>
-    <svg class="ov" viewBox="0 0 390 844"><path class="pen" id="c1" stroke="#D3302A" stroke-width="3.4"/><path class="pen" id="c2" stroke="#D3302A" stroke-width="3.4"/><path class="pen" id="c3" stroke="#D3302A" stroke-width="3.4"/></svg></div></div>
+    <div class="spot" id="sp1" style="--sp:#E8675F"></div></div></div>
+  <div class="lens" id="lz1"><div></div></div><div class="lens" id="lz2"><div><img src="${oktan}" style="position:absolute;left:0;top:0;width:390px;height:844px"></div></div>
   <div class="abs" id="minus" style="opacity:0">-1 klient</div>
   <div class="abs ph" id="p2" style="opacity:0"><div class="in" id="i2"><img class="full" src="${oktan}">
-    <svg class="ov" viewBox="0 0 390 844"><path class="pen" id="d1" stroke="#F7F7F5" stroke-width="3.6"/><path class="pen" id="d2" stroke="#F7F7F5" stroke-width="3.6"/></svg></div></div>
+    <div class="spot" id="sp2" style="--sp:#F7F7F5"></div></div></div>
   </div>
   <p class="abs cap" id="cap"></p>
   ${endCard('Od szkicu do strony.', 'Bezpłatna konsultacja 20 min · szkico.pl')}
@@ -148,9 +155,19 @@ async function reel3s(b, tmp) {
   const L=${JSON.stringify(L)},W=${JSON.stringify(W)},B=${JSON.stringify(B)},IMP=${JSON.stringify(IMP)},FL=${JSON.stringify(FL)};
   const H=${H},N2=${N2},N1=${N1},MINUS=${MINUS},OUT=${OUT};
   let T1={};const R=id=>{const r=document.getElementById(id).getBoundingClientRect(),o=document.getElementById('i1').getBoundingClientRect();return [(r.x-o.x)/1.2,(r.y-o.y)/1.2,r.width/1.2,r.height/1.2]};
-  window.setup=()=>{T1.pr=R('pr');T1.tx=R('tx');T1.nav=R('kt');
-    c1.setAttribute('d',roughOval(...T1.pr));c2.setAttribute('d',roughOval(...T1.nav));c3.setAttribute('d',roughOval(...T1.tx));
-    d1.setAttribute('d',roughOval(16,718,140,97));d2.setAttribute('d',roughOval(16,576,358,52));};
+  window.setup=()=>{T1.pr=R('pr');T1.tx=R('tx');T1.nav=R('kt');lz1.firstElementChild.innerHTML=i1.querySelector('.os').outerHTML.replace(/ id="[^"]*"/g,'');
+  };
+  // lupa: wskazany fragment w powiększeniu nad przyciemnionym telefonem (żeby dało się go przeczytać)
+  function lens(el,t,list,t1){let cur=null,s0=0;for(const [a,r] of list)if(t>=a){cur=r;s0=a;}
+    if(!cur||t>=t1){el.style.opacity=0;return;}const P=5,w=cur[2]+2*P,h=cur[3]+2*P,S=Math.min(4,980/w),W=w*S,Hh=h*S;
+    el.style.width=W+'px';el.style.height=Hh+'px';el.style.left=(540-W/2)+'px';el.style.top=(1080-Hh/2)+'px';
+    el.firstElementChild.style.transform='scale('+S+') translate('+(P-cur[0])+'px,'+(P-cur[1])+'px)';
+    const k=eo(seg(t,s0+.12,s0+.34)),o=t1-t<.2?(t1-t)/.2:1;el.style.opacity=k*o;el.style.transform='translateY('+(1-k)*40+'px) scale('+(.94+.06*k)+')';}
+  // podświetlenie: ekran przyciemniony, wskazany fragment jasny w cienkiej ramce (płynnie przechodzi między fragmentami)
+  function spot(el,t,list,t1){let a=null,b=null,k=1;for(const [s0,r] of list)if(t>=s0){a=b||r;b=r;k=eio(seg(t,s0,s0+.28));}
+    if(!b||t>=t1){el.style.opacity=0;return;}const P=6,r=a.map((v,i)=>v+(b[i]-v)*k);
+    el.style.left=(r[0]-P)+'px';el.style.top=(r[1]-P)+'px';el.style.width=(r[2]+2*P)+'px';el.style.height=(r[3]+2*P)+'px';
+    el.style.opacity=eo(seg(t,list[0][0],list[0][0]+.2));}
   // najazd na fragment telefonu: punkt (x,y w px strony 390) ląduje w środku ekranu telefonu
   // najazd WEWNĄTRZ ekranu telefonu (telefon nie rośnie, nie zasłania nagłówka ani napisów)
   function zoomIn(inner,pt,k,s){const S=1+(s-1)*k;let tx=(195-S*pt[0])*k,ty=(422-S*pt[1])*k;
@@ -166,26 +183,16 @@ async function reel3s(b, tmp) {
     num.style.filter='none';
     // PRZED: twarde cięcie, najazdy na problemy
     const show1=t>=H&&t<W.wych.e+.28;p1.style.opacity=show1?1:0;
-    // najazd na problem, o którym mówi lektor (wewnątrz ekranu: nie zasłania napisów)
-    // wiersze są na całą szerokość: najazd od lewej (czyta się od początku), menu od prawej (tam „Kontakt”)
-    const Z1=[[L.a3.s,T1.pr,0],[L.a4.s,T1.nav,mid(T1.nav)[0]],[L.a5.s,T1.tx,0]];let zp=[0,0],zk=0;
-    for(const [s0,r,x] of Z1)if(t>=s0-.1){zp=[x,mid(r)[1]];zk=eio(seg(t,s0-.1,s0+.25));}
-    if(t>=W.wych.s)zk*=1-eo(seg(t,W.wych.s,W.wych.s+.3));
-    zoomIn(i1,zp,zk,2.1);
+    const Q1=[[L.a3.s,T1.pr],[L.a4.s,T1.nav],[L.a5.s,T1.tx]];spot(sp1,t,Q1,W.wych.s);lens(lz1,t,Q1,W.wych.s);
     const enter=eo(seg(t,H,H+.16));const go=eio(seg(t,W.wych.e,W.wych.e+.25));
     p1.style.transform='translateX('+(-go*1400)+'px) scale('+(1+.3*(1-enter))+')';
     p1.style.filter=go>0?'blur('+go*18+'px)':(enter<1?'blur('+(1-enter)*12+'px)':'none');
-    draw(c1,eo(seg(t,L.a3.s+.05,L.a3.s+.4)));draw(c2,eo(seg(t,L.a4.s+.05,L.a4.s+.4)));draw(c3,eo(seg(t,L.a5.s+.05,L.a5.s+.4)));
     slam(k1,t,L.a3.s,L.a4.s,.2);slam(k2,t,L.a4.s,L.a5.s,.2);slam(k3,t,L.a5.s,W.wych.e,.2);
     slam(minus,t,MINUS,L.a7.s-.05,.6);
     // PO: drop
     const in2=eo(seg(t,L.a7.s,L.a7.s+.2));p2.style.opacity=t>=L.a7.s&&t<OUT+.95?1:0;
-    const Z2=[[W.cena.s,[86,766]]];let zq=[0,0],zj=0;
-    for(const [s0,q] of Z2)if(t>=s0-.1){zq=q;zj=eio(seg(t,s0-.1,s0+.25));}
-    if(t>=W.tel.s-.15)zj*=1-eo(seg(t,W.tel.s-.15,W.tel.s+.2));
-    zoomIn(i2,zq,zj,1.9);
+    const Q2=[[W.cena.s,[16,718,140,97]],[W.tel.s,[16,576,358,52]]];spot(sp2,t,Q2,OUT-.3);lens(lz2,t,Q2,OUT-.3);
     p2.style.transform='scale('+(1+.4*(1-in2))+')';p2.style.filter=in2<1?'blur('+(1-in2)*16+'px)':'none';
-    draw(d1,eo(seg(t,W.cena.s+.05,W.cena.s+.4)));draw(d2,eo(seg(t,W.tel.s+.05,W.tel.s+.4)));
     slam(k0,t,L.a7.s,W.cena.s-.05,.2);slam(k4,t,W.cena.s-.05,W.tel.s-.05,.2);slam(k5,t,W.tel.s-.05,OUT+1,.2);
     camera(t,[],IMP);flash(t,FL);
     caption(t,L,['a1','a2','a8']);endcard(t,OUT+.1);
@@ -271,9 +278,9 @@ async function reelSzkic(b, tmp) {
     const rin=eo(seg(t,REV,REV+.2));
     pho.style.transform='translate('+(dk*190)+'px,'+(dk*120)+'px) scale('+(sc*(1+.18*(t>=REV?1-rin:0)))+')';
     if(tip&&t<REV){const r=document.getElementById('in').getBoundingClientRect();tipEl().setAttribute('cx',r.x+tip.x*r.width/390);tipEl().setAttribute('cy',r.y+tip.y*r.height/844);tipEl().setAttribute('opacity',1);}else tipEl().setAttribute('opacity',0);
-    [['l1',W.of],['l2',W.ce],['l3',W.ko]].forEach(([id,w])=>slam(document.getElementById(id),t,w.s-.04,L.b4.s,.6));
+    [['l1',W.of],['l2',W.ce],['l3',W.ko]].forEach(([id,w])=>slam(document.getElementById(id),t,w.s-.04,FB[0]-.12,.6));
     // PROJEKT: bloki wypełniają się po kolei w bitach
-    fill.style.opacity=t>=FB[0]-.02&&t<REV+.05?1:0;
+    fill.style.opacity=t<REV+.05?eo(seg(t,FB[0]-.08,FB[0]+.12)):0;
     Bk.forEach(([k],i)=>{const e=document.getElementById('f-'+k),kk=eo(seg(t,FB[i],FB[i]+.14));e.style.transform='scaleX('+kk+')';});
     // STRONA: błysk + odsłonięcie
     real.style.clipPath='inset(0 0 '+(100-eo(seg(t,REV,REV+.28))*100)+'% 0)';

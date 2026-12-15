@@ -1,22 +1,24 @@
 {
- "key": "2e0ad74d02",
+ "key": "850cb3c38c",
  "text": "Nie widzi telefonu.",
- "dur": 1.115,
+ "dur": 1.103,
+ "end": 1.358367,
+ "stt": "Nie widzi telefonu.",
  "words": [
   {
    "w": "Nie",
    "s": 0.0,
-   "e": 0.139
+   "e": 0.151
   },
   {
    "w": "widzi",
-   "s": 0.174,
-   "e": 0.372
+   "s": 0.186,
+   "e": 0.406
   },
   {
    "w": "telefonu.",
-   "s": 0.418,
-   "e": 1.115
+   "s": 0.453,
+   "e": 1.103
   }
  ]
 }

@@ -1,37 +1,39 @@
 {
- "key": "dfe2416de3",
+ "key": "907f8081fb",
  "text": "Tak powstaje strona dla Twojej firmy.",
- "dur": 1.858,
+ "dur": 2.043,
+ "end": 2.298776,
+ "stt": "Tak powstaje strona dla twojej firmy.",
  "words": [
   {
    "w": "Tak",
    "s": 0.0,
-   "e": 0.186
+   "e": 0.255
   },
   {
    "w": "powstaje",
-   "s": 0.244,
-   "e": 0.615
+   "s": 0.325,
+   "e": 0.789
   },
   {
    "w": "strona",
-   "s": 0.65,
-   "e": 0.952
+   "s": 0.824,
+   "e": 1.149
   },
   {
    "w": "dla",
-   "s": 0.987,
-   "e": 1.103
+   "s": 1.196,
+   "e": 1.312
   },
   {
    "w": "Twojej",
-   "s": 1.138,
-   "e": 1.393
+   "s": 1.347,
+   "e": 1.579
   },
   {
    "w": "firmy.",
-   "s": 1.428,
-   "e": 1.858
+   "s": 1.614,
+   "e": 2.043
   }
  ]
 }
