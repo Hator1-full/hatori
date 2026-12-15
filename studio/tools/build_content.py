@@ -3,6 +3,8 @@
 Dane: studio/content/plan-30.json. Szablon: studio/content/templates/ig.html. Wyniki: studio/content/out/."""
 import json, subprocess, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from nbsp import fix_text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 C = ROOT / 'studio/content'
@@ -30,6 +32,8 @@ for it in plan['items']:
             lay = 'cslide' if s.get('kind') == 'cover' else 'cta' if s.get('kind') == 'cta' else 'slide'
             jobs.append({'html': TPL, 'out': str(OUT / f.replace('*', f'{i:02d}')), 'w': 1080, 'h': 1350,
                          'data': dict(s, format='post', layout=lay, page=f'{i}/{n}')})
+nb = lambda v: fix_text(v) if isinstance(v, str) else [nb(x) for x in v] if isinstance(v, list) else {k: nb(x) for k, x in v.items()} if isinstance(v, dict) else v
+for j in jobs: j['data'] = nb(j['data'])
 jf = OUT / '_jobs.json'; jf.write_text(json.dumps(jobs, ensure_ascii=False))
 subprocess.run(['node', str(ROOT / 'studio/tools/render.js'), '--batch', str(jf)], check=True)
 jf.unlink()

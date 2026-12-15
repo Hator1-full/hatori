@@ -6,15 +6,15 @@ Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = pr
 
 | Data | Format | Temat | Cel | Status | Plik |
 |---|---|---|---|---|---|
-| 2027-01-04 | post | Od szkicu do strony. | Przedstawić markę i ofertę; pierwszy post w siatce profilu. | READY_TO_PUBLISH | `2027-01-04_post_intro.png` |
-| 2027-01-05 | reel | Otwórz teraz swoją stronę na telefonie. | Zasięg i rozpoznanie problemu: właściciel sam sprawdza swoją stronę. | READY_TO_PUBLISH | `2027-01-05_reel_telefon.mp4` |
-| 2027-01-06 | carousel | Klient daje Twojej stronie 10 sekund. | Zapisania i udostępnienia; edukacja, która pozycjonuje eksperta. | READY_TO_PUBLISH | `2027-01-06_car_10s_*.png` |
-| 2027-01-07 | reel | Strona dla wynajmu aut sportowych. 15 sekund. | Pokazać jakość realizacji (portfolio w ruchu). | READY_TO_PUBLISH | `2027-01-07_reel_oktan.mp4` |
-| 2027-01-09 | carousel | Jak sprzedać wynajem auta za 1 190 zł na dobę? | Zaufanie: pokazać sposób myślenia (zadanie → rozwiązanie). | READY_TO_PUBLISH | `2027-01-09_car_case_oktan_*.png` |
-| 2027-01-12 | reel | Za co płacisz, kupując stronę za 1 199 zł? | Usunąć barierę ceny; przyciągnąć osoby gotowe do zakupu. | READY_TO_PUBLISH | `2027-01-12_reel_cena.mp4` |
-| 2027-01-13 | carousel | Boisz się, że nowa strona zniknie z Google? | Usunąć obawę przed redesignem (utrata Google). | READY_TO_PUBLISH | `2027-01-13_car_redesign_*.png` |
-| 2027-01-14 | post | Ile kosztuje strona? Bez „zależy”. | Konkretna oferta z cenami; post do przypięcia. | READY_TO_PUBLISH | `2027-01-14_post_cennik.png` |
-| 2027-01-15 | reel | Klient detailingu pyta o cenę w wiadomości? Niech strona odpowie. | Pozyskać niszę auto (detailing). | READY_TO_PUBLISH | `2027-01-15_reel_polysk.mp4` |
+| 2027-01-04 | post | Od szkicu do strony. | Przedstawić markę i ofertę; pierwszy post w siatce profilu. | PUBLISHED | `2027-01-04_post_intro.png` |
+| 2027-01-05 | reel | Otwórz teraz swoją stronę na telefonie. | Zasięg i rozpoznanie problemu: właściciel sam sprawdza swoją stronę. | PUBLISHED | `2027-01-05_reel_telefon.mp4` |
+| 2027-01-06 | carousel | Klient daje Twojej stronie 10 sekund. | Zapisania i udostępnienia; edukacja, która pozycjonuje eksperta. | MANUAL | `2027-01-06_car_10s_*.png` |
+| 2027-01-07 | reel | Strona dla wynajmu aut sportowych. 15 sekund. | Pokazać jakość realizacji (portfolio w ruchu). | MANUAL | `2027-01-07_reel_oktan.mp4` |
+| 2027-01-09 | carousel | Jak sprzedać wynajem auta za 1 190 zł na dobę? | Zaufanie: pokazać sposób myślenia (zadanie → rozwiązanie). | MANUAL | `2027-01-09_car_case_oktan_*.png` |
+| 2027-01-12 | reel | Za co płacisz, kupując stronę za 1 199 zł? | Usunąć barierę ceny; przyciągnąć osoby gotowe do zakupu. | MANUAL | `2027-01-12_reel_cena.mp4` |
+| 2027-01-13 | carousel | Boisz się, że nowa strona zniknie z Google? | Usunąć obawę przed redesignem (utrata Google). | MANUAL | `2027-01-13_car_redesign_*.png` |
+| 2027-01-14 | post | Ile kosztuje strona? Bez „zależy”. | Konkretna oferta z cenami; post do przypięcia. | MANUAL | `2027-01-14_post_cennik.png` |
+| 2027-01-15 | reel | Klient detailingu pyta o cenę w wiadomości? Niech strona odpowie. | Pozyskać niszę auto (detailing). | MANUAL | `2027-01-15_reel_polysk.mp4` |
 | 2027-01-16 | carousel | Ponad jedna trzecia biur nieruchomości nie ma własnej strony. | Pozyskać niszę nieruchomości. | READY_TO_PUBLISH | `2027-01-16_car_nieruchomosci_*.png` |
 | 2027-01-19 | reel | Masz wizytówkę w Google, ale nie masz strony? | Edukacja lokalna: strona + wizytówka Google. | READY_TO_PUBLISH | `2027-01-19_reel_google.mp4` |
 | 2027-01-20 | carousel | Pracujecie lepiej, niż wyglądacie w sieci? | Pozyskać niszę budownictwo / produkcja. | READY_TO_PUBLISH | `2027-01-20_car_budowlanka_*.png` |
@@ -45,7 +45,7 @@ Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = pr
 - **CTA:** Link w bio: bezpłatna konsultacja.
 - **Wizual:** Ciemne zdjęcie architektury z dołu, narożniki kadru, dwutonowy nagłówek, czerwona kropka REC.
 - **Produkcja:** Render szablonu: node studio/tools/render.js (build_content.py). Bez dodatkowych materiałów.
-- **Plik:** `2027-01-04_post_intro.png` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-04_post_intro.png` · **Status:** PUBLISHED
 
 **Opis (PL):**
 
@@ -72,7 +72,7 @@ Zacznij od bezpłatnej konsultacji: link w bio.
 - **CTA:** Napisz „STRONA” w wiadomości.
 - **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
 - **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w1-reel-telefon (15 s).
-- **Plik:** `2027-01-05_reel_telefon.mp4` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-05_reel_telefon.mp4` · **Status:** PUBLISHED
 
 **Scenariusz (sceny reel.js):**
 
@@ -99,7 +99,7 @@ Jeśli choć jedna odpowiedź brzmi „nie”, tracisz część klientów, zanim
 
 Napisz w wiadomości „STRONA”, a umówimy bezpłatną konsultację i powiemy, co poprawić.
 
-#stronainternetowa #redesign #stronadlafirmy #małabiznes
+#stronainternetowa #redesign #stronadlafirmy #małybiznes
 ```
 
 ---
@@ -113,7 +113,7 @@ Napisz w wiadomości „STRONA”, a umówimy bezpłatną konsultację i powiemy
 - **CTA:** Zapisz post. Bezpłatna konsultacja: link w bio.
 - **Wizual:** Okładka ze zdjęciem, slajdy typograficzne na betonie, licznik slajdów w Jost.
 - **Produkcja:** Render 7 slajdów z build_content.py.
-- **Plik:** `2027-01-06_car_10s_*.png` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-06_car_10s_*.png` · **Status:** MANUAL
 
 **Slajdy:**
 1. Klient daje Twojej stronie 10 sekund.: Oto pięć rzeczy, które sprawdza w tym czasie.
@@ -147,7 +147,7 @@ Chcesz, żebyśmy spojrzeli na Twoją stronę? Bezpłatna konsultacja: link w bi
 - **CTA:** Zobacz stronę: link w bio.
 - **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
 - **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w1-reel-oktan (16 s).
-- **Plik:** `2027-01-07_reel_oktan.mp4` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-07_reel_oktan.mp4` · **Status:** MANUAL
 
 **Scenariusz (sceny reel.js):**
 
@@ -187,7 +187,7 @@ Strona działa, możesz ją otworzyć: link w bio, zakładka Realizacje.
 - **CTA:** Strona firmowa od 1 199 zł: link w bio.
 - **Wizual:** Zrzuty strony OKTAN na betonie, typografia.
 - **Produkcja:** Render 5 slajdów z build_content.py (zrzuty z sites/portfolio).
-- **Plik:** `2027-01-09_car_case_oktan_*.png` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-09_car_case_oktan_*.png` · **Status:** MANUAL
 
 **Slajdy:**
 1. Jak zaprojektować stronę dla drogiej usługi?: Case: OKTAN, wynajem aut sportowych (projekt koncepcyjny).
@@ -219,7 +219,7 @@ To projekt koncepcyjny. Działającą stronę zobaczysz w zakładce Realizacje (
 - **CTA:** Kalkulator ceny: link w bio.
 - **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
 - **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w2-reel-cena (14 s).
-- **Plik:** `2027-01-12_reel_cena.mp4` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-12_reel_cena.mp4` · **Status:** MANUAL
 
 **Scenariusz (sceny reel.js):**
 
@@ -262,7 +262,7 @@ Cenę znasz przed startem. Policz swoją w kalkulatorze: link w bio.
 - **CTA:** Bezpłatna konsultacja: link w bio.
 - **Wizual:** Okładka ze zdjęciem mostu od spodu, slajdy typograficzne.
 - **Produkcja:** Render z build_content.py.
-- **Plik:** `2027-01-13_car_redesign_*.png` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-13_car_redesign_*.png` · **Status:** MANUAL
 
 **Slajdy:**
 1. Nowa strona, stare miejsce w Google.: Jak robimy redesign bez utraty pozycji. 4 kroki.
@@ -295,7 +295,7 @@ Masz starą stronę i chcesz wiedzieć, co z nią zrobić? Bezpłatna konsultacj
 - **CTA:** Kalkulator: link w bio.
 - **Wizual:** Grafitowe tło, cennik w wierszach z cienkimi liniami, logo.
 - **Produkcja:** Render z build_content.py.
-- **Plik:** `2027-01-14_post_cennik.png` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-14_post_cennik.png` · **Status:** MANUAL
 
 **Opis (PL):**
 
@@ -326,7 +326,7 @@ Przypinamy ten post. Dokładną wycenę policzysz w kalkulatorze: link w bio.
 - **CTA:** Zobacz koncepcję: link w bio.
 - **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
 - **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w2-reel-polysk (17 s).
-- **Plik:** `2027-01-15_reel_polysk.mp4` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-15_reel_polysk.mp4` · **Status:** MANUAL
 
 **Scenariusz (sceny reel.js):**
 
