@@ -1,24 +1,25 @@
 {
- "key": "c474dd6e0a",
- "text": "Wychodzi. Do konkurencji.",
- "dur": 2.154464285714286,
- "end": 2.220408,
+ "key": "a955c3ca7a",
+ "text": "Wychodzi do konkurencji.",
+ "tight": 1,
+ "dur": 1.515102,
+ "end": 1.515102,
  "stt": "Wychodzi do konkurencji.",
  "words": [
   {
-   "w": "Wychodzi.",
-   "s": 0.03571428571428574,
-   "e": 0.86875
+   "w": "Wychodzi",
+   "s": 0.12,
+   "e": 0.5
   },
   {
-   "w": "Do",
-   "s": 1.0116071428571427,
-   "e": 1.2973214285714285
+   "w": "do",
+   "s": 0.56,
+   "e": 0.66
   },
   {
    "w": "konkurencji.",
-   "s": 1.36875,
-   "e": 2.154464285714286
+   "s": 0.76,
+   "e": 1.36
   }
  ]
 }

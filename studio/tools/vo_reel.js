@@ -17,20 +17,20 @@ const nb = s => esc(s).replace(/(^|[\s(„])([aiouwzAIOUWZ]) /g, '$1$2&nbsp;');
 
 // miks: lektor -16 LUFS na frazę, muzyka -21 LUFS (właściciel 15.12: przy -30 za cicha, brak energii), pod głosem ducking;
 // kontrola: głos min. VO_OVER LU nad podkładem w każdej frazie
-const MUSIC_LUFS = -21, VO_OVER = 9;
+const MUSIC_LUFS = -16, VO_OVER = 6;  // właściciel: muzyka ma być słyszalna (−21 = „nie słychać”), głos dalej wyraźnie wyżej
 
 function timeline(name, gaps) {
   const spec = JSON.parse(fs.readFileSync(path.join(ROOT, `studio/video/vo/reel-${name}.json`), 'utf8'));
   let t = 0; const L = {};
   for (const ln of spec.lines) {
     const m = JSON.parse(fs.readFileSync(path.join(ROOT, `studio/video/vo/reel-${name}/${ln.id}.json`), 'utf8'));
-    // pauza ≥ 0.3 s: plik frazy trwa jeszcze 0.22 s po ostatniej literze, następna fraza nie może wejść na poprzednią
-    t += Object.keys(L).length ? Math.max(0.3, gaps[ln.id] ?? 0.3) : (gaps[ln.id] ?? 0.1);
-    L[ln.id] = { fe: t + m.dur + 0.22, s: t, e: t + m.dur, text: m.text, words: m.words.map(w => ({ w: w.w, s: t + w.s, e: t + w.e })), mp3: path.join(ROOT, `studio/video/vo/reel-${name}/${ln.id}.mp3`) };
+    // właściciel: długie pauzy = utrata klienta. Fraza za frazą 0.12–0.2 s (dur = realny koniec dźwięku mowy), dłużej tylko przed dropem
+    t += Object.keys(L).length ? Math.max(0.12, gaps[ln.id] ?? 0.15) : (gaps[ln.id] ?? 0.1);
+    L[ln.id] = { fe: t + m.dur, s: t, e: t + m.dur, text: m.text, words: m.words.map(w => ({ w: w.w, s: t + w.s, e: t + w.e })), mp3: path.join(ROOT, `studio/video/vo/reel-${name}/${ln.id}.mp3`) };
     t += m.dur;
   }
   const ids = Object.keys(L);
-  ids.slice(1).forEach((id, i) => { if (L[id].s < L[ids[i]].fe + 0.05) throw new Error(`fraza ${id} wchodzi na ${ids[i]}`); });
+  ids.slice(1).forEach((id, i) => { if (L[id].s < L[ids[i]].fe + 0.1) throw new Error(`fraza ${id} wchodzi na ${ids[i]}`); });
   return { L, T: t + TAIL };
 }
 const wordAt = (ln, w) => (ln.words.find(x => x.w.toLowerCase().startsWith(w.toLowerCase())) || ln.words[0]);
@@ -133,7 +133,7 @@ function endcard(t,a){const e=document.getElementById('end');const q=qio(seg(t,a
 
 // ——— REEL 1: „Masz 3 sekundy” — przed / po (Action Techno, drop na „A tak wygląda strona…”) ———
 async function reel3s(b, tmp) {
-  const { L, T } = timeline('3s', { a1: 0.08, a2: 0.12, a3: 0.32, a4: 0.25, a5: 0.25, a6: 0.25, a7: 0.95, a8: 0.25, a9: 0.4 });
+  const { L, T } = timeline('3s', { a1: 0.08, a2: 0.15, a3: 0.2, a4: 0.15, a5: 0.15, a6: 0.15, a7: 0.45, a8: 0.15, a9: 0.2 });
   const DROP = 45.496, PER = 0.4412, MS = DROP - L.a7.s;
   const B = beatGrid(DROP, PER, MS, T);
   const oktan = await shot(b, furl('sites/oktan/index.html'), 390, 844, 2, tmp, 'oktan');
@@ -252,7 +252,7 @@ async function reel3s(b, tmp) {
 
 // ——— REEL 2: „Od szkicu do strony” — szkic rysuje się w rytm, potem staje się stroną (synthwave) ———
 async function reelSzkic(b, tmp) {
-  const { L, T } = timeline('szkic', { b1: 0.1, b2: 0.2, b3: 0.15, b4: 0.25, b5: 0.75, b6: 0.35, b7: 0.35 });
+  const { L, T } = timeline('szkic', { b1: 0.1, b2: 0.15, b3: 0.15, b4: 0.2, b5: 0.35, b6: 0.25, b7: 0.3 });
   const PER = 0.3715, MS = 24.0, B = beatGrid(0.557, PER, MS, T);
   const m = await shot(b, furl('sites/polysk-detailing/index.html'), 390, 844, 2, tmp, 'pm');
   const d = await shot(b, furl('sites/polysk-detailing/index.html'), 1440, 900, 1, tmp, 'pd');
@@ -350,7 +350,7 @@ async function reelSzkic(b, tmp) {
   };
   </script></body></html>`;
   const sfx = [['swipe_1', L.b2.s - .1, -12], ['pop_soft_1', W.of.s, -12], ['pop_soft_1', W.ce.s, -12], ['pop_soft_1', W.ko.s, -12],
-    ['whoosh_air_1', L.b4.s - .2, -11], ['riser_short_1', REV - .95, -12], ['cine_impact', REV, -9], ['whoosh_flyby_1', W.kom.s - .4, -11],
+    ['whoosh_air_1', L.b4.s - .45, -15], ['riser_short_1', REV - .95, -12], ['cine_impact', REV, -9], ['whoosh_flyby_1', W.kom.s - .4, -11],
     ['whoosh_fast_2', PR - .3, -11], ['ticking', L.b6.s + .15, -14], ['drum_impact', L.b6.s + 1.6, -10],
     ['whoosh_air_1', OUT - .12, -11], ['boom_808', OUT + 1.0, -11], ['pop_soft_1', OUT + 1.35, -8]];
   return { html, L, T, sfx, music: ['szegvari-synthwave-electropop.mp3', MS] };
@@ -406,7 +406,7 @@ async function render(name) {
     const vo = Object.values(R.L);
     vo.forEach((l, i) => { ins.push('-i', l.mp3); fx.push(`[${i + 2}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${(-16 - lufs(['-i', l.mp3])).toFixed(1)}dB,adelay=${Math.round(l.s * 1000)}:all=1,apad[v${i}]`); });
     fx.push(`${vo.map((_, i) => `[v${i}]`).join('')}amix=inputs=${vo.length}:normalize=0:duration=longest,atrim=0:${R.T},asplit=3[voc][key][vchk]`);
-    fx.push(`[mus][key]sidechaincompress=threshold=0.03:ratio=8:attack=10:release=350[duck]`);
+    fx.push(`[mus][key]sidechaincompress=threshold=0.03:ratio=6:attack=12:release=300[duck]`);
     const k = vo.length + 2;
     R.sfx.forEach(([f, t, db], i) => { ins.push('-i', path.join(V, 'sfx', f + '.wav')); fx.push(`[${k + i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(Math.max(0, t) * 1000)}:all=1,volume=${db - 8}dB[s${i}]`); });
     fx.push(`[duck]${R.sfx.map((_, i) => `[s${i}]`).join('')}amix=inputs=${R.sfx.length + 1}:normalize=0:duration=first,asplit=2[bed][bchk]`);

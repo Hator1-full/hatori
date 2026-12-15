@@ -1,39 +1,40 @@
 {
- "key": "9cebb1aac2",
- "text": "Cena od razu. Telefon jednym kliknięciem.",
- "dur": 2.3553571428571427,
+ "key": "efa87bca69",
+ "text": "Cena od razu, telefon jednym kliknięciem.",
+ "tight": 1,
+ "dur": 2.403265,
  "end": 2.403265,
- "stt": "Cena od razu. Telefon jednym kliknięciem.",
+ "stt": "Cena od razu, telefon jednym kliknięciem.",
  "words": [
   {
    "w": "Cena",
-   "s": 0.03571428571428572,
-   "e": 0.06964285714285712
+   "s": 0.04,
+   "e": 0.26
   },
   {
    "w": "od",
-   "s": 0.11696428571428569,
-   "e": 0.2125
+   "s": 0.3,
+   "e": 0.38
   },
   {
-   "w": "razu.",
-   "s": 0.26607142857142857,
-   "e": 0.8553571428571428
+   "w": "razu,",
+   "s": 0.42,
+   "e": 0.64
   },
   {
-   "w": "Telefon",
-   "s": 0.8999999999999999,
-   "e": 1.2125
+   "w": "telefon",
+   "s": 0.84,
+   "e": 1.18
   },
   {
    "w": "jednym",
-   "s": 1.3017857142857143,
-   "e": 1.7125
+   "s": 1.46,
+   "e": 1.72
   },
   {
    "w": "kliknięciem.",
-   "s": 1.7553571428571428,
-   "e": 2.3553571428571427
+   "s": 1.76,
+   "e": 2.24
   }
  ]
 }
