@@ -89,6 +89,7 @@
 - Новое имя студии — **Szkico** (от «szkic», эскиз). Проверено: свободны szkico.pl (реестр dns.pl), szkico.com и szkico.studio (по DNS); Instagram и товарный знак (UPRP) заказчик проверяет сам. Домен ещё не куплен.
 - Всё, что было ORTO (сайт, studio/, скиллы, контент, реклама, логотипы, брендбук), переименовать в Szkico; айдентика KADR (цвета, Jost, угловые метки, острые углы) остаётся, меняется только имя/вордмарк.
 - Сайт: `sites/szkico/` (старый адрес `sites/orto/` — редирект). После покупки домена — вынести сайт в отдельный репозиторий с CNAME, чтобы на домене был только Szkico.
+- Сделано 15.12.2026 ночью (ветка `claude/vibrant-galileo-vgucqa`): вордмарк SZKICO + сигнет «круг одним росчерком, как эскиз» в рамке кадра (`studio/tools/make_logo.py`); слоган **«Od szkicu do strony.»** (вместо «Firma w dobrym kadrze.»); сайт `sites/szkico` + og/иконки (`studio/tools/make_og.js`); `sites/orto/*` — перенаправления на `/szkico/` с сохранением ?query и #hash; 51 PNG контента, 20 рекламных креативов, брендбук PDF, 9 Reels + демо-ролик пересобраны; оформление Instagram в `studio/brand/instagram/` (аватар, 5 хайлайтов Cennik/Realizacje/Proces/Pytania/Kontakt, `bio.txt`, макет профиля) — генератор `studio/tools/make_ig_profile.js`.
 - Делается в ветке `claude/vibrant-galileo-vgucqa`, в main — после просмотра заказчиком (в main параллельно другая сессия делает контент ORTO — при слиянии переименовать и её новые файлы).
 
 **ORTO — студия создания сайтов (14.12.2026)**
