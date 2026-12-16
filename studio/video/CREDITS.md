@@ -23,6 +23,8 @@
 | `music/lardon-robotic-faith.mp3` | Frederic Lardon — «Robotic Faith» (chosic.com), фрагмент 1:03–1:53 |
 | `music/loyalty-high-technologic.mp3` | Loyalty Freak Music — «High Technologic Beat Explosion» (chosic.com, CC0), фрагмент 0:47–1:37 |
 | `music/bartmann-robot-gypsy-jazz.mp3` | John Bartmann — «Robot Gypsy Jazz» (chosic.com, CC0), cały utwór |
+| `music/bauchamp-128-housecopter.mp3` | Bauchamp — «128 housecopter» (freemusicarchive.org via github.com/SoundSafari/CC0-1.0-Music), cały utwór 30 s, 128 BPM |
+| `music/hinacc0-for-presentation.mp3` | HinaCC0 — «For presentation» (chosic.com via github.com/SoundSafari/CC0-1.0-Music), 33,6 s, ~140 BPM; reel-dom (Blender) |
 | `music/szegvari-synthwave-electropop.mp3` | szegvari — synthwave electropop (freesound 623421) |
 | `sfx/impact_big` | unfa — big boom (freesound 189779) |
 | `sfx/boom_808` | waveplaysfx — boom (237076) |
