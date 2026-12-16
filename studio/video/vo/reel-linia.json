@@ -1,0 +1,11 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic",
+ "model": "eleven_v3",
+ "lines": [
+  {"id": "a1", "text": "Każda strona zaczyna się od jednej linii.", "tag": "[curious]"},
+  {"id": "a2", "text": "Potem ta linia staje się stroną w telefonie Twojego klienta.", "tag": "[confident]"},
+  {"id": "a3", "text": "Klient widzi cenę, klika i dzwoni.", "tag": "[excited]"},
+  {"id": "a4", "text": "A Ty dostajesz nowe zapytanie.", "tag": "[excited]"},
+  {"id": "a5", "text": "Pierwsza rozmowa jest bezpłatna, link w bio.", "tag": "[warm]"}
+ ]
+}

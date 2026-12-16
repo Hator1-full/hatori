@@ -1,0 +1,45 @@
+{
+ "key": "d791fd11ef",
+ "text": "Każda strona zaczyna się od jednej linii.",
+ "tight": 1,
+ "dur": 2.507755,
+ "end": 2.507755,
+ "stt": "Każda strona zaczyna się od jednej linii.",
+ "words": [
+  {
+   "w": "Każda",
+   "s": 0.1,
+   "e": 0.4
+  },
+  {
+   "w": "strona",
+   "s": 0.48,
+   "e": 0.8
+  },
+  {
+   "w": "zaczyna",
+   "s": 0.84,
+   "e": 1.14
+  },
+  {
+   "w": "się",
+   "s": 1.2,
+   "e": 1.34
+  },
+  {
+   "w": "od",
+   "s": 1.42,
+   "e": 1.54
+  },
+  {
+   "w": "jednej",
+   "s": 1.6,
+   "e": 1.9
+  },
+  {
+   "w": "linii.",
+   "s": 1.96,
+   "e": 2.24
+  }
+ ]
+}

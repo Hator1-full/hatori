@@ -1,0 +1,45 @@
+{
+ "key": "ccdef60fef",
+ "text": "Pierwsza rozmowa jest bezpłatna, link w bio.",
+ "tight": 1,
+ "dur": 2.925714,
+ "end": 2.925714,
+ "stt": "Pierwsza rozmowa jest bezpłatna. Link w bio.",
+ "words": [
+  {
+   "w": "Pierwsza",
+   "s": 0.08,
+   "e": 0.38
+  },
+  {
+   "w": "rozmowa",
+   "s": 0.42,
+   "e": 0.78
+  },
+  {
+   "w": "jest",
+   "s": 0.84,
+   "e": 1.04
+  },
+  {
+   "w": "bezpłatna,",
+   "s": 1.1,
+   "e": 1.64
+  },
+  {
+   "w": "link",
+   "s": 2.0,
+   "e": 2.26
+  },
+  {
+   "w": "w",
+   "s": 2.3,
+   "e": 2.34
+  },
+  {
+   "w": "bio.",
+   "s": 2.38,
+   "e": 2.62
+  }
+ ]
+}

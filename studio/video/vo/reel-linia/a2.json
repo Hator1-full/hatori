@@ -1,0 +1,60 @@
+{
+ "key": "bd79f558fb",
+ "text": "Potem ta linia staje się stroną w telefonie Twojego klienta.",
+ "tight": 1,
+ "dur": 3.448163,
+ "end": 3.448163,
+ "stt": "Potem ta linia staje się stroną w telefonie twojego klienta.",
+ "words": [
+  {
+   "w": "Potem",
+   "s": 0.08,
+   "e": 0.42
+  },
+  {
+   "w": "ta",
+   "s": 0.52,
+   "e": 0.62
+  },
+  {
+   "w": "linia",
+   "s": 0.68,
+   "e": 0.92
+  },
+  {
+   "w": "staje",
+   "s": 1.0,
+   "e": 1.22
+  },
+  {
+   "w": "się",
+   "s": 1.26,
+   "e": 1.36
+  },
+  {
+   "w": "stroną",
+   "s": 1.46,
+   "e": 1.76
+  },
+  {
+   "w": "w",
+   "s": 1.8,
+   "e": 1.82
+  },
+  {
+   "w": "telefonie",
+   "s": 1.88,
+   "e": 2.28
+  },
+  {
+   "w": "Twojego",
+   "s": 2.32,
+   "e": 2.64
+  },
+  {
+   "w": "klienta.",
+   "s": 2.72,
+   "e": 3.18
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "key": "1be947ecf4",
+ "text": "A Ty dostajesz nowe zapytanie.",
+ "tight": 1,
+ "dur": 2.168163,
+ "end": 2.168163,
+ "stt": "A ty dostajesz nowe zapytanie.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0.12,
+   "e": 0.2
+  },
+  {
+   "w": "Ty",
+   "s": 0.36,
+   "e": 0.52
+  },
+  {
+   "w": "dostajesz",
+   "s": 0.62,
+   "e": 1.1
+  },
+  {
+   "w": "nowe",
+   "s": 1.14,
+   "e": 1.4
+  },
+  {
+   "w": "zapytanie.",
+   "s": 1.44,
+   "e": 1.9
+  }
+ ]
+}

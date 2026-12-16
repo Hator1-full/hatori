@@ -1,0 +1,40 @@
+{
+ "key": "25ff106327",
+ "text": "Klient widzi cenę, klika i dzwoni.",
+ "tight": 1,
+ "dur": 2.638367,
+ "end": 2.638367,
+ "stt": "Klient widzi cenę, klika i dzwoni.",
+ "words": [
+  {
+   "w": "Klient",
+   "s": 0.08,
+   "e": 0.4
+  },
+  {
+   "w": "widzi",
+   "s": 0.46,
+   "e": 0.66
+  },
+  {
+   "w": "cenę,",
+   "s": 0.72,
+   "e": 1.02
+  },
+  {
+   "w": "klika",
+   "s": 1.32,
+   "e": 1.7
+  },
+  {
+   "w": "i",
+   "s": 1.98,
+   "e": 2.04
+  },
+  {
+   "w": "dzwoni.",
+   "s": 2.08,
+   "e": 2.42
+  }
+ ]
+}
