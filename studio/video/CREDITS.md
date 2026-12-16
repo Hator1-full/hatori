@@ -21,6 +21,7 @@
 | `music/bartmann-happy-clappy.mp3` | John Bartmann — «Happy Clappy» (chosic.com), фрагмент 0:16–1:06 |
 | `music/dancefloor-ok-all-right.mp3` | Dancefloor is Lava — «Ok All Right Yeah» (chosic.com), фрагмент 1:24–2:14 |
 | `music/lardon-robotic-faith.mp3` | Frederic Lardon — «Robotic Faith» (chosic.com), фрагмент 1:03–1:53 |
+| `music/loyalty-high-technologic.mp3` | Loyalty Freak Music — «High Technologic Beat Explosion» (chosic.com, CC0), фрагмент 0:47–1:37 |
 | `music/szegvari-synthwave-electropop.mp3` | szegvari — synthwave electropop (freesound 623421) |
 | `sfx/impact_big` | unfa — big boom (freesound 189779) |
 | `sfx/boom_808` | waveplaysfx — boom (237076) |
