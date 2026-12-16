@@ -14,6 +14,7 @@ const C = [
   ['reel-499', .40, 420, `Strona za ${r('499&nbsp;zł.')}<br>Co jest w&nbsp;środku?`],
   ['reel-stara', .25, 420, `Twoja strona z&nbsp;2012<br>${r('na telefonie klienta.')}`],
   ['reel-godziny', .5, 400, `Na stronie: otwarte<br>${r('do 18:00.')}<br>Na drzwiach?`],
+  ['reel-linia', .155, 380, `Od jednej linii<br>do ${r('nowej rezerwacji.')}`],
   ['reel-konsult', .85, 420, `Co się dzieje<br>na ${r('bezpłatnej konsultacji?')}`],
 ];
 const css = `@font-face{font-family:J;font-weight:100 900;src:url(${pathToFileURL(R + '/studio/video/hf/reel-zamow/assets/fonts/jost-latin-ext-wght-normal.woff2').href});unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
