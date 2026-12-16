@@ -110,7 +110,7 @@ def main():
                 (MEDIA / u.rsplit('/', 1)[1]).unlink(missing_ok=True)
             it['media_removed'] = True
     if not DRY or failed:
-        QUEUE.write_text(json.dumps(q, ensure_ascii=False, indent=1) + '\n')
+        QUEUE.write_text(json.dumps(q, ensure_ascii=False, indent=2) + '\n')
     sys.exit(1 if failed else 0)
 
 
