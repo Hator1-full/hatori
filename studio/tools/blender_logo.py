@@ -59,13 +59,15 @@ for f, s in ((42, 0.0), (49, 1.18), (54, 1.0)):
 
 # papier: podłoga i tło jednego koloru, miękki cień
 bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, -.5))
-bpy.context.object.data.materials.append(mat('papier', lin('#F2F2EF'), .9))
+DARK = os.environ.get('DARK') == '1'   # reel-linia: kartka w plamie światła na ciemnym biurku
+bpy.context.object.data.materials.append(mat('papier', lin('#E4E1DA' if DARK else '#F2F2EF'), .9))
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
-w.node_tree.nodes['Background'].inputs[0].default_value = (*lin('#F2F2EF'), 1)
-w.node_tree.nodes['Background'].inputs[1].default_value = .6
+w.node_tree.nodes['Background'].inputs[0].default_value = (*lin('#101113' if DARK else '#F2F2EF'), 1)
+w.node_tree.nodes['Background'].inputs[1].default_value = .35 if DARK else .6
 
 for name, loc, en, size in (('key', (-6, -7, 11), 900, 7), ('rim', (7, 6, 5), 350, 4)):
     L = bpy.data.lights.new(name, 'AREA'); L.energy, L.size = en, size
+    if DARK: L.spread = math.radians(55 if name == 'key' else 100); L.color = (1, .93, .84) if name == 'key' else (.82, .9, 1)
     o = bpy.data.objects.new(name, L); o.location = loc; sc.collection.objects.link(o)
     o.rotation_euler = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
 

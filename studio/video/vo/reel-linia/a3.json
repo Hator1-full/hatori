@@ -1,40 +1,40 @@
 {
- "key": "25ff106327",
- "text": "Klient widzi cenę, klika i dzwoni.",
+ "key": "bdd5ee31c9",
+ "text": "Klient wybiera auto, termin i rezerwuje.",
  "tight": 1,
  "dur": 2.638367,
  "end": 2.638367,
- "stt": "Klient widzi cenę, klika i dzwoni.",
+ "stt": "Klient wybiera auto, termin i rezerwuje.",
  "words": [
   {
    "w": "Klient",
-   "s": 0.08,
-   "e": 0.4
+   "s": 0.04,
+   "e": 0.32
   },
   {
-   "w": "widzi",
-   "s": 0.46,
-   "e": 0.66
+   "w": "wybiera",
+   "s": 0.38,
+   "e": 0.72
   },
   {
-   "w": "cenę,",
-   "s": 0.72,
-   "e": 1.02
+   "w": "auto,",
+   "s": 0.82,
+   "e": 1.1
   },
   {
-   "w": "klika",
-   "s": 1.32,
-   "e": 1.7
+   "w": "termin",
+   "s": 1.24,
+   "e": 1.68
   },
   {
    "w": "i",
-   "s": 1.98,
-   "e": 2.04
+   "s": 1.76,
+   "e": 1.8
   },
   {
-   "w": "dzwoni.",
-   "s": 2.08,
-   "e": 2.42
+   "w": "rezerwuje.",
+   "s": 1.9,
+   "e": 2.38
   }
  ]
 }

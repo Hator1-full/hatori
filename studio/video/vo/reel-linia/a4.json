@@ -1,35 +1,35 @@
 {
- "key": "1be947ecf4",
- "text": "A Ty dostajesz nowe zapytanie.",
+ "key": "fe190e042c",
+ "text": "A Ty dostajesz nową rezerwację.",
  "tight": 1,
- "dur": 2.168163,
- "end": 2.168163,
- "stt": "A ty dostajesz nowe zapytanie.",
+ "dur": 2.403265,
+ "end": 2.403265,
+ "stt": "A ty dostajesz nową rezerwację.",
  "words": [
   {
    "w": "A",
-   "s": 0.12,
-   "e": 0.2
+   "s": 0.1,
+   "e": 0.14
   },
   {
    "w": "Ty",
-   "s": 0.36,
-   "e": 0.52
+   "s": 0.24,
+   "e": 0.42
   },
   {
    "w": "dostajesz",
-   "s": 0.62,
-   "e": 1.1
+   "s": 0.82,
+   "e": 1.28
   },
   {
-   "w": "nowe",
-   "s": 1.14,
-   "e": 1.4
+   "w": "nową",
+   "s": 1.34,
+   "e": 1.56
   },
   {
-   "w": "zapytanie.",
-   "s": 1.44,
-   "e": 1.9
+   "w": "rezerwację.",
+   "s": 1.6,
+   "e": 2.14
   }
  ]
 }
