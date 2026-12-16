@@ -85,7 +85,7 @@ for fc in (cam.animation_data.action.fcurves):
     for k in fc.keyframe_points: k.interpolation, k.easing = 'SINE', 'EASE_IN_OUT'
 
 sc.render.image_settings.file_format = 'PNG'
-sc.render.filepath = os.path.join(OUT, 'f_####')
+sc.render.filepath = os.path.join(OUT, 'f_####'); sc.render.use_overwrite = False; sc.render.use_placeholder = True
 if ONE:
     sc.frame_set(ONE); sc.render.filepath = os.path.join(OUT, f'test_{ONE:04d}.png')
     bpy.ops.render.render(write_still=True)
