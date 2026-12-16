@@ -1,1241 +1,1312 @@
 {
-  "title": "Instagram Szkico: plan na 30 dni (4.01–2.02.2027)",
-  "note": "Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = przygotowanie profilu (bio, avatar, 3 przypięte posty). Częstotliwość dopasowana do studia jednoosobowego: 2 Reels + 2 karuzele + 1 post tygodniowo, Stories 3 razy w tygodniu.",
-  "bio": "Strony internetowe dla firm. Projekt, kod, start w 2–3 tygodnie. Stała cena od 499 zł. Bezpłatna konsultacja: link niżej.",
-  "items": [
+ "title": "Instagram Szkico: plan na 30 dni (4.01–2.02.2027)",
+ "note": "Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = przygotowanie profilu (bio, avatar, 3 przypięte posty). Częstotliwość dopasowana do studia jednoosobowego: 2 Reels + 2 karuzele + 1 post tygodniowo, Stories 3 razy w tygodniu.",
+ "bio": "Strony internetowe dla firm. Projekt, kod, start w 2–3 tygodnie. Stała cena od 499 zł. Bezpłatna konsultacja: link niżej.",
+ "items": [
+  {
+   "id": "w1-post-intro",
+   "date": "2027-01-04",
+   "format": "post",
+   "layout": "photo",
+   "photo": "p983",
+   "goal": "Przedstawić markę i ofertę; pierwszy post w siatce profilu.",
+   "audience": "Właściciele firm w Polsce, wszystkie nisze.",
+   "idea": "Manifest marki: od pierwszego szkicu do gotowej strony.",
+   "hook": "Od szkicu do strony.",
+   "message": "Robimy strony dla firm, które w sieci wyglądają gorzej, niż pracują.",
+   "headline": [
+    "Od szkicu",
+    "do strony."
+   ],
+   "kicker": "Szkico · strony internetowe",
+   "caption": "Wiele dobrych firm wygląda w internecie gorzej niż w rzeczywistości. Strona sprzed lat, która nie działa na telefonie. Cennik „na zapytanie”. Zdjęcia, których nikt nie wybierał.\n\nSzkico to studio, które projektuje i buduje strony internetowe: od pierwszego szkicu do gotowej strony. Jedna osoba prowadzi projekt od rozmowy po publikację, a cenę znasz przed startem.\n\nPokażemy tu realizacje, proces i konkretne rady, co poprawić na stronie, żeby klient szybciej zadzwonił.\n\nZacznij od bezpłatnej konsultacji: link w bio.\n\n#stronyinternetowe #stronadlafirmy #projektowaniestron #webdesign",
+   "cta": "Link w bio: bezpłatna konsultacja.",
+   "visual": "Ciemne zdjęcie architektury z dołu, narożniki kadru, dwutonowy nagłówek, czerwona kropka REC.",
+   "production": "Render szablonu: node studio/tools/render.js (build_content.py). Bez dodatkowych materiałów.",
+   "file": "2027-01-04_post_intro.png",
+   "status": "PUBLISHED",
+   "published_at": "2026-12-15"
+  },
+  {
+   "id": "w1-reel-telefon",
+   "date": "2027-01-05",
+   "format": "reel",
+   "layout": "reel",
+   "photo": "p1031",
+   "goal": "Zasięg i rozpoznanie problemu: właściciel sam sprawdza swoją stronę.",
+   "audience": "Firmy ze starą stroną (redesign).",
+   "idea": "Test 10 sekund: otwórz swoją stronę na telefonie i sprawdź 3 rzeczy.",
+   "hook": "Otwórz teraz swoją stronę na telefonie.",
+   "message": "Jeśli w 10 sekund nie widać ceny, telefonu i tego, co robisz, klient wraca do Google.",
+   "headline": [
+    "Otwórz swoją stronę",
+    "na telefonie."
+   ],
+   "kicker": "Test 10 sekund",
+   "voiceover": "Bez lektora: napisy na ekranie.",
+   "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
+   "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
+   "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
+   "caption": "Zrób ten test teraz, zajmie 10 sekund.\n\n1. Czy tekst da się przeczytać bez powiększania?\n2. Czy telefon albo przycisk kontaktu widać bez przewijania?\n3. Czy strona ładuje się szybciej niż w 3 sekundy?\n\nJeśli choć jedna odpowiedź brzmi „nie”, tracisz część klientów, zanim w ogóle przeczytają ofertę.\n\nNapisz w wiadomości „STRONA”, a umówimy bezpłatną konsultację i powiemy, co poprawić.\n\n#stronainternetowa #redesign #stronadlafirmy #małybiznes",
+   "cta": "Napisz „STRONA” w wiadomości.",
+   "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
+   "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w1-reel-telefon (15 s).",
+   "file": "2027-01-05_reel_telefon.mp4",
+   "status": "PUBLISHED",
+   "reel": [
     {
-      "id": "w1-post-intro",
-      "date": "2027-01-04",
-      "format": "post",
-      "layout": "photo",
-      "photo": "p983",
-      "goal": "Przedstawić markę i ofertę; pierwszy post w siatce profilu.",
-      "audience": "Właściciele firm w Polsce, wszystkie nisze.",
-      "idea": "Manifest marki: od pierwszego szkicu do gotowej strony.",
-      "hook": "Od szkicu do strony.",
-      "message": "Robimy strony dla firm, które w sieci wyglądają gorzej, niż pracują.",
-      "headline": [
-        "Od szkicu",
-        "do strony."
-      ],
-      "kicker": "Szkico · strony internetowe",
-      "caption": "Wiele dobrych firm wygląda w internecie gorzej niż w rzeczywistości. Strona sprzed lat, która nie działa na telefonie. Cennik „na zapytanie”. Zdjęcia, których nikt nie wybierał.\n\nSzkico to studio, które projektuje i buduje strony internetowe: od pierwszego szkicu do gotowej strony. Jedna osoba prowadzi projekt od rozmowy po publikację, a cenę znasz przed startem.\n\nPokażemy tu realizacje, proces i konkretne rady, co poprawić na stronie, żeby klient szybciej zadzwonił.\n\nZacznij od bezpłatnej konsultacji: link w bio.\n\n#stronyinternetowe #stronadlafirmy #projektowaniestron #webdesign",
-      "cta": "Link w bio: bezpłatna konsultacja.",
-      "visual": "Ciemne zdjęcie architektury z dołu, narożniki kadru, dwutonowy nagłówek, czerwona kropka REC.",
-      "production": "Render szablonu: node studio/tools/render.js (build_content.py). Bez dodatkowych materiałów.",
-      "file": "2027-01-04_post_intro.png",
-      "status": "PUBLISHED",
-      "published_at": "2026-12-15"
+     "type": "title",
+     "dur": 2.5,
+     "kicker": "Test 10 sekund",
+     "t": [
+      "Otwórz swoją stronę",
+      "na telefonie."
+     ],
+     "photo": "p1031"
     },
     {
-      "id": "w1-reel-telefon",
-      "date": "2027-01-05",
-      "format": "reel",
-      "layout": "reel",
-      "photo": "p1031",
-      "goal": "Zasięg i rozpoznanie problemu: właściciel sam sprawdza swoją stronę.",
-      "audience": "Firmy ze starą stroną (redesign).",
-      "idea": "Test 10 sekund: otwórz swoją stronę na telefonie i sprawdź 3 rzeczy.",
-      "hook": "Otwórz teraz swoją stronę na telefonie.",
-      "message": "Jeśli w 10 sekund nie widać ceny, telefonu i tego, co robisz, klient wraca do Google.",
-      "headline": [
-        "Otwórz swoją stronę",
-        "na telefonie."
-      ],
-      "kicker": "Test 10 sekund",
-      "voiceover": "Bez lektora: napisy na ekranie.",
-      "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
-      "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
-      "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
-      "caption": "Zrób ten test teraz, zajmie 10 sekund.\n\n1. Czy tekst da się przeczytać bez powiększania?\n2. Czy telefon albo przycisk kontaktu widać bez przewijania?\n3. Czy strona ładuje się szybciej niż w 3 sekundy?\n\nJeśli choć jedna odpowiedź brzmi „nie”, tracisz część klientów, zanim w ogóle przeczytają ofertę.\n\nNapisz w wiadomości „STRONA”, a umówimy bezpłatną konsultację i powiemy, co poprawić.\n\n#stronainternetowa #redesign #stronadlafirmy #małybiznes",
-      "cta": "Napisz „STRONA” w wiadomości.",
-      "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
-      "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w1-reel-telefon (15 s).",
-      "file": "2027-01-05_reel_telefon.mp4",
-      "status": "PUBLISHED",
-      "reel": [
-        {
-          "type": "title",
-          "dur": 2.5,
-          "kicker": "Test 10 sekund",
-          "t": [
-            "Otwórz swoją stronę",
-            "na telefonie."
-          ],
-          "photo": "p1031"
-        },
-        {
-          "type": "list",
-          "dur": 4.5,
-          "t": [
-            "Trzy minusy",
-            "i klient wraca do Google."
-          ],
-          "items": [
-            "Trzeba powiększać tekst",
-            "Nie widać telefonu",
-            "Ładuje się ponad 3 sekundy"
-          ]
-        },
-        {
-          "type": "phone",
-          "dur": 5,
-          "site": "sites/polysk-detailing",
-          "cap": "Tak wygląda strona, która przechodzi test."
-        },
-        {
-          "type": "end",
-          "dur": 3,
-          "kicker": "Bezpłatna konsultacja",
-          "t": [
-            "Twoja nie przechodzi?",
-            "Pogadajmy."
-          ]
-        }
-      ],
-      "published_at": "2026-12-15"
+     "type": "list",
+     "dur": 4.5,
+     "t": [
+      "Trzy minusy",
+      "i klient wraca do Google."
+     ],
+     "items": [
+      "Trzeba powiększać tekst",
+      "Nie widać telefonu",
+      "Ładuje się ponad 3 sekundy"
+     ]
     },
     {
-      "id": "w1-car-10s",
-      "date": "2027-01-06",
-      "format": "carousel",
-      "layout": "carousel",
-      "goal": "Zapisania i udostępnienia; edukacja, która pozycjonuje eksperta.",
-      "audience": "Właściciele małych firm usługowych.",
-      "idea": "Lista: co klient sprawdza na stronie w pierwszych 10 sekundach.",
-      "hook": "Klient daje Twojej stronie 10 sekund.",
-      "message": "Pięć rzeczy decyduje, czy zostanie.",
-      "slides": [
-        {
-          "t": [
-            "Klient daje Twojej",
-            "stronie 10 sekund."
-          ],
-          "b": "Oto pięć rzeczy, które sprawdza w tym czasie.",
-          "kind": "cover",
-          "photo": "p972"
-        },
-        {
-          "t": [
-            "Co robisz",
-            "i gdzie."
-          ],
-          "b": "Jedno zdanie na pierwszym ekranie: usługa i miasto. „Detailing w Poznaniu”, a nie „Pasja i jakość”."
-        },
-        {
-          "t": [
-            "Ile to",
-            "kosztuje."
-          ],
-          "b": "Choćby „od”. Cennik „na zapytanie” odsyła klienta do konkurencji, która ceny pokazuje."
-        },
-        {
-          "t": [
-            "Jak się",
-            "skontaktować."
-          ],
-          "b": "Telefon i przycisk widoczne bez przewijania. Na telefonie: jedno dotknięcie i dzwoni."
-        },
-        {
-          "t": [
-            "Czy to",
-            "prawdziwe."
-          ],
-          "b": "Zdjęcia Twoich realizacji, adres, godziny. Zdjęcie z banku obrazów nie przekona nikogo."
-        },
-        {
-          "t": [
-            "Czy działa",
-            "szybko."
-          ],
-          "b": "Powyżej 3 sekund ładowania część osób wychodzi, zanim cokolwiek zobaczy."
-        },
-        {
-          "t": [
-            "Sprawdzimy to",
-            "za Ciebie."
-          ],
-          "b": "Bezpłatna konsultacja: 20 minut, konkretne wskazówki i stała cena. Link w bio.",
-          "kind": "cta"
-        }
-      ],
-      "caption": "Zapisz i sprawdź swoją stronę z tą listą.\n\nNajczęściej brakuje ceny i widocznego telefonu. To dwie zmiany, które zwykle da się zrobić w jeden dzień.\n\nChcesz, żebyśmy spojrzeli na Twoją stronę? Bezpłatna konsultacja: link w bio.\n\n#stronainternetowa #webdesign #ux #stronadlafirmy",
-      "cta": "Zapisz post. Bezpłatna konsultacja: link w bio.",
-      "visual": "Okładka ze zdjęciem, slajdy typograficzne na betonie, licznik slajdów w Jost.",
-      "production": "Render 7 slajdów z build_content.py.",
-      "file": "2027-01-06_car_10s_*.png",
-      "status": "PUBLISHED"
+     "type": "phone",
+     "dur": 5,
+     "site": "sites/polysk-detailing",
+     "cap": "Tak wygląda strona, która przechodzi test."
     },
     {
-      "id": "w1-reel-oktan",
-      "date": "2027-01-07",
-      "format": "reel",
-      "layout": "reel",
-      "photo": "p892",
-      "goal": "Pokazać jakość realizacji (portfolio w ruchu).",
-      "audience": "Branża auto, firmy premium.",
-      "idea": "Przewijanie strony OKTAN na komputerze i telefonie z podpisami funkcji.",
-      "hook": "Strona dla wynajmu aut sportowych. 15 sekund.",
-      "message": "Projekt koncepcyjny: rezerwacja z kalendarzem, flota, cennik.",
-      "headline": [
-        "Wynajem aut",
-        "sportowych."
-      ],
-      "kicker": "Realizacja · 15 s",
-      "voiceover": "Bez lektora: napisy na ekranie.",
-      "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
-      "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
-      "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
-      "caption": "OKTAN, wynajem aut sportowych. Projekt koncepcyjny, który pokazuje, jak pracujemy.\n\nCo jest w środku:\n· flota w poziomej galerii,\n· cennik i warunki z odpowiedziami na pytania,\n· rezerwacja z kalendarzem wolnych dni.\n\nStrona działa, możesz ją otworzyć: link w bio, zakładka Realizacje.\n\n#stronainternetowa #wynajemaut #webdesign #projektowaniestron",
-      "cta": "Zobacz stronę: link w bio.",
-      "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
-      "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w1-reel-oktan (16 s).",
-      "file": "2027-01-07_reel_oktan.mp4",
-      "status": "MANUAL",
-      "reel": [
-        {
-          "type": "title",
-          "dur": 3,
-          "kicker": "Realizacja · projekt koncepcyjny",
-          "t": [
-            "Strona dla",
-            "wynajmu aut sportowych."
-          ]
-        },
-        {
-          "type": "site",
-          "dur": 6,
-          "site": "sites/oktan",
-          "cap": "Na komputerze: pierwszy ekran, flota, cennik."
-        },
-        {
-          "type": "phone",
-          "dur": 4,
-          "site": "sites/oktan",
-          "cap": "Na telefonie wszystko pod kciukiem."
-        },
-        {
-          "type": "end",
-          "dur": 3,
-          "kicker": "Projekt koncepcyjny · Szkico",
-          "t": [
-            "Twoja branża",
-            "następna?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "w1-car-case-oktan",
-      "date": "2027-01-09",
-      "format": "carousel",
-      "layout": "carousel",
-      "goal": "Zaufanie: pokazać sposób myślenia (zadanie → rozwiązanie).",
-      "audience": "Firmy z droższymi usługami.",
-      "idea": "Case study OKTAN w 5 slajdach.",
-      "hook": "Jak sprzedać wynajem auta za 1 190 zł na dobę?",
-      "message": "Zaufanie od pierwszego ekranu i prosta rezerwacja.",
-      "slides": [
-        {
-          "t": [
-            "Jak zaprojektować",
-            "stronę dla drogiej usługi?"
-          ],
-          "b": "Case: OKTAN, wynajem aut sportowych (projekt koncepcyjny).",
-          "kind": "cover",
-          "shot": "oktan"
-        },
-        {
-          "t": [
-            "Zadanie"
-          ],
-          "b": "Klient wydaje ponad tysiąc złotych za dobę. Musi zaufać firmie od pierwszego ekranu i zarezerwować bez telefonu."
-        },
-        {
-          "t": [
-            "Pierwszy",
-            "ekran."
-          ],
-          "b": "Duże zdjęcie auta, jedno zdanie, cena „od” i przycisk rezerwacji. Nic więcej.",
-          "shot": "oktan"
-        },
-        {
-          "t": [
-            "Rezerwacja."
-          ],
-          "b": "Kalendarz pokazuje wolne dni. Formularz sam dolicza 100 zł za odbiór poza godzinami pracy."
-        },
-        {
-          "t": [
-            "Twoja usługa",
-            "też jest droga?"
-          ],
-          "b": "Zaprojektujemy stronę, która ją uzasadnia. Strona firmowa od 1 199 zł.",
-          "kind": "cta"
-        }
-      ],
-      "caption": "Droga usługa potrzebuje strony, która od razu buduje zaufanie.\n\nW projekcie OKTAN zaczęliśmy od pytania: co klient musi zobaczyć, żeby zarezerwować auto bez dzwonienia? Odpowiedź: cenę, wolne terminy i warunki napisane po ludzku.\n\nTo projekt koncepcyjny. Działającą stronę zobaczysz w zakładce Realizacje (link w bio).\n\n#casestudy #stronainternetowa #webdesign #ux",
-      "cta": "Strona firmowa od 1 199 zł: link w bio.",
-      "visual": "Zrzuty strony OKTAN na betonie, typografia.",
-      "production": "Render 5 slajdów z build_content.py (zrzuty z sites/portfolio).",
-      "file": "2027-01-09_car_case_oktan_*.png",
-      "status": "MANUAL"
-    },
-    {
-      "id": "w2-reel-cena",
-      "date": "2027-01-12",
-      "format": "reel",
-      "layout": "reel",
-      "photo": "p942",
-      "goal": "Usunąć barierę ceny; przyciągnąć osoby gotowe do zakupu.",
-      "audience": "Małe firmy porównujące oferty.",
-      "idea": "Rozkładamy cenę strony firmowej 1 199 zł na części.",
-      "hook": "Za co płacisz, kupując stronę za 1 199 zł?",
-      "message": "Projekt, kod, mobilna wersja, SEO, cookies, domena: wszystko w cenie.",
-      "headline": [
-        "Za co płacisz",
-        "przy stronie?"
-      ],
-      "kicker": "Cena bez tajemnic",
-      "voiceover": "Bez lektora: napisy na ekranie.",
-      "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
-      "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
-      "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
-      "caption": "Strona firmowa za 1 199 zł. Co dokładnie dostajesz?\n\n· projekt od zera pod Twoją branżę,\n· do 5 podstron,\n· wersję na telefon,\n· podstawy SEO i szybkie ładowanie,\n· baner cookies i politykę prywatności,\n· działający formularz,\n· domenę.\n\nCenę znasz przed startem. Policz swoją w kalkulatorze: link w bio.\n\n#cenastrony #stronainternetowa #stronadlafirmy",
-      "cta": "Kalkulator ceny: link w bio.",
-      "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
-      "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w2-reel-cena (14 s).",
-      "file": "2027-01-12_reel_cena.mp4",
-      "status": "MANUAL",
-      "reel": [
-        {
-          "type": "title",
-          "dur": 2.5,
-          "kicker": "Strona firmowa",
-          "t": [
-            "Za co płacisz",
-            "przy 1 199 zł?"
-          ],
-          "photo": "p942"
-        },
-        {
-          "type": "site",
-          "dur": 4,
-          "site": "sites/szkico",
-          "cap": "Projekt pod Twoją firmę, bez gotowego szablonu."
-        },
-        {
-          "type": "list",
-          "dur": 4.5,
-          "t": [
-            "W cenie,",
-            "bez dopłat."
-          ],
-          "items": [
-            "Wersja na telefon",
-            "Podstawy SEO",
-            "Cookies i RODO",
-            "Działający formularz",
-            "Domena"
-          ]
-        },
-        {
-          "type": "end",
-          "dur": 3,
-          "kicker": "Bezpłatna konsultacja",
-          "t": [
-            "Stała cena",
-            "przed startem."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "w2-car-redesign",
-      "date": "2027-01-13",
-      "format": "carousel",
-      "layout": "carousel",
-      "goal": "Usunąć obawę przed redesignem (utrata Google).",
-      "audience": "Firmy ze starą stroną.",
-      "idea": "Redesign bez utraty pozycji w Google: 4 kroki.",
-      "hook": "Boisz się, że nowa strona zniknie z Google?",
-      "message": "Da się zmienić stronę i zachować to, co działa.",
-      "slides": [
-        {
-          "t": [
-            "Nowa strona,",
-            "stare miejsce w Google."
-          ],
-          "b": "Jak robimy redesign bez utraty pozycji. 4 kroki.",
-          "kind": "cover",
-          "photo": "p621"
-        },
-        {
-          "t": [
-            "Spis tego,",
-            "co działa."
-          ],
-          "b": "Sprawdzamy, które podstrony przyprowadzają ludzi z Google, i ich nie wyrzucamy."
-        },
-        {
-          "t": [
-            "Te same",
-            "adresy."
-          ],
-          "b": "Gdzie się da, zostawiamy adresy podstron. Gdzie nie, ustawiamy przekierowania 301."
-        },
-        {
-          "t": [
-            "Treść",
-            "zostaje."
-          ],
-          "b": "Dobre teksty przenosimy i poprawiamy, zamiast pisać wszystko od nowa."
-        },
-        {
-          "t": [
-            "Po starcie:",
-            "kontrola."
-          ],
-          "b": "Zgłaszamy nową mapę strony do Google i sprawdzamy, czy wszystko się indeksuje."
-        },
-        {
-          "t": [
-            "Twoja strona",
-            "ma 5+ lat?"
-          ],
-          "b": "Umów bezpłatną konsultację. Powiemy, co zostawić, a co zmienić.",
-          "kind": "cta"
-        }
-      ],
-      "caption": "Najczęstsza obawa przed nową stroną: „a co z Google?”.\n\nRedesign nie musi oznaczać startu od zera. Zostawiamy adresy, przenosimy treści, które działają, i ustawiamy przekierowania tam, gdzie adres musi się zmienić.\n\nMasz starą stronę i chcesz wiedzieć, co z nią zrobić? Bezpłatna konsultacja: link w bio.\n\n#redesign #seo #stronainternetowa #webdesign",
-      "cta": "Bezpłatna konsultacja: link w bio.",
-      "visual": "Okładka ze zdjęciem mostu od spodu, slajdy typograficzne.",
-      "production": "Render z build_content.py.",
-      "file": "2027-01-13_car_redesign_*.png",
-      "status": "MANUAL"
-    },
-    {
-      "id": "w2-post-cennik",
-      "date": "2027-01-14",
-      "format": "post",
-      "layout": "prices",
-      "goal": "Konkretna oferta z cenami; post do przypięcia.",
-      "audience": "Wszystkie nisze, osoby gotowe do zakupu.",
-      "idea": "Cennik pakietów w formie tabeli na hairline'ach.",
-      "hook": "Ile kosztuje strona? Bez „zależy”.",
-      "message": "Pięć pakietów, stałe ceny, domena w cenie.",
-      "headline": [
-        "Ile kosztuje strona?",
-        "Bez „zależy”."
-      ],
-      "kicker": "Cennik 2027",
-      "caption": "Ceny pakietów, bez „zależy”.\n\nLanding page 499 zł\nWizytówka 799 zł\nStrona firmowa 1 199 zł\nPremium 1 899 zł\nSklep od 1 999 zł\n\nW każdej: wersja na telefon, podstawy SEO, cookies i RODO, formularz, domena.\n\nPrzypinamy ten post. Dokładną wycenę policzysz w kalkulatorze: link w bio.\n\n#cennik #stronainternetowa #stronadlafirmy",
-      "cta": "Kalkulator: link w bio.",
-      "visual": "Grafitowe tło, cennik w wierszach z cienkimi liniami, logo.",
-      "production": "Render z build_content.py.",
-      "file": "2027-01-14_post_cennik.png",
-      "status": "MANUAL"
-    },
-    {
-      "id": "w2-reel-polysk",
-      "date": "2027-01-15",
-      "format": "reel",
-      "layout": "reel",
-      "photo": "p605",
-      "goal": "Pozyskać niszę auto (detailing).",
-      "audience": "Studia detailingu i myjnie premium.",
-      "idea": "Demo przełącznika cen według wielkości auta (Połysk).",
-      "hook": "Klient detailingu pyta o cenę w wiadomości? Niech strona odpowie.",
-      "message": "Cennik według klasy auta oszczędza czas na odpisywanie.",
-      "headline": [
-        "Ceny w wiadomościach",
-        "prywatnych?"
-      ],
-      "kicker": "Detailing",
-      "voiceover": "Bez lektora: napisy na ekranie.",
-      "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
-      "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
-      "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
-      "caption": "Detailing ma jeden problem: każdy pyta o cenę, a ona zależy od auta.\n\nW koncepcji dla studia Połysk ceny zmieniają się po wybraniu wielkości auta. Klient widzi swoją kwotę od razu, a Ty piszesz mniej wiadomości.\n\nProjekt koncepcyjny, strona działa: link w bio.\n\n#detailing #stronainternetowa #autodetailing #webdesign",
-      "cta": "Zobacz koncepcję: link w bio.",
-      "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
-      "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w2-reel-polysk (17 s).",
-      "file": "2027-01-15_reel_polysk.mp4",
-      "status": "MANUAL",
-      "reel": [
-        {
-          "type": "title",
-          "dur": 2.5,
-          "kicker": "Detailing",
-          "t": [
-            "Klient pyta o cenę",
-            "w wiadomości?"
-          ],
-          "photo": "p605"
-        },
-        {
-          "type": "text",
-          "dur": 2.5,
-          "t": [
-            "Niech strona",
-            "odpowie za Ciebie."
-          ]
-        },
-        {
-          "type": "site",
-          "dur": 5,
-          "site": "sites/polysk-detailing",
-          "cap": "Cennik z przełącznikiem rozmiaru auta."
-        },
-        {
-          "type": "phone",
-          "dur": 4,
-          "site": "sites/polysk-detailing",
-          "cap": "Ten sam cennik na telefonie."
-        },
-        {
-          "type": "end",
-          "dur": 3,
-          "kicker": "Połysk · projekt koncepcyjny Szkico",
-          "t": [
-            "Mniej pytań,",
-            "więcej rezerwacji."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "w2-car-nieruchomosci",
-      "date": "2027-01-16",
-      "format": "carousel",
-      "layout": "carousel",
-      "goal": "Pozyskać niszę nieruchomości.",
-      "audience": "Biura nieruchomości (ok. 38% bez strony wg danych Scrap.io).",
-      "idea": "Co musi mieć strona biura nieruchomości.",
-      "hook": "Ponad jedna trzecia biur nieruchomości nie ma własnej strony.",
-      "message": "Własna strona = własny kanał pozyskiwania sprzedających.",
-      "slides": [
-        {
-          "t": [
-            "Strona biura",
-            "nieruchomości."
-          ],
-          "b": "5 rzeczy, które sprawiają, że sprzedający zadzwoni właśnie do Ciebie.",
-          "kind": "cover",
-          "photo": "p887"
-        },
-        {
-          "t": [
-            "Oferty",
-            "u siebie."
-          ],
-          "b": "Katalog ofert na własnej stronie, a nie tylko link do portalu. Twoje logo, Twoje kontakty."
-        },
-        {
-          "t": [
-            "Twarze",
-            "agentów."
-          ],
-          "b": "Zdjęcie, telefon, obszar działania. Sprzedający wybiera człowieka, nie logo."
-        },
-        {
-          "t": [
-            "Formularz",
-            "„wyceń”."
-          ],
-          "b": "Krótki formularz dla osób, które chcą sprzedać. To najcenniejsze zapytania."
-        },
-        {
-          "t": [
-            "Sprzedane."
-          ],
-          "b": "Sekcja zrealizowanych transakcji (za zgodą klientów) buduje zaufanie lepiej niż slogan."
-        },
-        {
-          "t": [
-            "Twoje biuro",
-            "bez strony?"
-          ],
-          "b": "Przygotujemy bezpłatny projekt pierwszego ekranu. Napisz „BIURO”.",
-          "kind": "cta"
-        }
-      ],
-      "caption": "Według danych z Google Maps (Scrap.io, lipiec 2026) około 38% biur nieruchomości w Polsce nie ma własnej strony.\n\nTo szansa: sprzedający szuka agenta w Google i wybiera tego, którego zobaczy.\n\nNapisz „BIURO”, a przygotujemy bezpłatny projekt pierwszego ekranu Twojej strony.\n\n#nieruchomości #biuronieruchomości #agentnieruchomości #stronainternetowa",
-      "cta": "Napisz „BIURO”.",
-      "visual": "Okładka: fasada bloku, slajdy typograficzne.",
-      "production": "Render z build_content.py.",
-      "file": "2027-01-16_car_nieruchomosci_*.png",
-      "status": "READY_TO_PUBLISH"
-    },
-    {
-      "id": "w3-reel-google",
-      "date": "2027-01-19",
-      "format": "reel",
-      "layout": "reel",
-      "photo": "p1076",
-      "goal": "Edukacja lokalna: strona + wizytówka Google.",
-      "audience": "Usługi lokalne.",
-      "idea": "Dlaczego wizytówka Google potrzebuje strony.",
-      "hook": "Masz wizytówkę w Google, ale nie masz strony?",
-      "message": "Klient z Map klika „Witryna”. Jeśli jej nie ma, klika konkurencję.",
-      "headline": [
-        "Wizytówka Google",
-        "bez strony?"
-      ],
-      "kicker": "Lokalnie",
-      "voiceover": "Bez lektora: napisy na ekranie.",
-      "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
-      "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
-      "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
-      "caption": "Wizytówka w Google to dopiero połowa. Gdy klient klika „Witryna” i nic się nie dzieje, wraca do wyników i wybiera kogoś innego.\n\nNajprostsza strona z cennikiem, godzinami i telefonem wystarczy, żeby go zatrzymać. Wizytówka od 799 zł, domena w cenie.\n\n#wizytówkagoogle #firmalokalna #stronainternetowa",
-      "cta": "Link w bio.",
-      "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
-      "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w3-reel-google (14.5 s).",
-      "file": "2027-01-19_reel_google.mp4",
-      "status": "READY_TO_PUBLISH",
-      "reel": [
-        {
-          "type": "title",
-          "dur": 2.5,
-          "kicker": "Wizytówka Google",
-          "t": [
-            "Masz wizytówkę w Google,",
-            "ale nie masz strony?"
-          ],
-          "photo": "p1076"
-        },
-        {
-          "type": "list",
-          "dur": 4.5,
-          "t": [
-            "Klient klika",
-            "„Witryna” i…"
-          ],
-          "items": [
-            "nie ma strony",
-            "trafia do konkurencji",
-            "tam widzi ceny i kontakt"
-          ]
-        },
-        {
-          "type": "phone",
-          "dur": 4.5,
-          "site": "sites/komis-auto",
-          "cap": "Strona, na którą klient trafia z Google."
-        },
-        {
-          "type": "end",
-          "dur": 3,
-          "kicker": "Bezpłatna konsultacja",
-          "t": [
-            "Wizytówka",
-            "od 799 zł."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "w3-car-budowlanka",
-      "date": "2027-01-20",
-      "format": "carousel",
-      "layout": "carousel",
-      "goal": "Pozyskać niszę budownictwo / produkcja.",
-      "audience": "Firmy wykonawcze, producenci.",
-      "idea": "Realizacje sprzedają: jak pokazać je na stronie.",
-      "hook": "Pracujecie lepiej, niż wyglądacie w sieci?",
-      "message": "Strona z realizacjami to argument w każdej ofercie.",
-      "slides": [
-        {
-          "t": [
-            "Pracujecie lepiej,",
-            "niż wyglądacie w sieci?"
-          ],
-          "b": "Jak firma budowlana powinna pokazać realizacje.",
-          "kind": "cover",
-          "photo": "p616"
-        },
-        {
-          "t": [
-            "Realizacja",
-            "= historia."
-          ],
-          "b": "Zdjęcie przed, w trakcie i po. Skala, termin, miejscowość. Trzy zdania zamiast galerii bez opisu."
-        },
-        {
-          "t": [
-            "Filtry."
-          ],
-          "b": "Hale, domy, wykończenia. Inwestor od razu znajduje to, co go interesuje."
-        },
-        {
-          "t": [
-            "Wersja",
-            "angielska."
-          ],
-          "b": "Dla producentów i podwykonawców z zagranicy to często warunek rozmowy."
-        },
-        {
-          "t": [
-            "Link",
-            "do oferty."
-          ],
-          "b": "Strona z realizacjami to załącznik do każdej oferty przetargowej. Jeden link zamiast PDF-a."
-        },
-        {
-          "t": [
-            "Zróbmy to przed",
-            "kolejnym przetargiem."
-          ],
-          "b": "Strona firmowa z realizacjami od 1 199 zł. Umów 20 minut rozmowy.",
-          "kind": "cta"
-        }
-      ],
-      "caption": "W budownictwie i produkcji klient sprawdza wykonawcę, zanim odbierze telefon. Najmocniejszy argument to realizacje, ale tylko wtedy, gdy są dobrze opisane.\n\nPrzed, w trakcie, po. Skala i termin. Do tego wersja angielska, jeśli pracujecie z zagranicą.\n\nUmów 20 minut rozmowy: link w bio.\n\n#budownictwo #firmabudowlana #produkcja #stronainternetowa",
-      "cta": "Umów rozmowę: link w bio.",
-      "visual": "Okładka: hala przemysłowa, slajdy typograficzne.",
-      "production": "Render z build_content.py.",
-      "file": "2027-01-20_car_budowlanka_*.png",
-      "status": "READY_TO_PUBLISH"
-    },
-    {
-      "id": "w3-post-wcenie",
-      "date": "2027-01-21",
-      "format": "post",
-      "layout": "list",
-      "photo": "p952",
-      "goal": "Wartość oferty: co jest w cenie każdej strony.",
-      "audience": "Osoby porównujące oferty.",
-      "idea": "Lista 6 elementów bez dopłat.",
-      "hook": "W każdej stronie, bez dopłat.",
-      "message": "Mobilna wersja, SEO, cookies, samodzielne zmiany, formularz, domena.",
-      "headline": [
-        "W każdej stronie",
-        "bez dopłat."
-      ],
-      "kicker": "Standard Szkico",
-      "list": [
-        "Wersja na telefon",
-        "Podstawy SEO",
-        "Cookies i RODO",
-        "Samodzielne zmiany cen",
-        "Działający formularz",
-        "Domena"
-      ],
-      "caption": "Porównujesz oferty na stronę? Sprawdź, czy w cenie są te rzeczy. U nas są zawsze:\n\n· wersja na telefon sprawdzana na 5 szerokościach,\n· podstawy SEO,\n· baner cookies i polityka prywatności,\n· możliwość samodzielnej zmiany cen i godzin,\n· formularz, który naprawdę wysyła zapytania,\n· domena.\n\n#stronainternetowa #rodo #seo #stronadlafirmy",
-      "cta": "Zapisz do porównania ofert.",
-      "visual": "Lista na betonie z cienkimi liniami, zdjęcie w pasie u góry.",
-      "production": "Render z build_content.py.",
-      "file": "2027-01-21_post_wcenie.png",
-      "status": "READY_TO_PUBLISH"
-    },
-    {
-      "id": "w3-reel-proces",
-      "date": "2027-01-22",
-      "format": "reel",
-      "layout": "reel",
-      "photo": "p618",
-      "goal": "Zmniejszyć niepewność: jak wygląda współpraca.",
-      "audience": "Osoby rozważające zakup.",
-      "idea": "Proces od rozmowy do startu w 30 sekund (zakulisie).",
-      "hook": "Od rozmowy do gotowej strony w 3 tygodnie.",
-      "message": "Dzień 1 rozmowa, dzień 3 wycena, tydzień 1–2 projekt, tydzień 3 start.",
-      "headline": [
-        "Od rozmowy do strony",
-        "w 3 tygodnie."
-      ],
-      "kicker": "Zakulisie",
-      "voiceover": "Bez lektora: napisy na ekranie.",
-      "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
-      "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
-      "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
-      "caption": "Jak wygląda współpraca krok po kroku:\n\nDzień 1: rozmowa i lista problemów obecnej strony.\nDzień 3: kierunek i stała cena.\nTydzień 1–2: projekt i dwie rundy poprawek.\nTydzień 3: publikacja, SEO, instrukcja zmian.\n\nBez niespodzianek w fakturze. Link w bio.\n\n#procesprojektowy #webdesign #stronainternetowa",
-      "cta": "Link w bio.",
-      "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
-      "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w3-reel-proces (16 s).",
-      "file": "2027-01-22_reel_proces.mp4",
-      "status": "READY_TO_PUBLISH",
-      "reel": [
-        {
-          "type": "title",
-          "dur": 2.5,
-          "kicker": "Jak pracujemy",
-          "t": [
-            "Od rozmowy",
-            "do strony w 3 tygodnie."
-          ],
-          "photo": "p618"
-        },
-        {
-          "type": "list",
-          "dur": 6,
-          "t": [
-            "Krok",
-            "po kroku."
-          ],
-          "items": [
-            "Dzień 1: bezpłatna konsultacja",
-            "Tydzień 1: projekt strony głównej",
-            "Tydzień 2: wszystkie podstrony",
-            "Tydzień 3: poprawki i start"
-          ]
-        },
-        {
-          "type": "site",
-          "dur": 4.5,
-          "site": "sites/oktan",
-          "cap": "Efekt: gotowa strona, stała cena."
-        },
-        {
-          "type": "end",
-          "dur": 3,
-          "kicker": "Bezpłatna konsultacja",
-          "t": [
-            "Zaczynamy",
-            "od rozmowy."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "w3-car-case-slodowa",
-      "date": "2027-01-23",
-      "format": "carousel",
-      "layout": "carousel",
-      "goal": "Case gastronomia; zaufanie.",
-      "audience": "Bary, restauracje.",
-      "idea": "Case Słodowa: menu z przełącznikiem Burgery / Bar.",
-      "hook": "Goście szukali menu na zdjęciach z Facebooka.",
-      "message": "Menu online z przełącznikiem i statusem „otwarte teraz”.",
-      "slides": [
-        {
-          "t": [
-            "Menu, którego",
-            "nie trzeba szukać."
-          ],
-          "b": "Case: Słodowa, bar i burgery (projekt koncepcyjny).",
-          "kind": "cover",
-          "shot": "slodowa"
-        },
-        {
-          "t": [
-            "Zadanie"
-          ],
-          "b": "Lokal jest jednocześnie burgerownią i barem. Goście szukali menu na zdjęciach z Facebooka."
-        },
-        {
-          "t": [
-            "Przełącznik."
-          ],
-          "b": "Burgery / Bar: jedno dotknięcie i widzisz właściwą kartę. Ceny tekstem, nie na zdjęciu.",
-          "shot": "slodowa"
-        },
-        {
-          "t": [
-            "Otwarte",
-            "teraz?"
-          ],
-          "b": "Status liczony z godzin otwarcia. Gość wie, czy warto wyjść z domu."
-        },
-        {
-          "t": [
-            "Twój lokal",
-            "też ma menu na zdjęciu?"
-          ],
-          "b": "Wizytówka z menu od 799 zł. Link w bio.",
-          "kind": "cta"
-        }
-      ],
-      "caption": "Menu na zdjęciu z telefonu to najczęstszy błąd lokali w sieci: nie da się go przeczytać, wyszukać ani zaktualizować.\n\nW koncepcji dla baru Słodowa menu ma dwie zakładki, Burgery i Bar, a strona sama pokazuje, czy lokal jest teraz otwarty.\n\nProjekt koncepcyjny: link w bio.\n\n#gastronomia #restauracja #menuonline #stronainternetowa",
-      "cta": "Link w bio.",
-      "visual": "Zrzuty Słodowej na betonie.",
-      "production": "Render z build_content.py.",
-      "file": "2027-01-23_car_case_slodowa_*.png",
-      "status": "READY_TO_PUBLISH"
-    },
-    {
-      "id": "w4-reel-restauracje",
-      "date": "2027-01-26",
-      "format": "reel",
-      "layout": "reel",
-      "photo": "p1060",
-      "goal": "Zasięg w niszy gastronomii.",
-      "audience": "Restauracje, kawiarnie, bary.",
-      "idea": "3 błędy na stronach restauracji.",
-      "hook": "3 błędy, przez które gość wybiera lokal obok.",
-      "message": "Menu w PDF, brak godzin, brak rezerwacji.",
-      "headline": [
-        "3 błędy na stronach",
-        "restauracji."
-      ],
-      "kicker": "Gastronomia",
-      "voiceover": "Bez lektora: napisy na ekranie.",
-      "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
-      "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
-      "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
-      "caption": "Trzy rzeczy, które sprawdzamy na każdej stronie lokalu:\n\n1. Menu tekstem, nie w PDF ani na zdjęciu.\n2. Aktualne godziny otwarcia.\n3. Rezerwacja albo telefon jednym dotknięciem.\n\nTwój lokal ma któryś z tych problemów? Wizytówka z menu od 799 zł.\n\n#restauracja #kawiarnia #gastronomia #stronainternetowa",
-      "cta": "Link w bio.",
-      "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
-      "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w4-reel-restauracje (13.5 s).",
-      "file": "2027-01-26_reel_restauracje.mp4",
-      "status": "READY_TO_PUBLISH",
-      "reel": [
-        {
-          "type": "title",
-          "dur": 2.5,
-          "kicker": "Gastronomia",
-          "t": [
-            "3 błędy, przez które",
-            "gość wybiera lokal obok."
-          ],
-          "photo": "p1060"
-        },
-        {
-          "type": "list",
-          "dur": 5,
-          "t": [
-            "Strona lokalu",
-            "bez tego traci gości."
-          ],
-          "items": [
-            "Menu w PDF do powiększania",
-            "Godziny trudne do znalezienia",
-            "Brak przycisku rezerwacji"
-          ]
-        },
-        {
-          "type": "text",
-          "dur": 3,
-          "t": [
-            "Menu, godziny i rezerwacja",
-            "na pierwszym ekranie."
-          ],
-          "b": "Tak projektujemy strony lokali."
-        },
-        {
-          "type": "end",
-          "dur": 3,
-          "kicker": "Bezpłatna konsultacja",
-          "t": [
-            "Twój lokal",
-            "następny?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "w4-car-formularz",
-      "date": "2027-01-27",
-      "format": "carousel",
-      "layout": "carousel",
-      "goal": "Edukacja: konwersja strony.",
-      "audience": "Wszystkie nisze.",
-      "idea": "Formularz, który nie ginie: jak zapytanie trafia do Ciebie.",
-      "hook": "Twój formularz kontaktowy może nie działać od miesięcy.",
-      "message": "Sprawdź go dziś, ustaw powiadomienia i alternatywę.",
-      "slides": [
-        {
-          "t": [
-            "Twój formularz",
-            "może nie działać."
-          ],
-          "b": "I możesz o tym nie wiedzieć od miesięcy. Sprawdź w 2 minuty.",
-          "kind": "cover",
-          "photo": "p952"
-        },
-        {
-          "t": [
-            "Wyślij test."
-          ],
-          "b": "Wypełnij formularz na swojej stronie i sprawdź skrzynkę. Także folder spam."
-        },
-        {
-          "t": [
-            "Mniej pól."
-          ],
-          "b": "Imię, telefon lub e-mail, wiadomość. Każde dodatkowe pole to mniej zapytań."
-        },
-        {
-          "t": [
-            "Plan B."
-          ],
-          "b": "Obok formularza: telefon i WhatsApp. Nie każdy lubi pisać."
-        },
-        {
-          "t": [
-            "Potwierdzenie."
-          ],
-          "b": "Po wysłaniu jasny komunikat i czas odpowiedzi. Klient wie, że nie trafił w próżnię."
-        },
-        {
-          "t": [
-            "Sprawdzimy",
-            "Twój formularz."
-          ],
-          "b": "W bezpłatnym audycie testujemy też formularz. Link w bio.",
-          "kind": "cta"
-        }
-      ],
-      "caption": "Zrób dziś test: wypełnij formularz na swojej stronie i sprawdź skrzynkę.\n\nZaskakująco często zapytania lądują w spamie albo w ogóle nie dochodzą, bo zmieniło się hasło do poczty lub wtyczka przestała działać.\n\nW bezpłatnym audycie sprawdzamy także formularz. Link w bio.\n\n#formularzkontaktowy #stronainternetowa #ux",
-      "cta": "Link w bio.",
-      "visual": "Okładka: łuki architektury z dołu.",
-      "production": "Render z build_content.py.",
-      "file": "2027-01-27_car_formularz_*.png",
-      "status": "READY_TO_PUBLISH"
-    },
-    {
-      "id": "w4-post-konsultacja",
-      "date": "2027-01-28",
-      "format": "post",
-      "layout": "photo",
-      "photo": "p1031",
-      "goal": "Bezpośrednia oferta lead magnetu.",
-      "audience": "Firmy ze starą stroną.",
-      "idea": "Bezpłatna konsultacja: co dostajesz.",
-      "hook": "Bezpłatna konsultacja.",
-      "message": "Lista konkretnych poprawek w 2 dni robocze, bez zobowiązań.",
-      "headline": [
-        "Bezpłatna",
-        "konsultacja."
-      ],
-      "kicker": "20 minut, bez zobowiązań",
-      "caption": "20 minut rozmowy o Twojej firmie i klientach. Powiemy, jakiej strony potrzebujesz, co zrobić z obecną i ile to będzie kosztować. Stała cena, przed startem.\n\nBez zobowiązań i bez sprzedawania na siłę. Jeśli wystarczą drobne zmiany, tak powiemy.\n\nLink w bio albo wiadomość „STRONA”.\n\n#konsultacja #stronainternetowa #redesign",
-      "cta": "Wiadomość „STRONA” lub link w bio.",
-      "visual": "Zdjęcie wieżowca z dołu, nagłówek, narożniki kadru.",
-      "production": "Render z build_content.py.",
-      "file": "2027-01-28_post_konsultacja.png",
-      "status": "READY_TO_PUBLISH"
-    },
-    {
-      "id": "w4-reel-kalkulator",
-      "date": "2027-01-29",
-      "format": "reel",
-      "layout": "reel",
-      "photo": "p893",
-      "goal": "Zaprosić na stronę Szkico (kalkulator).",
-      "audience": "Osoby gotowe do zakupu.",
-      "idea": "Nagranie ekranu kalkulatora: wybierasz pakiet, widzisz cenę, wysyłasz zestawienie.",
-      "hook": "Policz cenę strony w 20 sekund.",
-      "message": "Kalkulator na stronie Szkico wysyła zestawienie jednym kliknięciem.",
-      "headline": [
-        "Policz cenę strony",
-        "w 20 sekund."
-      ],
-      "kicker": "Kalkulator",
-      "voiceover": "Bez lektora: napisy na ekranie.",
-      "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
-      "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
-      "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
-      "caption": "Nie lubisz pytać o cenę? Policz ją sam.\n\nNa naszej stronie wybierasz pakiet, liczbę podstron i dodatki, a kalkulator pokazuje kwotę. Zestawienie wysyłasz jednym kliknięciem.\n\nLink w bio.\n\n#cenastrony #stronainternetowa #kalkulator",
-      "cta": "Link w bio.",
-      "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
-      "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w4-reel-kalkulator (15 s).",
-      "file": "2027-01-29_reel_kalkulator.mp4",
-      "status": "READY_TO_PUBLISH",
-      "reel": [
-        {
-          "type": "title",
-          "dur": 2.5,
-          "kicker": "Cennik Szkico",
-          "t": [
-            "Policz cenę strony",
-            "w 20 sekund."
-          ],
-          "photo": "p893"
-        },
-        {
-          "type": "site",
-          "dur": 5.5,
-          "site": "sites/szkico/uslugi",
-          "cap": "Kalkulator na stronie: pakiet, podstrony, dodatki."
-        },
-        {
-          "type": "list",
-          "dur": 4,
-          "t": [
-            "Ceny",
-            "od 499 zł."
-          ],
-          "items": [
-            "Landing page 499 zł",
-            "Wizytówka 799 zł",
-            "Strona firmowa 1 199 zł"
-          ]
-        },
-        {
-          "type": "end",
-          "dur": 3,
-          "kicker": "Kalkulator na stronie",
-          "t": [
-            "Wyślij zestawienie,",
-            "odpiszemy w dzień."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "w4-car-faq",
-      "date": "2027-01-30",
-      "format": "carousel",
-      "layout": "carousel",
-      "goal": "Obsłużyć obiekcje przed zakupem.",
-      "audience": "Osoby gotowe do zakupu.",
-      "idea": "5 pytań przed zamówieniem strony.",
-      "hook": "Zanim zamówisz stronę, zapytaj o to.",
-      "message": "Odpowiedzi Szkico na najczęstsze pytania.",
-      "slides": [
-        {
-          "t": [
-            "Zanim zamówisz",
-            "stronę, zapytaj o to."
-          ],
-          "b": "5 pytań, które warto zadać każdemu wykonawcy. Z naszymi odpowiedziami.",
-          "kind": "cover",
-          "photo": "p983"
-        },
-        {
-          "t": [
-            "Czy domena",
-            "jest moja?"
-          ],
-          "b": "Powinna być zarejestrowana na Ciebie. U nas jest w cenie i na Twoje dane."
-        },
-        {
-          "t": [
-            "Czy sam zmienię",
-            "ceny?"
-          ],
-          "b": "Tak. Ceny, godziny i kontakt są w jednym pliku lub panelu, z instrukcją."
-        },
-        {
-          "t": [
-            "Ile kosztuje",
-            "utrzymanie?"
-          ],
-          "b": "Prosta strona może działać bez opłat za serwer. Koszt omawiamy przed startem."
-        },
-        {
-          "t": [
-            "Co, jeśli",
-            "się rozstaniemy?"
-          ],
-          "b": "Dostajesz wszystkie pliki i dostępy. Nie uzależniamy klienta od siebie."
-        },
-        {
-          "t": [
-            "Masz inne",
-            "pytanie?"
-          ],
-          "b": "Napisz. Odpowiadamy zwykle w ciągu dnia roboczego.",
-          "kind": "cta"
-        }
-      ],
-      "caption": "Pytania, które warto zadać każdemu, kto ma robić Twoją stronę. Odpowiedzi powinny być konkretne.\n\nNajważniejsze: na kogo jest zarejestrowana domena i czy dostaniesz wszystkie pliki, jeśli zmienisz wykonawcę.\n\nZapisz na później.\n\n#stronainternetowa #porady #stronadlafirmy",
-      "cta": "Zapisz na później.",
-      "visual": "Okładka: ciemna architektura.",
-      "production": "Render z build_content.py.",
-      "file": "2027-01-30_car_faq_*.png",
-      "status": "READY_TO_PUBLISH"
-    },
-    {
-      "id": "w5-reel-zmiany",
-      "date": "2027-02-02",
-      "format": "reel",
-      "layout": "reel",
-      "photo": "p621",
-      "goal": "Różnica konkurencyjna: niezależność klienta.",
-      "audience": "Firmy, które zmieniają ceny i godziny.",
-      "idea": "Zmiana ceny na stronie w 30 sekund bez programisty.",
-      "hook": "Zmieniasz cenę i czekasz tydzień na programistę?",
-      "message": "U nas ceny zmieniasz sam w jednym pliku lub panelu.",
-      "headline": [
-        "Zmień cenę",
-        "bez programisty."
-      ],
-      "kicker": "Samodzielne zmiany",
-      "voiceover": "Bez lektora: napisy na ekranie.",
-      "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
-      "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
-      "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
-      "caption": "Strona ma pracować dla Ciebie, a nie uzależniać od wykonawcy.\n\nCeny, godziny otwarcia i dane kontaktowe trzymamy w jednym miejscu, które zmieniasz sam. Dostajesz krótką instrukcję.\n\n#stronainternetowa #cms #stronadlafirmy",
-      "cta": "Link w bio.",
-      "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
-      "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w5-reel-zmiany (13 s).",
-      "file": "2027-02-02_reel_zmiany.mp4",
-      "status": "READY_TO_PUBLISH",
-      "reel": [
-        {
-          "type": "title",
-          "dur": 2.5,
-          "kicker": "Opieka",
-          "t": [
-            "Zmieniasz cenę i czekasz",
-            "tydzień na programistę?"
-          ],
-          "photo": "p621"
-        },
-        {
-          "type": "text",
-          "dur": 3,
-          "t": [
-            "Ceny, menu, godziny",
-            "zmieniasz sam."
-          ],
-          "b": "Jeden plik z danymi albo prosty panel."
-        },
-        {
-          "type": "site",
-          "dur": 4.5,
-          "site": "sites/szkico/uslugi",
-          "cap": "Ceny na stronie biorą się z jednego pliku."
-        },
-        {
-          "type": "end",
-          "dur": 3,
-          "kicker": "Bezpłatna konsultacja",
-          "t": [
-            "Większe zmiany:",
-            "50 zł za godzinę."
-          ]
-        }
-      ]
+     "type": "end",
+     "dur": 3,
+     "kicker": "Bezpłatna konsultacja",
+     "t": [
+      "Twoja nie przechodzi?",
+      "Pogadajmy."
+     ]
     }
-  ],
-  "stories": [
+   ],
+   "published_at": "2026-12-15"
+  },
+  {
+   "id": "w1-car-10s",
+   "date": "2027-01-06",
+   "format": "carousel",
+   "layout": "carousel",
+   "goal": "Zapisania i udostępnienia; edukacja, która pozycjonuje eksperta.",
+   "audience": "Właściciele małych firm usługowych.",
+   "idea": "Lista: co klient sprawdza na stronie w pierwszych 10 sekundach.",
+   "hook": "Klient daje Twojej stronie 10 sekund.",
+   "message": "Pięć rzeczy decyduje, czy zostanie.",
+   "slides": [
     {
-      "week": 1,
-      "days": "pon/śr/pt",
-      "series": [
-        "Ankieta: „Twoja strona ma cennik?” Tak / Nie → odpowiedź z wynikami i link do karuzeli",
-        "Zakulisie: biurko, projekt na ekranie, pytanie „co projektować dalej: restauracja czy detailing?”",
-        "Przypomnienie o bezpłatnej konsultacji: naklejka linku do kontaktu"
-      ]
+     "t": [
+      "Klient daje Twojej",
+      "stronie 10 sekund."
+     ],
+     "b": "Oto pięć rzeczy, które sprawdza w tym czasie.",
+     "kind": "cover",
+     "photo": "p972"
     },
     {
-      "week": 2,
-      "days": "pon/śr/pt",
-      "series": [
-        "Quiz: „Ile kosztuje strona firmowa u nas?” 3 odpowiedzi → odpowiedź 1 199 zł",
-        "Przed publikacją: fragment projektu z rozmytymi danymi klienta",
-        "Pytanie otwarte: „Co Cię irytuje na stronach firm?”"
-      ]
+     "t": [
+      "Co robisz",
+      "i gdzie."
+     ],
+     "b": "Jedno zdanie na pierwszym ekranie: usługa i miasto. „Detailing w Poznaniu”, a nie „Pasja i jakość”."
     },
     {
-      "week": 3,
-      "days": "pon/śr/pt",
-      "series": [
-        "Konsultacja w pigułce: anonimowa strona (za zgodą lub fikcyjna), 3 wskazówki",
-        "Proces: kalendarz projektu tygodnia",
-        "Link do realizacji Słodowa"
-      ]
+     "t": [
+      "Ile to",
+      "kosztuje."
+     ],
+     "b": "Choćby „od”. Cennik „na zapytanie” odsyła klienta do konkurencji, która ceny pokazuje."
     },
     {
-      "week": 4,
-      "days": "pon/śr/pt",
-      "series": [
-        "Ankieta: „Formularz na Twojej stronie działa?” Sprawdziłem / Nie wiem",
-        "Zakulisie: kod i test na 5 szerokościach",
-        "Podsumowanie miesiąca: najczęstsze pytania + link do FAQ"
-      ]
+     "t": [
+      "Jak się",
+      "skontaktować."
+     ],
+     "b": "Telefon i przycisk widoczne bez przewijania. Na telefonie: jedno dotknięcie i dzwoni."
+    },
+    {
+     "t": [
+      "Czy to",
+      "prawdziwe."
+     ],
+     "b": "Zdjęcia Twoich realizacji, adres, godziny. Zdjęcie z banku obrazów nie przekona nikogo."
+    },
+    {
+     "t": [
+      "Czy działa",
+      "szybko."
+     ],
+     "b": "Powyżej 3 sekund ładowania część osób wychodzi, zanim cokolwiek zobaczy."
+    },
+    {
+     "t": [
+      "Sprawdzimy to",
+      "za Ciebie."
+     ],
+     "b": "Bezpłatna konsultacja: 20 minut, konkretne wskazówki i stała cena. Link w bio.",
+     "kind": "cta"
     }
-  ]
+   ],
+   "caption": "Zapisz i sprawdź swoją stronę z tą listą.\n\nNajczęściej brakuje ceny i widocznego telefonu. To dwie zmiany, które zwykle da się zrobić w jeden dzień.\n\nChcesz, żebyśmy spojrzeli na Twoją stronę? Bezpłatna konsultacja: link w bio.\n\n#stronainternetowa #webdesign #ux #stronadlafirmy",
+   "cta": "Zapisz post. Bezpłatna konsultacja: link w bio.",
+   "visual": "Okładka ze zdjęciem, slajdy typograficzne na betonie, licznik slajdów w Jost.",
+   "production": "Render 7 slajdów z build_content.py.",
+   "file": "2027-01-06_car_10s_*.png",
+   "status": "PUBLISHED"
+  },
+  {
+   "id": "w1-reel-oktan",
+   "date": "2027-01-07",
+   "format": "reel",
+   "layout": "reel",
+   "photo": "p892",
+   "goal": "Pokazać jakość realizacji (portfolio w ruchu).",
+   "audience": "Branża auto, firmy premium.",
+   "idea": "Przewijanie strony OKTAN na komputerze i telefonie z podpisami funkcji.",
+   "hook": "Strona dla wynajmu aut sportowych. 15 sekund.",
+   "message": "Projekt koncepcyjny: rezerwacja z kalendarzem, flota, cennik.",
+   "headline": [
+    "Wynajem aut",
+    "sportowych."
+   ],
+   "kicker": "Realizacja · 15 s",
+   "voiceover": "Bez lektora: napisy na ekranie.",
+   "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
+   "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
+   "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
+   "caption": "OKTAN, wynajem aut sportowych. Projekt koncepcyjny, który pokazuje, jak pracujemy.\n\nCo jest w środku:\n· flota w poziomej galerii,\n· cennik i warunki z odpowiedziami na pytania,\n· rezerwacja z kalendarzem wolnych dni.\n\nStrona działa, możesz ją otworzyć: link w bio, zakładka Realizacje.\n\n#stronainternetowa #wynajemaut #webdesign #projektowaniestron",
+   "cta": "Zobacz stronę: link w bio.",
+   "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
+   "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w1-reel-oktan (16 s).",
+   "file": "2027-01-07_reel_oktan.mp4",
+   "status": "ARCHIVED_OLD",
+   "reel": [
+    {
+     "type": "title",
+     "dur": 3,
+     "kicker": "Realizacja · projekt koncepcyjny",
+     "t": [
+      "Strona dla",
+      "wynajmu aut sportowych."
+     ]
+    },
+    {
+     "type": "site",
+     "dur": 6,
+     "site": "sites/oktan",
+     "cap": "Na komputerze: pierwszy ekran, flota, cennik."
+    },
+    {
+     "type": "phone",
+     "dur": 4,
+     "site": "sites/oktan",
+     "cap": "Na telefonie wszystko pod kciukiem."
+    },
+    {
+     "type": "end",
+     "dur": 3,
+     "kicker": "Projekt koncepcyjny · Szkico",
+     "t": [
+      "Twoja branża",
+      "następna?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w1-car-case-oktan",
+   "date": "2027-01-09",
+   "format": "carousel",
+   "layout": "carousel",
+   "goal": "Zaufanie: pokazać sposób myślenia (zadanie → rozwiązanie).",
+   "audience": "Firmy z droższymi usługami.",
+   "idea": "Case study OKTAN w 5 slajdach.",
+   "hook": "Jak sprzedać wynajem auta za 1 190 zł na dobę?",
+   "message": "Zaufanie od pierwszego ekranu i prosta rezerwacja.",
+   "slides": [
+    {
+     "t": [
+      "Jak zaprojektować",
+      "stronę dla drogiej usługi?"
+     ],
+     "b": "Case: OKTAN, wynajem aut sportowych (projekt koncepcyjny).",
+     "kind": "cover",
+     "shot": "oktan"
+    },
+    {
+     "t": [
+      "Zadanie"
+     ],
+     "b": "Klient wydaje ponad tysiąc złotych za dobę. Musi zaufać firmie od pierwszego ekranu i zarezerwować bez telefonu."
+    },
+    {
+     "t": [
+      "Pierwszy",
+      "ekran."
+     ],
+     "b": "Duże zdjęcie auta, jedno zdanie, cena „od” i przycisk rezerwacji. Nic więcej.",
+     "shot": "oktan"
+    },
+    {
+     "t": [
+      "Rezerwacja."
+     ],
+     "b": "Kalendarz pokazuje wolne dni. Formularz sam dolicza 100 zł za odbiór poza godzinami pracy."
+    },
+    {
+     "t": [
+      "Twoja usługa",
+      "też jest droga?"
+     ],
+     "b": "Zaprojektujemy stronę, która ją uzasadnia. Strona firmowa od 1 199 zł.",
+     "kind": "cta"
+    }
+   ],
+   "caption": "Droga usługa potrzebuje strony, która od razu buduje zaufanie.\n\nW projekcie OKTAN zaczęliśmy od pytania: co klient musi zobaczyć, żeby zarezerwować auto bez dzwonienia? Odpowiedź: cenę, wolne terminy i warunki napisane po ludzku.\n\nTo projekt koncepcyjny. Działającą stronę zobaczysz w zakładce Realizacje (link w bio).\n\n#casestudy #stronainternetowa #webdesign #ux",
+   "cta": "Strona firmowa od 1 199 zł: link w bio.",
+   "visual": "Zrzuty strony OKTAN na betonie, typografia.",
+   "production": "Render 5 slajdów z build_content.py (zrzuty z sites/portfolio).",
+   "file": "2027-01-09_car_case_oktan_*.png",
+   "status": "ARCHIVED_OLD"
+  },
+  {
+   "id": "w2-reel-cena",
+   "date": "2027-01-12",
+   "format": "reel",
+   "layout": "reel",
+   "photo": "p942",
+   "goal": "Usunąć barierę ceny; przyciągnąć osoby gotowe do zakupu.",
+   "audience": "Małe firmy porównujące oferty.",
+   "idea": "Rozkładamy cenę strony firmowej 1 199 zł na części.",
+   "hook": "Za co płacisz, kupując stronę za 1 199 zł?",
+   "message": "Projekt, kod, mobilna wersja, SEO, cookies, domena: wszystko w cenie.",
+   "headline": [
+    "Za co płacisz",
+    "przy stronie?"
+   ],
+   "kicker": "Cena bez tajemnic",
+   "voiceover": "Bez lektora: napisy na ekranie.",
+   "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
+   "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
+   "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
+   "caption": "Strona firmowa za 1 199 zł. Co dokładnie dostajesz?\n\n· projekt od zera pod Twoją branżę,\n· do 5 podstron,\n· wersję na telefon,\n· podstawy SEO i szybkie ładowanie,\n· baner cookies i politykę prywatności,\n· działający formularz,\n· domenę.\n\nCenę znasz przed startem. Policz swoją w kalkulatorze: link w bio.\n\n#cenastrony #stronainternetowa #stronadlafirmy",
+   "cta": "Kalkulator ceny: link w bio.",
+   "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
+   "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w2-reel-cena (14 s).",
+   "file": "2027-01-12_reel_cena.mp4",
+   "status": "MANUAL",
+   "reel": [
+    {
+     "type": "title",
+     "dur": 2.5,
+     "kicker": "Strona firmowa",
+     "t": [
+      "Za co płacisz",
+      "przy 1 199 zł?"
+     ],
+     "photo": "p942"
+    },
+    {
+     "type": "site",
+     "dur": 4,
+     "site": "sites/szkico",
+     "cap": "Projekt pod Twoją firmę, bez gotowego szablonu."
+    },
+    {
+     "type": "list",
+     "dur": 4.5,
+     "t": [
+      "W cenie,",
+      "bez dopłat."
+     ],
+     "items": [
+      "Wersja na telefon",
+      "Podstawy SEO",
+      "Cookies i RODO",
+      "Działający formularz",
+      "Domena"
+     ]
+    },
+    {
+     "type": "end",
+     "dur": 3,
+     "kicker": "Bezpłatna konsultacja",
+     "t": [
+      "Stała cena",
+      "przed startem."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w2-car-redesign",
+   "date": "2027-01-13",
+   "format": "carousel",
+   "layout": "carousel",
+   "goal": "Usunąć obawę przed redesignem (utrata Google).",
+   "audience": "Firmy ze starą stroną.",
+   "idea": "Redesign bez utraty pozycji w Google: 4 kroki.",
+   "hook": "Boisz się, że nowa strona zniknie z Google?",
+   "message": "Da się zmienić stronę i zachować to, co działa.",
+   "slides": [
+    {
+     "t": [
+      "Nowa strona,",
+      "stare miejsce w Google."
+     ],
+     "b": "Jak robimy redesign bez utraty pozycji. 4 kroki.",
+     "kind": "cover",
+     "photo": "p621"
+    },
+    {
+     "t": [
+      "Spis tego,",
+      "co działa."
+     ],
+     "b": "Sprawdzamy, które podstrony przyprowadzają ludzi z Google, i ich nie wyrzucamy."
+    },
+    {
+     "t": [
+      "Te same",
+      "adresy."
+     ],
+     "b": "Gdzie się da, zostawiamy adresy podstron. Gdzie nie, ustawiamy przekierowania 301."
+    },
+    {
+     "t": [
+      "Treść",
+      "zostaje."
+     ],
+     "b": "Dobre teksty przenosimy i poprawiamy, zamiast pisać wszystko od nowa."
+    },
+    {
+     "t": [
+      "Po starcie:",
+      "kontrola."
+     ],
+     "b": "Zgłaszamy nową mapę strony do Google i sprawdzamy, czy wszystko się indeksuje."
+    },
+    {
+     "t": [
+      "Twoja strona",
+      "ma 5+ lat?"
+     ],
+     "b": "Umów bezpłatną konsultację. Powiemy, co zostawić, a co zmienić.",
+     "kind": "cta"
+    }
+   ],
+   "caption": "Najczęstsza obawa przed nową stroną: „a co z Google?”.\n\nRedesign nie musi oznaczać startu od zera. Zostawiamy adresy, przenosimy treści, które działają, i ustawiamy przekierowania tam, gdzie adres musi się zmienić.\n\nMasz starą stronę i chcesz wiedzieć, co z nią zrobić? Bezpłatna konsultacja: link w bio.\n\n#redesign #seo #stronainternetowa #webdesign",
+   "cta": "Bezpłatna konsultacja: link w bio.",
+   "visual": "Okładka ze zdjęciem mostu od spodu, slajdy typograficzne.",
+   "production": "Render z build_content.py.",
+   "file": "2027-01-13_car_redesign_*.png",
+   "status": "ARCHIVED_OLD"
+  },
+  {
+   "id": "w2-post-cennik",
+   "date": "2027-01-14",
+   "format": "post",
+   "layout": "prices",
+   "goal": "Konkretna oferta z cenami; post do przypięcia.",
+   "audience": "Wszystkie nisze, osoby gotowe do zakupu.",
+   "idea": "Cennik pakietów w formie tabeli na hairline'ach.",
+   "hook": "Ile kosztuje strona? Bez „zależy”.",
+   "message": "Pięć pakietów, stałe ceny, domena w cenie.",
+   "headline": [
+    "Ile kosztuje strona?",
+    "Bez „zależy”."
+   ],
+   "kicker": "Cennik 2027",
+   "caption": "Ceny pakietów, bez „zależy”.\n\nLanding page 499 zł\nWizytówka 799 zł\nStrona firmowa 1 199 zł\nPremium 1 899 zł\nSklep od 1 999 zł\n\nW każdej: wersja na telefon, podstawy SEO, cookies i RODO, formularz, domena.\n\nPrzypinamy ten post. Dokładną wycenę policzysz w kalkulatorze: link w bio.\n\n#cennik #stronainternetowa #stronadlafirmy",
+   "cta": "Kalkulator: link w bio.",
+   "visual": "Grafitowe tło, cennik w wierszach z cienkimi liniami, logo.",
+   "production": "Render z build_content.py.",
+   "file": "2027-01-14_post_cennik.png",
+   "status": "ARCHIVED_OLD"
+  },
+  {
+   "id": "w2-reel-polysk",
+   "date": "2027-01-15",
+   "format": "reel",
+   "layout": "reel",
+   "photo": "p605",
+   "goal": "Pozyskać niszę auto (detailing).",
+   "audience": "Studia detailingu i myjnie premium.",
+   "idea": "Demo przełącznika cen według wielkości auta (Połysk).",
+   "hook": "Klient detailingu pyta o cenę w wiadomości? Niech strona odpowie.",
+   "message": "Cennik według klasy auta oszczędza czas na odpisywanie.",
+   "headline": [
+    "Ceny w wiadomościach",
+    "prywatnych?"
+   ],
+   "kicker": "Detailing",
+   "voiceover": "Bez lektora: napisy na ekranie.",
+   "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
+   "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
+   "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
+   "caption": "Detailing ma jeden problem: każdy pyta o cenę, a ona zależy od auta.\n\nW koncepcji dla studia Połysk ceny zmieniają się po wybraniu wielkości auta. Klient widzi swoją kwotę od razu, a Ty piszesz mniej wiadomości.\n\nProjekt koncepcyjny, strona działa: link w bio.\n\n#detailing #stronainternetowa #autodetailing #webdesign",
+   "cta": "Zobacz koncepcję: link w bio.",
+   "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
+   "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w2-reel-polysk (17 s).",
+   "file": "2027-01-15_reel_polysk.mp4",
+   "status": "ARCHIVED_OLD",
+   "reel": [
+    {
+     "type": "title",
+     "dur": 2.5,
+     "kicker": "Detailing",
+     "t": [
+      "Klient pyta o cenę",
+      "w wiadomości?"
+     ],
+     "photo": "p605"
+    },
+    {
+     "type": "text",
+     "dur": 2.5,
+     "t": [
+      "Niech strona",
+      "odpowie za Ciebie."
+     ]
+    },
+    {
+     "type": "site",
+     "dur": 5,
+     "site": "sites/polysk-detailing",
+     "cap": "Cennik z przełącznikiem rozmiaru auta."
+    },
+    {
+     "type": "phone",
+     "dur": 4,
+     "site": "sites/polysk-detailing",
+     "cap": "Ten sam cennik na telefonie."
+    },
+    {
+     "type": "end",
+     "dur": 3,
+     "kicker": "Połysk · projekt koncepcyjny Szkico",
+     "t": [
+      "Mniej pytań,",
+      "więcej rezerwacji."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w2-car-nieruchomosci",
+   "date": "2027-01-16",
+   "format": "carousel",
+   "layout": "carousel",
+   "goal": "Pozyskać niszę nieruchomości.",
+   "audience": "Biura nieruchomości (ok. 38% bez strony wg danych Scrap.io).",
+   "idea": "Co musi mieć strona biura nieruchomości.",
+   "hook": "Ponad jedna trzecia biur nieruchomości nie ma własnej strony.",
+   "message": "Własna strona = własny kanał pozyskiwania sprzedających.",
+   "slides": [
+    {
+     "t": [
+      "Strona biura",
+      "nieruchomości."
+     ],
+     "b": "5 rzeczy, które sprawiają, że sprzedający zadzwoni właśnie do Ciebie.",
+     "kind": "cover",
+     "photo": "p887"
+    },
+    {
+     "t": [
+      "Oferty",
+      "u siebie."
+     ],
+     "b": "Katalog ofert na własnej stronie, a nie tylko link do portalu. Twoje logo, Twoje kontakty."
+    },
+    {
+     "t": [
+      "Twarze",
+      "agentów."
+     ],
+     "b": "Zdjęcie, telefon, obszar działania. Sprzedający wybiera człowieka, nie logo."
+    },
+    {
+     "t": [
+      "Formularz",
+      "„wyceń”."
+     ],
+     "b": "Krótki formularz dla osób, które chcą sprzedać. To najcenniejsze zapytania."
+    },
+    {
+     "t": [
+      "Sprzedane."
+     ],
+     "b": "Sekcja zrealizowanych transakcji (za zgodą klientów) buduje zaufanie lepiej niż slogan."
+    },
+    {
+     "t": [
+      "Twoje biuro",
+      "bez strony?"
+     ],
+     "b": "Przygotujemy bezpłatny projekt pierwszego ekranu. Napisz „BIURO”.",
+     "kind": "cta"
+    }
+   ],
+   "caption": "Według danych z Google Maps (Scrap.io, lipiec 2026) około 38% biur nieruchomości w Polsce nie ma własnej strony.\n\nTo szansa: sprzedający szuka agenta w Google i wybiera tego, którego zobaczy.\n\nNapisz „BIURO”, a przygotujemy bezpłatny projekt pierwszego ekranu Twojej strony.\n\n#nieruchomości #biuronieruchomości #agentnieruchomości #stronainternetowa",
+   "cta": "Napisz „BIURO”.",
+   "visual": "Okładka: fasada bloku, slajdy typograficzne.",
+   "production": "Render z build_content.py.",
+   "file": "2027-01-16_car_nieruchomosci_*.png",
+   "status": "ARCHIVED_OLD"
+  },
+  {
+   "id": "w3-reel-google",
+   "date": "2027-01-19",
+   "format": "reel",
+   "layout": "reel",
+   "photo": "p1076",
+   "goal": "Edukacja lokalna: strona + wizytówka Google.",
+   "audience": "Usługi lokalne.",
+   "idea": "Dlaczego wizytówka Google potrzebuje strony.",
+   "hook": "Masz wizytówkę w Google, ale nie masz strony?",
+   "message": "Klient z Map klika „Witryna”. Jeśli jej nie ma, klika konkurencję.",
+   "headline": [
+    "Wizytówka Google",
+    "bez strony?"
+   ],
+   "kicker": "Lokalnie",
+   "voiceover": "Bez lektora: napisy na ekranie.",
+   "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
+   "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
+   "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
+   "caption": "Wizytówka w Google to dopiero połowa. Gdy klient klika „Witryna” i nic się nie dzieje, wraca do wyników i wybiera kogoś innego.\n\nNajprostsza strona z cennikiem, godzinami i telefonem wystarczy, żeby go zatrzymać. Wizytówka od 799 zł, domena w cenie.\n\n#wizytówkagoogle #firmalokalna #stronainternetowa",
+   "cta": "Link w bio.",
+   "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
+   "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w3-reel-google (14.5 s).",
+   "file": "2027-01-19_reel_google.mp4",
+   "status": "ARCHIVED_OLD",
+   "reel": [
+    {
+     "type": "title",
+     "dur": 2.5,
+     "kicker": "Wizytówka Google",
+     "t": [
+      "Masz wizytówkę w Google,",
+      "ale nie masz strony?"
+     ],
+     "photo": "p1076"
+    },
+    {
+     "type": "list",
+     "dur": 4.5,
+     "t": [
+      "Klient klika",
+      "„Witryna” i…"
+     ],
+     "items": [
+      "nie ma strony",
+      "trafia do konkurencji",
+      "tam widzi ceny i kontakt"
+     ]
+    },
+    {
+     "type": "phone",
+     "dur": 4.5,
+     "site": "sites/komis-auto",
+     "cap": "Strona, na którą klient trafia z Google."
+    },
+    {
+     "type": "end",
+     "dur": 3,
+     "kicker": "Bezpłatna konsultacja",
+     "t": [
+      "Wizytówka",
+      "od 799 zł."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w3-car-budowlanka",
+   "date": "2027-01-20",
+   "format": "carousel",
+   "layout": "carousel",
+   "goal": "Pozyskać niszę budownictwo / produkcja.",
+   "audience": "Firmy wykonawcze, producenci.",
+   "idea": "Realizacje sprzedają: jak pokazać je na stronie.",
+   "hook": "Pracujecie lepiej, niż wyglądacie w sieci?",
+   "message": "Strona z realizacjami to argument w każdej ofercie.",
+   "slides": [
+    {
+     "t": [
+      "Pracujecie lepiej,",
+      "niż wyglądacie w sieci?"
+     ],
+     "b": "Jak firma budowlana powinna pokazać realizacje.",
+     "kind": "cover",
+     "photo": "p616"
+    },
+    {
+     "t": [
+      "Realizacja",
+      "= historia."
+     ],
+     "b": "Zdjęcie przed, w trakcie i po. Skala, termin, miejscowość. Trzy zdania zamiast galerii bez opisu."
+    },
+    {
+     "t": [
+      "Filtry."
+     ],
+     "b": "Hale, domy, wykończenia. Inwestor od razu znajduje to, co go interesuje."
+    },
+    {
+     "t": [
+      "Wersja",
+      "angielska."
+     ],
+     "b": "Dla producentów i podwykonawców z zagranicy to często warunek rozmowy."
+    },
+    {
+     "t": [
+      "Link",
+      "do oferty."
+     ],
+     "b": "Strona z realizacjami to załącznik do każdej oferty przetargowej. Jeden link zamiast PDF-a."
+    },
+    {
+     "t": [
+      "Zróbmy to przed",
+      "kolejnym przetargiem."
+     ],
+     "b": "Strona firmowa z realizacjami od 1 199 zł. Umów 20 minut rozmowy.",
+     "kind": "cta"
+    }
+   ],
+   "caption": "W budownictwie i produkcji klient sprawdza wykonawcę, zanim odbierze telefon. Najmocniejszy argument to realizacje, ale tylko wtedy, gdy są dobrze opisane.\n\nPrzed, w trakcie, po. Skala i termin. Do tego wersja angielska, jeśli pracujecie z zagranicą.\n\nUmów 20 minut rozmowy: link w bio.\n\n#budownictwo #firmabudowlana #produkcja #stronainternetowa",
+   "cta": "Umów rozmowę: link w bio.",
+   "visual": "Okładka: hala przemysłowa, slajdy typograficzne.",
+   "production": "Render z build_content.py.",
+   "file": "2027-01-20_car_budowlanka_*.png",
+   "status": "ARCHIVED_OLD"
+  },
+  {
+   "id": "w3-post-wcenie",
+   "date": "2027-01-21",
+   "format": "post",
+   "layout": "list",
+   "photo": "p952",
+   "goal": "Wartość oferty: co jest w cenie każdej strony.",
+   "audience": "Osoby porównujące oferty.",
+   "idea": "Lista 6 elementów bez dopłat.",
+   "hook": "W każdej stronie, bez dopłat.",
+   "message": "Mobilna wersja, SEO, cookies, samodzielne zmiany, formularz, domena.",
+   "headline": [
+    "W każdej stronie",
+    "bez dopłat."
+   ],
+   "kicker": "Standard Szkico",
+   "list": [
+    "Wersja na telefon",
+    "Podstawy SEO",
+    "Cookies i RODO",
+    "Samodzielne zmiany cen",
+    "Działający formularz",
+    "Domena"
+   ],
+   "caption": "Porównujesz oferty na stronę? Sprawdź, czy w cenie są te rzeczy. U nas są zawsze:\n\n· wersja na telefon sprawdzana na 5 szerokościach,\n· podstawy SEO,\n· baner cookies i polityka prywatności,\n· możliwość samodzielnej zmiany cen i godzin,\n· formularz, który naprawdę wysyła zapytania,\n· domena.\n\n#stronainternetowa #rodo #seo #stronadlafirmy",
+   "cta": "Zapisz do porównania ofert.",
+   "visual": "Lista na betonie z cienkimi liniami, zdjęcie w pasie u góry.",
+   "production": "Render z build_content.py.",
+   "file": "2027-01-21_post_wcenie.png",
+   "status": "ARCHIVED_OLD"
+  },
+  {
+   "id": "w3-reel-proces",
+   "date": "2027-01-22",
+   "format": "reel",
+   "layout": "reel",
+   "photo": "p618",
+   "goal": "Zmniejszyć niepewność: jak wygląda współpraca.",
+   "audience": "Osoby rozważające zakup.",
+   "idea": "Proces od rozmowy do startu w 30 sekund (zakulisie).",
+   "hook": "Od rozmowy do gotowej strony w 3 tygodnie.",
+   "message": "Dzień 1 rozmowa, dzień 3 wycena, tydzień 1–2 projekt, tydzień 3 start.",
+   "headline": [
+    "Od rozmowy do strony",
+    "w 3 tygodnie."
+   ],
+   "kicker": "Zakulisie",
+   "voiceover": "Bez lektora: napisy na ekranie.",
+   "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
+   "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
+   "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
+   "caption": "Jak wygląda współpraca krok po kroku:\n\nDzień 1: rozmowa i lista problemów obecnej strony.\nDzień 3: kierunek i stała cena.\nTydzień 1–2: projekt i dwie rundy poprawek.\nTydzień 3: publikacja, SEO, instrukcja zmian.\n\nBez niespodzianek w fakturze. Link w bio.\n\n#procesprojektowy #webdesign #stronainternetowa",
+   "cta": "Link w bio.",
+   "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
+   "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w3-reel-proces (16 s).",
+   "file": "2027-01-22_reel_proces.mp4",
+   "status": "ARCHIVED_OLD",
+   "reel": [
+    {
+     "type": "title",
+     "dur": 2.5,
+     "kicker": "Jak pracujemy",
+     "t": [
+      "Od rozmowy",
+      "do strony w 3 tygodnie."
+     ],
+     "photo": "p618"
+    },
+    {
+     "type": "list",
+     "dur": 6,
+     "t": [
+      "Krok",
+      "po kroku."
+     ],
+     "items": [
+      "Dzień 1: bezpłatna konsultacja",
+      "Tydzień 1: projekt strony głównej",
+      "Tydzień 2: wszystkie podstrony",
+      "Tydzień 3: poprawki i start"
+     ]
+    },
+    {
+     "type": "site",
+     "dur": 4.5,
+     "site": "sites/oktan",
+     "cap": "Efekt: gotowa strona, stała cena."
+    },
+    {
+     "type": "end",
+     "dur": 3,
+     "kicker": "Bezpłatna konsultacja",
+     "t": [
+      "Zaczynamy",
+      "od rozmowy."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w3-car-case-slodowa",
+   "date": "2027-01-23",
+   "format": "carousel",
+   "layout": "carousel",
+   "goal": "Case gastronomia; zaufanie.",
+   "audience": "Bary, restauracje.",
+   "idea": "Case Słodowa: menu z przełącznikiem Burgery / Bar.",
+   "hook": "Goście szukali menu na zdjęciach z Facebooka.",
+   "message": "Menu online z przełącznikiem i statusem „otwarte teraz”.",
+   "slides": [
+    {
+     "t": [
+      "Menu, którego",
+      "nie trzeba szukać."
+     ],
+     "b": "Case: Słodowa, bar i burgery (projekt koncepcyjny).",
+     "kind": "cover",
+     "shot": "slodowa"
+    },
+    {
+     "t": [
+      "Zadanie"
+     ],
+     "b": "Lokal jest jednocześnie burgerownią i barem. Goście szukali menu na zdjęciach z Facebooka."
+    },
+    {
+     "t": [
+      "Przełącznik."
+     ],
+     "b": "Burgery / Bar: jedno dotknięcie i widzisz właściwą kartę. Ceny tekstem, nie na zdjęciu.",
+     "shot": "slodowa"
+    },
+    {
+     "t": [
+      "Otwarte",
+      "teraz?"
+     ],
+     "b": "Status liczony z godzin otwarcia. Gość wie, czy warto wyjść z domu."
+    },
+    {
+     "t": [
+      "Twój lokal",
+      "też ma menu na zdjęciu?"
+     ],
+     "b": "Wizytówka z menu od 799 zł. Link w bio.",
+     "kind": "cta"
+    }
+   ],
+   "caption": "Menu na zdjęciu z telefonu to najczęstszy błąd lokali w sieci: nie da się go przeczytać, wyszukać ani zaktualizować.\n\nW koncepcji dla baru Słodowa menu ma dwie zakładki, Burgery i Bar, a strona sama pokazuje, czy lokal jest teraz otwarty.\n\nProjekt koncepcyjny: link w bio.\n\n#gastronomia #restauracja #menuonline #stronainternetowa",
+   "cta": "Link w bio.",
+   "visual": "Zrzuty Słodowej na betonie.",
+   "production": "Render z build_content.py.",
+   "file": "2027-01-23_car_case_slodowa_*.png",
+   "status": "ARCHIVED_OLD"
+  },
+  {
+   "id": "w4-reel-restauracje",
+   "date": "2027-01-26",
+   "format": "reel",
+   "layout": "reel",
+   "photo": "p1060",
+   "goal": "Zasięg w niszy gastronomii.",
+   "audience": "Restauracje, kawiarnie, bary.",
+   "idea": "3 błędy na stronach restauracji.",
+   "hook": "3 błędy, przez które gość wybiera lokal obok.",
+   "message": "Menu w PDF, brak godzin, brak rezerwacji.",
+   "headline": [
+    "3 błędy na stronach",
+    "restauracji."
+   ],
+   "kicker": "Gastronomia",
+   "voiceover": "Bez lektora: napisy na ekranie.",
+   "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
+   "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
+   "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
+   "caption": "Trzy rzeczy, które sprawdzamy na każdej stronie lokalu:\n\n1. Menu tekstem, nie w PDF ani na zdjęciu.\n2. Aktualne godziny otwarcia.\n3. Rezerwacja albo telefon jednym dotknięciem.\n\nTwój lokal ma któryś z tych problemów? Wizytówka z menu od 799 zł.\n\n#restauracja #kawiarnia #gastronomia #stronainternetowa",
+   "cta": "Link w bio.",
+   "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
+   "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w4-reel-restauracje (13.5 s).",
+   "file": "2027-01-26_reel_restauracje.mp4",
+   "status": "ARCHIVED_OLD",
+   "reel": [
+    {
+     "type": "title",
+     "dur": 2.5,
+     "kicker": "Gastronomia",
+     "t": [
+      "3 błędy, przez które",
+      "gość wybiera lokal obok."
+     ],
+     "photo": "p1060"
+    },
+    {
+     "type": "list",
+     "dur": 5,
+     "t": [
+      "Strona lokalu",
+      "bez tego traci gości."
+     ],
+     "items": [
+      "Menu w PDF do powiększania",
+      "Godziny trudne do znalezienia",
+      "Brak przycisku rezerwacji"
+     ]
+    },
+    {
+     "type": "text",
+     "dur": 3,
+     "t": [
+      "Menu, godziny i rezerwacja",
+      "na pierwszym ekranie."
+     ],
+     "b": "Tak projektujemy strony lokali."
+    },
+    {
+     "type": "end",
+     "dur": 3,
+     "kicker": "Bezpłatna konsultacja",
+     "t": [
+      "Twój lokal",
+      "następny?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w4-car-formularz",
+   "date": "2027-01-27",
+   "format": "carousel",
+   "layout": "carousel",
+   "goal": "Edukacja: konwersja strony.",
+   "audience": "Wszystkie nisze.",
+   "idea": "Formularz, który nie ginie: jak zapytanie trafia do Ciebie.",
+   "hook": "Twój formularz kontaktowy może nie działać od miesięcy.",
+   "message": "Sprawdź go dziś, ustaw powiadomienia i alternatywę.",
+   "slides": [
+    {
+     "t": [
+      "Twój formularz",
+      "może nie działać."
+     ],
+     "b": "I możesz o tym nie wiedzieć od miesięcy. Sprawdź w 2 minuty.",
+     "kind": "cover",
+     "photo": "p952"
+    },
+    {
+     "t": [
+      "Wyślij test."
+     ],
+     "b": "Wypełnij formularz na swojej stronie i sprawdź skrzynkę. Także folder spam."
+    },
+    {
+     "t": [
+      "Mniej pól."
+     ],
+     "b": "Imię, telefon lub e-mail, wiadomość. Każde dodatkowe pole to mniej zapytań."
+    },
+    {
+     "t": [
+      "Plan B."
+     ],
+     "b": "Obok formularza: telefon i WhatsApp. Nie każdy lubi pisać."
+    },
+    {
+     "t": [
+      "Potwierdzenie."
+     ],
+     "b": "Po wysłaniu jasny komunikat i czas odpowiedzi. Klient wie, że nie trafił w próżnię."
+    },
+    {
+     "t": [
+      "Sprawdzimy",
+      "Twój formularz."
+     ],
+     "b": "W bezpłatnym audycie testujemy też formularz. Link w bio.",
+     "kind": "cta"
+    }
+   ],
+   "caption": "Zrób dziś test: wypełnij formularz na swojej stronie i sprawdź skrzynkę.\n\nZaskakująco często zapytania lądują w spamie albo w ogóle nie dochodzą, bo zmieniło się hasło do poczty lub wtyczka przestała działać.\n\nW bezpłatnym audycie sprawdzamy także formularz. Link w bio.\n\n#formularzkontaktowy #stronainternetowa #ux",
+   "cta": "Link w bio.",
+   "visual": "Okładka: łuki architektury z dołu.",
+   "production": "Render z build_content.py.",
+   "file": "2027-01-27_car_formularz_*.png",
+   "status": "ARCHIVED_OLD"
+  },
+  {
+   "id": "w4-post-konsultacja",
+   "date": "2027-01-28",
+   "format": "post",
+   "layout": "photo",
+   "photo": "p1031",
+   "goal": "Bezpośrednia oferta lead magnetu.",
+   "audience": "Firmy ze starą stroną.",
+   "idea": "Bezpłatna konsultacja: co dostajesz.",
+   "hook": "Bezpłatna konsultacja.",
+   "message": "Lista konkretnych poprawek w 2 dni robocze, bez zobowiązań.",
+   "headline": [
+    "Bezpłatna",
+    "konsultacja."
+   ],
+   "kicker": "20 minut, bez zobowiązań",
+   "caption": "20 minut rozmowy o Twojej firmie i klientach. Powiemy, jakiej strony potrzebujesz, co zrobić z obecną i ile to będzie kosztować. Stała cena, przed startem.\n\nBez zobowiązań i bez sprzedawania na siłę. Jeśli wystarczą drobne zmiany, tak powiemy.\n\nLink w bio albo wiadomość „STRONA”.\n\n#konsultacja #stronainternetowa #redesign",
+   "cta": "Wiadomość „STRONA” lub link w bio.",
+   "visual": "Zdjęcie wieżowca z dołu, nagłówek, narożniki kadru.",
+   "production": "Render z build_content.py.",
+   "file": "2027-01-28_post_konsultacja.png",
+   "status": "ARCHIVED_OLD"
+  },
+  {
+   "id": "w4-reel-kalkulator",
+   "date": "2027-01-29",
+   "format": "reel",
+   "layout": "reel",
+   "photo": "p893",
+   "goal": "Zaprosić na stronę Szkico (kalkulator).",
+   "audience": "Osoby gotowe do zakupu.",
+   "idea": "Nagranie ekranu kalkulatora: wybierasz pakiet, widzisz cenę, wysyłasz zestawienie.",
+   "hook": "Policz cenę strony w 20 sekund.",
+   "message": "Kalkulator na stronie Szkico wysyła zestawienie jednym kliknięciem.",
+   "headline": [
+    "Policz cenę strony",
+    "w 20 sekund."
+   ],
+   "kicker": "Kalkulator",
+   "voiceover": "Bez lektora: napisy na ekranie.",
+   "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
+   "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
+   "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
+   "caption": "Nie lubisz pytać o cenę? Policz ją sam.\n\nNa naszej stronie wybierasz pakiet, liczbę podstron i dodatki, a kalkulator pokazuje kwotę. Zestawienie wysyłasz jednym kliknięciem.\n\nLink w bio.\n\n#cenastrony #stronainternetowa #kalkulator",
+   "cta": "Link w bio.",
+   "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
+   "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w4-reel-kalkulator (15 s).",
+   "file": "2027-01-29_reel_kalkulator.mp4",
+   "status": "ARCHIVED_OLD",
+   "reel": [
+    {
+     "type": "title",
+     "dur": 2.5,
+     "kicker": "Cennik Szkico",
+     "t": [
+      "Policz cenę strony",
+      "w 20 sekund."
+     ],
+     "photo": "p893"
+    },
+    {
+     "type": "site",
+     "dur": 5.5,
+     "site": "sites/szkico/uslugi",
+     "cap": "Kalkulator na stronie: pakiet, podstrony, dodatki."
+    },
+    {
+     "type": "list",
+     "dur": 4,
+     "t": [
+      "Ceny",
+      "od 499 zł."
+     ],
+     "items": [
+      "Landing page 499 zł",
+      "Wizytówka 799 zł",
+      "Strona firmowa 1 199 zł"
+     ]
+    },
+    {
+     "type": "end",
+     "dur": 3,
+     "kicker": "Kalkulator na stronie",
+     "t": [
+      "Wyślij zestawienie,",
+      "odpiszemy w dzień."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w4-car-faq",
+   "date": "2027-01-30",
+   "format": "carousel",
+   "layout": "carousel",
+   "goal": "Obsłużyć obiekcje przed zakupem.",
+   "audience": "Osoby gotowe do zakupu.",
+   "idea": "5 pytań przed zamówieniem strony.",
+   "hook": "Zanim zamówisz stronę, zapytaj o to.",
+   "message": "Odpowiedzi Szkico na najczęstsze pytania.",
+   "slides": [
+    {
+     "t": [
+      "Zanim zamówisz",
+      "stronę, zapytaj o to."
+     ],
+     "b": "5 pytań, które warto zadać każdemu wykonawcy. Z naszymi odpowiedziami.",
+     "kind": "cover",
+     "photo": "p983"
+    },
+    {
+     "t": [
+      "Czy domena",
+      "jest moja?"
+     ],
+     "b": "Powinna być zarejestrowana na Ciebie. U nas jest w cenie i na Twoje dane."
+    },
+    {
+     "t": [
+      "Czy sam zmienię",
+      "ceny?"
+     ],
+     "b": "Tak. Ceny, godziny i kontakt są w jednym pliku lub panelu, z instrukcją."
+    },
+    {
+     "t": [
+      "Ile kosztuje",
+      "utrzymanie?"
+     ],
+     "b": "Prosta strona może działać bez opłat za serwer. Koszt omawiamy przed startem."
+    },
+    {
+     "t": [
+      "Co, jeśli",
+      "się rozstaniemy?"
+     ],
+     "b": "Dostajesz wszystkie pliki i dostępy. Nie uzależniamy klienta od siebie."
+    },
+    {
+     "t": [
+      "Masz inne",
+      "pytanie?"
+     ],
+     "b": "Napisz. Odpowiadamy zwykle w ciągu dnia roboczego.",
+     "kind": "cta"
+    }
+   ],
+   "caption": "Pytania, które warto zadać każdemu, kto ma robić Twoją stronę. Odpowiedzi powinny być konkretne.\n\nNajważniejsze: na kogo jest zarejestrowana domena i czy dostaniesz wszystkie pliki, jeśli zmienisz wykonawcę.\n\nZapisz na później.\n\n#stronainternetowa #porady #stronadlafirmy",
+   "cta": "Zapisz na później.",
+   "visual": "Okładka: ciemna architektura.",
+   "production": "Render z build_content.py.",
+   "file": "2027-01-30_car_faq_*.png",
+   "status": "ARCHIVED_OLD"
+  },
+  {
+   "id": "w5-reel-zmiany",
+   "date": "2027-02-02",
+   "format": "reel",
+   "layout": "reel",
+   "photo": "p621",
+   "goal": "Różnica konkurencyjna: niezależność klienta.",
+   "audience": "Firmy, które zmieniają ceny i godziny.",
+   "idea": "Zmiana ceny na stronie w 30 sekund bez programisty.",
+   "hook": "Zmieniasz cenę i czekasz tydzień na programistę?",
+   "message": "U nas ceny zmieniasz sam w jednym pliku lub panelu.",
+   "headline": [
+    "Zmień cenę",
+    "bez programisty."
+   ],
+   "kicker": "Samodzielne zmiany",
+   "voiceover": "Bez lektora: napisy na ekranie.",
+   "music": "HoliznaCC0 „Not It (Lofi)”, CC0 (studio/video/music).",
+   "sfx": "Whoosh na każdym cięciu, pop przy punktach listy, riser przed planszą, uderzenie na planszy, pop na przycisku.",
+   "edit": "Generator studio/tools/reel.js: pierwsza klatka = okładka, napisy pod ekranem, bez ramek i kropki REC, Jost, około −14 LUFS.",
+   "caption": "Strona ma pracować dla Ciebie, a nie uzależniać od wykonawcy.\n\nCeny, godziny otwarcia i dane kontaktowe trzymamy w jednym miejscu, które zmieniasz sam. Dostajesz krótką instrukcję.\n\n#stronainternetowa #cms #stronadlafirmy",
+   "cta": "Link w bio.",
+   "visual": "Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).",
+   "production": "Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w5-reel-zmiany (13 s).",
+   "file": "2027-02-02_reel_zmiany.mp4",
+   "status": "ARCHIVED_OLD",
+   "reel": [
+    {
+     "type": "title",
+     "dur": 2.5,
+     "kicker": "Opieka",
+     "t": [
+      "Zmieniasz cenę i czekasz",
+      "tydzień na programistę?"
+     ],
+     "photo": "p621"
+    },
+    {
+     "type": "text",
+     "dur": 3,
+     "t": [
+      "Ceny, menu, godziny",
+      "zmieniasz sam."
+     ],
+     "b": "Jeden plik z danymi albo prosty panel."
+    },
+    {
+     "type": "site",
+     "dur": 4.5,
+     "site": "sites/szkico/uslugi",
+     "cap": "Ceny na stronie biorą się z jednego pliku."
+    },
+    {
+     "type": "end",
+     "dur": 3,
+     "kicker": "Bezpłatna konsultacja",
+     "t": [
+      "Większe zmiany:",
+      "50 zł za godzinę."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n1-car-fanpage",
+   "date": "2026-12-18",
+   "format": "carousel",
+   "layout": "carousel",
+   "goal": "Zasięg i zapisy: dlaczego sam fanpage nie wystarcza.",
+   "audience": "Właściciele firm z samym Facebookiem.",
+   "idea": "5 rzeczy, których fanpage nie zrobi.",
+   "hook": "Masz fanpage. Po co Ci strona?",
+   "message": "Strona otwiera się każdemu i należy do Ciebie.",
+   "slides": [
+    {
+     "t": [
+      "Masz fanpage.",
+      "Po co Ci strona?"
+     ],
+     "b": "5 rzeczy, których Facebook za Ciebie nie zrobi.",
+     "kind": "cover",
+     "photo": "p983"
+    },
+    {
+     "t": [
+      "Otwiera się",
+      "bez logowania"
+     ],
+     "b": "Klient bez konta od razu widzi ceny i kontakt. Bez okna „Zaloguj się”."
+    },
+    {
+     "t": [
+      "Znajdzie Cię",
+      "w Google"
+     ],
+     "b": "Strona pojawia się w wynikach na hasła z Twojej branży i miasta."
+    },
+    {
+     "t": [
+      "Cennik nie ginie",
+      "w postach"
+     ],
+     "b": "Ceny i godziny są w jednym miejscu, a nie w poście sprzed roku."
+    },
+    {
+     "t": [
+      "Adres należy",
+      "do Ciebie"
+     ],
+     "b": "Domena jest Twoja. Zasięgi na Facebooku zmienia algorytm, adres strony zostaje."
+    },
+    {
+     "t": [
+      "Otworzy ją",
+      "każdy"
+     ],
+     "b": "Link dasz w Google, na paragonie i w SMS. Działa na każdym telefonie."
+    },
+    {
+     "t": [
+      "Strona od",
+      "499 zł"
+     ],
+     "b": "Gotowa do tygodnia, domena w cenie.",
+     "kind": "cta"
+    }
+   ],
+   "caption": "Masz fanpage. Po co Ci strona?\n\nFacebook jest dobry do postów, ale nie zastąpi strony: klient bez konta nie zobaczy cennika, Google nie pokaże Cię na hasła z branży, a ceny giną w starych postach. Strona otwiera się każdemu i adres należy do Ciebie.\n\nZapisz albo wyślij komuś, kto ma tylko fanpage.\n\n#stronainternetowa #stronadlafirmy #facebook #małafirma #szkico",
+   "cta": "Zapisz albo wyślij.",
+   "visual": "Okładka: ciemna architektura.",
+   "production": "Render z build_content.py.",
+   "file": "2026-12-18_car_fanpage_*.png",
+   "status": "READY_TO_PUBLISH"
+  }
+ ],
+ "stories": [
+  {
+   "week": 1,
+   "days": "pon/śr/pt",
+   "series": [
+    "Ankieta: „Twoja strona ma cennik?” Tak / Nie → odpowiedź z wynikami i link do karuzeli",
+    "Zakulisie: biurko, projekt na ekranie, pytanie „co projektować dalej: restauracja czy detailing?”",
+    "Przypomnienie o bezpłatnej konsultacji: naklejka linku do kontaktu"
+   ]
+  },
+  {
+   "week": 2,
+   "days": "pon/śr/pt",
+   "series": [
+    "Quiz: „Ile kosztuje strona firmowa u nas?” 3 odpowiedzi → odpowiedź 1 199 zł",
+    "Przed publikacją: fragment projektu z rozmytymi danymi klienta",
+    "Pytanie otwarte: „Co Cię irytuje na stronach firm?”"
+   ]
+  },
+  {
+   "week": 3,
+   "days": "pon/śr/pt",
+   "series": [
+    "Konsultacja w pigułce: anonimowa strona (za zgodą lub fikcyjna), 3 wskazówki",
+    "Proces: kalendarz projektu tygodnia",
+    "Link do realizacji Słodowa"
+   ]
+  },
+  {
+   "week": 4,
+   "days": "pon/śr/pt",
+   "series": [
+    "Ankieta: „Formularz na Twojej stronie działa?” Sprawdziłem / Nie wiem",
+    "Zakulisie: kod i test na 5 szerokościach",
+    "Podsumowanie miesiąca: najczęstsze pytania + link do FAQ"
+   ]
+  }
+ ]
 }

@@ -8,25 +8,26 @@ Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = pr
 |---|---|---|---|---|---|
 | 2027-01-04 | post | Od szkicu do strony. | Przedstawić markę i ofertę; pierwszy post w siatce profilu. | PUBLISHED | `2027-01-04_post_intro.png` |
 | 2027-01-05 | reel | Otwórz teraz swoją stronę na telefonie. | Zasięg i rozpoznanie problemu: właściciel sam sprawdza swoją stronę. | PUBLISHED | `2027-01-05_reel_telefon.mp4` |
-| 2027-01-06 | carousel | Klient daje Twojej stronie 10 sekund. | Zapisania i udostępnienia; edukacja, która pozycjonuje eksperta. | MANUAL | `2027-01-06_car_10s_*.png` |
-| 2027-01-07 | reel | Strona dla wynajmu aut sportowych. 15 sekund. | Pokazać jakość realizacji (portfolio w ruchu). | MANUAL | `2027-01-07_reel_oktan.mp4` |
-| 2027-01-09 | carousel | Jak sprzedać wynajem auta za 1 190 zł na dobę? | Zaufanie: pokazać sposób myślenia (zadanie → rozwiązanie). | MANUAL | `2027-01-09_car_case_oktan_*.png` |
+| 2027-01-06 | carousel | Klient daje Twojej stronie 10 sekund. | Zapisania i udostępnienia; edukacja, która pozycjonuje eksperta. | PUBLISHED | `2027-01-06_car_10s_*.png` |
+| 2027-01-07 | reel | Strona dla wynajmu aut sportowych. 15 sekund. | Pokazać jakość realizacji (portfolio w ruchu). | ARCHIVED_OLD | `2027-01-07_reel_oktan.mp4` |
+| 2027-01-09 | carousel | Jak sprzedać wynajem auta za 1 190 zł na dobę? | Zaufanie: pokazać sposób myślenia (zadanie → rozwiązanie). | ARCHIVED_OLD | `2027-01-09_car_case_oktan_*.png` |
 | 2027-01-12 | reel | Za co płacisz, kupując stronę za 1 199 zł? | Usunąć barierę ceny; przyciągnąć osoby gotowe do zakupu. | MANUAL | `2027-01-12_reel_cena.mp4` |
-| 2027-01-13 | carousel | Boisz się, że nowa strona zniknie z Google? | Usunąć obawę przed redesignem (utrata Google). | MANUAL | `2027-01-13_car_redesign_*.png` |
-| 2027-01-14 | post | Ile kosztuje strona? Bez „zależy”. | Konkretna oferta z cenami; post do przypięcia. | MANUAL | `2027-01-14_post_cennik.png` |
-| 2027-01-15 | reel | Klient detailingu pyta o cenę w wiadomości? Niech strona odpowie. | Pozyskać niszę auto (detailing). | MANUAL | `2027-01-15_reel_polysk.mp4` |
-| 2027-01-16 | carousel | Ponad jedna trzecia biur nieruchomości nie ma własnej strony. | Pozyskać niszę nieruchomości. | READY_TO_PUBLISH | `2027-01-16_car_nieruchomosci_*.png` |
-| 2027-01-19 | reel | Masz wizytówkę w Google, ale nie masz strony? | Edukacja lokalna: strona + wizytówka Google. | READY_TO_PUBLISH | `2027-01-19_reel_google.mp4` |
-| 2027-01-20 | carousel | Pracujecie lepiej, niż wyglądacie w sieci? | Pozyskać niszę budownictwo / produkcja. | READY_TO_PUBLISH | `2027-01-20_car_budowlanka_*.png` |
-| 2027-01-21 | post | W każdej stronie, bez dopłat. | Wartość oferty: co jest w cenie każdej strony. | READY_TO_PUBLISH | `2027-01-21_post_wcenie.png` |
-| 2027-01-22 | reel | Od rozmowy do gotowej strony w 3 tygodnie. | Zmniejszyć niepewność: jak wygląda współpraca. | READY_TO_PUBLISH | `2027-01-22_reel_proces.mp4` |
-| 2027-01-23 | carousel | Goście szukali menu na zdjęciach z Facebooka. | Case gastronomia; zaufanie. | READY_TO_PUBLISH | `2027-01-23_car_case_slodowa_*.png` |
-| 2027-01-26 | reel | 3 błędy, przez które gość wybiera lokal obok. | Zasięg w niszy gastronomii. | READY_TO_PUBLISH | `2027-01-26_reel_restauracje.mp4` |
-| 2027-01-27 | carousel | Twój formularz kontaktowy może nie działać od miesięcy. | Edukacja: konwersja strony. | READY_TO_PUBLISH | `2027-01-27_car_formularz_*.png` |
-| 2027-01-28 | post | Bezpłatna konsultacja. | Bezpośrednia oferta lead magnetu. | READY_TO_PUBLISH | `2027-01-28_post_konsultacja.png` |
-| 2027-01-29 | reel | Policz cenę strony w 20 sekund. | Zaprosić na stronę Szkico (kalkulator). | READY_TO_PUBLISH | `2027-01-29_reel_kalkulator.mp4` |
-| 2027-01-30 | carousel | Zanim zamówisz stronę, zapytaj o to. | Obsłużyć obiekcje przed zakupem. | READY_TO_PUBLISH | `2027-01-30_car_faq_*.png` |
-| 2027-02-02 | reel | Zmieniasz cenę i czekasz tydzień na programistę? | Różnica konkurencyjna: niezależność klienta. | READY_TO_PUBLISH | `2027-02-02_reel_zmiany.mp4` |
+| 2027-01-13 | carousel | Boisz się, że nowa strona zniknie z Google? | Usunąć obawę przed redesignem (utrata Google). | ARCHIVED_OLD | `2027-01-13_car_redesign_*.png` |
+| 2027-01-14 | post | Ile kosztuje strona? Bez „zależy”. | Konkretna oferta z cenami; post do przypięcia. | ARCHIVED_OLD | `2027-01-14_post_cennik.png` |
+| 2027-01-15 | reel | Klient detailingu pyta o cenę w wiadomości? Niech strona odpowie. | Pozyskać niszę auto (detailing). | ARCHIVED_OLD | `2027-01-15_reel_polysk.mp4` |
+| 2027-01-16 | carousel | Ponad jedna trzecia biur nieruchomości nie ma własnej strony. | Pozyskać niszę nieruchomości. | ARCHIVED_OLD | `2027-01-16_car_nieruchomosci_*.png` |
+| 2027-01-19 | reel | Masz wizytówkę w Google, ale nie masz strony? | Edukacja lokalna: strona + wizytówka Google. | ARCHIVED_OLD | `2027-01-19_reel_google.mp4` |
+| 2027-01-20 | carousel | Pracujecie lepiej, niż wyglądacie w sieci? | Pozyskać niszę budownictwo / produkcja. | ARCHIVED_OLD | `2027-01-20_car_budowlanka_*.png` |
+| 2027-01-21 | post | W każdej stronie, bez dopłat. | Wartość oferty: co jest w cenie każdej strony. | ARCHIVED_OLD | `2027-01-21_post_wcenie.png` |
+| 2027-01-22 | reel | Od rozmowy do gotowej strony w 3 tygodnie. | Zmniejszyć niepewność: jak wygląda współpraca. | ARCHIVED_OLD | `2027-01-22_reel_proces.mp4` |
+| 2027-01-23 | carousel | Goście szukali menu na zdjęciach z Facebooka. | Case gastronomia; zaufanie. | ARCHIVED_OLD | `2027-01-23_car_case_slodowa_*.png` |
+| 2027-01-26 | reel | 3 błędy, przez które gość wybiera lokal obok. | Zasięg w niszy gastronomii. | ARCHIVED_OLD | `2027-01-26_reel_restauracje.mp4` |
+| 2027-01-27 | carousel | Twój formularz kontaktowy może nie działać od miesięcy. | Edukacja: konwersja strony. | ARCHIVED_OLD | `2027-01-27_car_formularz_*.png` |
+| 2027-01-28 | post | Bezpłatna konsultacja. | Bezpośrednia oferta lead magnetu. | ARCHIVED_OLD | `2027-01-28_post_konsultacja.png` |
+| 2027-01-29 | reel | Policz cenę strony w 20 sekund. | Zaprosić na stronę Szkico (kalkulator). | ARCHIVED_OLD | `2027-01-29_reel_kalkulator.mp4` |
+| 2027-01-30 | carousel | Zanim zamówisz stronę, zapytaj o to. | Obsłużyć obiekcje przed zakupem. | ARCHIVED_OLD | `2027-01-30_car_faq_*.png` |
+| 2027-02-02 | reel | Zmieniasz cenę i czekasz tydzień na programistę? | Różnica konkurencyjna: niezależność klienta. | ARCHIVED_OLD | `2027-02-02_reel_zmiany.mp4` |
+| 2026-12-18 | carousel | Masz fanpage. Po co Ci strona? | Zasięg i zapisy: dlaczego sam fanpage nie wystarcza. | READY_TO_PUBLISH | `2026-12-18_car_fanpage_*.png` |
 
 ## Stories
 - Tydzień 1 (pon/śr/pt): Ankieta: „Twoja strona ma cennik?” Tak / Nie → odpowiedź z wynikami i link do karuzeli · Zakulisie: biurko, projekt na ekranie, pytanie „co projektować dalej: restauracja czy detailing?” · Przypomnienie o bezpłatnej konsultacji: naklejka linku do kontaktu
@@ -113,7 +114,7 @@ Napisz w wiadomości „STRONA”, a umówimy bezpłatną konsultację i powiemy
 - **CTA:** Zapisz post. Bezpłatna konsultacja: link w bio.
 - **Wizual:** Okładka ze zdjęciem, slajdy typograficzne na betonie, licznik slajdów w Jost.
 - **Produkcja:** Render 7 slajdów z build_content.py.
-- **Plik:** `2027-01-06_car_10s_*.png` · **Status:** MANUAL
+- **Plik:** `2027-01-06_car_10s_*.png` · **Status:** PUBLISHED
 
 **Slajdy:**
 1. Klient daje Twojej stronie 10 sekund.: Oto pięć rzeczy, które sprawdza w tym czasie.
@@ -147,7 +148,7 @@ Chcesz, żebyśmy spojrzeli na Twoją stronę? Bezpłatna konsultacja: link w bi
 - **CTA:** Zobacz stronę: link w bio.
 - **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
 - **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w1-reel-oktan (16 s).
-- **Plik:** `2027-01-07_reel_oktan.mp4` · **Status:** MANUAL
+- **Plik:** `2027-01-07_reel_oktan.mp4` · **Status:** ARCHIVED_OLD
 
 **Scenariusz (sceny reel.js):**
 
@@ -187,7 +188,7 @@ Strona działa, możesz ją otworzyć: link w bio, zakładka Realizacje.
 - **CTA:** Strona firmowa od 1 199 zł: link w bio.
 - **Wizual:** Zrzuty strony OKTAN na betonie, typografia.
 - **Produkcja:** Render 5 slajdów z build_content.py (zrzuty z sites/portfolio).
-- **Plik:** `2027-01-09_car_case_oktan_*.png` · **Status:** MANUAL
+- **Plik:** `2027-01-09_car_case_oktan_*.png` · **Status:** ARCHIVED_OLD
 
 **Slajdy:**
 1. Jak zaprojektować stronę dla drogiej usługi?: Case: OKTAN, wynajem aut sportowych (projekt koncepcyjny).
@@ -262,7 +263,7 @@ Cenę znasz przed startem. Policz swoją w kalkulatorze: link w bio.
 - **CTA:** Bezpłatna konsultacja: link w bio.
 - **Wizual:** Okładka ze zdjęciem mostu od spodu, slajdy typograficzne.
 - **Produkcja:** Render z build_content.py.
-- **Plik:** `2027-01-13_car_redesign_*.png` · **Status:** MANUAL
+- **Plik:** `2027-01-13_car_redesign_*.png` · **Status:** ARCHIVED_OLD
 
 **Slajdy:**
 1. Nowa strona, stare miejsce w Google.: Jak robimy redesign bez utraty pozycji. 4 kroki.
@@ -295,7 +296,7 @@ Masz starą stronę i chcesz wiedzieć, co z nią zrobić? Bezpłatna konsultacj
 - **CTA:** Kalkulator: link w bio.
 - **Wizual:** Grafitowe tło, cennik w wierszach z cienkimi liniami, logo.
 - **Produkcja:** Render z build_content.py.
-- **Plik:** `2027-01-14_post_cennik.png` · **Status:** MANUAL
+- **Plik:** `2027-01-14_post_cennik.png` · **Status:** ARCHIVED_OLD
 
 **Opis (PL):**
 
@@ -326,7 +327,7 @@ Przypinamy ten post. Dokładną wycenę policzysz w kalkulatorze: link w bio.
 - **CTA:** Zobacz koncepcję: link w bio.
 - **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
 - **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w2-reel-polysk (17 s).
-- **Plik:** `2027-01-15_reel_polysk.mp4` · **Status:** MANUAL
+- **Plik:** `2027-01-15_reel_polysk.mp4` · **Status:** ARCHIVED_OLD
 
 **Scenariusz (sceny reel.js):**
 
@@ -364,7 +365,7 @@ Projekt koncepcyjny, strona działa: link w bio.
 - **CTA:** Napisz „BIURO”.
 - **Wizual:** Okładka: fasada bloku, slajdy typograficzne.
 - **Produkcja:** Render z build_content.py.
-- **Plik:** `2027-01-16_car_nieruchomosci_*.png` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-16_car_nieruchomosci_*.png` · **Status:** ARCHIVED_OLD
 
 **Slajdy:**
 1. Strona biura nieruchomości.: 5 rzeczy, które sprawiają, że sprzedający zadzwoni właśnie do Ciebie.
@@ -397,7 +398,7 @@ Napisz „BIURO”, a przygotujemy bezpłatny projekt pierwszego ekranu Twojej s
 - **CTA:** Link w bio.
 - **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
 - **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w3-reel-google (14.5 s).
-- **Plik:** `2027-01-19_reel_google.mp4` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-19_reel_google.mp4` · **Status:** ARCHIVED_OLD
 
 **Scenariusz (sceny reel.js):**
 
@@ -432,7 +433,7 @@ Najprostsza strona z cennikiem, godzinami i telefonem wystarczy, żeby go zatrzy
 - **CTA:** Umów rozmowę: link w bio.
 - **Wizual:** Okładka: hala przemysłowa, slajdy typograficzne.
 - **Produkcja:** Render z build_content.py.
-- **Plik:** `2027-01-20_car_budowlanka_*.png` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-20_car_budowlanka_*.png` · **Status:** ARCHIVED_OLD
 
 **Slajdy:**
 1. Pracujecie lepiej, niż wyglądacie w sieci?: Jak firma budowlana powinna pokazać realizacje.
@@ -465,7 +466,7 @@ Umów 20 minut rozmowy: link w bio.
 - **CTA:** Zapisz do porównania ofert.
 - **Wizual:** Lista na betonie z cienkimi liniami, zdjęcie w pasie u góry.
 - **Produkcja:** Render z build_content.py.
-- **Plik:** `2027-01-21_post_wcenie.png` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-21_post_wcenie.png` · **Status:** ARCHIVED_OLD
 
 **Opis (PL):**
 
@@ -493,7 +494,7 @@ Porównujesz oferty na stronę? Sprawdź, czy w cenie są te rzeczy. U nas są z
 - **CTA:** Link w bio.
 - **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
 - **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w3-reel-proces (16 s).
-- **Plik:** `2027-01-22_reel_proces.mp4` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-22_reel_proces.mp4` · **Status:** ARCHIVED_OLD
 
 **Scenariusz (sceny reel.js):**
 
@@ -533,7 +534,7 @@ Bez niespodzianek w fakturze. Link w bio.
 - **CTA:** Link w bio.
 - **Wizual:** Zrzuty Słodowej na betonie.
 - **Produkcja:** Render z build_content.py.
-- **Plik:** `2027-01-23_car_case_slodowa_*.png` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-23_car_case_slodowa_*.png` · **Status:** ARCHIVED_OLD
 
 **Slajdy:**
 1. Menu, którego nie trzeba szukać.: Case: Słodowa, bar i burgery (projekt koncepcyjny).
@@ -565,7 +566,7 @@ Projekt koncepcyjny: link w bio.
 - **CTA:** Link w bio.
 - **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
 - **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w4-reel-restauracje (13.5 s).
-- **Plik:** `2027-01-26_reel_restauracje.mp4` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-26_reel_restauracje.mp4` · **Status:** ARCHIVED_OLD
 
 **Scenariusz (sceny reel.js):**
 
@@ -604,7 +605,7 @@ Twój lokal ma któryś z tych problemów? Wizytówka z menu od 799 zł.
 - **CTA:** Link w bio.
 - **Wizual:** Okładka: łuki architektury z dołu.
 - **Produkcja:** Render z build_content.py.
-- **Plik:** `2027-01-27_car_formularz_*.png` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-27_car_formularz_*.png` · **Status:** ARCHIVED_OLD
 
 **Slajdy:**
 1. Twój formularz może nie działać.: I możesz o tym nie wiedzieć od miesięcy. Sprawdź w 2 minuty.
@@ -637,7 +638,7 @@ W bezpłatnym audycie sprawdzamy także formularz. Link w bio.
 - **CTA:** Wiadomość „STRONA” lub link w bio.
 - **Wizual:** Zdjęcie wieżowca z dołu, nagłówek, narożniki kadru.
 - **Produkcja:** Render z build_content.py.
-- **Plik:** `2027-01-28_post_konsultacja.png` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-28_post_konsultacja.png` · **Status:** ARCHIVED_OLD
 
 **Opis (PL):**
 
@@ -662,7 +663,7 @@ Link w bio albo wiadomość „STRONA”.
 - **CTA:** Link w bio.
 - **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
 - **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w4-reel-kalkulator (15 s).
-- **Plik:** `2027-01-29_reel_kalkulator.mp4` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-29_reel_kalkulator.mp4` · **Status:** ARCHIVED_OLD
 
 **Scenariusz (sceny reel.js):**
 
@@ -699,7 +700,7 @@ Link w bio.
 - **CTA:** Zapisz na później.
 - **Wizual:** Okładka: ciemna architektura.
 - **Produkcja:** Render z build_content.py.
-- **Plik:** `2027-01-30_car_faq_*.png` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-01-30_car_faq_*.png` · **Status:** ARCHIVED_OLD
 
 **Slajdy:**
 1. Zanim zamówisz stronę, zapytaj o to.: 5 pytań, które warto zadać każdemu wykonawcy. Z naszymi odpowiedziami.
@@ -732,7 +733,7 @@ Zapisz na później.
 - **CTA:** Link w bio.
 - **Wizual:** Okładka = pierwsza klatka rolki (nagłówek widoczny od razu).
 - **Produkcja:** Automatycznie: node studio/tools/reel.js plan studio/content/plan-30.json w5-reel-zmiany (13 s).
-- **Plik:** `2027-02-02_reel_zmiany.mp4` · **Status:** READY_TO_PUBLISH
+- **Plik:** `2027-02-02_reel_zmiany.mp4` · **Status:** ARCHIVED_OLD
 
 **Scenariusz (sceny reel.js):**
 
@@ -754,4 +755,38 @@ Strona ma pracować dla Ciebie, a nie uzależniać od wykonawcy.
 Ceny, godziny otwarcia i dane kontaktowe trzymamy w jednym miejscu, które zmieniasz sam. Dostajesz krótką instrukcję.
 
 #stronainternetowa #cms #stronadlafirmy
+```
+
+---
+## 2026-12-18 · CAROUSEL · Masz fanpage. Po co Ci strona?
+
+- **Cel:** Zasięg i zapisy: dlaczego sam fanpage nie wystarcza.
+- **Odbiorcy:** Właściciele firm z samym Facebookiem.
+- **Pomysł:** 5 rzeczy, których fanpage nie zrobi.
+- **Hook:** Masz fanpage. Po co Ci strona?
+- **Przekaz:** Strona otwiera się każdemu i należy do Ciebie.
+- **CTA:** Zapisz albo wyślij.
+- **Wizual:** Okładka: ciemna architektura.
+- **Produkcja:** Render z build_content.py.
+- **Plik:** `2026-12-18_car_fanpage_*.png` · **Status:** READY_TO_PUBLISH
+
+**Slajdy:**
+1. Masz fanpage. Po co Ci strona?: 5 rzeczy, których Facebook za Ciebie nie zrobi.
+2. Otwiera się bez logowania: Klient bez konta od razu widzi ceny i kontakt. Bez okna „Zaloguj się”.
+3. Znajdzie Cię w Google: Strona pojawia się w wynikach na hasła z Twojej branży i miasta.
+4. Cennik nie ginie w postach: Ceny i godziny są w jednym miejscu, a nie w poście sprzed roku.
+5. Adres należy do Ciebie: Domena jest Twoja. Zasięgi na Facebooku zmienia algorytm, adres strony zostaje.
+6. Otworzy ją każdy: Link dasz w Google, na paragonie i w SMS. Działa na każdym telefonie.
+7. Strona od 499 zł: Gotowa do tygodnia, domena w cenie.
+
+**Opis (PL):**
+
+```
+Masz fanpage. Po co Ci strona?
+
+Facebook jest dobry do postów, ale nie zastąpi strony: klient bez konta nie zobaczy cennika, Google nie pokaże Cię na hasła z branży, a ceny giną w starych postach. Strona otwiera się każdemu i adres należy do Ciebie.
+
+Zapisz albo wyślij komuś, kto ma tylko fanpage.
+
+#stronainternetowa #stronadlafirmy #facebook #małafirma #szkico
 ```
