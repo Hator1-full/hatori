@@ -38,17 +38,17 @@ sfx = [('wx/paper', .05, -6), ('whoosh_air_1', 1.15, -12), ('pop_soft_1', 1.7, -
        ('snap_a', m0 + 3.35, -10), ('wx/click', m0 + 4.42, -6), ('swipe_1', m0 + 4.6, -10),
        ('wx/click', m0 + 5.3, -6), ('wx/click', m0 + 5.72, -6), ('whoosh_fast_2', m0 + 5.88, -14),
        ('wx/click', m0 + 6.42, -6), ('wx/pop', m0 + 6.55, -8), ('wx/ding', m0 + 6.95, -6),
-       ('whoosh_air_1', A + MID + .05, -10), ('wx/paper', A + MID + B + .02, -8), ('pop_click', A + MID + B + 1.42, -6)]
+       ('drum_impact', A - .02, -8), ('whoosh_air_1', A + MID + .05, -6), ('cine_impact', A + MID + B, -6), ('wx/paper', A + MID + B + .02, -8), ('pop_click', A + MID + B + 1.42, -6)]
 ins, fa, n = [], [], 0
 for i, (k, t) in enumerate(vo):
     ins += ['-i', VO + k + '.mp3']; fa.append(f'[{n}:a]aresample=48000,loudnorm=I=-16:TP=-2,aresample=48000,adelay={int(t*1000)}:all=1[vo{i}]'); n += 1
-ins += ['-i', MUS]; fa.append(f'[{n}:a]aresample=48000,atrim=0:{DUR:.3f},loudnorm=I=-16:TP=-2,aresample=48000,afade=t=out:st={DUR-1:.2f}:d=1[mus]'); n += 1
+ins += ['-i', MUS]; fa.append(f'[{n}:a]aresample=48000,atrim=0:{DUR:.3f},loudnorm=I=-16:TP=-2,aresample=48000,volume=enable=\'between(t,{A+MID+B-.35:.2f},{A+MID+B:.2f})\':volume=0.08,afade=t=out:st={DUR-1:.2f}:d=1[mus]'); n += 1
 for i, (k, t, db) in enumerate(sfx):
-    ins += ['-i', SFX + k + '.wav']; fa.append(f'[{n}:a]aresample=48000,volume={db}dB,adelay={int(t*1000)}:all=1[s{i}]'); n += 1
+    ins += ['-i', SFX + k + '.wav']; fa.append(f'[{n}:a]aresample=48000,volume={db + 6}dB,adelay={int(t*1000)}:all=1[s{i}]'); n += 1
 fa.append(''.join(f'[vo{i}]' for i in range(len(vo))) + f'amix=inputs={len(vo)}:normalize=0,asplit=2[vox][sc]')
 fa.append('[mus][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[duck]')
 fa.append('[vox][duck]' + ''.join(f'[s{i}]' for i in range(len(sfx))) + f'amix=inputs={2+len(sfx)}:normalize=0,'
-          f'atrim=0:{DUR:.3f},loudnorm=I=-14:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.78:level=false[aout]')
+          f'atrim=0:{DUR:.3f},loudnorm=I=-14:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.66:attack=1:release=40:level=false[aout]')
 nv = sum(1 for x in v if x == '-i')
 # przesunięcie numerów wejść audio o liczbę wejść wideo
 import re
