@@ -178,7 +178,7 @@ for ob in (rig, cam):
             k.interpolation = 'SINE'
             k.easing = ('EASE_IN' if (SHOT == 'A' and i == 1) else 'EASE_OUT' if SHOT == 'B' else 'EASE_IN_OUT')
 
-sc.render.image_settings.file_format = 'PNG'
+sc.render.image_settings.file_format = 'PNG'; sc.render.use_overwrite = False; sc.render.use_placeholder = True  # wznowienie przerwanego renderu
 if ONE:
     sc.frame_set(ONE); sc.render.filepath = os.path.join(OUT, f'{SHOT}_test_{ONE:04d}.png'); bpy.ops.render.render(write_still=True)
 else:
