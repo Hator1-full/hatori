@@ -470,7 +470,9 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-godziny.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-godziny_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18118318496135066",
+      "published_at": "2026-12-16T20:14+01:00"
     },
     {
       "id": "st-test5",
