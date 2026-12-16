@@ -17,3 +17,6 @@ description: Автопилот Instagram Szkico — раз в неделю ан
 8. **Карусели** пн/ср/пт 17:13: пункты в `plan-30.json` → `nbsp.py`, `copy_lint.py`, `build_content.py --only <id>` → `ig_queue.py` (цены из `sites/szkico/data/config.js`).
 9. Очередь: mp4 в `sites/media/ig/<reel>.mp4`; обложка — только оформленная (хук + лучший кадр): строка в списке `C` в `studio/tools/reel_covers.js` → `node studio/tools/reel_covers.js <reel>` (кадр 1-й секунды как обложку не ставить), подпись `studio/publish/captions/<reel>.txt` (польская, без эмодзи, 3–5 хэштегов), пункт как у `reel-fanpage` с полем `at`. Затем `node studio/tools/ig_story.js`; глазами проверить обложки и сторис.
 10. Коммит, `git push origin HEAD:main`. Отчёт по-русски: темы, что в очереди до какой даты, что на проверке, главное из анализа конкурентов.
+
+
+Качество моушна (владелец 16.12.2026): каждый рилс — как в референсах. Перед сценой брать приёмы из раздела ИНСТРУМЕНТАРИЙ `studio/video/REFERENCES.md`; после черновика прогнать движение через скиллы `choreograph` и `review-animations` (тайминг, easing, порядок, перекрытие), вид — через `taste-skill` (без шаблона); эталон уровня — reel-499 v2.
