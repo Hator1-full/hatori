@@ -42,6 +42,7 @@ def cursor(i=''):
 
 def build(name, title, dur, css, body, js, sfx=(), music=('szegvari', 20, .3), imgs=()):
     used = [f.stem for f in (HF / 'specs').glob('*.py') if f.stem != name and f"music=('{music[0]}'" in f.read_text()]
+    used += [r for m, r in {'dancefloor-ok-all-right': 'reel-priv', 'szegvari': 'reel-zamow', 'komiku': 'reel-fanpage'}.items() if m == music[0] and r != name]
     if used: raise SystemExit(f'Muzyka {music[0]} jest już w {used}: każda rolka ma własny utwór (studio/video/music)')
     d = HF / name; a = d / 'assets'
     (a / 'sfx').mkdir(parents=True, exist_ok=True); (a / 'img').mkdir(exist_ok=True)
