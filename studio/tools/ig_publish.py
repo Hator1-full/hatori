@@ -49,7 +49,10 @@ def wait(cid, limit=600):
 
 
 def publish(it):
-    cap = it['caption']
+    cap = it.get('caption', '')
+    if it['type'] == 'STORY':  # samodzielna relacja (nie zapowiedź)
+        cid = api('POST', f'{UID}/media', media_type='STORIES', image_url=it['media'][0])['id']; wait(cid, 120)
+        return api('POST', f'{UID}/media_publish', creation_id=cid)['id']
     if it['type'] == 'IMAGE':
         cid = api('POST', f'{UID}/media', image_url=it['media'][0], caption=cap)['id']
     elif it['type'] == 'CAROUSEL':
