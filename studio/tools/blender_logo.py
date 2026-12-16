@@ -1,5 +1,5 @@
 # 3D-logo Szkico w Blenderze (CPU, Cycles): linia ołówka rysuje S, czerwony grafit ląduje na końcu, kamera obiega znak.
-#   blender -b -P studio/tools/blender_logo.py -- <out_dir> [klatka]   (bez klatki = cała animacja 90 kl. / 30 fps)
+#   blender -b -P studio/tools/blender_logo.py -- <out_dir> [klatka]   (bez klatki = cała animacja 80 kl. / 30 fps)
 import bpy, re, sys, math, os
 from mathutils import Vector
 
@@ -13,8 +13,8 @@ P = [Vector(((x - cx) / 10, -(y - cy) / 10, 0)) for x, y in pts]  # 1 j. = 10 px
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-sc.frame_start, sc.frame_end, sc.render.fps = 1, 90, 30
-sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 80
+sc.frame_start, sc.frame_end, sc.render.fps = 1, 80, 30
+sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 56
 sc.cycles.use_denoising = False; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .02; sc.cycles.max_bounces = 6; sc.render.film_transparent = False
 sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
 sc.view_settings.view_transform = 'AgX' if 'AgX' in [i.identifier for i in sc.view_settings.bl_rna.properties['view_transform'].enum_items] else 'Filmic'
@@ -43,7 +43,7 @@ cu.bevel_depth, cu.bevel_resolution, cu.use_fill_caps = .475, 8, True
 cu.bevel_factor_mapping_end = 'SPLINE'
 S = bpy.data.objects.new('S', cu); sc.collection.objects.link(S)
 S.data.materials.append(mat('grafit', lin('#1A1B1D'), .32, .6))
-for f, v in ((1, 0.0), (48, 1.0)):
+for f, v in ((1, 0.18), (42, 1.0)):
     cu.bevel_factor_end = v; cu.keyframe_insert('bevel_factor_end', frame=f)
 
 # okrągły początek linii (zamiast płaskiego cięcia)
@@ -54,7 +54,7 @@ bpy.ops.object.shade_smooth(); bpy.context.object.data.materials.append(S.data.m
 bpy.ops.mesh.primitive_uv_sphere_add(radius=.589, location=P[-1], segments=64, ring_count=32)
 dot = bpy.context.object; bpy.ops.object.shade_smooth()
 dot.data.materials.append(mat('grafit-czerwony', lin('#C2362F'), .25, .4))
-for f, s in ((44, 0.0), (52, 1.18), (57, 1.0)):
+for f, s in ((42, 0.0), (49, 1.18), (54, 1.0)):
     dot.scale = (s, s, s); dot.keyframe_insert('scale', frame=f)
 
 # papier: podłoga i tło jednego koloru, miękki cień
@@ -74,8 +74,8 @@ cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.ob
 cam.data.lens = 70
 tgt = bpy.data.objects.new('tgt', None); sc.collection.objects.link(tgt)
 tc = cam.constraints.new('TRACK_TO'); tc.target, tc.track_axis, tc.up_axis = tgt, 'TRACK_NEGATIVE_Z', 'UP_Y'
-R = 27
-for f, az, el in ((1, -58, 28), (72, -4, 74)):
+R = 31
+for f, az, el in ((1, -50, 52), (66, -4, 78)):
     a, e = math.radians(az), math.radians(el)
     cam.location = (R * math.cos(e) * math.sin(a), -R * math.cos(e) * math.cos(a), R * math.sin(e))
     cam.keyframe_insert('location', frame=f)
