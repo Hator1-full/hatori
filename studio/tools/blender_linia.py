@@ -16,8 +16,13 @@ BW, BH = W + .7, H + .7                         # obudowa z ramką
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.fps = 30; sc.frame_start = 1; sc.frame_end = 100 if SHOT == 'A' else 60
-sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int(os.environ.get('SAMPLES', '48'))
-sc.cycles.use_denoising = False; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .03; sc.cycles.max_bounces = 5
+sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
+if os.environ.get('GPU'):  # GPU=OPTIX|CUDA — рендер на видеокарте (ПК владельца)
+    pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = os.environ['GPU']; pr.get_devices()
+    for d in pr.devices: d.use = d.type != 'CPU'
+    sc.cycles.device = 'GPU'
+sc.cycles.samples = int(os.environ.get('SAMPLES', '48'))
+sc.cycles.use_denoising = bool(os.environ.get('GPU')); sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .03; sc.cycles.max_bounces = 5
 sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
 sc.view_settings.view_transform = 'Standard'   # kolory ekranu 1:1 z HyperFrames
 
