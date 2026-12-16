@@ -5,6 +5,12 @@
 # B (60 kl.): odwrotnie — z pełnego ekranu (ostatnia klatka środka) kamera odlatuje i pokazuje telefon na papierze.
 import bpy, sys, math, os
 from mathutils import Vector
+from bpy_extras import anim_utils
+
+
+def fcs(ob):  # Blender 5 убрал Action.fcurves — кривые лежат в channelbag слота
+    ad = ob.animation_data; act = ad.action
+    return act.fcurves if hasattr(act, 'fcurves') else anim_utils.action_get_channelbag_for_slot(act, ad.action_slot).fcurves
 
 a = sys.argv[sys.argv.index('--') + 1:]
 SHOT, OUT, ONE = a[0], a[1], (int(a[2]) if len(a) > 2 else None)
@@ -93,7 +99,7 @@ if SHOT == 'A':
     D0, D1 = 1, 34
     for f, v in ((D0, 0.0), (D1, 1.0)):
         cu.bevel_factor_end = v; cu.keyframe_insert('bevel_factor_end', frame=f)
-    for fc in cu.animation_data.action.fcurves:
+    for fc in fcs(cu):
         for k in fc.keyframe_points: k.interpolation = 'LINEAR'
     # czerwony grafit na czubku linii (pozycja wg długości łuku)
     seg = [(Vector(p) - Vector(q)).length for p, q in zip(pts[1:], pts)]; tot = sum(seg)
@@ -125,7 +131,7 @@ if SHOT == 'A':
     pen.location = (14, -10, 14); pen.keyframe_insert('location', frame=D1 + 10)
     pen.rotation_euler = (math.radians(-20), math.radians(40), 0); pen.keyframe_insert('rotation_euler', frame=D1 + 10)
     pen.rotation_euler = (math.radians(-34), math.radians(22), 0); pen.keyframe_insert('rotation_euler', frame=D1)
-    for fc in pen.animation_data.action.fcurves:
+    for fc in fcs(pen):
         for k in fc.keyframe_points:
             if k.co.x <= D1: k.interpolation = 'LINEAR'
 else:
@@ -177,7 +183,7 @@ for f, tilt, yaw, dist in keys:
     rig.rotation_euler = (math.radians(tilt), 0, math.radians(yaw)); cam.location = (0, 0, dist)
     rig.keyframe_insert('rotation_euler', frame=f); cam.keyframe_insert('location', frame=f)
 for ob in (rig, cam):
-    for fc in ob.animation_data.action.fcurves:
+    for fc in fcs(ob):
         ks = fc.keyframe_points
         for i, k in enumerate(ks):
             k.interpolation = 'SINE'
