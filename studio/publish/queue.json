@@ -467,6 +467,19 @@
    "status": "ARCHIVED_OLD",
    "note": "Słodowa to prawdziwa firma ze Śremu: bez jej zgody nie publikujemy case study.",
    "story": "https://hator1-full.github.io/hatori/media/ig/w3-car-case-slodowa_story.jpg"
+  },
+  {
+   "id": "reel-godziny",
+   "date": "2026-12-20",
+   "at": "2026-12-20T12:13",
+   "caption": "Na stronie: otwarte do 18:00. Na drzwiach: do 17:00.\n\nKlient sprawdził godziny w telefonie, przyjechał o 17:40 i pocałował klamkę. Następnym razem pojedzie od razu do konkurencji.\n\nGodziny zmieniły się w maju, a strona dalej żyje w kwietniu? Na stronie od Szkico godziny, ceny i zdjęcia zmieniasz sam, w minutę.\n\nWyślij to komuś, kto zmienił godziny tylko na drzwiach.\n\n#stronainternetowa #małafirma #godzinyotwarcia #poznań #szkico",
+   "type": "REELS",
+   "media": [
+    "https://hator1-full.github.io/hatori/media/ig/reel-godziny.mp4"
+   ],
+   "cover": "https://hator1-full.github.io/hatori/media/ig/reel-godziny_cover.jpg",
+   "status": "READY_TO_PUBLISH",
+   "story": "https://hator1-full.github.io/hatori/media/ig/reel-godziny_story.jpg"
   }
  ]
 }
