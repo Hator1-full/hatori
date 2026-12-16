@@ -431,3 +431,6 @@ SOFTWARE.
 
 ## herk-edit-kit (hyperframes*, gsap, motion-showreel, short-form-*, video-storytelling, make-a-video, website-to-hyperframes, style-library, edit-video, cut-silences, cut-mistakes)
 From https://github.com/nateherkai/herk-edit-kit (Nate Herk), MIT License, commit 10511e5, installed 15.12.2026. HyperFrames skills: Apache 2.0 (see .claude/skills/hyperframes/LICENSE). Full notices: studio/herk-edit-kit/THIRD_PARTY_NOTICES.md and studio/herk-edit-kit/licenses/.
+
+## earshot (skills `earshot`, `earshot-real-sound`)
+Source: https://github.com/Leonxlnx/earshot, commit 7a7f7c5 (2026-11-20), Leon Lin, MIT License. Skill `real-sound` renamed to `earshot-real-sound`.
