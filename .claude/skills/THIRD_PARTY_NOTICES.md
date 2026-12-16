@@ -434,3 +434,9 @@ From https://github.com/nateherkai/herk-edit-kit (Nate Herk), MIT License, commi
 
 ## earshot (skills `earshot`, `earshot-real-sound`)
 Source: https://github.com/Leonxlnx/earshot, commit 7a7f7c5 (2026-11-20), Leon Lin, MIT License. Skill `real-sound` renamed to `earshot-real-sound`.
+
+## Добавлено 16.12.2026 (по видео-подборке «7 плагинов для Claude», просьба владельца)
+- remotion-best-practices, remotion-create, remotion-captions, remotion-render, remotion-elements, remotion-multimedia, remotion-docs — github.com/remotion-dev/skills @5aa7ec5. Сам Remotion бесплатен для фирм до 3 человек.
+- animate, improve-animations, review-animations, choreograph, animation-vocabulary, find-animation-opportunities, learn-taste, ask-emil, apple-design — github.com/emilkowalski/skill @8660ace, MIT (Emil Kowalski).
+- taste-skill — github.com/Leonxlnx/taste-skill @952435f, MIT (Leonxlnx).
+- impeccable — github.com/pbakaus/impeccable @637e3ad, Apache-2.0 (Paul Bakaus). Только скилл, без хуков плагина; движок-бинарник скачивается при первом запуске команд (сверка по engine-checksums.txt).
