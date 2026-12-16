@@ -102,4 +102,4 @@ sfx = [('click', 1.3, .06, .6), ('type', 1.8, .5, .45), ('click', 3.05, .06, .6)
        ('paper', 4.3, .4, .5), ('whoosh', 5.0, .5, .2), ('click', 6.05, .06, .6), ('pop', 6.12, .14, .45), ('type', 6.45, .9, .45),
        ('click', 7.75, .06, .6), ('type', 7.85, .5, .45), ('click', 8.8, .06, .6), ('ding', 8.85, .6, .4), ('pop', 9.9, .14, .5),
        ('whoosh', 10.6, .6, .3), ('t_chapter', 11.2, .6, .35)]
-build('reel-panel', 'Zmieniasz ceny sam', 15.5, css, body, js, sfx, music=('szegvari', 20, .3))
+build('reel-panel', 'Zmieniasz ceny sam', 15.5, css, body, js, sfx, music=('bartmann-gameshow-brazz', 5, .26))

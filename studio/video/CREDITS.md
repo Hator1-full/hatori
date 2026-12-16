@@ -15,6 +15,12 @@
 | Файл | Первоисточник |
 |---|---|
 | `music/komiku-action-techno.mp3` | Komiku — «Action Techno» (chosic.com), 136 BPM, дроп на 45,5 с |
+| `music/komiku-car-chasing.mp3` | Komiku — «Car chasing pew pew» (chosic.com), фрагмент 0:32–1:22 |
+| `music/bartmann-gameshow-brazz.mp3` | John Bartmann — «Gameshow Brazz» (chosic.com), фрагмент 1:22–2:12 |
+| `music/bartmann-secret-agent-rock.mp3` | John Bartmann — «Secret Agent Rock» (chosic.com), фрагмент 1:13–2:03 |
+| `music/bartmann-happy-clappy.mp3` | John Bartmann — «Happy Clappy» (chosic.com), фрагмент 0:16–1:06 |
+| `music/dancefloor-ok-all-right.mp3` | Dancefloor is Lava — «Ok All Right Yeah» (chosic.com), фрагмент 1:24–2:14 |
+| `music/lardon-robotic-faith.mp3` | Frederic Lardon — «Robotic Faith» (chosic.com), фрагмент 1:03–1:53 |
 | `music/szegvari-synthwave-electropop.mp3` | szegvari — synthwave electropop (freesound 623421) |
 | `sfx/impact_big` | unfa — big boom (freesound 189779) |
 | `sfx/boom_808` | waveplaysfx — boom (237076) |

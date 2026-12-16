@@ -98,8 +98,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E6E6E3;font-fam
   <img id="e3" src="assets/szkico-lockup-light.svg" alt="szkico">
 </div>
 
-<audio id="mu1" class="clip" data-start="0" data-duration="6.15" data-media-start="30" data-track-index="10" data-volume="0.28" src="assets/music.mp3"></audio>
-<audio id="mu2" class="clip" data-start="6.95" data-duration="7.05" data-media-start="37" data-track-index="11" data-volume="0.28" src="assets/music.mp3"></audio>
+<audio id="mu1" class="clip" data-start="0" data-duration="6.15" data-media-start="4.99" data-track-index="10" data-volume="0.16" src="assets/music.mp3"></audio>
+<audio id="mu2" class="clip" data-start="6.95" data-duration="7.05" data-media-start="11.94" data-track-index="11" data-volume="0.16" src="assets/music.mp3"></audio>
 <audio id="s0" class="clip" data-start="0.15" data-duration="0.85" data-track-index="30" data-volume="0.5" src="assets/sfx/type.wav"></audio>
 <audio id="s1" class="clip" data-start="1.05" data-duration="0.06" data-track-index="31" data-volume="0.85" src="assets/sfx/click.wav"></audio>
 <audio id="s2" class="clip" data-start="1.12" data-duration="0.14" data-track-index="32" data-volume="0.65" src="assets/sfx/pop.wav"></audio>
@@ -110,13 +110,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E6E6E3;font-fam
 <audio id="s4r2" class="clip" data-start="5.4" data-duration="0.4" data-track-index="34" data-volume="0.5" src="assets/sfx/type.wav"></audio>
 <audio id="s5" class="clip" data-start="4.15" data-duration="2.0" data-track-index="35" data-volume="0.45" src="assets/sfx/t_riser.wav"></audio>
 <audio id="s6" class="clip" data-start="6.05" data-duration="1.3" data-track-index="36" data-volume="0.5" src="assets/sfx/t_rewind.wav"></audio>
-<audio id="s7" class="clip" data-start="6.9" data-duration="0.5" data-track-index="37" data-volume="0.4" src="assets/sfx/whoosh.wav"></audio>
+<audio id="s7" class="clip" data-start="6.95" data-duration="0.5" data-track-index="37" data-volume="0.4" src="assets/sfx/whoosh.wav"></audio>
 <audio id="s8" class="clip" data-start="7.95" data-duration="0.06" data-track-index="38" data-volume="0.85" src="assets/sfx/click.wav"></audio>
 <audio id="s9" class="clip" data-start="8.15" data-duration="0.35" data-track-index="39" data-volume="0.3" src="assets/sfx/paper.wav"></audio>
 <audio id="s10" class="clip" data-start="9.9" data-duration="0.06" data-track-index="40" data-volume="0.85" src="assets/sfx/click.wav"></audio>
 <audio id="s11" class="clip" data-start="10.7" data-duration="0.06" data-track-index="41" data-volume="0.85" src="assets/sfx/click.wav"></audio>
-<audio id="s12" class="clip" data-start="11.8" data-duration="0.5" data-track-index="42" data-volume="0.4" src="assets/sfx/whoosh.wav"></audio>
-<audio id="s13" class="clip" data-start="12.25" data-duration="1.6" data-track-index="43" data-volume="0.4" src="assets/sfx/ding.wav"></audio>
+<audio id="s12" class="clip" data-start="11.85" data-duration="0.5" data-track-index="42" data-volume="0.4" src="assets/sfx/whoosh.wav"></audio>
+<audio id="s14" class="clip" data-start="6.12" data-duration="0.8" data-track-index="64" data-volume="0.35" src="assets/sfx/t_impact.wav"></audio>
+<audio id="s15" class="clip" data-start="7.22" data-duration="0.14" data-track-index="65" data-volume="0.45" src="assets/sfx/pop.wav"></audio>
+<audio id="s16" class="clip" data-start="7.79" data-duration="0.14" data-track-index="66" data-volume="0.35" src="assets/sfx/pop.wav"></audio>
+<audio id="s13" class="clip" data-start="12.13" data-duration="1.6" data-track-index="43" data-volume="0.4" src="assets/sfx/ding.wav"></audio>
 </div>
 <script>
 // komentarze: stałe pozycje (deterministycznie), coraz gęściej
@@ -145,7 +148,7 @@ B.forEach((b,i)=>{if(!i)return;const t=1.5+4.4*Math.pow((i-1)/(B.length-2),.8),c
   tl.from('#b'+i,{scale:0,opacity:0,duration:.3,ease:'back.out(2)'},t);
   tl.fromTo('#b'+i+' .dots b',{y:0},{y:-8,duration:.12,stagger:.06,yoyo:true,repeat:1,ease:'sine.inOut'},t+.05);
   tl.set('#b'+i+' .dots',{display:'none'},t+w);typeIn(document.querySelector('#b'+i+' .tx'),b[2],t+w,cps)});
-tl.to('#inp',{y:200,opacity:0,duration:.4,ease:'power2.in'},5.6);
+tl.to('#inp',{y:200,opacity:0,duration:.4,ease:'power2.in'},5.6);tl.set('#inp',{opacity:0},6.05);
 // stop: „Serio?”
 tl.from('#ov',{opacity:0,duration:.18,ease:'power2.out'},6.1);
 tl.from('#serio .m>span',{yPercent:115,duration:.55,stagger:.035,ease:'expo.out'},6.18);

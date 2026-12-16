@@ -41,6 +41,8 @@ def cursor(i=''):
 
 
 def build(name, title, dur, css, body, js, sfx=(), music=('szegvari', 20, .3), imgs=()):
+    used = [f.stem for f in (HF / 'specs').glob('*.py') if f.stem != name and f"music=('{music[0]}'" in f.read_text()]
+    if used: raise SystemExit(f'Muzyka {music[0]} jest już w {used}: każda rolka ma własny utwór (studio/video/music)')
     d = HF / name; a = d / 'assets'
     (a / 'sfx').mkdir(parents=True, exist_ok=True); (a / 'img').mkdir(exist_ok=True)
     src = HF / 'reel-zamow/assets'
@@ -48,7 +50,7 @@ def build(name, title, dur, css, body, js, sfx=(), music=('szegvari', 20, .3), i
     if not (a / 'fonts').exists(): shutil.copytree(src / 'fonts', a / 'fonts')
     shutil.copy(ROOT / 'studio/brand/logo/szkico-lockup-dark.svg', a)
     shutil.copy(ROOT / 'studio/brand/logo/szkico-lockup-light.svg', a)
-    shutil.copy(VID / 'music' / MUSIC[music[0]], a / 'music.mp3')
+    shutil.copy(VID / 'music' / MUSIC.get(music[0], music[0] + '.mp3'), a / 'music.mp3')
     for n, *_ in sfx:
         f = VID / 'sfx/wx' / f'{n}.wav'
         shutil.copy(f if f.exists() else src / 'sfx' / f'{n}.wav', a / 'sfx')

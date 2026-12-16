@@ -83,4 +83,4 @@ bIn('#f4',12.9);bIn('#lg',13.2,{y:20});
 sfx = [('pop', .5, .14, .4), ('pop', 1.2, .14, .45), ('pop', 1.95, .14, .45), ('pop', 3.15, .14, .45), ('whoosh', 3.55, .5, .2),
        ('pop', 4.3, .14, .5), ('click', 5.35, .06, .6), ('boing', 5.6, .6, .4), ('whoosh', 7.85, .5, .2), ('pop', 9.55, .14, .5),
        ('t_rewind', 9.55, .8, .5), ('whoosh', 10.3, .6, .3), ('t_impact', 11.15, .8, .35)]
-build('reel-szwagier', 'Szwagier zrobi taniej', 15, css, body, js, sfx, music=('komiku', 30, .28))
+build('reel-szwagier', 'Szwagier zrobi taniej', 15, css, body, js, sfx, music=('komiku-car-chasing', 5, .28))
