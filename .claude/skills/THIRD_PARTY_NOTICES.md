@@ -440,3 +440,6 @@ Source: https://github.com/Leonxlnx/earshot, commit 7a7f7c5 (2026-11-20), Leon L
 - animate, improve-animations, review-animations, choreograph, animation-vocabulary, find-animation-opportunities, learn-taste, ask-emil, apple-design — github.com/emilkowalski/skill @8660ace, MIT (Emil Kowalski).
 - taste-skill — github.com/Leonxlnx/taste-skill @952435f, MIT (Leonxlnx).
 - impeccable — github.com/pbakaus/impeccable @637e3ad, Apache-2.0 (Paul Bakaus). Только скилл, без хуков плагина; движок-бинарник скачивается при первом запуске команд (сверка по engine-checksums.txt).
+
+## mg-styles (16.12.2026, просьба владельца)
+Source: https://github.com/Vincentwei1021/mg-styles-15, commit d3b1e16 (2026-12-14), Vincentwei1021, MIT License (see .claude/skills/mg-styles/LICENSE). В репо — только SKILL.md (наш), prompts/, rubric.md, template.md. Полная библиотека (demos, harness, lib/audio, assets) на ПК владельца: ~/.claude/references/mg-styles-15.
