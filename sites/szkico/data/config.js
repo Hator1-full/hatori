@@ -18,8 +18,8 @@ window.SZKICO = {
     web3formsKey: '20615d60-95e8-4ded-94f1-333569410a7d'
   },
   analytics: {
-    // Ładuje się WYŁĄCZNIE po zgodzie „analityczne” w banerze cookies.
-    ga4: '',   // np. 'G-XXXXXXX'
+    // Ładuje się WYŁĄCZNIE po zgodzie „analityczne” w banerze cookies. Strumień „Szkico” (szkico.pl).
+    ga4: 'G-43GGN6GM97',
     // Ładuje się WYŁĄCZNIE po zgodzie „marketingowe”. Zdarzenie Lead po wysłaniu formularza.
     metaPixel: ''   // np. '123456789012345' (Menedżer zdarzeń Meta)
   },
