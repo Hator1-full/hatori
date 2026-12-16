@@ -1,18 +1,21 @@
 <!doctype html><html lang="pl"><meta charset="utf-8">
-<!-- Okładka strony Facebook Szkico 1640×624. Telefon (aplikacja FB): widać x ≈ 270–1290, a awatar zasłania środek dołu (x 600–1040, y > 360) — tekst musi kończyć się nad y 340. Render: node studio/tools/fb_cover.js -->
+<!-- Okładka strony Facebook Szkico 1640×624. Render: node studio/tools/fb_cover.js
+     Widok strony w aplikacji (skrin 16.12): widać x ≈ 320–1300; góra do y≈120 pod paskiem stanu, ikony w rogach do y≈230
+     (x<400 i x>990); awatar x 620–1000, y>350; dymek „Myślę o…” x 700–915, y>320.
+     Dlatego: hasło wąsko na środku (x 650–990), zrzuty po bokach awatara, dół środka pusty. -->
 <style>
 @font-face{font-family:Jost;src:url(../../../sites/szkico/fonts/jost-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F}
-@font-face{font-family:Jost;src:url(../../../sites/szkico/fonts/jost-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Jost;src:url(../../../sites/szkico/fonts/jost-latin-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1640px;height:624px;overflow:hidden;background:#111213;color:#F7F7F5;font-family:Jost,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
-.t{position:absolute;left:300px;top:86px}
-h1{font-weight:500;font-size:86px;line-height:1.04;letter-spacing:-.02em}
+.t{position:absolute;left:0;right:0;top:122px;text-align:center}
+h1{font-weight:500;font-size:64px;line-height:1.04;letter-spacing:-.02em}
 h1 span{color:#A4A7AA}
-p{margin-top:24px;font-size:32px;color:#CFD1D3}
+p{margin-top:14px;font-size:28px;color:#CFD1D3}
 p b{color:#E8675F;font-weight:500}
-.sc{position:absolute;top:66px;display:flex;gap:16px;left:960px}
-.sc img{width:140px;height:280px;object-fit:cover;object-position:top;border-radius:4px;display:block}
-.sc img:nth-child(2){margin-top:40px}
+.ph{position:absolute;top:330px;width:150px;height:300px;object-fit:cover;object-position:top;border-radius:4px}
+.l{left:420px}.r{left:1070px}
 </style>
-<div class="t"><h1>Od szkicu<br><span>do strony.</span></h1><p>Strony internetowe dla firm od <b>499 zł</b></p></div>
-<div class="sc"><img src="../../../sites/portfolio/polysk-detailing-m.webp" alt=""><img src="../../../sites/portfolio/oktan-m.webp" alt=""></div>
+<div class="t"><h1>Od szkicu<br><span>do strony.</span></h1><p>Strony dla firm od&nbsp;<b>499 zł</b></p></div>
+<img class="ph l" src="../../../sites/portfolio/polysk-detailing-m.webp" alt="">
+<img class="ph r" src="../../../sites/portfolio/oktan-m.webp" alt="">
