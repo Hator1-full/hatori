@@ -7,6 +7,7 @@
 - reel-ad-cena «Strona firmowa za 6 000 zł?» · цена-сравнение · счётчик цифр, красная линия · «Napisz STRONA»
 - reel-priv «POV: chcesz poznać cenę» (HyperFrames, `studio/video/hf/reel-priv`, ждёт оценки) · POV-юмор · лента разгоняется + комментарии «Cena?», стоп «Serio?», тап в Cennik (v2: хук «POV: pytasz o cenę, a oni „na priv”», комментарии печатаются: аватар → точки → буквы; первый набирается в поле внизу) + переключатель размера · «Wyślij komuś, kto ma cennik „na priv”»
 - reel-speed «Strona ładuje się 8 sekund?» (HyperFrames, `studio/video/hf/reel-speed`, ждёт оценки) · гонка A vs B · отсчёт 3-2-1, два телефона: новая собирается за 1,1 с и клиент звонит, старая грузится кусками, прыгает кнопка, cookie, клиент уходит (телефон падает) → 53% (Google, 2016) сеткой 100 квадратов → 3 приёма скорости · «Sprawdź w PageSpeed Insights. Zapisz»
+- reel-zamow «Szukasz kogoś, kto zrobi Ci stronę?» (HyperFrames, `studio/video/hf/reel-zamow`, 19 с, ждёт оценки) · путь клиента по 3 референсам 16.12 · тёмный мир: хук → красная плашка морфит в строку поиска → печать запроса → 3 результата → клик по Szkico → строка растёт в светлый мир; карты-проекты в 3D → карта складывается в кнопку «Zamów stronę» → «Termin zarezerwowany» → панель этапов (дни 1→7, дуга) → круг с галочкой «Strona gotowa.» → замена слов на месте → логотип · «Bezpłatna konsultacja, link w bio»
 - reel-flow (не опубликован, владелец: «один и тот же рилс») · сквозная точка · эскиз → сайт → цена → чат · «Napisz STRONA»
 
 ## Сценарии сделанных
