@@ -21,7 +21,7 @@ h1{position:absolute;left:96px;right:96px;top:440px;font-size:68px;line-height:1
     let h = it.caption.split('\n')[0].trim(); const s = h.match(/^.+?[.?!:](?=\s|$)/); if (s && s[0].length >= 20) h = s[0]; h = h.replace(/:$/, '.');
     if (h.length > 90) h = h.slice(0, h.lastIndexOf(' ', 86)) + '…';
     fs.writeFileSync(TMP, `<!doctype html><meta charset="utf-8"><style>${CSS}</style><img class="logo" src="${f(R + '/studio/brand/logo/szkico-lockup-light.svg')}">
-<p class="k">${KIND[it.type]}</p><h1>${esc(nb(h))}</h1><img class="img" src="${f(src)}" style="object-position:${it.type === 'REELS' ? 'center 40%' : 'top'}"><p class="f">Zobacz na profilu <b>@szkico.pl</b></p>`);
+<p class="k">${KIND[it.type]}</p><h1>${esc(nb(h))}</h1><img class="img" src="${f(src)}" style="object-position:${'top'}"><p class="f">Zobacz na profilu <b>@szkico.pl</b></p>`);
     await p.goto(f(TMP));
     await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150);
     const over = await p.evaluate(() => { const h = document.querySelector('h1'); if (h.getBoundingClientRect().bottom > 690) h.style.fontSize = '54px'; return h.getBoundingClientRect().bottom > 690; }); if (over) { console.log('ZA DŁUGI nagłówek', it.id); continue; }
