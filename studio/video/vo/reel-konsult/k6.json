@@ -1,0 +1,65 @@
+{
+ "key": "262617a634",
+ "text": "Po dwudziestu minutach wiesz, jakiej strony potrzebujesz i ile będzie kosztować.",
+ "tight": 1,
+ "dur": 4.545306,
+ "end": 4.545306,
+ "stt": "Po dwudziestu minutach wiesz, jakiej strony potrzebujesz i ile będzie kosztować.",
+ "words": [
+  {
+   "w": "Po",
+   "s": 0.08,
+   "e": 0.14
+  },
+  {
+   "w": "dwudziestu",
+   "s": 0.2,
+   "e": 0.56
+  },
+  {
+   "w": "minutach",
+   "s": 0.62,
+   "e": 0.98
+  },
+  {
+   "w": "wiesz,",
+   "s": 1.04,
+   "e": 1.34
+  },
+  {
+   "w": "jakiej",
+   "s": 1.48,
+   "e": 1.76
+  },
+  {
+   "w": "strony",
+   "s": 1.82,
+   "e": 2.08
+  },
+  {
+   "w": "potrzebujesz",
+   "s": 2.14,
+   "e": 2.76
+  },
+  {
+   "w": "i",
+   "s": 3.1,
+   "e": 3.16
+  },
+  {
+   "w": "ile",
+   "s": 3.34,
+   "e": 3.5
+  },
+  {
+   "w": "będzie",
+   "s": 3.56,
+   "e": 3.8
+  },
+  {
+   "w": "kosztować.",
+   "s": 3.84,
+   "e": 4.3
+  }
+ ]
+}

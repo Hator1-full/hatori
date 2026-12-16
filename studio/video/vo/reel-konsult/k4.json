@@ -1,0 +1,70 @@
+{
+ "key": "3329df79d4",
+ "text": "Co mają zrobić na stronie: zadzwonić, zapisać się czy zapytać o cenę?",
+ "tight": 1,
+ "dur": 4.884898,
+ "end": 4.884898,
+ "stt": "Co mają zrobić na stronie? Zadzwonić, zapisać się czy zapytać o cenę?",
+ "words": [
+  {
+   "w": "Co",
+   "s": 0.16,
+   "e": 0.26
+  },
+  {
+   "w": "mają",
+   "s": 0.32,
+   "e": 0.52
+  },
+  {
+   "w": "zrobić",
+   "s": 0.56,
+   "e": 0.86
+  },
+  {
+   "w": "na",
+   "s": 0.9,
+   "e": 0.98
+  },
+  {
+   "w": "stronie:",
+   "s": 1.04,
+   "e": 1.42
+  },
+  {
+   "w": "zadzwonić,",
+   "s": 1.76,
+   "e": 2.34
+  },
+  {
+   "w": "zapisać",
+   "s": 2.64,
+   "e": 3.14
+  },
+  {
+   "w": "się",
+   "s": 3.18,
+   "e": 3.34
+  },
+  {
+   "w": "czy",
+   "s": 3.6,
+   "e": 3.76
+  },
+  {
+   "w": "zapytać",
+   "s": 3.8,
+   "e": 4.24
+  },
+  {
+   "w": "o",
+   "s": 4.28,
+   "e": 4.32
+  },
+  {
+   "w": "cenę?",
+   "s": 4.4,
+   "e": 4.62
+  }
+ ]
+}

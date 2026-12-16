@@ -1,0 +1,50 @@
+{
+ "key": "96dc818d89",
+ "text": "I co robią dzisiaj, kiedy strony nie ma?",
+ "tight": 1,
+ "dur": 2.403265,
+ "end": 2.403265,
+ "stt": "I co robią dzisiaj, kiedy strony nie ma?",
+ "words": [
+  {
+   "w": "I",
+   "s": 0.1,
+   "e": 0.14
+  },
+  {
+   "w": "co",
+   "s": 0.22,
+   "e": 0.34
+  },
+  {
+   "w": "robią",
+   "s": 0.38,
+   "e": 0.64
+  },
+  {
+   "w": "dzisiaj,",
+   "s": 0.68,
+   "e": 1.04
+  },
+  {
+   "w": "kiedy",
+   "s": 1.14,
+   "e": 1.46
+  },
+  {
+   "w": "strony",
+   "s": 1.58,
+   "e": 1.84
+  },
+  {
+   "w": "nie",
+   "s": 1.9,
+   "e": 2.0
+  },
+  {
+   "w": "ma?",
+   "s": 2.04,
+   "e": 2.14
+  }
+ ]
+}

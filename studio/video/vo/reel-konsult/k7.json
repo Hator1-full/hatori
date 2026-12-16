@@ -1,0 +1,35 @@
+{
+ "key": "bf41522bcd",
+ "text": "Bezpłatna konsultacja, link w bio.",
+ "tight": 1,
+ "dur": 2.324898,
+ "end": 2.324898,
+ "stt": "Bezpłatna konsultacja. Link w bio.",
+ "words": [
+  {
+   "w": "Bezpłatna",
+   "s": 0.1,
+   "e": 0.52
+  },
+  {
+   "w": "konsultacja,",
+   "s": 0.58,
+   "e": 1.2
+  },
+  {
+   "w": "link",
+   "s": 1.56,
+   "e": 1.78
+  },
+  {
+   "w": "w",
+   "s": 1.82,
+   "e": 1.84
+  },
+  {
+   "w": "bio.",
+   "s": 1.9,
+   "e": 2.06
+  }
+ ]
+}

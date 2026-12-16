@@ -1,0 +1,14 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic",
+ "model": "eleven_v3",
+ "settings": {"stability": 0.5, "similarity_boost": 0.8, "use_speaker_boost": true},
+ "lines": [
+  {"id": "k1", "text": "Co się dzieje na bezpłatnej konsultacji?", "tag": "[curious]"},
+  {"id": "k2", "text": "Zadaję trzy pytania.", "tag": "[confident]"},
+  {"id": "k3", "text": "Kim są Twoi klienci?", "tag": "[curious]"},
+  {"id": "k4", "text": "Co mają zrobić na stronie: zadzwonić, zapisać się czy zapytać o cenę?", "tag": "[thoughtful]"},
+  {"id": "k5", "text": "I co robią dzisiaj, kiedy strony nie ma?", "tag": "[serious]"},
+  {"id": "k6", "text": "Po dwudziestu minutach wiesz, jakiej strony potrzebujesz i ile będzie kosztować.", "tag": "[warm]"},
+  {"id": "k7", "text": "Bezpłatna konsultacja, link w bio.", "tag": "[confident]"}
+ ]
+}

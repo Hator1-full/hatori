@@ -1,0 +1,25 @@
+{
+ "key": "a0a2b9e655",
+ "text": "Zadaję trzy pytania.",
+ "tight": 1,
+ "dur": 1.750204,
+ "end": 1.750204,
+ "stt": "Zadaję trzy pytania.",
+ "words": [
+  {
+   "w": "Zadaję",
+   "s": 0.16,
+   "e": 0.52
+  },
+  {
+   "w": "trzy",
+   "s": 0.6,
+   "e": 0.76
+  },
+  {
+   "w": "pytania.",
+   "s": 0.82,
+   "e": 1.22
+  }
+ ]
+}
