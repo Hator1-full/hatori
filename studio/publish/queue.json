@@ -482,7 +482,9 @@
       "media": [
         "https://hator1-full.github.io/hatori/media/ig/st-test5.jpg"
       ],
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18103629488449697",
+      "published_at": "2026-12-17T10:14+01:00"
     },
     {
       "id": "st-mit",
