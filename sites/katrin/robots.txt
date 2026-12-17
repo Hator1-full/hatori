@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://hator1-full.github.io/hatori/katrin/sitemap.xml
