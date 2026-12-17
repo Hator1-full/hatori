@@ -327,11 +327,11 @@ T = {
 }
 # teksty dla skryptu (kalkulator, formularz)
 JS = {
- 'pl': {'sum': 'Osobno', 'best': 'Z pakietem', 'save': 'Oszczędzasz', 'none': 'Zaznacz co najmniej jedną strefę.', 'go': 'Zapisz się na te strefy', 'zones': 'strefy', 'laser': 'Depilacja laserowa',
+ 'pl': {'sum': 'Osobno', 'best': 'Z pakietem', 'save': 'Oszczędzasz', 'none': 'Zaznacz co najmniej jedną strefę.', 'go': 'Zapisz się na te strefy', 'zones': 'Wybrane strefy', 'laser': 'Depilacja laserowa',
         'hello': 'Dzień dobry, chcę umówić wizytę.', 'svc': 'Usługa', 'when': 'Termin', 'name': 'Imię', 'note': 'Uwagi', 'err_svc': 'Wybierz usługę.', 'err_name': 'Wpisz imię.', 'pack': 'pakiet'},
- 'ru': {'sum': 'По отдельности', 'best': 'С пакетом', 'save': 'Экономия', 'none': 'Отметьте хотя бы одну зону.', 'go': 'Записаться на эти зоны', 'zones': 'зоны', 'laser': 'Лазерная эпиляция',
+ 'ru': {'sum': 'По отдельности', 'best': 'С пакетом', 'save': 'Экономия', 'none': 'Отметьте хотя бы одну зону.', 'go': 'Записаться на эти зоны', 'zones': 'Выбрано зон', 'laser': 'Лазерная эпиляция',
         'hello': 'Здравствуйте! Хочу записаться.', 'svc': 'Услуга', 'when': 'Время', 'name': 'Имя', 'note': 'Комментарий', 'err_svc': 'Выберите услугу.', 'err_name': 'Введите имя.', 'pack': 'пакет'},
- 'ua': {'sum': 'Окремо', 'best': 'З пакетом', 'save': 'Економія', 'none': 'Позначте хоча б одну зону.', 'go': 'Записатися на ці зони', 'zones': 'зони', 'laser': 'Лазерна епіляція',
+ 'ua': {'sum': 'Окремо', 'best': 'З пакетом', 'save': 'Економія', 'none': 'Позначте хоча б одну зону.', 'go': 'Записатися на ці зони', 'zones': 'Обрано зон', 'laser': 'Лазерна епіляція',
         'hello': 'Добрий день! Хочу записатися.', 'svc': 'Послуга', 'when': 'Час', 'name': 'Ім’я', 'note': 'Коментар', 'err_svc': 'Оберіть послугу.', 'err_name': 'Введіть ім’я.', 'pack': 'пакет'},
 }
 ADDR = f"{S['street']}, {S['postcode']} {S['city']}"

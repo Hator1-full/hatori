@@ -116,12 +116,12 @@ button,input,select{font:inherit;color:inherit}
 
 /* usługi: wiersze z miniaturą (moment strony: zdjęcie wysuwa się przy najechaniu) */
 .srows{margin-top:clamp(32px,4vw,56px);border-top:1px solid var(--line)}
-.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 130px 120px;gap:12px 40px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 130px 88px;gap:12px 40px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
 .srows li:first-child .srow{border-top:0}
 .srow-t{font-size:clamp(26px,2.8vw,38px);line-height:1.1}
 .srow-d{color:var(--muted);max-width:30em}
 .srow-p{font-weight:600;white-space:nowrap;color:var(--leaf);justify-self:end}
-.srow-ph{width:120px;aspect-ratio:1;clip-path:inset(0 0 0 100%);transition:clip-path .55s var(--ease)}
+.srow-ph{width:88px;aspect-ratio:1;clip-path:inset(0 0 0 100%);transition:clip-path .55s var(--ease)}
 .srow-ph img{transform:scale(1.15)}
 @media (hover:hover){
   .srow:hover .srow-ph{clip-path:inset(0)}
