@@ -1,0 +1,148 @@
+// Karuzele Szkico w nowym stylu (właściciel 16.12.2026: własna metafora, żywy interfejs, duża typografia, grafit/papier/czerwień).
+//   node studio/tools/ig_carousels.js [id…] → sites/media/ig/<data>_car_<id>_NN.jpg (1080×1350) + pozycja CAROUSEL w queue.json
+// Tylko Jost, bez emoji, bez wymyślonych statystyk (sekundy w „Gdzie numer?” to scenka, nie badanie).
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
+const R = path.resolve(__dirname, '../..'), Q = R + '/studio/publish/queue.json', M = R + '/sites/media/ig/', URL = 'https://hator1-full.github.io/hatori/media/ig/';
+const f = p => pathToFileURL(p).href, TMP = require('os').tmpdir() + '/ig_car.html';
+const logoL = f(R + '/studio/brand/logo/szkico-lockup-light.svg'), logoD = f(R + '/studio/brand/logo/szkico-lockup-dark.svg');
+const nb = s => s.replace(/(^|[\s(„>])([aiouwzAIOUWZ]) /g, '$1$2&nbsp;');
+const CSS = `@font-face{font-family:J;src:url(${f(R + '/sites/szkico/fonts/jost-latin-ext-wght-normal.woff2')});font-weight:100 900;unicode-range:U+0100-024F}
+@font-face{font-family:J;src:url(${f(R + '/sites/szkico/fonts/jost-latin-wght-normal.woff2')});font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;font-family:J;position:relative}
+.d{background:#111213;color:#F7F7F5}.l{background:#F4F4F1;color:#111213}.rd{background:#C2362F;color:#FFF}
+.lg{position:absolute;left:88px;top:80px;height:44px}.pg{position:absolute;right:88px;top:88px;font-size:28px;opacity:.55}
+h1{position:absolute;left:88px;right:88px;font-size:84px;line-height:1.04;font-weight:700;letter-spacing:-.03em}
+h2{position:absolute;left:88px;right:88px;font-size:64px;line-height:1.06;font-weight:700;letter-spacing:-.025em}
+p.t{position:absolute;left:88px;right:88px;font-size:38px;line-height:1.3}
+.g{color:#9A9C9F}.l .g{color:#56585B}.r{color:#E8675F}.l .r{color:#B02E28}.rd .g{color:rgba(255,255,255,.78)}
+.box{position:absolute;border-radius:4px}
+/* pudełko */
+.crate{position:absolute;left:250px;width:580px;height:330px;background:#B98F5E;border-radius:4px;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.crate:before{content:'';position:absolute;left:0;right:0;top:0;height:64px;background:#A57C4D}
+.crate .tape{position:absolute;left:250px;width:80px;top:0;bottom:0;background:rgba(240,224,190,.55)}
+.crate .lab{position:absolute;left:60px;bottom:50px;background:#F7F7F5;color:#111213;font-size:30px;font-weight:600;padding:16px 26px;border-radius:2px;transform:rotate(-3deg)}
+.flap{position:absolute;width:300px;height:120px;background:#C99D6A;top:-110px;border-radius:3px}
+.item{position:absolute;background:#F7F7F5;color:#111213;border-radius:6px;font-size:30px;font-weight:600;padding:22px 30px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.item i{font-style:normal;color:#B02E28;margin-right:14px}
+/* telefon */
+.ph{position:absolute;width:440px;height:880px;border-radius:58px;background:#0B0C0D;padding:14px;box-shadow:0 50px 100px rgba(0,0,0,.5),inset 0 0 0 2px #2A2C2E}
+.sc{width:100%;height:100%;border-radius:46px;overflow:hidden;background:#FFF;position:relative}
+.sc .in{position:absolute;left:0;right:0;top:0;padding:70px 26px 0}
+.bar{height:22px;border-radius:3px;background:#E3E3DF;margin-bottom:16px}.hero{height:300px;border-radius:6px;background:linear-gradient(160deg,#5B6C78,#2B333A);margin-bottom:26px}
+.ttl{height:34px;width:70%;background:#2B2D30;border-radius:3px;margin-bottom:18px}.foot{background:#1D1F21;color:#8D9094;padding:30px 26px;font-size:20px;line-height:1.5}
+.call{position:absolute;left:22px;right:22px;bottom:30px;height:86px;border-radius:6px;background:#C2362F;color:#FFF;font-size:30px;font-weight:600;line-height:86px;text-align:center;box-shadow:0 12px 30px rgba(194,54,47,.4)}
+.timer{position:absolute;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.fing{position:absolute;width:64px;height:64px;border-radius:50%;background:rgba(232,103,47,.0);box-shadow:0 0 0 4px #E8675F,0 0 0 18px rgba(232,103,95,.25)}
+.row{position:absolute;left:88px;right:88px;height:118px;display:flex;align-items:center;font-size:40px;box-shadow:0 1px 0 rgba(247,247,245,.13)}
+.l .row{box-shadow:0 1px 0 rgba(17,18,19,.13)}.row b{margin-left:auto;font-weight:600}
+.ck{display:inline-block;width:32px;height:16px;border-left:6px solid #E8675F;border-bottom:6px solid #E8675F;transform:translateY(-8px) rotate(-45deg);margin-right:34px}.l .ck{border-color:#B02E28}
+.x{display:inline-block;position:relative;width:30px;height:30px;margin-right:36px}.x:before,.x:after{content:'';position:absolute;left:12px;top:-4px;width:6px;height:38px;background:#9A9C9F;transform:rotate(45deg)}.x:after{transform:rotate(-45deg)}
+.photo{position:absolute;border-radius:3px;background:#3A4046;box-shadow:0 14px 30px rgba(0,0,0,.35);border:10px solid #F7F7F5;border-bottom-width:40px}
+.note{position:absolute;background:#FBF7E8;color:#3A3A36;font-size:34px;line-height:1.55;padding:40px 46px;box-shadow:0 24px 50px rgba(0,0,0,.4);transform:rotate(-4deg);font-style:italic}
+.ui{position:absolute;background:#FFF;color:#111213;border-radius:8px;box-shadow:0 30px 70px rgba(0,0,0,.45);padding:34px 40px;font-size:30px}
+.ui .r2{display:flex;justify-content:space-between;padding:16px 0;box-shadow:0 1px 0 rgba(17,18,19,.1)}.ui .r2:last-child{box-shadow:none}
+.bub{position:absolute;background:#F7F7F5;color:#111213;font-size:36px;line-height:1.35;padding:30px 38px;border-radius:30px 30px 30px 6px;box-shadow:0 20px 44px rgba(0,0,0,.35)}
+.cur{position:absolute;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:52px solid #FFF;transform:rotate(-28deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}`;
+
+// ekran telefonu „strona bez numeru” przewinięty o y
+const site = (y, footHL) => `<div class="sc"><div class="in" style="transform:translateY(${-y}px)">
+ <div class="bar" style="width:40%;margin-bottom:34px"></div><div class="hero"></div><div class="ttl"></div>
+ ${'<div class="bar"></div>'.repeat(3)}<div class="bar" style="width:60%;margin-bottom:40px"></div>
+ <div class="hero" style="height:220px;background:linear-gradient(160deg,#8C8F86,#4C4F48)"></div><div class="ttl" style="width:50%"></div>${'<div class="bar"></div>'.repeat(4)}
+ <div class="hero" style="height:220px;background:linear-gradient(160deg,#79858F,#3C444B)"></div>${'<div class="bar"></div>'.repeat(3)}
+ <div class="foot" style="margin:30px -26px 0">© Firma 2026<br>ul. Przykładowa 1<br><span style="${footHL ? 'color:#111213;background:#E8675F;padding:2px 6px' : ''}">tel. 600 000 000</span><br>Polityka prywatności</div></div></div>`;
+
+const C = {
+  przygotuj: { date: '2026-12-21', at: '2026-12-21T17:13',
+    caption: `Strona w tydzień? Da się, jeśli masz pod ręką te 5 rzeczy.
+
+Logo (wystarczy zdjęcie szyldu), kilkanaście prawdziwych zdjęć, cennik (nawet ze zdjęcia kartki), dane kontaktowe z godzinami i jedno zdanie o tym, kto do Ciebie przychodzi. Resztę ułożymy razem.
+
+Zapisz na później, przyda się przed rozmową o stronie. Bezpłatna konsultacja, link w bio.
+
+#stronainternetowa #stronadlafirmy #małafirma #lokalnybiznes #szkico`,
+    s: [
+      ['d', `<h1 style="top:210px">Strona w&nbsp;tydzień?<br><span class="r">Spakuj 5&nbsp;rzeczy.</span></h1>
+        <div class="item" style="left:170px;top:560px;transform:rotate(-8deg)"><i>1</i>Logo</div><div class="item" style="left:410px;top:520px;transform:rotate(4deg)"><i>2</i>Zdjęcia</div>
+        <div class="item" style="left:660px;top:575px;transform:rotate(-3deg)"><i>3</i>Cennik</div>
+        <div class="crate" style="top:820px"><div class="flap" style="left:-40px;transform:rotate(-18deg)"></div><div class="flap" style="right:-40px;transform:rotate(16deg)"></div><div class="tape"></div><div class="lab">na stronę</div></div>
+        <p class="t g" style="top:1220px;font-size:32px">Przesuń i&nbsp;sprawdź, czy masz wszystko →</p>`],
+      ['l', `<p class="t r" style="top:200px;font-size:34px;font-weight:600">Logo</p><h2 style="top:260px">Nie masz pliku? Zdjęcie szyldu też wystarczy.</h2>
+        <div class="photo" style="left:300px;top:640px;width:480px;height:420px;transform:rotate(-4deg);background:linear-gradient(170deg,#4A5560,#22282D)"><div style="position:absolute;left:60px;right:60px;top:130px;height:120px;background:#E9E3D2;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;color:#2B2D30;letter-spacing:.04em">TWOJA FIRMA</div></div>
+        <p class="t g" style="top:1150px;font-size:34px">Przerysujemy je czysto, żeby było ostre na telefonie.</p>`],
+      ['d', `<p class="t r" style="top:200px;font-size:34px;font-weight:600">Zdjęcia</p><h2 style="top:260px">Kilkanaście prawdziwych zdjęć z&nbsp;telefonu.</h2>
+        <div class="photo" style="left:120px;top:640px;width:300px;height:340px;transform:rotate(-7deg);background:linear-gradient(160deg,#6E7A6A,#2F362E)"></div>
+        <div class="photo" style="left:390px;top:600px;width:300px;height:340px;transform:rotate(3deg);background:linear-gradient(160deg,#8A7A66,#3D342A)"></div>
+        <div class="photo" style="left:660px;top:650px;width:300px;height:340px;transform:rotate(-2deg);background:linear-gradient(160deg,#5E6E7E,#283039)"></div>
+        <p class="t g" style="top:1110px;font-size:34px">Lokal, ekipa, gotowe prace. Prawdziwe zdjęcia budzą więcej zaufania niż stockowe.</p>`],
+      ['l', `<p class="t r" style="top:200px;font-size:34px;font-weight:600">Cennik</p><h2 style="top:260px">Nawet zdjęcie kartki z&nbsp;cenami.</h2>
+        <div class="note" style="left:110px;top:600px;width:420px">strzyżenie — 60<br>broda — 40<br>pakiet — 90 ?<br><span style="text-decoration:line-through">dzieci 30</span> 35</div>
+        <div class="cur" style="left:520px;top:760px;transform:rotate(-90deg);border-bottom-color:#C2362F"></div>
+        <div class="ui" style="left:580px;top:600px;width:400px"><div class="r2"><span>Strzyżenie</span><b>60 zł</b></div><div class="r2"><span>Broda</span><b>40 zł</b></div><div class="r2"><span>Pakiet</span><b>90 zł</b></div><div class="r2"><span>Dzieci</span><b>35 zł</b></div></div>
+        <p class="t g" style="top:1120px;font-size:34px">Przepiszemy i&nbsp;ułożymy tak, żeby klient znalazł cenę bez pytania „na priv”.</p>`],
+      ['d', `<p class="t r" style="top:200px;font-size:34px;font-weight:600">Kontakt</p><h2 style="top:260px">Telefon, adres, godziny. Takie same jak w&nbsp;Google.</h2>
+        <div class="ui" style="left:200px;top:640px;width:680px"><div class="r2"><span>Telefon</span><b>600 000 000</b></div><div class="r2"><span>Adres</span><b>ul. Przykładowa 1</b></div><div class="r2"><span>Pon–pt</span><b>9:00–18:00</b></div><div class="r2"><span>Sobota</span><b>9:00–14:00</b></div></div>
+        <p class="t g" style="top:1130px;font-size:34px">Inne godziny na stronie i&nbsp;w&nbsp;mapach = klient pod zamkniętymi drzwiami.</p>`],
+      ['l', `<p class="t r" style="top:200px;font-size:34px;font-weight:600">Twój klient</p><h2 style="top:260px">Jedno zdanie: kto do Ciebie przychodzi i&nbsp;po co.</h2>
+        <div class="bub" style="left:130px;top:660px;width:780px">„Głównie mamy z&nbsp;dziećmi z&nbsp;okolicy, przed szkołą i&nbsp;w&nbsp;soboty.”</div>
+        <p class="t g" style="top:1000px;font-size:34px">Z&nbsp;tego zdania wynika układ strony, kolejność i&nbsp;teksty. Resztę dopytamy w&nbsp;rozmowie.</p>`],
+      ['rd', `<h1 style="top:220px">Nie masz wszystkiego? To nic.</h1>
+        <div class="crate" style="top:560px;background:#F7F7F5"><div style="position:absolute;left:0;right:0;top:0;height:64px;background:#E4E1DA"></div><div class="tape" style="background:rgba(194,54,47,.25)"></div><div class="lab" style="background:#111213;color:#F7F7F5">gotowe</div></div>
+        <p class="t" style="top:980px;font-size:40px">Na bezpłatnej konsultacji (20&nbsp;minut) sprawdzimy, czego brakuje i&nbsp;skąd to wziąć.</p>
+        <p class="t g" style="top:1170px;font-size:32px">Link w&nbsp;bio · szkico.pl</p>`],
+    ] },
+  numer: { date: '2026-12-23', at: '2026-12-23T17:13',
+    caption: `Klient chce zadzwonić. Ile sekund szuka Twojego numeru?
+
+Baner, slider, „O nas”, a numer dopiero w stopce, często jako obrazek, którego nie da się kliknąć. Wystarczy przycisk „Zadzwoń” stale na dole ekranu i numer zapisany tekstem.
+
+Sprawdź swoją stronę na telefonie. Wyślij komuś, kto chowa numer w stopce.
+
+#stronainternetowa #stronadlafirmy #małafirma #ux #szkico`,
+    s: [
+      ['d', `<h1 style="top:200px">Klient chce zadzwonić.<br><span class="g">Ile sekund szuka numeru?</span></h1>
+        <div class="timer r" style="left:88px;top:700px;font-size:230px">0:00</div>
+        <div class="ph" style="left:640px;top:560px;transform:rotate(6deg)">${site(0)}</div>`],
+      ['d', `<div class="timer r" style="left:88px;top:180px;font-size:150px">0:04</div><h2 style="top:380px;right:560px;font-size:56px">Baner, slider, „O&nbsp;nas”…</h2>
+        <p class="t g" style="top:640px;right:560px;font-size:34px">Kciuk przewija. Numeru nie ma.</p>
+        <div class="ph" style="left:560px;top:250px">${site(520)}</div><div class="fing" style="left:760px;top:900px"></div>`],
+      ['d', `<div class="timer r" style="left:88px;top:180px;font-size:150px">0:09</div><h2 style="top:380px;right:560px;font-size:56px">Jest. W&nbsp;stopce. Jako obrazek.</h2>
+        <p class="t g" style="top:700px;right:560px;font-size:34px">Kliknięcie nic nie robi. Trzeba przepisać cyfry.</p>
+        <div class="ph" style="left:560px;top:250px">${site(1010, 1)}</div><div class="fing" style="left:668px;top:830px"></div>`],
+      ['rd', `<div class="timer" style="left:88px;top:180px;font-size:150px">0:12</div><h2 style="top:380px">Albo zamyka stronę i&nbsp;dzwoni do kogoś, kto miał numer pod ręką.</h2>
+        <p class="t g" style="top:640px;font-size:36px">Nie dlatego, że jesteś gorszy. Dlatego, że był szybszy.</p>
+        <div class="ui" style="left:88px;right:88px;top:860px;display:flex;align-items:center;gap:34px;font-size:36px"><div style="width:96px;height:96px;border-radius:50%;background:#2F9E5B"></div><div><b>Konkurencja</b><br><span style="color:#56585B">Połączenie wychodzące… 0:12</span></div></div>`],
+      ['l', `<div class="timer" style="left:88px;top:180px;font-size:150px;color:#B02E28">0:01</div><h2 style="top:380px;right:560px;font-size:56px">Przycisk „Zadzwoń” zawsze na dole ekranu.</h2>
+        <p class="t g" style="top:700px;right:560px;font-size:34px">Jeden kciuk, jedno dotknięcie.</p>
+        <div class="ph" style="left:560px;top:250px">${site(300)}<div class="call" style="left:36px;right:36px;bottom:44px">Zadzwoń</div></div><div class="fing" style="left:748px;top:1020px"></div>`],
+      ['d', `<h2 style="top:220px">Sprawdź swoją stronę na telefonie:</h2>
+        <div class="row" style="top:540px"><i class="ck"></i>Numer widać na pierwszym ekranie</div>
+        <div class="row" style="top:660px"><i class="ck"></i>Zapisany tekstem, nie obrazkiem</div>
+        <div class="row" style="top:780px"><i class="ck"></i>Kliknięcie od razu dzwoni</div>
+        <div class="row" style="top:900px"><i class="ck"></i>Ten sam numer co w&nbsp;Google</div>
+        <p class="t g" style="top:1110px;font-size:34px">Jeśli coś się nie zgadza, to poprawka na kilka minut.</p>`],
+      ['rd', `<h1 style="top:220px">Zmierz to teraz na swoim telefonie.</h1>
+        <div class="timer" style="left:88px;top:560px;font-size:260px">0:0?</div>
+        <p class="t" style="top:900px;font-size:40px">Wyślij komuś, kto chowa numer w&nbsp;stopce.</p>
+        <p class="t g" style="top:1170px;font-size:32px">Bezpłatna konsultacja · link w&nbsp;bio</p>`],
+    ] },
+};
+
+(async () => {
+  const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(C);
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
+  const q = JSON.parse(fs.readFileSync(Q, 'utf8')), items = Array.isArray(q) ? q : q.items;
+  for (const id of ids) {
+    const c = C[id], media = [];
+    for (const [i, [cls, html]] of c.s.entries()) {
+      const n = String(i + 1).padStart(2, '0'), file = `${c.date}_car_${id}_${n}.jpg`;
+      fs.writeFileSync(TMP, `<!doctype html><meta charset=utf-8><style>${CSS}</style><body class="${cls}"><img class="lg" src="${cls === 'l' ? logoD : logoL}"><span class="pg">${i + 1}/${c.s.length}</span>${nb(html)}</body>`);
+      await p.goto(f(TMP)); await p.evaluate(() => document.fonts.ready);
+      await p.screenshot({ path: M + file, type: 'jpeg', quality: 92 }); media.push(URL + file);
+    }
+    const qid = 'n2-car-' + id, it = { id: qid, date: c.date, at: c.at, caption: c.caption, type: 'CAROUSEL', media, status: 'READY_TO_PUBLISH' };
+    const k = items.findIndex(x => x.id === qid); k < 0 ? items.push(it) : (items[k] = { ...items[k], ...it });
+    console.log(id, media.length);
+  }
+  fs.writeFileSync(Q, JSON.stringify(q, null, 2) + '\n'); await b.close();
+})();

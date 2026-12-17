@@ -593,6 +593,40 @@
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-dom_cover.jpg",
       "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "n2-car-przygotuj",
+      "date": "2026-12-21",
+      "at": "2026-12-21T17:13",
+      "caption": "Strona w tydzień? Da się, jeśli masz pod ręką te 5 rzeczy.\n\nLogo (wystarczy zdjęcie szyldu), kilkanaście prawdziwych zdjęć, cennik (nawet ze zdjęcia kartki), dane kontaktowe z godzinami i jedno zdanie o tym, kto do Ciebie przychodzi. Resztę ułożymy razem.\n\nZapisz na później, przyda się przed rozmową o stronie. Bezpłatna konsultacja, link w bio.\n\n#stronainternetowa #stronadlafirmy #małafirma #lokalnybiznes #szkico",
+      "type": "CAROUSEL",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-21_car_przygotuj_01.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-21_car_przygotuj_02.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-21_car_przygotuj_03.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-21_car_przygotuj_04.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-21_car_przygotuj_05.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-21_car_przygotuj_06.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-21_car_przygotuj_07.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "n2-car-numer",
+      "date": "2026-12-23",
+      "at": "2026-12-23T17:13",
+      "caption": "Klient chce zadzwonić. Ile sekund szuka Twojego numeru?\n\nBaner, slider, „O nas”, a numer dopiero w stopce, często jako obrazek, którego nie da się kliknąć. Wystarczy przycisk „Zadzwoń” stale na dole ekranu i numer zapisany tekstem.\n\nSprawdź swoją stronę na telefonie. Wyślij komuś, kto chowa numer w stopce.\n\n#stronainternetowa #stronadlafirmy #małafirma #ux #szkico",
+      "type": "CAROUSEL",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-23_car_numer_01.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-23_car_numer_02.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-23_car_numer_03.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-23_car_numer_04.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-23_car_numer_05.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-23_car_numer_06.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-23_car_numer_07.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
     }
   ]
 }
