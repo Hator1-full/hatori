@@ -110,6 +110,7 @@ def page(path, title, desc, body, photo=None, dark_top=True):
 </div>
 <script src="{r}data/config.js"></script>
 <script src="{r}js/site.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "2b52fc6a003c4121895c8990bc0470b6"}}'></script>
 </body>
 </html>
 '''
@@ -384,7 +385,7 @@ def polityka():
 <h2>Jakie dane zbieramy i po co</h2><p>Dane z formularza kontaktowego (imię, firma, e-mail lub telefon, treść wiadomości, adres strony) przetwarzamy wyłącznie, aby odpowiedzieć na zapytanie i przygotować ofertę (art. 6 ust. 1 lit. b i f RODO). Nie sprzedajemy danych i nie wysyłamy newslettera bez osobnej zgody.</p>
 <h2>Jak długo</h2><p>Do zakończenia rozmowy o współpracy, a jeśli do niej nie dojdzie, najdłużej 12 miesięcy. Dane klientów przechowujemy tak długo, jak wymagają tego przepisy podatkowe.</p>
 <h2>Komu przekazujemy dane</h2><p>Dostawcy poczty e-mail i, jeśli jest włączony, dostawcy formularza (Web3Forms), wyłącznie w celu dostarczenia wiadomości. Strona jest hostowana na Vercel (Vercel Inc.), poczta e-mail w OVHcloud.</p>
-<h2>Pliki cookies i pamięć przeglądarki</h2><p>Strona zapisuje w pamięci przeglądarki (localStorage) Twój wybór dotyczący cookies pod kluczem <code>szkico-consent</code>. Narzędzia analityczne (Google Analytics 4) ładujemy dopiero po zgodzie na kategorię „analityczne”. Piksel Meta (Facebook, Instagram) ładujemy dopiero po zgodzie na kategorię „marketingowe”; służy do mierzenia skuteczności naszych reklam (wyświetlenie strony i wysłanie formularza). Jeśli wejdziesz na stronę z naszej reklamy, w treści zapytania zapisujemy jej oznaczenie (np. nazwę kampanii), żeby wiedzieć, która reklama działa. Zgodę zmienisz w każdej chwili: <button type="button" class="linkbtn" data-cookie-settings>Ustawienia cookies</button>.</p>
+<h2>Pliki cookies i pamięć przeglądarki</h2><p>Strona zapisuje w pamięci przeglądarki (localStorage) Twój wybór dotyczący cookies pod kluczem <code>szkico-consent</code>. Narzędzia analityczne (Google Analytics 4) ładujemy dopiero po zgodzie na kategorię „analityczne”. Piksel Meta (Facebook, Instagram) ładujemy dopiero po zgodzie na kategorię „marketingowe”; służy do mierzenia skuteczności naszych reklam (wyświetlenie strony i wysłanie formularza). Jeśli wejdziesz na stronę z naszej reklamy, w treści zapytania zapisujemy jej oznaczenie (np. nazwę kampanii), żeby wiedzieć, która reklama działa. Liczbę odwiedzin mierzymy też narzędziem Cloudflare Web Analytics: nie używa ono cookies ani pamięci przeglądarki i nie tworzy profilu odwiedzającego (zlicza tylko wyświetlenia stron). Zgodę zmienisz w każdej chwili: <button type="button" class="linkbtn" data-cookie-settings>Ustawienia cookies</button>.</p>
 <h2>Twoje prawa</h2><p>Masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia, sprzeciwu oraz skargi do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</p>
 </div></section>'''
     return page('polityka-prywatnosci/', 'Polityka prywatności | Szkico', 'Jak Szkico przetwarza dane z formularza kontaktowego i jakich plików cookies używa strona.', body, dark_top=False)

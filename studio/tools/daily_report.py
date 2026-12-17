@@ -35,6 +35,15 @@ try:
         print(f"  {g['dimensions']['date']}: unikalni {g['uniq']['uniques']}, odsłony stron {g['sum']['pageViews']}, zapytania z PL {pl}")
 except Exception:
     print('  brak danych:', str(cf)[:200])
+ACC, SITE = 'ea2675e4a0347c08dd93b455803e1972', 'b4a6a61b317c47c38e56d8891a547643'
+q = '{viewer{accounts(filter:{accountTag:"%s"}){rumPageloadEventsAdaptiveGroups(limit:7,filter:{date_geq:"%s",date_leq:"%s",siteTag:"%s",bot:0},orderBy:[date_ASC]){count sum{visits} dimensions{date}}}}}' % (ACC, since, day, SITE)
+rum = get('https://api.cloudflare.com/client/v4/graphql', {'query': q})
+print('  Ludzie (Cloudflare Web Analytics, tylko przeglądarki, bez botów; licznik od 18.12.2026):')
+try:
+    for g in rum['data']['viewer']['accounts'][0]['rumPageloadEventsAdaptiveGroups']:
+        print(f"    {g['dimensions']['date']}: wizyty {g['sum']['visits']}, odsłony {g['count']}")
+except Exception:
+    print('    brak danych:', str(rum)[:200])
 print('  GA4 (prawdziwi ludzie, zgłoszenia generate_lead): brak dostępu z sesji — patrz analytics.google.com → W czasie rzeczywistym / Konwersje')
 
 # 2. Instagram
