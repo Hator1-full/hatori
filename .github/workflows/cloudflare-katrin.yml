@@ -35,10 +35,25 @@ jobs:
           rm -f build.py test_calc.js
           cd .. && python3 design/tools/cache_bust.py out
           ! grep -rl 'noindex' out --include=*.html
+          # nagłówki bezpieczeństwa (jak szkico.pl); mapa Google tylko w iframe po zgodzie
+          printf '%s\n' '/*' \
+            "  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'" \
+            '  Strict-Transport-Security: max-age=31536000' \
+            '  X-Content-Type-Options: nosniff' \
+            '  X-Frame-Options: DENY' \
+            '  Referrer-Policy: strict-origin-when-cross-origin' \
+            '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()' > out/_headers
+          # www i katrin-39o.pages.dev -> 301 (podglądy <hash>.katrin-39o.pages.dev zostają do testów) na studiokatrin.pl (z zachowaniem ścieżki)
+          mkdir -p out/functions
+          printf '%s\n' 'export async function onRequest({ request, next }) {' \
+            '  const u = new URL(request.url);' \
+            '  if (u.hostname === "www.studiokatrin.pl" || u.hostname === "katrin-39o.pages.dev") { u.hostname = "studiokatrin.pl"; u.protocol = "https:"; u.port = ""; return Response.redirect(u.toString(), 301); }' \
+            '  return next();' \
+            '}' > out/functions/_middleware.js
       - name: Projekt Pages (tworzy się tylko za pierwszym razem)
         run: npx -y wrangler@3 pages project create katrin --production-branch main || true
       - name: Publikacja
-        run: npx -y wrangler@3 pages deploy out --project-name katrin --branch main --commit-dirty=true
+        run: cd out && npx -y wrangler@3 pages deploy . --project-name katrin --branch main --commit-dirty=true
       - name: Rekordy DNS (CNAME @ i www na katrin-39o.pages.dev, przez proxy)
         run: |
           Z=$(curl -s "https://api.cloudflare.com/client/v4/zones?name=studiokatrin.pl" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; print(r[0]['id'] if r else '')")
