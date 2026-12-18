@@ -87,6 +87,14 @@ T = {
             ('Trzy języki', 'Zapis i zabieg po polsku, ukraińsku albo rosyjsku. Jak Ci wygodniej.'),
             ('5,0 w Google', 'Średnia z opinii klientek i klientów w profilu salonu.')],
   'hours_flex': 'Godziny elastyczne, dopasowane do Twojego zapisu. Zadzwoń albo napisz, a umówimy wygodny termin.',
+  'las_h': 'Laser dla kobiet', 'las_tone': 'strefy i pakiety.',
+  'las_p': 'Dziewięć stref, od wąsika po całe nogi. Dwie lub trzy strefy w pakiecie wychodzą taniej, a kalkulator sam znajdzie najtańszy zestaw.',
+  'las_pack': 'Pakiet', 'las_inst': 'zamiast', 'las_btn': 'Policz swój pakiet', 'las_all': 'Pełny cennik lasera',
+  'book_h': 'Jak się umówić', 'book_p': 'Zadzwoń albo napisz, na co chcesz przyjść i kiedy Ci pasuje. Godzinę dopasujemy do Ciebie.',
+  'book_form': 'Formularz zapisu',
+  'faq_h': 'Częste pytania',
+  'faq_q': ['Jak przygotować się do lasera?', 'Ile zabiegów laserem potrzeba?', 'Kiedy najlepiej zacząć laser?', 'Czy są przeciwwskazania?', 'Czy mogę przyjść bez zapisu?'],
+  'faq_walkin': 'Lepiej się zapisać, bo godziny ustalamy pod konkretne wizyty. Zadzwoń albo napisz, a dobierzemy termin.',
   'visit_h': 'Gdzie jesteśmy', 'route': 'Wyznacz trasę', 'hours': 'Godziny',
   # manicure
   'mani_title': 'Manicure i pedicure Śrem: hybryda, żel, cennik | Katrin',
@@ -181,6 +189,14 @@ T = {
             ('Три языка', 'Запись и процедура на польском, украинском или русском. Как вам удобнее.'),
             ('5,0 в Google', 'Средняя оценка клиенток и клиентов в профиле салона.')],
   'hours_flex': 'Гибкий график: время подбираем под вашу запись. Позвоните или напишите, и мы договоримся.',
+  'las_h': 'Лазер для женщин', 'las_tone': 'зоны и пакеты.',
+  'las_p': 'Девять зон, от усиков до ног целиком. Две или три зоны в пакете выходят дешевле, а калькулятор сам найдёт самый выгодный набор.',
+  'las_pack': 'Пакет', 'las_inst': 'вместо', 'las_btn': 'Посчитать пакет', 'las_all': 'Полный прайс лазера',
+  'book_h': 'Как записаться', 'book_p': 'Позвоните или напишите, на какую услугу и когда вам удобно. Время подберём под вас.',
+  'book_form': 'Форма записи',
+  'faq_h': 'Частые вопросы',
+  'faq_q': ['Как подготовиться к лазеру?', 'Сколько нужно процедур лазером?', 'Когда лучше начинать лазер?', 'Есть ли противопоказания?', 'Можно прийти без записи?'],
+  'faq_walkin': 'Лучше записаться: время мы назначаем под конкретные визиты. Позвоните или напишите, и подберём день.',
   'visit_h': 'Где мы находимся', 'route': 'Проложить маршрут', 'hours': 'Время работы',
   'mani_title': 'Маникюр и педикюр в Шреме: гель-лак, гель, цены | Katrin',
   'mani_desc': 'Маникюр с гель-лаком 140 zł, гель и акригель от 160 zł, мужской маникюр 90 zł, косметический педикюр 150 zł. Полный прайс Beauty Studio Katrin в Шреме.',
@@ -271,6 +287,14 @@ T = {
             ('Три мови', 'Запис і процедура польською, українською або російською. Як вам зручніше.'),
             ('5,0 у Google', 'Середня оцінка клієнток і клієнтів у профілі салону.')],
   'hours_flex': 'Гнучкий графік: час підбираємо під ваш запис. Зателефонуйте або напишіть, і ми домовимося.',
+  'las_h': 'Лазер для жінок', 'las_tone': 'зони і пакети.',
+  'las_p': 'Дев’ять зон, від вусиків до ніг повністю. Дві або три зони в пакеті виходять дешевше, а калькулятор сам знайде найвигідніший набір.',
+  'las_pack': 'Пакет', 'las_inst': 'замість', 'las_btn': 'Порахувати пакет', 'las_all': 'Повний прайс лазера',
+  'book_h': 'Як записатися', 'book_p': 'Зателефонуйте або напишіть, на яку послугу і коли вам зручно. Час підберемо під вас.',
+  'book_form': 'Форма запису',
+  'faq_h': 'Часті питання',
+  'faq_q': ['Як підготуватися до лазера?', 'Скільки потрібно процедур лазером?', 'Коли краще починати лазер?', 'Чи є протипоказання?', 'Можна прийти без запису?'],
+  'faq_walkin': 'Краще записатися: час ми призначаємо під конкретні візити. Зателефонуйте або напишіть, і підберемо день.',
   'visit_h': 'Де ми знаходимося', 'route': 'Прокласти маршрут', 'hours': 'Час роботи',
   'mani_title': 'Манікюр і педикюр у Шремі: гель-лак, гель, ціни | Katrin',
   'mani_desc': 'Манікюр з гель-лаком 140 zł, гель і акригель від 160 zł, чоловічий манікюр 90 zł, косметичний педикюр 150 zł. Повний прайс Beauty Studio Katrin у Шремі.',
@@ -415,6 +439,7 @@ def page(L, path, title, desc, body, cls=''):
   <div class="wrap hdr-in">
     <a class="brand" href="{r}{pre or './'}" aria-label="{t['home_aria']}">{MARK}<span>Katrin<small>Beauty Studio</small></span></a>
     <nav class="nav" id="nav" aria-label="Menu">{nav}<span class="langs" aria-label="{t['lang_label']}">{langs}</span><a class="btn btn-ink nav-cta" href="{r}{pre}kontakt/">{t['book']}</a></nav>
+    <span class="langs langs-top" aria-label="{t['lang_label']}">{langs}</span>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span class="sr">{t['menu']}</span><i></i><i></i></button>
   </div>
 </header>
@@ -462,6 +487,11 @@ def home(L):
     rows = ''.join(f'''<li><a class="srow" href="{h}"><span class="srow-t">{n}</span><span class="srow-d">{d}</span><span class="srow-p">{f"{t['from']} {zl(lows[k])}" if k in lows else t['ask_price']}</span>{pic(img, '', r, 'srow-ph', lazy=True)}</a></li>''' for h, n, k, d, img in t['svc'])
     gal = ''.join(f'<li>{pic(n, A[n], r, "ph")}</li>' for n in ['bordo', 'migdal', 'marmur', 'wisnia'])
     facts = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in t['facts'])
+    W = {z['id']: z for z in S['laser_women']}
+    lasw = [W[i] for i in ('wasik', 'pachy', 'bikini', 'bikini_gl', 'nogi_pol', 'nogi')]
+    bp = S['packages_women'][0]; bp_sum = sum(W[i]['price'] for i in bp['zones']); bp_names = ' + '.join(W[i][L] for i in bp['zones'])
+    qa = [t['prep'][0] + ' ' + t['prep'][1], t['prep'][2], t['season'], t['prep'][3], t['faq_walkin']]
+    faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in zip(t['faq_q'], qa))
     menp = [z for z in S['laser_men'] if z['id'] in ('bokobrody', 'pachy', 'klatka', 'plecy')]
     body = f'''<section class="hero">
   <div class="wrap hero-in">
@@ -483,6 +513,17 @@ def home(L):
     <ul class="srows">{rows}</ul>
   </div>
 </section>
+<section class="sec sec-tint" id="laser">
+  <div class="wrap laser">
+    <div>
+      <h2 class="h2">{t['las_h']} <span class="tone">{t['las_tone']}</span></h2>
+      <p class="lead">{t['las_p']}</p>
+      <p class="las-pack">{t['las_pack']} {bp_names}: <b>{zl(bp['price'])}</b> <span class="tone">{t['las_inst']} <s>{zl(bp_sum)}</s></span></p>
+      <div class="btns"><a class="btn btn-ink" href="depilacja/#kalkulator">{t['las_btn']} {ARR}</a><a class="btn btn-line" href="depilacja/#cennik">{t['las_all']}</a></div>
+    </div>
+    <ul class="plist">{''.join(f'<li><span>{z[L]}</span><b>{zl(z["price"])}</b></li>' for z in lasw)}</ul>
+  </div>
+</section>
 <section class="sec sec-dark">
   <div class="wrap men">
     <div class="men-txt">
@@ -492,8 +533,8 @@ def home(L):
       <a class="btn btn-light" href="depilacja/#mezczyzni">{t['men_btn']}</a>
     </div>
     <div class="ba">
-      <figure>{pic('men-przed', t['men_alt'][0], r, 'ph', 1080, 540)}<span class="tag">{t['before']}</span></figure>
-      <figure>{pic('men-po', t['men_alt'][1], r, 'ph', 1080, 540)}<span class="tag">{t['after']}</span></figure>
+      <figure>{pic('men-przed', t['men_alt'][0], r, 'ph', 1080, 576)}<span class="tag">{t['before']}</span></figure>
+      <figure>{pic('men-po', t['men_alt'][1], r, 'ph', 1080, 576)}<span class="tag">{t['after']}</span></figure>
     </div>
   </div>
 </section>
@@ -507,6 +548,18 @@ def home(L):
   <div class="wrap">
     <h2 class="h2">{t['facts_h']}</h2>
     <ul class="facts">{facts}</ul>
+  </div>
+</section>
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <h2 class="h2">{t['faq_h']}</h2>
+    <div class="faq-list">{faq}</div>
+  </div>
+</section>
+<section class="sec sec-dark">
+  <div class="wrap book">
+    <div><h2 class="h2">{t['book_h']}</h2><p>{t['book_p']}</p></div>
+    <div class="btns"><a class="btn btn-light" href="tel:{TEL}">{ICO['phone']}{PHONE_L}</a><a class="btn btn-line" href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener">{ICO['wa']}WhatsApp</a><a class="btn btn-line" href="sms:{TEL}">SMS</a><a class="btn btn-line" href="kontakt/">{t['book_form']}</a></div>
   </div>
 </section>
 {visit(L, r, pre)}'''
@@ -560,8 +613,8 @@ def manicure(L):
   <div class="wrap men">
     <div class="men-txt"><h2 class="h2">{t['men_mani_h']} <span class="tone">{zl(90)}</span></h2><p>{t['men_mani_p']}</p><a class="btn btn-light" href="../kontakt/">{t['book']}</a></div>
     <div class="ba">
-      <figure>{pic('men-przed', t['men_alt'][0], r, 'ph', 1080, 540)}<span class="tag">{t['before']}</span></figure>
-      <figure>{pic('men-po', t['men_alt'][1], r, 'ph', 1080, 540)}<span class="tag">{t['after']}</span></figure>
+      <figure>{pic('men-przed', t['men_alt'][0], r, 'ph', 1080, 576)}<span class="tag">{t['before']}</span></figure>
+      <figure>{pic('men-po', t['men_alt'][1], r, 'ph', 1080, 576)}<span class="tag">{t['after']}</span></figure>
     </div>
   </div>
 </section>
