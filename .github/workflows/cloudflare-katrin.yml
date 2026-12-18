@@ -39,3 +39,12 @@ jobs:
         run: npx -y wrangler@3 pages project create katrin --production-branch main || true
       - name: Publikacja
         run: npx -y wrangler@3 pages deploy out --project-name katrin --branch main --commit-dirty=true
+      - name: Domeny projektu (studiokatrin.pl i www, powtórne dodanie nic nie psuje)
+        run: |
+          for d in studiokatrin.pl www.studiokatrin.pl; do
+            curl -s -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/katrin/domains" \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+              --data "{\"name\":\"$d\"}" | python3 -c "import json,sys; r=json.load(sys.stdin); print('$d', r.get('success'), (r.get('result') or {}).get('status'), [e.get('message') for e in r.get('errors',[])])"
+          done
+          curl -s "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/katrin/domains" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            | python3 -c "import json,sys; [print(d['name'], d.get('status'), (d.get('validation_data') or {}).get('status'), (d.get('verification_data') or {}).get('error_message')) for d in json.load(sys.stdin).get('result') or []]"
