@@ -14,7 +14,7 @@ if [ "$2" = draft ]; then
 fi
 $H render -q high -f 60 -o $T/$1_60.mp4 . 2>&1 | tail -1
 FO=$(python3 -c "print(max(0,$DUR-0.8))")
-ffmpeg -v error -y -i $T/$1_60.mp4 -filter_complex "[0:v]tmix=frames=2,fps=30[v];[0:a]aresample=48000,alimiter=limit=0.5:level=false,loudnorm=I=-14:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.63:level=false,afade=t=out:st=$FO:d=0.8[a]" -map "[v]" -map "[a]" -t $DUR -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $OUT/$1.mp4
+ffmpeg -v error -y -i $T/$1_60.mp4 -filter_complex "[0:v]tmix=frames=2,fps=30[v];[0:a]aresample=48000,alimiter=limit=0.5:level=false,loudnorm=I=-14:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.63:level=false,afade=t=out:st=$FO:d=0.8[a]" -map "[v]" -map "[a]" -t $DUR -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $OUT/$1.mp4
 ffmpeg -v error -y -ss 1.0 -i $OUT/$1.mp4 -frames:v 1 -q:v 2 $OUT/$1-cover.jpg
 ffmpeg -v error -y -i $OUT/$1.mp4 -vf "fps=4,scale=216:-1,tile=12x8" $T/$1_sheet.jpg
 ffmpeg -hide_banner -i $OUT/$1.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:" | tail -2
