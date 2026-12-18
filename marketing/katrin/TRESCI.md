@@ -9,6 +9,21 @@
 
 (Google показывает описание только на языке профиля; UA/RU-версии ставим в посты.)
 
+## 1a. Pytania i odpowiedzi w profilu (jeśli sekcja Q&A jest dostępna)
+
+Zadaje się z konta salonu albo z prywatnego, odpowiada z konta salonu. Fakty jak na stronie /depilacja/.
+
+1. **Czy robicie depilację laserową dla mężczyzn?** Tak: plecy, klatka, brzuch, szyja, pachy, ręce i nogi. Pełny cennik męski z pakietami jest na studiokatrin.pl/depilacja/.
+2. **Czy mogę umówić się po ukraińsku lub rosyjsku?** Tak, rozmawiamy po polsku, ukraińsku i rosyjsku. Zadzwoń, napisz SMS albo WhatsApp: 796 764 501.
+3. **Jak przygotować się do lasera?** Dzień przed zabiegiem ogol strefę maszynką. Przez 4 tygodnie przed nie używaj wosku ani pasty, a 2 tygodnie przed i po unikaj opalania i solarium.
+4. **Ile zabiegów laserem potrzeba?** Efekt daje seria kilku zabiegów w odstępach kilku tygodni. Ile dokładnie, powiemy na pierwszej wizycie.
+5. **W jakich godzinach pracujecie?** Godziny dopasowujemy do zapisu. Zadzwoń lub napisz, a znajdziemy termin, który Ci pasuje.
+
+## 1b. Kategorie i atrybuty
+
+- Główna: **Salon kosmetyczny**. Dodatkowe: **Salon paznokci**, **Usługi depilacji laserowej**, **Usługi depilacji woskiem** (najbliżej pasty cukrowej).
+- Atrybuty (tylko prawdziwe): „Tylko po umówieniu”, języki ukraiński i rosyjski, płatność kartą/BLIK, jeśli jest.
+
 ## 2. Посты Google (по одному в неделю; фото — работы салона)
 
 1. **Laser: pakiet pachy + bikini** — «Pachy i bikini głębokie w jednym pakiecie: 300 zł zamiast 330 zł. Zima to najlepszy czas na serię zabiegów, bo nie ma słońca. Kalkulator stref na stronie pokaże, ile zapłacisz za swój zestaw.» Кнопка: «Zadzwoń» / «Więcej» → /depilacja/.
