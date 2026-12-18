@@ -1,15 +1,17 @@
 """Generator stron Beauty Studio Katrin (PL / RU / UA).
     python sites/katrin/build.py && python design/tools/cache_bust.py sites/
 Dane salonu (ceny, godziny, kontakt) są TYLKO w data/salon.js. Teksty stron są niżej w T (trzy języki)."""
-import json, re
+import json, os, re
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 HERE = Path(__file__).resolve().parent
-BASE = 'https://hator1-full.github.io/hatori/katrin/'
+# Kopia na github.io to demo (noindex). Na domenie buduje workflow cloudflare-katrin.yml: KATRIN_BASE=https://katrinsrem.pl/ KATRIN_LIVE=1
+BASE = os.environ.get('KATRIN_BASE', 'https://hator1-full.github.io/hatori/katrin/')
+ROOT = urlparse(BASE).path
 _raw = (HERE / 'data/salon.js').read_text(encoding='utf-8')
 S = json.loads(_raw[_raw.index('{'):_raw.rindex('}') + 1])
-DEMO = S['demo']
+DEMO = S['demo'] and os.environ.get('KATRIN_LIVE') != '1'
 TEL = re.sub(r'[^\d+]', '', S['phone'])
 PHONE_L = S['phone'].replace('+48 ', '')
 WA_NUM = TEL.lstrip('+')
@@ -718,9 +720,9 @@ for L in LANGS:
 
 # 404 (polska, ścieżki bezwzględne, bo serwer pokazuje ją pod dowolnym adresem)
 t = T['pl']
-page('pl', '404/', t['nf_title'], t['nf_p'], f'''<section class="phead phead-plain"><div class="wrap"><h1 class="h1">{t['nf_h1']}</h1><p class="lead">{t['nf_p']}</p><div class="btns"><a class="btn btn-ink" href="/hatori/katrin/">{t['nf_btn']}</a><a class="btn btn-line" href="tel:{TEL}">{PHONE_L}</a></div></div></section>''')
+page('pl', '404/', t['nf_title'], t['nf_p'], f'''<section class="phead phead-plain"><div class="wrap"><h1 class="h1">{t['nf_h1']}</h1><p class="lead">{t['nf_p']}</p><div class="btns"><a class="btn btn-ink" href="{ROOT}">{t['nf_btn']}</a><a class="btn btn-line" href="tel:{TEL}">{PHONE_L}</a></div></div></section>''')
 nf = HERE / '404/index.html'
-(HERE / '404.html').write_text(nf.read_text(encoding='utf-8').replace('href="../', 'href="/hatori/katrin/').replace('src="../', 'src="/hatori/katrin/'), encoding='utf-8')
+(HERE / '404.html').write_text(nf.read_text(encoding='utf-8').replace('href="../', f'href="{ROOT}').replace('src="../', f'src="{ROOT}'), encoding='utf-8')
 nf.unlink(); nf.parent.rmdir()
 
 urls = ''.join(f'<url><loc>{BASE}{LANGS[k][0]}{p}</loc>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGS[j][1]}" href="{BASE}{LANGS[j][0]}{p}"/>' for j in LANGS) + '</url>\n' for p in PAGES for k in LANGS)

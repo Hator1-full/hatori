@@ -1,0 +1,41 @@
+name: Publikacja katrinsrem.pl na Cloudflare Pages
+
+# Strona salonu Beauty Studio Katrin: katrinsrem.pl (Cloudflare Pages, projekt „katrin”).
+# Źródło: sites/katrin (build.py + data/salon.js). Kopia na github.io/hatori/katrin/ zostaje demo z noindex.
+# Używa tego samego sekretu CLOUDFLARE_API_TOKEN co cloudflare.yml (szkico.pl).
+on:
+  push:
+    branches: [main]
+    paths: ["sites/katrin/**", "design/tools/cache_bust.py", ".github/workflows/cloudflare-katrin.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-katrin
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ea2675e4a0347c08dd93b455803e1972
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Brak sekretu CLOUDFLARE_API_TOKEN
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::error::Dodaj sekret CLOUDFLARE_API_TOKEN w ustawieniach repozytorium" && exit 1
+      - name: Budowa pod domenę
+        run: |
+          cp -r sites/katrin out
+          cd out && KATRIN_BASE=https://katrinsrem.pl/ KATRIN_LIVE=1 python3 build.py
+          rm -f build.py test_calc.js
+          cd .. && python3 design/tools/cache_bust.py out
+          ! grep -rl 'noindex' out --include=*.html
+      - name: Projekt Pages (tworzy się tylko za pierwszym razem)
+        run: npx -y wrangler@3 pages project create katrin --production-branch main || true
+      - name: Publikacja
+        run: npx -y wrangler@3 pages deploy out --project-name katrin --branch main --commit-dirty=true
