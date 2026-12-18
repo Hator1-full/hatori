@@ -16,7 +16,7 @@ window.SALON = {
   "city": "Śrem",
   "instagram": "https://www.instagram.com/beauty.studio__katrin/",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Beauty+Studio+Katrin+Dezyderego+Ch%C5%82apowskiego+33+%C5%9Arem",
-  "google_review": "",
+  "google_review": "https://g.page/r/CeY_Iew-ep_mEBM/review",
   "rating": { "value": "5,0", "count": 7 },
   "hours_flexible": true,
   "hours_confirmed": false,
