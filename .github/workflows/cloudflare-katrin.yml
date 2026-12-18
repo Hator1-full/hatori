@@ -39,6 +39,18 @@ jobs:
         run: npx -y wrangler@3 pages project create katrin --production-branch main || true
       - name: Publikacja
         run: npx -y wrangler@3 pages deploy out --project-name katrin --branch main --commit-dirty=true
+      - name: Rekordy DNS (CNAME @ i www na katrin-39o.pages.dev, przez proxy)
+        run: |
+          Z=$(curl -s "https://api.cloudflare.com/client/v4/zones?name=studiokatrin.pl" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; print(r[0]['id'] if r else '')")
+          echo "zone: $Z"
+          [ -n "$Z" ] || { echo "::warning::Brak strefy studiokatrin.pl dostępnej dla tokenu"; exit 0; }
+          for n in studiokatrin.pl www.studiokatrin.pl; do
+            ex=$(curl -s "https://api.cloudflare.com/client/v4/zones/$Z/dns_records?name=$n" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | python3 -c "import json,sys; print(len(json.load(sys.stdin).get('result') or []))")
+            [ "$ex" = "0" ] || { echo "$n: rekord już jest"; continue; }
+            curl -s -X POST "https://api.cloudflare.com/client/v4/zones/$Z/dns_records" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+              --data "{\"type\":\"CNAME\",\"name\":\"$n\",\"content\":\"katrin-39o.pages.dev\",\"proxied\":true}" \
+              | python3 -c "import json,sys; r=json.load(sys.stdin); print('$n', r.get('success'), [e.get('message') for e in r.get('errors',[])])"
+          done
       - name: Domeny projektu (studiokatrin.pl i www, powtórne dodanie nic nie psuje)
         run: |
           for d in studiokatrin.pl www.studiokatrin.pl; do
