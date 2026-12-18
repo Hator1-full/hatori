@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import quote, urlparse
 
 HERE = Path(__file__).resolve().parent
-# Kopia na github.io to demo (noindex). Na domenie buduje workflow cloudflare-katrin.yml: KATRIN_BASE=https://katrinsrem.pl/ KATRIN_LIVE=1
+# Kopia na github.io to demo (noindex). Na domenie buduje workflow cloudflare-katrin.yml: KATRIN_BASE=https://studiokatrin.pl/ KATRIN_LIVE=1
 BASE = os.environ.get('KATRIN_BASE', 'https://hator1-full.github.io/hatori/katrin/')
 ROOT = urlparse(BASE).path
 _raw = (HERE / 'data/salon.js').read_text(encoding='utf-8')

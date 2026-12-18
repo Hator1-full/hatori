@@ -1,6 +1,6 @@
-name: Publikacja katrinsrem.pl na Cloudflare Pages
+name: Publikacja studiokatrin.pl na Cloudflare Pages
 
-# Strona salonu Beauty Studio Katrin: katrinsrem.pl (Cloudflare Pages, projekt „katrin”).
+# Strona salonu Beauty Studio Katrin: studiokatrin.pl (Cloudflare Pages, projekt „katrin”).
 # Źródło: sites/katrin (build.py + data/salon.js). Kopia na github.io/hatori/katrin/ zostaje demo z noindex.
 # Używa tego samego sekretu CLOUDFLARE_API_TOKEN co cloudflare.yml (szkico.pl).
 on:
@@ -31,7 +31,7 @@ jobs:
       - name: Budowa pod domenę
         run: |
           cp -r sites/katrin out
-          cd out && KATRIN_BASE=https://katrinsrem.pl/ KATRIN_LIVE=1 python3 build.py
+          cd out && KATRIN_BASE=https://studiokatrin.pl/ KATRIN_LIVE=1 python3 build.py
           rm -f build.py test_calc.js
           cd .. && python3 design/tools/cache_bust.py out
           ! grep -rl 'noindex' out --include=*.html
