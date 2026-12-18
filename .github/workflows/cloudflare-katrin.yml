@@ -58,6 +58,7 @@ jobs:
         run: |
           Z=$(curl -s "https://api.cloudflare.com/client/v4/zones?name=studiokatrin.pl" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; print(r[0]['id'] if r else '')")
           echo "zone: $Z"
+          curl -s "https://api.cloudflare.com/client/v4/zones/$Z" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | python3 -c "import json,sys; r=json.load(sys.stdin).get('result') or {}; print('zone status:', r.get('status'), r.get('name_servers'))" || true
           [ -n "$Z" ] || { echo "::warning::Brak strefy studiokatrin.pl dostępnej dla tokenu"; exit 0; }
           for n in studiokatrin.pl www.studiokatrin.pl; do
             ex=$(curl -s "https://api.cloudflare.com/client/v4/zones/$Z/dns_records?name=$n" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | python3 -c "import json,sys; print(len(json.load(sys.stdin).get('result') or []))")
