@@ -114,7 +114,9 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-szwagier.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-szwagier_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "17936518158166747",
+      "published_at": "2026-12-19T20:14+01:00"
     },
     {
       "id": "w2-car-redesign",
