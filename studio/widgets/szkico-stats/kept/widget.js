@@ -16,9 +16,9 @@ const pageName = p => (!p || p === "/" ? "Главная" : p.replace(/\/$/, "")
 const hostName = h => (!h ? "Прямой заход" : h.replace(/^www\./, "").replace(/^l\.|^lm\./, ""));
 const sayDate = (d, locale) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z"));
 
-// Мотив: линейка из 14 рисок, высота = люди за день, сегодняшняя риска коралловая.
+// Мотив: линейка из 7 рисок, высота = люди за день, сегодняшняя риска коралловая.
 const ruler = (days, w, h, bw) => { const hi = Math.max(1, ...days.map(x => x.v));
-  return HStack({ spacing: (w - days.length * bw) / (days.length - 1), align: "bottom", height: h, width: w, label: "Люди за 14 дней" }, days.map((x, i) => { const last = i === days.length - 1;
+  return HStack({ spacing: (w - days.length * bw) / (days.length - 1), align: "bottom", height: h, width: w, label: "Люди за 7 дней" }, days.map((x, i) => { const last = i === days.length - 1;
     return Capsule({ fill: last ? CORAL : x.v > 0 ? "#F7F7F5A6" : TICK, width: bw, height: Math.max(bw, h * x.v / hi), accentable: last }); })); };
 const rulerBlock = (s, w, h, bw, locale) => VStack({ align: "leading", spacing: 4, width: w }, ruler(s.days, w, h, bw),
   HStack({ width: w }, second(s.days.length ? sayDate(s.days[0].d, locale) : "", 13, { color: muted, ...LEFT }), Text("сегодня", { font: 13, color: CORAL })));
