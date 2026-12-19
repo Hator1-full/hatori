@@ -44,3 +44,5 @@
 | `sfx/snap_a`, `snap_b`, `snap_c` | 348509, jackieaz 388958, drfx 416928 |
 | `sfx/scratch`, `ticking`, `bell_stab`, `jingle` | slimclic 391305, bravehearthjk 462420, pryere 271252, jcdecha 235474 |
 | `sfx/logo_sting`, `laser`, `box_open` | matrixxx 454638, staticpony1 473938, lzwasyc 371876 |
+| `music/monplaisir-red-hair-blue-sky.mp3` | Monplaisir — «Red Hair Blue Sky» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-mail | CC0 1.0 |
+| `music/loyalty-im-on-fire.mp3` | Loyalty Freak Music — «I'm on fire» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-zdjecie | CC0 1.0 |

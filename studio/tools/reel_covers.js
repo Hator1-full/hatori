@@ -18,6 +18,8 @@ const C = [
   ['reel-konsult', .85, 420, `Co się dzieje<br>na ${r('bezpłatnej konsultacji?')}`],
   ['reel-dom', .97, 600, `Domena, hosting,<br>strona. ${r('Co to jest?')}`],
   ['reel-formularz', .27, 420, `${r('12&nbsp;pól')} w&nbsp;formularzu?<br>Klient nie dojdzie<br>do końca.`],
+  ['reel-mail', .27, 420, `Twój mail firmowy:<br>${r('kowalski1987<br>@gmail.com?')}`],
+  ['reel-zdjecie', .58, 420, `Zdjęcie z&nbsp;telefonu<br>waży ${r('8&nbsp;MB.')}<br>Co z&nbsp;nim robimy?`],
 ];
 const css = `@font-face{font-family:J;font-weight:100 900;src:url(${pathToFileURL(R + '/studio/video/hf/reel-zamow/assets/fonts/jost-latin-ext-wght-normal.woff2').href});unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:J;font-weight:100 900;src:url(${pathToFileURL(R + '/studio/video/hf/reel-zamow/assets/fonts/jost-latin-wght-normal.woff2').href});unicode-range:U+0000-00FF,U+2000-206F}

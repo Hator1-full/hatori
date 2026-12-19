@@ -47,6 +47,18 @@ const S = [
   ['st-domena', '2026-12-20', '15:13', 'd', `<p class="k">Co to jest?</p><h1>Domena to adres Twojej firmy w&nbsp;internecie.</h1>
    <div class="big" style="top:860px;font-size:120px">twojafirma<span class="r">.pl</span></div>
    <p class="t" style="top:1110px">Jak numer domu, tylko w&nbsp;sieci. U&nbsp;nas rejestracja domeny jest <span class="r">w&nbsp;cenie</span> każdej strony.</p>`],
+  ['st-google', '2026-12-21', '10:13', 'l', `<p class="k">Test na dziś</p><h1>Wpisz w&nbsp;Google nazwę swojej firmy i&nbsp;miasto.</h1>
+   <p class="t" style="top:900px">Co klient widzi jako pierwsze? Twoją stronę, wizytówkę z&nbsp;opiniami czy konkurencję?</p>
+   <p class="t g" style="top:1250px">Jeśli konkurencję, to tam trafia też jego telefon.</p>`],
+  ['st-ssl', '2026-12-21', '15:13', 'd', `<p class="k">Co to jest?</p><h1>Kłódka przy adresie strony.</h1>
+   <div class="big" style="top:860px;font-size:120px"><span class="r">https</span>://</div>
+   <p class="t" style="top:1110px">Oznacza szyfrowane połączenie. Bez niej przeglądarka pokazuje klientowi „Niezabezpieczona”. W&nbsp;Szkico certyfikat jest <span class="r">w&nbsp;cenie</span>.</p>`],
+  ['st-kulisy2', '2026-12-22', '10:13', 'd', `<p class="k">Kulisy</p><h1>Każdą stronę sprawdzamy na 5 szerokościach telefonu.</h1>
+   <div class="big" style="top:900px;font-size:84px">320 · 360 · 375<br>390 · 430</div>
+   <p class="t g" style="top:1250px">Od najmniejszego ekranu do największego. Nic nie może wyjść poza krawędź.</p>`],
+  ['st-zespol', '2026-12-22', '15:13', 'l', `<p class="k">Jedna rzecz na dziś</p><h1>Pokaż na stronie prawdziwe zdjęcie siebie albo zespołu.</h1>
+   <p class="t" style="top:950px">Klient chętniej dzwoni do człowieka, którego widział, niż do anonimowej firmy.</p>
+   <p class="t g" style="top:1250px">Zdjęcie z&nbsp;telefonu wystarczy. Resztę zrobimy&nbsp;my.</p>`],
 ];
 (async () => {
   const want = process.argv.slice(2), q = JSON.parse(fs.readFileSync(Q, 'utf8')), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
