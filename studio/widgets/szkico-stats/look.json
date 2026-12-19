@@ -1,0 +1,8 @@
+{"level": 2, "use": "office", "core": "people on szkico.pl today, visits in the last hour, page views today, last 14 days, top pages today, where they came from", "asked": "real-time report of my site", "theme": false, "build": "rates",
+"things": ["pencil line on a sketch", "browser tab", "page wireframe", "visitor counter", "graphite paper sheet", "ruler with ticks"],
+"ideas": [
+{"name": "Graphite ruler", "body": "graphite ground, 14 day ticks like a ruler, today's tick in coral", "holds": "big number = people today, tick heights = visits per day, coral tick = today", "detail": "no boxes, no icons", "own": false, "ground": "#111213 #F7F7F5 #E8675F #8A8B88 / dark same", "type": "default", "rows": "path left, views right, hairline between", "fit": 5, "calm": false},
+{"name": "Sketch to page", "body": "paper ground, a pencil stroke whose length is today vs best day", "holds": "stroke length = today share of 14-day max", "detail": "no chart", "own": false, "ground": "#F7F7F5 #111213 #B02E28 #6B6B66 / #111213", "type": "default", "rows": "plain text rows", "fit": 3, "calm": false},
+{"name": "Browser tab", "body": "a flat tab shape with szkico.pl and a live count inside", "holds": "tab holds lastHour", "detail": "no history", "own": false, "ground": "#E6E6E3 #111213 #B02E28 / #1A1B1C", "type": "default", "rows": "tab list", "fit": 3, "calm": false},
+{"name": "Calm card", "body": "white card, ink and gray text, coral bars", "holds": "number, bars, list", "detail": "nothing decorative", "own": false, "ground": "#FFFFFF #111213 #B02E28 / #000000", "type": "default", "rows": "path and count", "fit": 4, "calm": true}
+]}
