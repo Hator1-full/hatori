@@ -87,7 +87,9 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-zamow.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-zamow_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18137714923784982",
+      "published_at": "2026-12-19T12:20+01:00"
     },
     {
       "id": "w1-reel-oktan",
