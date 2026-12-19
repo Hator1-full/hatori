@@ -1,0 +1,65 @@
+{
+ "key": "690b865c9b",
+ "text": "Ile to kosztuje, jak to wygląda i jak do was zadzwonić.",
+ "tight": 1,
+ "dur": 3.604898,
+ "end": 3.604898,
+ "stt": "Ile to kosztuje? Jak to wygląda i jak do was zadzwonić?",
+ "words": [
+  {
+   "w": "Ile",
+   "s": 0.08,
+   "e": 0.22
+  },
+  {
+   "w": "to",
+   "s": 0.24,
+   "e": 0.32
+  },
+  {
+   "w": "kosztuje,",
+   "s": 0.38,
+   "e": 0.84
+  },
+  {
+   "w": "jak",
+   "s": 1.14,
+   "e": 1.28
+  },
+  {
+   "w": "to",
+   "s": 1.32,
+   "e": 1.4
+  },
+  {
+   "w": "wygląda",
+   "s": 1.44,
+   "e": 1.92
+  },
+  {
+   "w": "i",
+   "s": 2.1,
+   "e": 2.16
+  },
+  {
+   "w": "jak",
+   "s": 2.3,
+   "e": 2.48
+  },
+  {
+   "w": "do",
+   "s": 2.54,
+   "e": 2.62
+  },
+  {
+   "w": "was",
+   "s": 2.66,
+   "e": 2.78
+  },
+  {
+   "w": "zadzwonić.",
+   "s": 2.86,
+   "e": 3.34
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "key": "4cba077824",
+ "text": "Więc zamyka kartę i dzwoni do konkurencji.",
+ "tight": 1,
+ "dur": 3.160816,
+ "end": 3.160816,
+ "stt": "więc zamyka kartę i dzwoni do konkurencji.",
+ "words": [
+  {
+   "w": "Więc",
+   "s": 0.22,
+   "e": 0.46
+  },
+  {
+   "w": "zamyka",
+   "s": 0.68,
+   "e": 1.0
+  },
+  {
+   "w": "kartę",
+   "s": 1.06,
+   "e": 1.36
+  },
+  {
+   "w": "i",
+   "s": 1.7,
+   "e": 1.78
+  },
+  {
+   "w": "dzwoni",
+   "s": 1.84,
+   "e": 2.14
+  },
+  {
+   "w": "do",
+   "s": 2.2,
+   "e": 2.28
+  },
+  {
+   "w": "konkurencji.",
+   "s": 2.32,
+   "e": 2.86
+  }
+ ]
+}

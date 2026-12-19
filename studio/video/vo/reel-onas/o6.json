@@ -1,0 +1,60 @@
+{
+ "key": "f2b950005e",
+ "text": "Zamiast tego pokaż cenę, zdjęcia realizacji i duży przycisk zadzwoń.",
+ "tight": 1,
+ "dur": 4.493061,
+ "end": 4.493061,
+ "stt": "Zamiast tego pokaż cenę, zdjęcia realizacji i duży przycisk „Zadzwoń”.",
+ "words": [
+  {
+   "w": "Zamiast",
+   "s": 0.08,
+   "e": 0.36
+  },
+  {
+   "w": "tego",
+   "s": 0.4,
+   "e": 0.58
+  },
+  {
+   "w": "pokaż",
+   "s": 0.66,
+   "e": 0.94
+  },
+  {
+   "w": "cenę,",
+   "s": 1.0,
+   "e": 1.28
+  },
+  {
+   "w": "zdjęcia",
+   "s": 1.58,
+   "e": 1.88
+  },
+  {
+   "w": "realizacji",
+   "s": 1.96,
+   "e": 2.64
+  },
+  {
+   "w": "i",
+   "s": 2.7,
+   "e": 2.76
+  },
+  {
+   "w": "duży",
+   "s": 2.88,
+   "e": 3.12
+  },
+  {
+   "w": "przycisk",
+   "s": 3.2,
+   "e": 3.6
+  },
+  {
+   "w": "zadzwoń.",
+   "s": 3.8,
+   "e": 4.22
+  }
+ ]
+}

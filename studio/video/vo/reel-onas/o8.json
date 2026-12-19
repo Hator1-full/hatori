@@ -1,0 +1,40 @@
+{
+ "key": "e1e355636d",
+ "text": "Napisz w komentarzu: tak albo nie.",
+ "tight": 1,
+ "dur": 2.533878,
+ "end": 2.533878,
+ "stt": "Napisz w komentarzu: „tak” albo „nie”.",
+ "words": [
+  {
+   "w": "Napisz",
+   "s": 0.1,
+   "e": 0.36
+  },
+  {
+   "w": "w",
+   "s": 0.38,
+   "e": 0.42
+  },
+  {
+   "w": "komentarzu:",
+   "s": 0.46,
+   "e": 0.94
+  },
+  {
+   "w": "tak",
+   "s": 1.08,
+   "e": 1.6
+  },
+  {
+   "w": "albo",
+   "s": 1.68,
+   "e": 1.94
+  },
+  {
+   "w": "nie.",
+   "s": 2.04,
+   "e": 2.24
+  }
+ ]
+}

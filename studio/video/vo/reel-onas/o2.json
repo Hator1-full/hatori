@@ -1,0 +1,50 @@
+{
+ "key": "24b2c06a99",
+ "text": "Klient wchodzi na stronę i szuka trzech rzeczy.",
+ "tight": 1,
+ "dur": 2.298776,
+ "end": 2.298776,
+ "stt": "Klient wchodzi na stronę i szuka trzech rzeczy.",
+ "words": [
+  {
+   "w": "Klient",
+   "s": 0.04,
+   "e": 0.32
+  },
+  {
+   "w": "wchodzi",
+   "s": 0.36,
+   "e": 0.6
+  },
+  {
+   "w": "na",
+   "s": 0.64,
+   "e": 0.7
+  },
+  {
+   "w": "stronę",
+   "s": 0.78,
+   "e": 1.12
+  },
+  {
+   "w": "i",
+   "s": 1.18,
+   "e": 1.24
+  },
+  {
+   "w": "szuka",
+   "s": 1.32,
+   "e": 1.56
+  },
+  {
+   "w": "trzech",
+   "s": 1.64,
+   "e": 1.82
+  },
+  {
+   "w": "rzeczy.",
+   "s": 1.84,
+   "e": 2.04
+  }
+ ]
+}

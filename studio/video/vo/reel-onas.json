@@ -1,0 +1,16 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic",
+ "model": "eleven_v3",
+ "tempo": 1.1,
+ "settings": {"stability": 0.5, "similarity_boost": 0.8, "use_speaker_boost": true},
+ "lines": [
+  {"id": "o1", "text": "Nikt nie czyta Twojego „O nas”.", "tag": "[sarcastic]"},
+  {"id": "o2", "text": "Klient wchodzi na stronę i szuka trzech rzeczy.", "tag": "[curious]"},
+  {"id": "o3", "text": "Ile to kosztuje, jak to wygląda i jak do was zadzwonić.", "tag": "[confident]"},
+  {"id": "o4", "text": "A trafia na pięć akapitów o firmie z pasją i wieloletnim doświadczeniem.", "tag": "[mocking]"},
+  {"id": "o5", "text": "Więc zamyka kartę i dzwoni do konkurencji.", "tag": "[sighs]"},
+  {"id": "o6", "text": "Zamiast tego pokaż cenę, zdjęcia realizacji i duży przycisk zadzwoń.", "tag": "[confident]"},
+  {"id": "o7", "text": "Zgadzasz się?", "tag": "[curious]"},
+  {"id": "o8", "text": "Napisz w komentarzu: tak albo nie.", "tag": "[excited]"}
+ ]
+}
