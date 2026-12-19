@@ -46,3 +46,4 @@
 | `sfx/logo_sting`, `laser`, `box_open` | matrixxx 454638, staticpony1 473938, lzwasyc 371876 |
 | `music/monplaisir-red-hair-blue-sky.mp3` | Monplaisir — «Red Hair Blue Sky» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-mail | CC0 1.0 |
 | `music/loyalty-im-on-fire.mp3` | Loyalty Freak Music — «I'm on fire» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-zdjecie | CC0 1.0 |
+| `music/monplaisir-be-a-good-punk.mp3` | Monplaisir — «Be a good punk» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), фрагмент с 0:45,85, 140 BPM, reel-onas | CC0 1.0 |
