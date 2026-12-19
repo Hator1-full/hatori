@@ -7,7 +7,7 @@ description: Автопилот Instagram Szkico — раз в неделю ан
 
 Владелец (15–16.12.2026): «ежедневно заливай контент», «старое с автопубликации убери, делай по-новому». Публикует задача по расписанию (12:13, 17:13, 20:13 PL) через `studio/tools/ig_publish.py`; автопилот только готовит контент и очередь. Пушить в `main` разрешено. Beat-рилсы (`beat_reel.js`) и пункты `ARCHIVED_OLD` не использовать.
 
-1. `git checkout main && git pull`. Прочитать CLAUDE.md (раздел Szkico, все «Правки к Reels», эталоны моушна), `studio/strategy/strategia-ig-2026-12.md`, `studio/video/REFERENCES.md` (ИНСТРУМЕНТАРИЙ), `studio/video/SFX.md`, `studio/video/scenarios.md`, `studio/publish/queue.json`.
+1. `git checkout main && git pull`. Прочитать `design/PROMPT-marketing.md` (маркетинг-промт владельца — применять к каждой теме, хуку, стилю и CTA), CLAUDE.md (раздел Szkico, все «Правки к Reels», эталоны моушна), `studio/strategy/strategia-ig-2026-12.md`, `studio/video/REFERENCES.md` (ИНСТРУМЕНТАРИЙ), `studio/video/SFX.md`, `studio/video/scenarios.md`, `studio/publish/queue.json`.
 2. Окружение: `cd studio/herk-edit-kit && npm ci` (если нет node_modules); earshot: `pip install "earshot[listen,measure,mcp] @ git+https://github.com/Leonxlnx/earshot@7a7f7c5" && earshot doctor --fetch`.
 3. Буфер: если в очереди READY_TO_PUBLISH есть Reels на ближайшие 4 дня — ничего не делать. Иначе готовить с первого пустого слота (за запуск до 6 Reels: 3 охвата + 3 процесса).
 4. **Конкуренты**: WebSearch (standard) по польским студиям сайтов и трендам Reels; Instagram самому не выкачивать. Дописать датированный раздел в `studio/strategy/konkurencja.md` (что работает, что не повторять, 3–5 хуков).
