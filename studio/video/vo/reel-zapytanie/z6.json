@@ -1,0 +1,25 @@
+{
+ "key": "19ec45924f",
+ "text": "Chcesz tak samo?",
+ "tight": 1,
+ "dur": 1.044898,
+ "end": 1.044898,
+ "stt": "Chcesz tak samo?",
+ "words": [
+  {
+   "w": "Chcesz",
+   "s": 0.08,
+   "e": 0.32
+  },
+  {
+   "w": "tak",
+   "s": 0.36,
+   "e": 0.46
+  },
+  {
+   "w": "samo?",
+   "s": 0.52,
+   "e": 0.74
+  }
+ ]
+}

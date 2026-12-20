@@ -1,0 +1,13 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic", "model": "eleven_v3", "tempo": 1.1,
+ "settings": {"stability": 0.5, "similarity_boost": 0.8, "use_speaker_boost": true},
+ "lines": [
+  {"id": "z1", "text": "Co się dzieje, kiedy klient wyśle formularz z Twojej strony?", "tag": "[curious]"},
+  {"id": "z2", "text": "Często mail ląduje w spamie, a klient czeka i czeka.", "tag": "[sighs]"},
+  {"id": "z3", "text": "U nas każde zapytanie od razu trafia do tabeli.", "tag": "[confident]"},
+  {"id": "z4", "text": "Ty dostajesz powiadomienie, a klient SMS, że oddzwonisz jeszcze dziś.", "tag": "[confident]"},
+  {"id": "z5", "text": "Żadne zapytanie się nie gubi.", "tag": "[warm]"},
+  {"id": "z6", "text": "Chcesz tak samo?", "tag": "[curious]"},
+  {"id": "z7", "text": "Napisz nam w wiadomości jedno słowo: zapytanie.", "tag": "[excited]"}
+ ]
+}

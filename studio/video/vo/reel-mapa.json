@@ -1,0 +1,13 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic", "model": "eleven_v3", "tempo": 1.1,
+ "settings": {"stability": 0.5, "similarity_boost": 0.8, "use_speaker_boost": true},
+ "lines": [
+  {"id": "m1", "text": "Klient szuka mechanika, a znajduje Twojego sąsiada.", "tag": "[sarcastic]"},
+  {"id": "m2", "text": "Otwiera mapy i szuka mechanika w Śremie.", "tag": "[curious]"},
+  {"id": "m3", "text": "Na mapie wyskakuje konkurencja: zdjęcia, godziny i telefon.", "tag": "[confident]"},
+  {"id": "m4", "text": "A Twój warsztat jest dwie ulice dalej, tylko na mapie go nie ma.", "tag": "[annoyed]"},
+  {"id": "m5", "text": "Albo jest, ale z godzinami sprzed lat i bez jednego zdjęcia.", "tag": "[sighs]"},
+  {"id": "m6", "text": "Profil firmy w Google to wizytówka, którą klient widzi przed stroną.", "tag": "[confident]"},
+  {"id": "m7", "text": "Wyślij to komuś, kogo nie ma na mapie.", "tag": "[excited]"}
+ ]
+}

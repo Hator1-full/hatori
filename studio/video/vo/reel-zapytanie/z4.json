@@ -1,0 +1,60 @@
+{
+ "key": "ee3fd0da99",
+ "text": "Ty dostajesz powiadomienie, a klient SMS, że oddzwonisz jeszcze dziś.",
+ "tight": 1,
+ "dur": 4.101224,
+ "end": 4.101224,
+ "stt": "Ty dostajesz powiadomienie, a klient SMS, że oddzwonisz jeszcze dziś.",
+ "words": [
+  {
+   "w": "Ty",
+   "s": 0.08,
+   "e": 0.18
+  },
+  {
+   "w": "dostajesz",
+   "s": 0.24,
+   "e": 0.62
+  },
+  {
+   "w": "powiadomienie,",
+   "s": 0.66,
+   "e": 1.24
+  },
+  {
+   "w": "a",
+   "s": 1.44,
+   "e": 1.46
+  },
+  {
+   "w": "klient",
+   "s": 1.6,
+   "e": 1.92
+  },
+  {
+   "w": "SMS,",
+   "s": 2.0,
+   "e": 2.4
+  },
+  {
+   "w": "że",
+   "s": 2.6,
+   "e": 2.8
+  },
+  {
+   "w": "oddzwonisz",
+   "s": 2.86,
+   "e": 3.34
+  },
+  {
+   "w": "jeszcze",
+   "s": 3.38,
+   "e": 3.6
+  },
+  {
+   "w": "dziś.",
+   "s": 3.64,
+   "e": 3.84
+  }
+ ]
+}

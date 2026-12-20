@@ -1,0 +1,14 @@
+Klient wypełnia formularz na Twojej stronie i klika „Wyślij”. Co dalej?
+
+Często mail ląduje w spamie, a klient czeka, aż w końcu dzwoni do kogoś innego.
+
+Jak to robimy:
+1. Każde zapytanie od razu trafia do tabeli, nic nie ginie w skrzynce.
+2. Ty dostajesz powiadomienie.
+3. Klient dostaje SMS albo e-mail, że oddzwonisz jeszcze dziś.
+
+Usługa „Odpowiedź na każde zapytanie” kosztuje od 249 zł. Chcesz tak samo? Napisz nam w wiadomości jedno słowo: ZAPYTANIE.
+
+Firma w rolce jest wymyślona.
+
+#formularzkontaktowy #stronainternetowa #małafirma #tworzeniestron #szkico

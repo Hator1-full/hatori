@@ -713,6 +713,50 @@
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-zdjecie_cover.jpg",
       "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "st-podstrony",
+      "date": "2026-12-23",
+      "at": "2026-12-23T10:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-podstrony.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "st-wizytowka",
+      "date": "2026-12-23",
+      "at": "2026-12-23T15:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-wizytowka.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "reel-mapa",
+      "date": "2026-12-23",
+      "at": "2026-12-23T12:13",
+      "caption": "Klient otwiera mapy i szuka mechanika. Pierwsze, co widzi: pinezki konkurencji ze zdjęciami, godzinami i przyciskiem „Zadzwoń”.\n\nTwój warsztat jest dwie ulice dalej, ale na mapie go nie ma. Albo jest, tylko z godzinami sprzed lat i bez jednego zdjęcia.\n\nProfil firmy w Google to wizytówka, którą klient widzi, zanim w ogóle trafi na Twoją stronę. Zakładamy go i uzupełniamy od 399 zł.\n\nWyślij to komuś, kogo nie ma na mapie.\n\nFirmy w rolce są wymyślone.\n\n#profilfirmywgoogle #mapygoogle #małafirma #warsztat #szkico",
+      "type": "REELS",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/reel-mapa.mp4"
+      ],
+      "cover": "https://hator1-full.github.io/hatori/media/ig/reel-mapa_cover.jpg",
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "reel-zapytanie",
+      "date": "2026-12-23",
+      "at": "2026-12-23T20:13",
+      "caption": "Klient wypełnia formularz na Twojej stronie i klika „Wyślij”. Co dalej?\n\nCzęsto mail ląduje w spamie, a klient czeka, aż w końcu dzwoni do kogoś innego.\n\nJak to robimy:\n1. Każde zapytanie od razu trafia do tabeli, nic nie ginie w skrzynce.\n2. Ty dostajesz powiadomienie.\n3. Klient dostaje SMS albo e-mail, że oddzwonisz jeszcze dziś.\n\nUsługa „Odpowiedź na każde zapytanie” kosztuje od 249 zł. Chcesz tak samo? Napisz nam w wiadomości jedno słowo: ZAPYTANIE.\n\nFirma w rolce jest wymyślona.\n\n#formularzkontaktowy #stronainternetowa #małafirma #tworzeniestron #szkico",
+      "type": "REELS",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/reel-zapytanie.mp4"
+      ],
+      "cover": "https://hator1-full.github.io/hatori/media/ig/reel-zapytanie_cover.jpg",
+      "status": "READY_TO_PUBLISH"
     }
   ]
 }

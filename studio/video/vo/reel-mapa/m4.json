@@ -1,0 +1,75 @@
+{
+ "key": "e9cdf1a606",
+ "text": "A Twój warsztat jest dwie ulice dalej, tylko na mapie go nie ma.",
+ "tight": 1,
+ "dur": 3.317551,
+ "end": 3.317551,
+ "stt": "A twój warsztat jest dwie ulice dalej. Tylko na mapie go nie ma.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0.1,
+   "e": 0.14
+  },
+  {
+   "w": "Twój",
+   "s": 0.18,
+   "e": 0.4
+  },
+  {
+   "w": "warsztat",
+   "s": 0.44,
+   "e": 0.78
+  },
+  {
+   "w": "jest",
+   "s": 0.82,
+   "e": 1.02
+  },
+  {
+   "w": "dwie",
+   "s": 1.08,
+   "e": 1.26
+  },
+  {
+   "w": "ulice",
+   "s": 1.32,
+   "e": 1.6
+  },
+  {
+   "w": "dalej,",
+   "s": 1.66,
+   "e": 1.96
+  },
+  {
+   "w": "tylko",
+   "s": 2.06,
+   "e": 2.26
+  },
+  {
+   "w": "na",
+   "s": 2.3,
+   "e": 2.38
+  },
+  {
+   "w": "mapie",
+   "s": 2.44,
+   "e": 2.66
+  },
+  {
+   "w": "go",
+   "s": 2.72,
+   "e": 2.78
+  },
+  {
+   "w": "nie",
+   "s": 2.82,
+   "e": 2.92
+  },
+  {
+   "w": "ma.",
+   "s": 2.96,
+   "e": 3.04
+  }
+ ]
+}

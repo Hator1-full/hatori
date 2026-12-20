@@ -1,0 +1,65 @@
+{
+ "key": "5f42fa13e0",
+ "text": "Albo jest, ale z godzinami sprzed lat i bez jednego zdjęcia.",
+ "tight": 1,
+ "dur": 3.866122,
+ "end": 3.866122,
+ "stt": "Albo jest, ale z godzinami sprzed lat i bez jednego zdjęcia.",
+ "words": [
+  {
+   "w": "Albo",
+   "s": 0.2,
+   "e": 0.4
+  },
+  {
+   "w": "jest,",
+   "s": 0.44,
+   "e": 0.76
+  },
+  {
+   "w": "ale",
+   "s": 0.94,
+   "e": 1.16
+  },
+  {
+   "w": "z",
+   "s": 1.22,
+   "e": 1.26
+  },
+  {
+   "w": "godzinami",
+   "s": 1.3,
+   "e": 1.7
+  },
+  {
+   "w": "sprzed",
+   "s": 1.76,
+   "e": 2.02
+  },
+  {
+   "w": "lat",
+   "s": 2.08,
+   "e": 2.34
+  },
+  {
+   "w": "i",
+   "s": 2.52,
+   "e": 2.58
+  },
+  {
+   "w": "bez",
+   "s": 2.66,
+   "e": 2.78
+  },
+  {
+   "w": "jednego",
+   "s": 2.84,
+   "e": 3.16
+  },
+  {
+   "w": "zdjęcia.",
+   "s": 3.22,
+   "e": 3.58
+  }
+ ]
+}

@@ -79,3 +79,39 @@ window.__timelines=window.__timelines||{{}};window.__timelines['{name}']=tl;
 '''
     (d / 'index.html').write_text(html)
     print('ok', d / 'index.html')
+
+
+# --- lektor ElevenLabs + napisy słowo po słowie (rolki z głosem) ---
+import json as _json
+SUB_CSS = r'''#sub{position:absolute;left:60px;width:960px;top:1500px;text-align:center;font-size:60px;font-weight:700;line-height:1.18;color:#F7F7F5;z-index:30}
+#sub .ln{position:absolute;left:0;top:0;width:960px;opacity:0}#sub b{font-weight:700;opacity:.28}#sub b.k{color:#E8675F}'''
+def vo(reel, pre, gaps, start=.25):
+    """Wczytuje frazy studio/video/vo/<reel>/<pre>N.json; zwraca (L, T, koniec ostatniej frazy)."""
+    d = VID / 'vo' / reel; L = []; i = 1
+    while (d / f'{pre}{i}.json').exists(): L.append(_json.loads((d / f'{pre}{i}.json').read_text())); i += 1
+    T = []; t = start
+    for k, x in enumerate(L): T.append(round(t, 2)); t += x['dur'] + gaps[k]
+    return L, T, t
+def wt(L, T, i, word):
+    for w in L[i]['words']:
+        if w['w'].lower().strip('.,?:!„”').startswith(word): return round(T[i] + w['s'], 2)
+    raise SystemExit(f'brak słowa {word} we frazie {i+1}')
+def subs(L, key=()):
+    out = ''
+    for i, x in enumerate(L):
+        ws = ''.join(f'<b class="w{i}{" k" if w["w"].lower().strip(".,?:!„”") in key else ""}">{w["w"]}</b> ' for w in x['words'])
+        out += f'<div class="ln" id="l{i}">{ws}</div>'
+    return f'<div id="sub">{out}</div>'
+def subs_js(L, T):
+    W = {i: [round(T[i] + w['s'], 2) for w in x['words']] for i, x in enumerate(L)}
+    return f'const T={_json.dumps(T)},W={_json.dumps(W)},LD={_json.dumps([round(x["dur"], 2) for x in L])};' + r'''
+for(let i=0;i<T.length;i++){tl.fromTo('#l'+i,{opacity:0,y:24},{opacity:1,y:0,duration:.2,ease:'expo.out'},T[i]-.06);
+ document.querySelectorAll('.w'+i).forEach((el,k)=>tl.to(el,{opacity:1,duration:.07},W[i][k]));
+ tl.to('#l'+i,{opacity:0,duration:.12},T[i]+LD[i]+.03);tl.set('#l'+i,{opacity:0},T[i]+LD[i]+.16);}
+'''
+def vo_attach(name, reel, pre, L, T):
+    d = HF / name; (d / 'assets/vo').mkdir(exist_ok=True); aud = ''
+    for i, x in enumerate(L):
+        shutil.copy(VID / 'vo' / reel / f'{pre}{i+1}.mp3', d / f'assets/vo/{pre}{i+1}.mp3')
+        aud += f'<audio id="v{i}" class="clip" data-start="{T[i]}" data-duration="{round(x["end"], 2)}" data-track-index="{80+i}" data-volume="1" src="assets/vo/{pre}{i+1}.mp3"></audio>\n'
+    h = (d / 'index.html').read_text().replace('<script>\n', aud + '<script>\n', 1); (d / 'index.html').write_text(h)

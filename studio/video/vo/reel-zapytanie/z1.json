@@ -1,0 +1,60 @@
+{
+ "key": "179dbcbc5f",
+ "text": "Co się dzieje, kiedy klient wyśle formularz z Twojej strony?",
+ "tight": 1,
+ "dur": 3.004082,
+ "end": 3.004082,
+ "stt": "Co się dzieje, kiedy klient wyśle formularz z twojej strony?",
+ "words": [
+  {
+   "w": "Co",
+   "s": 0.1,
+   "e": 0.2
+  },
+  {
+   "w": "się",
+   "s": 0.24,
+   "e": 0.36
+  },
+  {
+   "w": "dzieje,",
+   "s": 0.38,
+   "e": 0.6
+  },
+  {
+   "w": "kiedy",
+   "s": 0.68,
+   "e": 0.86
+  },
+  {
+   "w": "klient",
+   "s": 0.9,
+   "e": 1.24
+  },
+  {
+   "w": "wyśle",
+   "s": 1.28,
+   "e": 1.54
+  },
+  {
+   "w": "formularz",
+   "s": 1.62,
+   "e": 2.0
+  },
+  {
+   "w": "z",
+   "s": 2.08,
+   "e": 2.1
+  },
+  {
+   "w": "Twojej",
+   "s": 2.16,
+   "e": 2.36
+  },
+  {
+   "w": "strony?",
+   "s": 2.44,
+   "e": 2.7
+  }
+ ]
+}

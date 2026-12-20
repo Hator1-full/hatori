@@ -1,0 +1,65 @@
+{
+ "key": "593fd950a4",
+ "text": "Profil firmy w Google to wizytówka, którą klient widzi przed stroną.",
+ "tight": 1,
+ "dur": 3.84,
+ "end": 3.84,
+ "stt": "Profil firmy w Google to wizytówka, którą klient widzi przed stroną.",
+ "words": [
+  {
+   "w": "Profil",
+   "s": 0.04,
+   "e": 0.3
+  },
+  {
+   "w": "firmy",
+   "s": 0.38,
+   "e": 0.66
+  },
+  {
+   "w": "w",
+   "s": 0.7,
+   "e": 0.74
+  },
+  {
+   "w": "Google",
+   "s": 0.8,
+   "e": 1.1
+  },
+  {
+   "w": "to",
+   "s": 1.2,
+   "e": 1.36
+  },
+  {
+   "w": "wizytówka,",
+   "s": 1.44,
+   "e": 1.94
+  },
+  {
+   "w": "którą",
+   "s": 2.02,
+   "e": 2.3
+  },
+  {
+   "w": "klient",
+   "s": 2.34,
+   "e": 2.66
+  },
+  {
+   "w": "widzi",
+   "s": 2.7,
+   "e": 2.9
+  },
+  {
+   "w": "przed",
+   "s": 2.96,
+   "e": 3.14
+  },
+  {
+   "w": "stroną.",
+   "s": 3.22,
+   "e": 3.54
+  }
+ ]
+}

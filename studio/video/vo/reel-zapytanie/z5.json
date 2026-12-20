@@ -1,0 +1,35 @@
+{
+ "key": "63aeff83a6",
+ "text": "Żadne zapytanie się nie gubi.",
+ "tight": 1,
+ "dur": 1.645714,
+ "end": 1.645714,
+ "stt": "Żadne zapytanie się nie gubi.",
+ "words": [
+  {
+   "w": "Żadne",
+   "s": 0.1,
+   "e": 0.4
+  },
+  {
+   "w": "zapytanie",
+   "s": 0.44,
+   "e": 0.88
+  },
+  {
+   "w": "się",
+   "s": 0.92,
+   "e": 1.0
+  },
+  {
+   "w": "nie",
+   "s": 1.04,
+   "e": 1.14
+  },
+  {
+   "w": "gubi.",
+   "s": 1.18,
+   "e": 1.38
+  }
+ ]
+}

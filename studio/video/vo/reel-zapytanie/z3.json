@@ -1,0 +1,55 @@
+{
+ "key": "b4b789f7c9",
+ "text": "U nas każde zapytanie od razu trafia do tabeli.",
+ "tight": 1,
+ "dur": 2.66449,
+ "end": 2.66449,
+ "stt": "U nas każde zapytanie od razu trafia do tabeli.",
+ "words": [
+  {
+   "w": "U",
+   "s": 0.1,
+   "e": 0.14
+  },
+  {
+   "w": "nas",
+   "s": 0.2,
+   "e": 0.36
+  },
+  {
+   "w": "każde",
+   "s": 0.44,
+   "e": 0.72
+  },
+  {
+   "w": "zapytanie",
+   "s": 0.76,
+   "e": 1.28
+  },
+  {
+   "w": "od",
+   "s": 1.34,
+   "e": 1.42
+  },
+  {
+   "w": "razu",
+   "s": 1.46,
+   "e": 1.66
+  },
+  {
+   "w": "trafia",
+   "s": 1.7,
+   "e": 1.94
+  },
+  {
+   "w": "do",
+   "s": 1.96,
+   "e": 2.04
+  },
+  {
+   "w": "tabeli.",
+   "s": 2.08,
+   "e": 2.4
+  }
+ ]
+}

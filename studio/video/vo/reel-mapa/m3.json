@@ -1,0 +1,50 @@
+{
+ "key": "d745d64094",
+ "text": "Na mapie wyskakuje konkurencja: zdjęcia, godziny i telefon.",
+ "tight": 1,
+ "dur": 4.101224,
+ "end": 4.101224,
+ "stt": "Na mapie wyskakuje konkurencja, zdjęcia, godziny i telefon.",
+ "words": [
+  {
+   "w": "Na",
+   "s": 0.12,
+   "e": 0.2
+  },
+  {
+   "w": "mapie",
+   "s": 0.26,
+   "e": 0.52
+  },
+  {
+   "w": "wyskakuje",
+   "s": 0.56,
+   "e": 1.04
+  },
+  {
+   "w": "konkurencja:",
+   "s": 1.12,
+   "e": 1.68
+  },
+  {
+   "w": "zdjęcia,",
+   "s": 2.04,
+   "e": 2.48
+  },
+  {
+   "w": "godziny",
+   "s": 2.74,
+   "e": 3.08
+  },
+  {
+   "w": "i",
+   "s": 3.32,
+   "e": 3.36
+  },
+  {
+   "w": "telefon.",
+   "s": 3.46,
+   "e": 3.82
+  }
+ ]
+}

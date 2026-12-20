@@ -97,7 +97,7 @@ body = f'''
  {''.join(f'<div class="ic" id="{k}">{v}<i class="x">{X}</i><i class="ok">{OK}</i></div>' for k, v in IC.items())}
  <div id="vote"><div class="vb" id="vt">TAK</div><div class="vb" id="vn">NIE</div></div>
  <div id="cm"><i class="av"></i><div class="u">Ty</div><div class="tx" id="cmt"></div></div>
- <img id="lg" src="assets/szkico-lockup-dark.svg" alt=""><div id="tag">Firma w&nbsp;rolce jest wymyślona</div>
+ <img id="lg" src="assets/szkico-lockup-light.svg" alt=""><div id="tag">Firma w&nbsp;rolce jest wymyślona</div>
  <div id="sub">{"".join(sub(i) for i in range(N))}</div>
  {cursor()}
 </div>

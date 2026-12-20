@@ -59,6 +59,12 @@ const S = [
   ['st-zespol', '2026-12-22', '15:13', 'l', `<p class="k">Jedna rzecz na dziś</p><h1>Pokaż na stronie prawdziwe zdjęcie siebie albo zespołu.</h1>
    <p class="t" style="top:950px">Klient chętniej dzwoni do człowieka, którego widział, niż do anonimowej firmy.</p>
    <p class="t g" style="top:1250px">Zdjęcie z&nbsp;telefonu wystarczy. Resztę zrobimy&nbsp;my.</p>`],
+  ['st-podstrony', '2026-12-23', '10:13', 'd', `<p class="k">Mit</p><h1>„Strona firmy musi mieć dużo podstron.”</h1>
+   <p class="t" style="top:900px"><b>Prawda:</b> fryzjerowi czy mechanikowi często wystarczy jedna dobrze ułożona strona: oferta, ceny, zdjęcia, kontakt.</p>
+   <p class="t g" style="top:1330px">Podstrony dokładamy wtedy, kiedy jest co na nich pokazać.</p>`],
+  ['st-wizytowka', '2026-12-23', '15:13', 'l', `<p class="k">Test na dziś</p><h1>Wpisz w&nbsp;mapy w&nbsp;telefonie nazwę swojej branży i&nbsp;miasta.</h1>
+   <p class="t" style="top:950px">Jesteś na pierwszym ekranie? Masz aktualne godziny i&nbsp;choć jedno zdjęcie?</p>
+   <p class="t g" style="top:1250px">Jeśli nie, napisz do nas. Profil firmy w&nbsp;Google ustawiamy od 399&nbsp;zł.</p>`],
 ];
 (async () => {
   const want = process.argv.slice(2), q = JSON.parse(fs.readFileSync(Q, 'utf8')), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });

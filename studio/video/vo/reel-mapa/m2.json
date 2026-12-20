@@ -1,0 +1,45 @@
+{
+ "key": "55241e30a6",
+ "text": "Otwiera mapy i szuka mechanika w Śremie.",
+ "tight": 1,
+ "dur": 2.507755,
+ "end": 2.507755,
+ "stt": "Otwiera mapy i szuka mechanika w Śremie.",
+ "words": [
+  {
+   "w": "Otwiera",
+   "s": 0.14,
+   "e": 0.42
+  },
+  {
+   "w": "mapy",
+   "s": 0.5,
+   "e": 0.78
+  },
+  {
+   "w": "i",
+   "s": 0.86,
+   "e": 0.92
+  },
+  {
+   "w": "szuka",
+   "s": 0.98,
+   "e": 1.22
+  },
+  {
+   "w": "mechanika",
+   "s": 1.32,
+   "e": 1.78
+  },
+  {
+   "w": "w",
+   "s": 1.84,
+   "e": 1.88
+  },
+  {
+   "w": "Śremie.",
+   "s": 1.96,
+   "e": 2.24
+  }
+ ]
+}
