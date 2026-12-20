@@ -1,0 +1,55 @@
+{
+ "key": "55aaab2e2e",
+ "text": "Kestrel reminds them for you, politely and on time.",
+ "tight": 1,
+ "dur": 3.683265,
+ "end": 3.683265,
+ "stt": "Kestrel reminds them for you, politely and on time.",
+ "words": [
+  {
+   "w": "Kestrel",
+   "s": 0.12,
+   "e": 0.52
+  },
+  {
+   "w": "reminds",
+   "s": 0.62,
+   "e": 1.02
+  },
+  {
+   "w": "them",
+   "s": 1.06,
+   "e": 1.22
+  },
+  {
+   "w": "for",
+   "s": 1.28,
+   "e": 1.4
+  },
+  {
+   "w": "you,",
+   "s": 1.48,
+   "e": 1.66
+  },
+  {
+   "w": "politely",
+   "s": 1.98,
+   "e": 2.48
+  },
+  {
+   "w": "and",
+   "s": 2.74,
+   "e": 2.86
+  },
+  {
+   "w": "on",
+   "s": 2.92,
+   "e": 3.06
+  },
+  {
+   "w": "time.",
+   "s": 3.12,
+   "e": 3.42
+  }
+ ]
+}

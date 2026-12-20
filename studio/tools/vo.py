@@ -11,6 +11,7 @@ out = spec_p.with_suffix(""); out.mkdir(exist_ok=True)
 model = spec.get("model", "eleven_multilingual_v2")
 vs = spec.get("settings", {"stability": 0.5, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True, "speed": 1.0})
 lines = spec["lines"]
+lang = spec.get("lang", "pl")  # "en" dla angielskich demo
 dur = lambda f: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout)
 def speech_end(f):
     o = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(f), "-af", "silencedetect=n=-45dB:d=0.1", "-f", "null", "-"], capture_output=True, text=True).stderr
@@ -23,7 +24,7 @@ norm = lambda x: re.sub(r"[^\wąćęłńóśźż ]", "", re.sub(r"\[[^\]]*\]", "
 def stt(mp3, text):
     """Kontrola: ElevenLabs Scribe ma rozpoznać dokładnie ten tekst, bez dopowiedzianych sylab, każde słowo pewne."""
     r = subprocess.run(["curl", "-s", "-X", "POST", "https://api.elevenlabs.io/v1/speech-to-text", "-H", "xi-api-key: proxy-injected",
-                        "-F", "model_id=scribe_v1", "-F", "language_code=pol", "-F", f"file=@{mp3}"], capture_output=True, text=True)
+                        "-F", "model_id=scribe_v1", "-F", "language_code=" + {"pl": "pol", "en": "eng"}[lang], "-F", f"file=@{mp3}"], capture_output=True, text=True)
     st = json.loads(r.stdout); got = [w for w in st["words"] if w["type"] == "word"]
     got = [w for w in got if not w["text"].startswith("[")]
     weak = [f'{w["text"]}({w.get("logprob", 0):.2f})' for w in got if w.get("logprob", 0) < -0.35]
@@ -61,7 +62,7 @@ for i, ln in enumerate(lines):
     for seed in (7, 11, 23, 42, 77, 101, 131):
         # eleven_v3: emocja tagiem na początku frazy (np. [excited]), bez <break> i bez previous/next_text (v3 ich nie obsługuje)
         v3 = model == "eleven_v3"; pre = (ln.get("tag", "") + " ") if v3 and ln.get("tag") else ""
-        body = {"text": pre + ln["text"] + ("" if v3 else ' <break time="0.4s" />'), "model_id": model, "voice_settings": vs, "seed": seed, "language_code": "pl"}
+        body = {"text": pre + ln["text"] + ("" if v3 else ' <break time="0.4s" />'), "model_id": model, "voice_settings": vs, "seed": seed, "language_code": lang}
         if not v3: body.update(previous_text=lines[i - 1]["text"] if i else None, next_text=lines[i + 1]["text"] if i + 1 < len(lines) else None)
         req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{spec['voice']}/with-timestamps?output_format=mp3_44100_192",
                                      data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "xi-api-key": "proxy-injected"})

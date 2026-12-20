@@ -1,0 +1,12 @@
+{
+ "voice": "nPczCjzI2devNBz1zQrb", "model": "eleven_v3", "tempo": 1.08, "lang": "en",
+ "settings": {"stability": 0.5, "similarity_boost": 0.8, "use_speaker_boost": true},
+ "lines": [
+  {"id": "f1", "text": "Chasing unpaid invoices can eat your whole Friday.", "tag": "[sighs]"},
+  {"id": "f2", "text": "Meet Kestrel, invoicing that runs itself.", "tag": "[confident]"},
+  {"id": "f3", "text": "Pick a client, add your hours, and hit send.", "tag": "[confident]"},
+  {"id": "f4", "text": "Kestrel reminds them for you, politely and on time.", "tag": "[warm]"},
+  {"id": "f5", "text": "The moment they pay, you get a ping and the money lands in your account.", "tag": "[excited]"},
+  {"id": "f6", "text": "Kestrel, get paid while you work.", "tag": "[warm]"}
+ ]
+}

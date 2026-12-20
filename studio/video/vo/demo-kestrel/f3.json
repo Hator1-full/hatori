@@ -1,0 +1,55 @@
+{
+ "key": "81993ebbb2",
+ "text": "Pick a client, add your hours, and hit send.",
+ "tight": 1,
+ "dur": 3.056327,
+ "end": 3.056327,
+ "stt": "Pick a client, add your hours, and hit send.",
+ "words": [
+  {
+   "w": "Pick",
+   "s": 0.06,
+   "e": 0.2
+  },
+  {
+   "w": "a",
+   "s": 0.24,
+   "e": 0.3
+  },
+  {
+   "w": "client,",
+   "s": 0.36,
+   "e": 0.72
+  },
+  {
+   "w": "add",
+   "s": 1.04,
+   "e": 1.18
+  },
+  {
+   "w": "your",
+   "s": 1.24,
+   "e": 1.34
+  },
+  {
+   "w": "hours,",
+   "s": 1.42,
+   "e": 1.78
+  },
+  {
+   "w": "and",
+   "s": 2.08,
+   "e": 2.18
+  },
+  {
+   "w": "hit",
+   "s": 2.22,
+   "e": 2.36
+  },
+  {
+   "w": "send.",
+   "s": 2.5,
+   "e": 2.78
+  }
+ ]
+}

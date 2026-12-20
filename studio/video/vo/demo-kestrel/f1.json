@@ -1,0 +1,50 @@
+{
+ "key": "9c4d7153c9",
+ "text": "Chasing unpaid invoices can eat your whole Friday.",
+ "tight": 1,
+ "dur": 3.422041,
+ "end": 3.422041,
+ "stt": "Chasing unpaid invoices can eat your whole Friday.",
+ "words": [
+  {
+   "w": "Chasing",
+   "s": 0.24,
+   "e": 0.6
+  },
+  {
+   "w": "unpaid",
+   "s": 0.72,
+   "e": 1.06
+  },
+  {
+   "w": "invoices",
+   "s": 1.12,
+   "e": 1.64
+  },
+  {
+   "w": "can",
+   "s": 1.98,
+   "e": 2.16
+  },
+  {
+   "w": "eat",
+   "s": 2.22,
+   "e": 2.36
+  },
+  {
+   "w": "your",
+   "s": 2.42,
+   "e": 2.5
+  },
+  {
+   "w": "whole",
+   "s": 2.54,
+   "e": 2.72
+  },
+  {
+   "w": "Friday.",
+   "s": 2.78,
+   "e": 3.16
+  }
+ ]
+}

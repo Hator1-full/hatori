@@ -1,0 +1,40 @@
+{
+ "key": "78a878e15f",
+ "text": "Meet Kestrel, invoicing that runs itself.",
+ "tight": 1,
+ "dur": 3.291429,
+ "end": 3.291429,
+ "stt": "Meet Kestrel, invoicing that runs itself.",
+ "words": [
+  {
+   "w": "Meet",
+   "s": 0.12,
+   "e": 0.3
+  },
+  {
+   "w": "Kestrel,",
+   "s": 0.38,
+   "e": 0.84
+  },
+  {
+   "w": "invoicing",
+   "s": 1.24,
+   "e": 1.9
+  },
+  {
+   "w": "that",
+   "s": 1.96,
+   "e": 2.08
+  },
+  {
+   "w": "runs",
+   "s": 2.14,
+   "e": 2.32
+  },
+  {
+   "w": "itself.",
+   "s": 2.36,
+   "e": 2.86
+  }
+ ]
+}
