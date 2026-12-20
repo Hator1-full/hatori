@@ -145,7 +145,9 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-panel.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-panel_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18451739482177562",
+      "published_at": "2026-12-20T12:13+01:00"
     },
     {
       "id": "w2-reel-polysk",
