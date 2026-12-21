@@ -49,4 +49,4 @@
 | `music/lardon-its-a-trap.mp3` | Frederic Lardon — «It's a trap» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-mapa | CC0 1.0 |
 | `music/anonymous420-first-tech.mp3` | Anonymous420 — «First step for your first tech» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-zapytanie | CC0 1.0 |
 | `music/monplaisir-be-a-good-punk.mp3` | Monplaisir — «Be a good punk» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), фрагмент с 0:45,85, 140 BPM, reel-onas | CC0 1.0 |
-| `music/lardon-airvent.mp3` | Frederic Lardon — «Airvent» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), фрагмент с ~0:22,8, 107 BPM, demo-kestrel | CC0 1.0 |
+| `music/loyalty-sunglasses.mp3` | Loyalty Freak Music — «Sunglasses» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), фрагмент с ~0:26, demo-kestrel | CC0 1.0 |

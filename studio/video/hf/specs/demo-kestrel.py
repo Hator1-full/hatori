@@ -271,7 +271,7 @@ sfx = [('stamp', round(A['inv'] + .2 + i * .26, 2), .5, .3) for i in range(3)] +
     ('pop', round(A['send'] + .5, 2), .3, .25), ('t_tick', round(T[3] + .15, 2), .3, .3), ('t_tick', round(A['pol'] - .15, 2), .3, .3),
     ('t_tick', round(A['tim'] - .1, 2), .3, .3), ('ding', round(A['ping'] - .1, 2), 1.2, .35), ('whoosh', round(T[5] - .55, 2), .8, .25),
     ('t_impact', round(T[5] - .2, 2), 1.2, .22)]
-build('demo-kestrel', 'Kestrel: product demo', DUR, css, body, js, sfx=sfx, music=('lardon-airvent', round(26.8 - (T[1] - .5), 2), .55))
+build('demo-kestrel', 'Kestrel: product demo', DUR, css, body, js, sfx=sfx, music=('loyalty-sunglasses', round(30.2 - (T[1] - .5), 2), .35))
 vo_attach('demo-kestrel', 'demo-kestrel', 'f', L, T)
 p = HF / 'demo-kestrel/index.html'
 p.write_text(p.read_text().replace('data-width="1080" data-height="1920"', 'data-width="1920" data-height="1080"').replace('lang="pl"', 'lang="en"'))
