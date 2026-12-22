@@ -1,0 +1,34 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#hook{position:absolute;left:60px;width:960px;top:246px;text-align:center;font-weight:700;letter-spacing:-.03em;line-height:1.04}
+#hook span{display:block}
+#sh{position:absolute;left:0;top:0;width:1080px;height:760px;display:none}.swieta #sh{display:block;background:linear-gradient(rgba(9,7,8,.62),rgba(9,7,8,.5) 55%,rgba(9,7,8,0))}
+.swieta #hook{color:#F7F7F5;text-shadow:0 2px 26px rgba(8,8,10,.75)}.swieta .h1{font-size:126px}.swieta .h2{font-size:77px;margin-top:10px}
+.crash #hook{color:#111213}.crash .h1{font-size:84px}.crash .h2{font-size:84px}
+#sub{position:absolute;left:0;width:1080px;top:1496px;height:94px;display:flex;justify-content:center}
+#sub div{background:rgba(17,18,19,.9);border-radius:10px;padding:0 28px;height:92px;line-height:88px;font-size:60px;font-weight:700;color:#F7F7F5;white-space:nowrap;letter-spacing:-.01em}
+#sub b{font-weight:700}#sub b.on{color:#FF8A80}
+#logo{position:absolute;left:0;width:1080px;text-align:center}.swieta #logo{top:268px}.crash #logo{top:282px}
+#logo img{width:560px;display:block;margin:0 auto}#logo p{font-size:33px;font-weight:500;margin-top:20px}
+.swieta #logo p{color:#F7F7F5}.crash #logo p{color:#3A3C3F}
+</style><body><div id="sh"></div><div id="hook"></div><div id="sub"></div><div id="logo"><img><p></p></div>
+<script src="lib.js"></script><script src="cues.js"></script><script src="vo.js"></script><script>
+const R=location.hash.slice(1)||'swieta',C=CUES[R];document.body.className=R;const N='\u00a0';
+const H={swieta:['25 grudnia.',`Kto dziś odbiera telefony?`],crash:['Zanim oddamy stronę,','próbujemy ją zepsuć.']}[R];
+$('#hook').innerHTML=H.map((x,i)=>`<span class="h${i+1}">${x}</span>`).join('');
+$('#logo img').src='../../../brand/logo/szkico-lockup-'+(R==='swieta'?'light':'dark')+'.svg';$('#logo p').textContent=R==='swieta'?`Firmy w${N}rolce są wymyślone`:'Projekt koncepcyjny';
+// grupy napisów: do 27 znaków, łamanie po interpunkcji, dłuższe dzielone na równe części, krótkie słowa nie zostają na końcu
+const G=[],L=g=>g.map(x=>x[0]).join(' ').length;
+const cut=g=>{if(L(g)<=27||g.length<2)return[g];let b=1,m=1e9;for(let i=1;i<g.length;i++){const c=Math.max(L(g.slice(0,i)),L(g.slice(i)))+(/^(a|i|w|z|o|do|na|za|to|je|pod|ci)$/i.test(g[i-1][0])?20:0)-(/^(czasie|firmy|telefony)$/.test(g[i-1][0])?50:0);if(c<m){m=c;b=i}}return[...cut(g.slice(0,b)),...cut(g.slice(b))]};
+for(const k in C.vo){let g=[];for(const[a,s,e]of VO[R][k]){g.push([a,s+C.vo[k],e+C.vo[k]]);if(/[,?.]$/.test(a)&&L(g)>7){G.push(...cut(g));g=[]}}if(g.length)G.push(...cut(g))}
+G.forEach((g,i)=>{g.a=g[0][1]-.08;g.b=Math.min(g[g.length-1][2]+.32,G[i+1]?G[i+1][0][1]-.08:1e9)});
+let last=-2;window.GROUPS=G.map(g=>g.map(x=>x[0]).join(' '));
+function renderAt(t){
+ const ho=R==='swieta'?p(t,2.05,.4,'in'):p(t,2.62,.4,'in');css('#hook',{opacity:1-ho,filter:`blur(${ho*14}px)`,transform:`translateY(${-40*ho}px)`,display:ho<1?'block':'none'});
+ const i=G.findIndex(g=>t>=g.a&&t<g.b),el=$('#sub');
+ if(i!==last){el.innerHTML=i<0?'':`<div>${G[i].map((w,j)=>`<b>${w[0]}</b>${j<G[i].length-1?(w[0].length===1?N:' '):''}`).join('')}</div>`;last=i}
+ if(i>=0){const g=G[i];let k=-1;g.forEach((w,j)=>{if(t>=w[1]-.03)k=j});[...el.querySelectorAll('b')].forEach((b,j)=>b.className=j===k&&t<w2(g,k)?'on':'')}
+ const l=p(t,C.logo,.7);css('#sh',{opacity:Math.max(1-ho,l)});css('#logo',{display:l>0?'block':'none',opacity:l});css('#logo img',{clipPath:`inset(-5% ${100-100*p(t,C.logo,.8,'io')}% -5% 0)`});css('#logo p',{opacity:p(t,C.logo+.45,.5)});
+}
+const w2=(g,k)=>g[k+1]?1e9:g[k][2]+.05;
+</script></body></html>

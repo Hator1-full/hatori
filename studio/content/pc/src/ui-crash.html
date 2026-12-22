@@ -1,0 +1,48 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+/* Prawdziwa responsywna strona: szerokość #pg zmienia się 430→320, układ przelicza przeglądarka, klatka jest potem rozciągana do stałej tekstury. */
+html,body{height:932px;overflow:hidden;background:#F6F7F9}
+#pg{position:relative;width:430px;height:932px;overflow:hidden;background:#F6F7F9;color:#0f172a;container-type:inline-size}
+header{height:84px;background:#fff;display:flex;align-items:center;gap:11px;padding:14px 20px 0;font-size:28px;font-weight:700;letter-spacing:-.02em;position:relative;z-index:5}header svg.l{width:40px;height:40px;flex:none}
+header .cta{margin-left:auto;background:#0f172a;color:#fff;font-size:18px;font-weight:600;border-radius:10px;padding:9px 16px;letter-spacing:0;white-space:nowrap}header .m{display:none;margin-left:auto;width:32px;height:32px}
+#v{position:absolute;left:0;right:0;top:84px}
+.hero{position:relative;height:300px;overflow:hidden;background:#0b1220}.hero img{position:absolute;left:0;top:50%;width:100%;height:150%;object-fit:cover;transform:translateY(-58%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,18,32,.05) 20%,rgba(11,18,32,.9))}
+.hero h1{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;color:#fff;font-size:clamp(33px,10.4cqw,44px);line-height:1.02;font-weight:700;letter-spacing:-.03em}
+.b{padding:18px 20px 0}.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
+.c{background:#fff;border:1.5px solid #E3E7ED;border-radius:14px;padding:14px 16px}.c b{display:block;font-size:21px;line-height:1.15;font-weight:600}.c em{display:block;font-style:normal;font-size:30px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.bt{height:66px;border-radius:14px;background:#2563EB;color:#fff;font-size:25px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;position:relative;overflow:hidden}
+.ac{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:12px;margin-top:14px}.gh{background:#fff;color:#0f172a;border:1.5px solid #CBD3DF}
+#f{position:absolute;left:0;right:0;top:1010px;padding:26px 20px 0}#f h2{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.05}#f p{font-size:21px;color:#526071;margin:6px 0 18px}
+.lb{font-size:20px;font-weight:600;margin:0 0 7px}.in{height:70px;border-radius:13px;background:#fff;border:2px solid #CBD3DF;font-size:31px;font-weight:600;display:flex;align-items:center;padding:0 18px;letter-spacing:.01em}
+.in i{width:2.5px;height:36px;background:#2563EB;margin-left:2px}#ht{font-size:22px;font-weight:600;color:#9A4A00;height:44px;padding-top:8px;display:flex;gap:9px}#hv{background:#FFF7EA}
+.ph{margin-top:16px;height:420px;border-radius:14px;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover}
+#sp{width:28px;height:28px;border-radius:50%;border:4px solid rgba(255,255,255,.4);border-top-color:#fff}
+#kb{position:absolute;left:0;right:0;bottom:0;height:300px;background:#DDE2EA;padding:14px 14px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:60px;gap:9px;z-index:6}#kb b{background:#fff;border-radius:11px;font-size:30px;font-weight:600;display:flex;align-items:center;justify-content:center}
+#ok{position:absolute;right:16px;top:14px;width:38px;height:38px;border-radius:50%;background:#14804A;color:#fff}
+</style><body><svg width="0" height="0" style="position:absolute"><symbol id="pm" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#0B1220"/><path d="M13 31 31 13" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M9 25 21 13" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M22 33l11-11" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/></symbol></svg>
+<div id="pg"><header><svg class="l"><use href="#pm"/></svg>Połysk<span class="cta">Umów termin</span></header>
+<div id="v"><div class="hero"><img src="../../../../sites/polysk-detailing/img/polerowanie.webp"><h1>Lakier jak lustro. Wnętrze jak nowe.</h1></div>
+<div class="b"><div class="gr"><div class="c"><b>Mycie detailingowe</b><em>199 zł</em></div><div class="c"><b>Korekta lakieru</b><em>899 zł</em></div></div>
+<div class="ac"><div class="bt" id="main">Umów termin</div><div class="bt gh">Zobacz cennik</div></div><div class="ph"><img src="../../../../sites/polysk-detailing/img/wnetrze-800.webp"></div></div>
+<div id="f"><h2>Bezpłatna wycena</h2><p>Oddzwonimy tego samego dnia.</p>
+<div class="lb">Telefon</div><div class="in" id="tel" style="position:relative"><span id="tx"></span><i id="car"></i><svg id="ok" viewBox="0 0 38 38"><path d="M10 20l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="ht">Brakuje jednej cyfry</div>
+<div class="bt" id="snd"><i id="sp"></i><span id="st">Wyślij</span></div><div class="ph" style="height:330px"><img src="../../../../sites/polysk-detailing/img/opony-800.webp"></div></div></div>
+<div id="kb"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b id="k6">6</b><b>7</b><b>8</b><b>9</b><b style="background:none"></b><b>0</b><b style="background:none"></b></div></div>
+<script src="lib.js"></script><script src="cues.js"></script><script>
+const C=CUES.crash,ST=[390,375,360,320];
+const width=t=>{let w=430;ST.forEach((s,i)=>{w=mix(w,s,p(t,C.press[i]-.2,.2,'in'))});return mix(w,430,(x=>x<=0?0:1-Math.exp(-7*x)*Math.cos(13*x))(t-C.rel))};
+function renderAt(t){
+ const w=width(t);css('#pg',{width:w+'px'});css('body',{width:w+'px'});css('html',{width:w+'px'});W=w;
+ const s=p(t,C.rel+.12,.62,'io'),hero=p(t,C.ck3+.1,.6,'io'),y=1010*(s-hero);css('#v',{transform:`translateY(${-y}px)`});
+ // wysyłka: pierwsze naciśnięcie gasi przycisk, kolejne nic nie robią
+ const a=C.taps[0],snt=p(t,a+.02,.14),bk=p(t,C.ck2+.12,.2);css('#snd',{background:`rgb(${mix(37,128,snt*(1-bk))},${mix(99,140,snt*(1-bk))},${mix(235,158,snt*(1-bk))})`,transform:`scale(${t>=a&&t<a+.1?.965:1})`});
+ $('#st').textContent=t>=a+.03&&t<C.ck2+.15?'Wysyłanie…':'Wyślij';css('#sp',{display:t>=a+.03&&t<C.ck2+.15?'block':'none',transform:`rotate(${t*420}deg)`});
+ // numer bez jednej cyfry
+ const nm=t>=C.fix?'600 123 456':typed('600 123 45',t,C.num+.12,13),hi=p(t,C.hint,.25)*(1-p(t,C.fix+.02,.15)),ok=t>=C.fix+.06;
+ const on=t>C.num&&t<C.off;$('#tx').textContent=t<C.num?'600 123 456':nm;css('#tx',{color:t<C.num?'#0f172a':''});css('#car',{opacity:on&&!ok&&(t*2%1<.6)?1:0});
+ css('#tel',{borderColor:ok?'#14804A':hi>.3?'#C77A1A':on?'#2563EB':'#CBD3DF',background:hi>.3&&!ok?'#FFF7EA':'#fff'});css('#ht',{opacity:hi,transform:`translateY(${-6*(1-hi)}px)`});css('#ok',{opacity:p(t,C.fix+.06,.15),transform:`scale(${E.back(cl((t-C.fix-.06)/.25))})`});
+ const k=p(t,C.num-.2,.32,'io')*(1-p(t,C.ck3-.12,.3,'io'));css('#kb',{transform:`translateY(${300*(1-k)}px)`});css('#k6',{background:t>=C.fix&&t<C.fix+.16?'#AEB9C9':'#fff'});
+}
+let W=430;const uv=(s)=>{const b=$(s).getBoundingClientRect();return[(b.x+b.width/2)/W,(b.y+b.height/2)/932]};
+window.EXPORT=t=>({w:W,snd:uv('#snd'),k6:uv('#k6'),tel:uv('#tel')});
+</script></body></html>
