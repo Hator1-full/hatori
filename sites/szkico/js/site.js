@@ -5,7 +5,8 @@
 
   // nagłówek i menu
   const hdr = $('#hdr'), burger = $('#burger'), nav = $('#nav');
-  const onScroll = () => hdr.classList.toggle('solid', scrollY > 40);
+  const h3 = $('.hero3d');
+  const onScroll = () => { const over = h3 && scrollY < h3.offsetHeight - 76; hdr.classList.toggle('night', !!over && scrollY > 40); hdr.classList.toggle('solid', !over && scrollY > 40); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   burger.addEventListener('click', () => {
     const open = burger.getAttribute('aria-expanded') !== 'true';
@@ -16,6 +17,48 @@
   // odsłanianie przy przewijaniu („ostrzenie”)
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+
+  // pierwszy ekran 3D: moduł dopiero po załadowaniu strony; bez WebGL, przy ograniczonym ruchu lub oszczędzaniu danych zostaje obraz
+  const hero = $('.hero3d');
+  if (hero) {
+    const cv = $('#scene'), base = cv.dataset.base;
+    const still = () => { hero.classList.add('still'); cv.remove(); const i = new Image(); i.className = 'hero-still'; i.alt = ''; i.src = base + (innerWidth < 861 ? 'still-m.webp' : 'still.webp'); $('.hero-pin').prepend(i); };
+    const gl = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches || (navigator.connection || {}).saveData || !gl()) still();
+    else {
+      const go = () => import(new URL('js/hero3d.js', document.baseURI)).then(m => m.start(hero, cv, base)).catch(still);
+      document.readyState === 'complete' ? go() : addEventListener('load', go);
+    }
+  }
+
+  // karty prac: obrót za kursorem i przewijanie strony w ramce
+  if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) $$('.work').forEach(w => {
+    const t = $('.tilt', w), box = $('.shot', t); let tall;
+    w.addEventListener('pointerenter', () => {
+      if (tall) return;
+      tall = new Image(); tall.alt = ''; tall.className = 'tall'; tall.onload = () => { box.append(tall); tall.style.setProperty('--dy', box.clientHeight - tall.offsetHeight + 'px'); requestAnimationFrame(() => tall.classList.add('on')); }; tall.src = t.dataset.tall;
+    });
+    w.addEventListener('pointermove', e => { const r = w.getBoundingClientRect(); t.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 9 + 'deg'); t.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 7 + 'deg'); });
+    w.addEventListener('pointerleave', () => { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
+  });
+
+  // przed i po
+  const ba = $('#ba');
+  if (ba) {
+    const inp = $('input', ba), set = v => ba.style.setProperty('--x', v + '%'); let touched = false;
+    ['input', 'pointerdown', 'focus'].forEach(n => inp.addEventListener(n, () => { touched = true; set(inp.value); }));
+    // jednorazowy ruch suwaka pokazuje, że da się go przesunąć
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); let t0;
+      const step = t => { if (touched) return; t0 = t0 || t; const k = Math.min(1, (t - t0) / 2600), e = k < .5 ? 90 - 82 * (1 - Math.cos(k * 2 * Math.PI)) / 2 : 8 + 34 * (1 - Math.cos((k - .5) * 2 * Math.PI)) / 2; set(e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }, { threshold: .5 }).observe(ba);
+  }
+
+  // filmy: jeden naraz, sterowanie pojawia się po starcie
+  $$('.film-box').forEach(b => {
+    const v = $('video', b), btn = $('.play', b);
+    btn.addEventListener('click', () => { v.controls = true; btn.hidden = true; v.play(); v.focus(); });
+    v.addEventListener('play', () => $$('video').forEach(o => o !== v && o.pause()));
+    v.addEventListener('ended', () => { v.controls = false; btn.hidden = false; v.load(); });
+  });
 
   // ceny i kontakt z konfiguracji
   if (C.prices) $$('[data-price]').forEach(el => { const v = C.prices[el.dataset.price]; if (v != null) el.textContent = el.dataset.prefix + zl(v) + el.dataset.suffix; });
@@ -50,7 +93,7 @@
   // źródło wejścia z reklamy (utm) zapamiętane na czas wizyty, trafia do treści zapytania
   const utm = new URLSearchParams(location.search);
   if (utm.get('utm_campaign')) sessionStorage.setItem('szkico-utm', ['utm_source', 'utm_campaign', 'utm_content'].map(k => utm.get(k) || '-').join(' / '));
-  const save = c => { localStorage.setItem(KEY, JSON.stringify({ ...c, t: Date.now() })); box.hidden = true; apply(c); };
+  const save = c => { try { localStorage.setItem(KEY, JSON.stringify({ ...c, t: Date.now() })); } catch {} box.hidden = true; apply(c); };
   const show = () => { const c = read() || {}; an.checked = !!c.analytics; mk.checked = !!c.marketing; box.hidden = false; };
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-ck]'); if (!b) return;
@@ -65,18 +108,18 @@
   // kalkulator ceny strony
   const calc = $('#calc');
   if (calc) {
-    const pod = $('#pod');
+    const pod = $('#pod'), send = $('#c-send'), to = send.getAttribute('href');
     const upd = () => {
       let once = 0, month = 0; const items = [];
-      const n = Math.max(0, Math.min(30, parseInt(pod.value, 10) || 0)); if (String(n) !== pod.value) pod.value = n;
+      const n = pod ? Math.max(0, Math.min(30, parseInt(pod.value, 10) || 0)) : 0; if (pod && String(n) !== pod.value) pod.value = n;
       $$('input:checked', calc).forEach(i => {
         const v = +i.dataset.cost; if (!v) return;
         i.dataset.unit ? month += v : once += v;
         items.push(i.value + ': ' + zl(v) + (i.dataset.unit || ''));
       });
       if (n) { once += n * +pod.dataset.cost; items.push(`${pod.dataset.label}: ${n} × ${zl(+pod.dataset.cost)}`); }
-      $('#c-once').textContent = zl(once); $('#c-month').textContent = zl(month);
-      $('#c-send').href = '../kontakt/?zestaw=' + encodeURIComponent(items.join('; '));
+      $('#c-once').textContent = zl(once); if ($('#c-month')) $('#c-month').textContent = zl(month);
+      send.href = to + '?zestaw=' + encodeURIComponent(items.join('; '));
     };
     $$('[data-step]', calc).forEach(b => b.addEventListener('click', () => { pod.value = (parseInt(pod.value, 10) || 0) + +b.dataset.step; upd(); }));
     calc.addEventListener('input', upd); calc.addEventListener('change', upd); upd();

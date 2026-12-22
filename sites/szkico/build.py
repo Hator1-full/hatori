@@ -10,13 +10,13 @@ sys.path.insert(0, str(HERE.parents[1] / 'studio/tools'))
 from nbsp import fix_text  # noqa: E402
 
 BASE = 'https://hator1-full.github.io/hatori/szkico/'
-CFG = (HERE / 'data/config.js').read_text()
+CFG = (HERE / 'data/config.js').read_text(encoding='utf-8')
 P = {k: int(v) for k, v in re.findall(r'(\w+):\s*(\d+)\s*[,\n]', CFG.split('prices:')[1].split('}')[0])}
 DEMO = 'demo: true' in CFG
 EMAIL = re.search(r"email:\s*'([^']*)'", CFG)[1]
 PHONE = re.search(r"phone:\s*'([^']*)'", CFG)[1]
 WA = "https://wa.me/" + re.sub(r"\D", "", PHONE) + "?text=" + quote("Dzień dobry, chcę umówić bezpłatną konsultację.")
-LOGO = (HERE.parents[1] / 'studio/brand/logo/szkico-lockup-current.svg').read_text().strip()
+LOGO = (HERE.parents[1] / 'studio/brand/logo/szkico-lockup-current.svg').read_text(encoding='utf-8').strip()
 LOGO = LOGO.replace('<svg ', '<svg class="logo" ', 1)
 
 def zl(n):
@@ -26,23 +26,24 @@ def price(key, prefix='od ', suffix=''):
     return f'<span data-price="{key}" data-prefix="{prefix}" data-suffix="{suffix}">{prefix}{zl(P[key])}{suffix}</span>'
 
 WORKS = [
-    ('oktan', 'OKTAN', 'Wynajem aut sportowych, Warszawa', '5 podstron', 'https://hator1-full.github.io/hatori/oktan/'),
+    ('oktan', 'OKTAN', 'Wynajem aut sportowych, Warszawa', '5 podstron', 'demo/oktan/'),
     ('slodowa', 'Słodowa bar', 'Bar i burgery, Śrem', '3 strony', 'https://hator1-full.github.io/srem-demo/slodowa/'),
-    ('polysk-detailing', 'Połysk', 'Detailing, Poznań', '4 podstrony', 'https://hator1-full.github.io/hatori/polysk-detailing/'),
-    ('komis-auto', 'Brzozowa Auto', 'Komis samochodowy', '12 podstron', 'https://hator1-full.github.io/hatori/komis-auto/'),
+    ('polysk-detailing', 'Połysk', 'Detailing, Poznań', '4 podstrony', 'demo/polysk-detailing/'),
+    ('komis-auto', 'Brzozowa Auto', 'Komis samochodowy', '12 podstron', 'demo/komis-auto/'),
     ('siejak-hair', 'Siejak HAIR', 'Salon fryzjerski dla kobiet, Śrem', '3 strony', 'https://hator1-full.github.io/srem-demo/siejak-hair/'),
-    ('zlota-godzina', 'Złota Godzina', 'Fotograf plenerowy', '6 podstron', 'https://hator1-full.github.io/hatori/zlota-godzina/'),
+    ('zlota-godzina', 'Złota Godzina', 'Fotograf plenerowy', '6 podstron', 'demo/zlota-godzina/'),
     ('bokobrody', 'Bokobrody', 'Barbershop, Śrem', '1 strona', 'https://hator1-full.github.io/srem-demo/bokobrody/'),
     ('skrzycki', 'Auto Centrum Skrzycki', 'Mechanik i opony, Śrem', '1 strona', 'https://hator1-full.github.io/srem-demo/skrzycki/'),
     ('motoweiss', 'Motoweiss', 'Sklep i warsztat, Śrem', '1 strona', 'https://hator1-full.github.io/srem-demo/motoweiss/'),
     ('h3lo-visual', 'h3lo.visual', 'Filmowiec motoryzacyjny', '1 strona', 'https://hator1-full.github.io/h3lo-visual/'),
 ]
+LOCAL_NAV = [('strony-internetowe-srem/', 'Firmy ze Śremu'), ('strony-internetowe-poznan/', 'Firmy z Poznania'), ('strony-dla-motoryzacji/', 'Motoryzacja')]
 NAV = [('uslugi/', 'Usługi'), ('realizacje/', 'Realizacje'), ('studio/', 'Studio'), ('kontakt/', 'Kontakt')]
 ARROW = '<svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 EXT = '<span class="sr"> (otwiera się w nowej karcie)</span>'
 
 
-def page(path, title, desc, body, photo=None, dark_top=True):
+def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
     depth = path.count('/') - (0 if path.endswith('/') else 0)
     r = '../' * path.count('/')
     url = BASE + path
@@ -50,10 +51,11 @@ def page(path, title, desc, body, photo=None, dark_top=True):
     ld = {
         '@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'Szkico',
         'description': 'Projektowanie i tworzenie stron internetowych dla firm: strony firmowe, redesign, sklepy, opieka.',
-        'url': BASE, 'email': EMAIL, 'telephone': PHONE.replace(' ', ''), 'areaServed': 'PL', 'image': BASE + 'img/og.jpg',
+        'url': BASE, 'email': EMAIL, 'telephone': PHONE.replace(' ', ''), 'areaServed': area, 'image': BASE + 'img/og.jpg',
         'priceRange': f'od {P["landing"]} zł',
     }
     pre = f'<link rel="preload" href="{r}img/{photo}-m.webp" as="image" media="(max-width:800px)"><link rel="preload" href="{r}img/{photo}.webp" as="image" media="(min-width:801px)">' if photo else ''
+    credit = ' Dźwięk silnika w „Held by Air”: Mr.Alexandre, „Porsche 992 - engine and exhaust sound”, CC BY 3.0, zmieniony.' if '/held-by-air.mp4' in body or 'video/held-by-air' in body else ''
     html = f'''<!doctype html>
 <html lang="pl">
 <head>
@@ -68,7 +70,7 @@ def page(path, title, desc, body, photo=None, dark_top=True):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}img/og.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}img/og.jpg">
 <meta name="theme-color" content="#111213">
-<link rel="icon" href="{r}img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{r}img/apple-touch-icon.png">
+<link rel="icon" href="{r}img/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="{r}favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="{r}img/apple-touch-icon.png">
 <link rel="preload" href="{r}fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 {pre}
 <link rel="stylesheet" href="{r}css/site.css">
@@ -89,14 +91,15 @@ def page(path, title, desc, body, photo=None, dark_top=True):
 <footer class="ftr">
   <div class="wrap ftr-grid">
     <div class="ftr-brand">{LOGO}<p>Strony internetowe dla firm.<br>Od szkicu do strony.</p></div>
+    <div><p class="meta">Dla kogo</p>{''.join(f'<a href="{r}{h}">{t}</a>' for h, t in LOCAL_NAV)}</div>
     <div><p class="meta">Mapa</p><a href="{r or './'}">Start</a>{''.join(f'<a href="{r}{h}">{t}</a>' for h, t in NAV)}</div>
     <div><p class="meta">Kontakt</p><a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a><span data-contact="phone"></span><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a data-contact="instagram" href="#" hidden>Instagram</a><span data-contact="hours"></span></div>
     <div><p class="meta">Informacje</p><a href="{r}polityka-prywatnosci/">Polityka prywatności</a><button type="button" class="linkbtn" data-cookie-settings>Ustawienia cookies</button></div>
   </div>
-  <div class="wrap ftr-low"><span>© 2026 Szkico</span><span class="meta">Zdjęcia: Unsplash (licencja Unsplash). Projekty w realizacjach są koncepcyjne.</span></div>
+  <div class="wrap ftr-low"><span>© 2026 Szkico</span><span class="meta">Zdjęcia: Unsplash (licencja Unsplash). Projekty w realizacjach są koncepcyjne.{credit}</span></div>
 </footer>
 <div class="cookie" id="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-t" hidden>
-  <p id="cookie-t"><b>Pliki cookies.</b> Używamy tylko niezbędnych. Analityczne i marketingowe włączymy wyłącznie za Twoją zgodą. <a href="{r}polityka-prywatnosci/">Szczegóły</a></p>
+  <p id="cookie-t"><b>Pliki cookies.</b> Analityczne i marketingowe włączymy tylko za Twoją zgodą. <a href="{r}polityka-prywatnosci/">Szczegóły</a></p>
   <div class="cookie-opts" id="cookie-opts" hidden>
     <label><input type="checkbox" checked disabled> Niezbędne (zawsze włączone)</label>
     <label><input type="checkbox" id="ck-an"> Analityczne</label>
@@ -118,7 +121,7 @@ def page(path, title, desc, body, photo=None, dark_top=True):
     if not path:
         out = HERE / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(fix_text(html, html=True))
+    out.write_text(fix_text(html, html=True), encoding='utf-8')
     return url
 
 
@@ -132,6 +135,10 @@ def pagehead(photo, h1a, h1b, lead, r='../'):
 </section>'''
 
 
+def href(u, r):
+    return u if u.startswith('http') else r + u
+
+
 def shot(slug, name, r):
     return f'''<span class="shot"><img src="{r}../portfolio/{slug}-d.webp" alt="Strona {name}: widok na komputerze" width="960" height="600" loading="lazy"></span>
 <span class="phone"><img src="{r}../portfolio/{slug}-m.webp" alt="Strona {name}: widok na telefonie" width="390" height="844" loading="lazy"></span>'''
@@ -140,6 +147,7 @@ def shot(slug, name, r):
 SERVICES = [
     ('strony', 'Nowa strona firmowa', 'Projekt od zera pod Twoją branżę: od jednej strony po osiem podstron. Bez gotowych szablonów.', price('landing')),
     ('redesign', 'Redesign starej strony', 'Nowy wygląd, szybkość i wersja na telefon. Zachowujemy adres i to, co działa w Google.', price('wizytowka')),
+    ('wideo', 'Wideo, animacja i 3D', 'Film na stronę główną, rolki, animowane logo i produkt w 3D.', 'wycena po rozmowie'),
     ('strony', 'Sklep internetowy', 'Katalog, koszyk, płatności i dostawy. Produkty i ceny dodajesz sam.', price('sklep')),
     ('dodatki', 'SEO i treści', 'Teksty, które odpowiadają na pytania klientów, i konfiguracja pod Google.', price('seo')),
     ('google', 'Więcej klientów z Google', 'Profil Firmy w Google, zestaw do zbierania opinii i automatyczny SMS lub e-mail po każdym zapytaniu.', price('zapytania')),
@@ -163,22 +171,77 @@ STEPS = [
 ]
 
 
+def works(slugs, r=''):
+    """Karty prac: na komputerze lekko obracają się za kursorem, a strona w środku się przewija."""
+    out = ''
+    for slug in slugs:
+        s, n, w, pg, u = next(x for x in WORKS if x[0] == slug)
+        out += f'''<a class="work rv" href="{href(u, r)}" target="_blank" rel="noopener"><span class="tilt" data-tall="{r}img/new/{s}-tall.webp">{shot(s, n, r)}</span><span class="work-cap"><b>{n}</b><span>{w}</span><span class="meta">Projekt koncepcyjny, {pg}</span></span>{EXT}</a>'''
+    return f'<div class="works">{out}</div>'
+
+
+def film(slug, title, desc, w, h, r=''):
+    return f'''<figure class="film{' film-v' if h > w else ''}"><div class="film-box"><video src="{r}video/{slug}.mp4" poster="{r}img/new/{slug}.webp" width="{w}" height="{h}" preload="none" playsinline></video><button type="button" class="play" aria-label="Odtwórz film: {title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button></div><figcaption><b>{title}</b><span>{desc}</span></figcaption></figure>'''
+
+
+def films(r=''):
+    return ('<div class="films">' + film('held-by-air', 'Held by Air', 'Spot samochodowy 3D. Nieoficjalny projekt koncepcyjny, niezwiązany z Porsche AG.', 1280, 720, r)
+            + film('test-strony', 'Test zderzeniowy strony', 'Rolka 3D, projekt własny.', 720, 1280, r) + film('kula', 'Kto dziś odbiera telefony?', 'Rolka świąteczna 3D, projekt własny.', 720, 1280, r) + '</div>')
+
+
+def person(r='', more=True):
+    link = f'<a class="btn btn-line btn-line-dark" href="{r}studio/">Zasady i proces</a>' if more else ''
+    return f'''<section class="sec sec-paper" id="kto"><div class="wrap who">
+  <img class="who-img rv" src="{r}img/new/anton.webp" alt="Anton Chelombitko, twórca Szkico" width="640" height="800" loading="lazy">
+  <div class="prose rv"><h2 class="h2">Rozmawiasz z osobą, która robi Twoją stronę.</h2>
+    <p>Cześć, jestem Anton Chelombitko i prowadzę Szkico. Projektuję strony, piszę do nich kod i publikuję je pod Twoim adresem. Wideo i animacją zajmuję się od 2022 roku, więc film do strony też powstaje u mnie.</p>
+    <p>Mieszkam w Śremie pod Poznaniem, pracuję z firmami z całej Polski. Od pierwszej rozmowy do publikacji masz jeden numer telefonu.</p>
+    <div class="btns"><a class="btn btn-solid" href="{WA}" target="_blank" rel="noopener">Napisz na WhatsApp</a>{link}</div></div>
+</div></section>'''
+
+
+def quickcalc(r=''):
+    packs = ''.join(opt('s', n, n + (' (od)' if k == 'sklep' else ''), P[k], checked=(k == 'firmowa')) for k, n, _ in PACKS)
+    adds = ''.join(opt('x', n, n, P[k], kind='checkbox', note='od ' + zl(P[k])) for k, n in (('animacje', 'Animacje'), ('seo', 'SEO'), ('tresci', 'Treści')))
+    return f'''<section class="sec sec-dark" id="cena"><div class="wrap calc">
+  <div><h2 class="h2 rv">Ile kosztuje Twoja strona?</h2><p class="rv">Zaznacz pakiet i dodatki. Ostateczną kwotę podajemy po rozmowie, zawsze przed startem. Domena jest w cenie.</p><p class="rv"><a class="more" href="{r}uslugi/#kalkulator">Wszystkie dodatki i opieka</a></p></div>
+  <form class="calc-f rv" id="calc" aria-describedby="calc-sum">
+    <fieldset><legend>Pakiet</legend>{packs}</fieldset>
+    <fieldset><legend>Dodatki</legend>{adds}</fieldset>
+    <div class="calc-sum" id="calc-sum" aria-live="polite"><div><span class="meta">Strona (jednorazowo)</span><b id="c-once">{zl(P['firmowa'])}</b></div><a class="btn btn-light" id="c-send" href="{r}kontakt/">Wyślij to zestawienie {ARROW}</a></div>
+  </form>
+</div></section>'''
+
+
+BEFORE_AFTER = '''<section class="sec sec-paper" id="przed-po"><div class="wrap">
+  <div class="sec-head"><h2 class="h2 rv">Ta sama firma, inna strona.</h2><p class="rv">Przesuń suwak. Przykład poglądowy: obie wersje przygotowaliśmy sami dla fikcyjnego studia detailingu.</p></div>
+  <div class="ba rv" id="ba"><img src="{r}img/new/po.webp" alt="Po zmianie: ciemna strona z wyraźną ofertą, ceną i przyciskiem rezerwacji" width="1440" height="900" loading="lazy">
+    <div class="ba-old"><img src="{r}img/new/przed.webp" alt="Przed zmianą: przestarzała strona z drobnym tekstem i bez cennika" width="1440" height="900" loading="lazy"></div>
+    <span class="ba-tag ba-l">Przed</span><span class="ba-tag ba-r">Po</span><i class="ba-bar"></i>
+    <input type="range" min="0" max="100" value="42" aria-label="Porównaj starą i nową stronę"></div>
+  <a class="more" href="{r}uslugi/#redesign">Jak wygląda redesign i ile kosztuje</a>
+</div></section>'''
+
+
 def home():
-    r = ''
-    rows = ''.join(f'''<a class="srow rv" href="uslugi/#{i}"><h3>{t}</h3><p>{d}</p><span class="srow-p">{p}</span></a>''' for i, t, d, p in SERVICES)
-    feat = ''.join(f'''<a class="work rv" href="{u}" target="_blank" rel="noopener">{shot(s, n, '')}<span class="work-cap"><b>{n}</b><span>{w}</span><span class="meta">Projekt koncepcyjny · {pg}</span></span>{EXT}</a>''' for s, n, w, pg, u in WORKS[:3])
-    steps = ''.join(f'<li class="rv"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p></li>' for a, b, c in STEPS)
-    inc = ''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in INCLUDED)
-    body = f'''<section class="hero">
-  <picture class="bg"><source media="(max-width:800px)" srcset="img/p983-m.webp"><img src="img/p983.webp" alt="" width="1600" height="1067" fetchpriority="high"></picture>
-  <div class="wrap hero-in">
-    
-    <p class="meta hero-meta rv">Strony firmowe · Redesign · Sklepy · Opieka</p>
-    <h1 class="h1 hero-h rv">Od szkicu <span class="tone">do strony.</span></h1>
-    <p class="lead rv">Projektujemy i budujemy strony internetowe dla firm, które chcą wyglądać w sieci tak dobrze, jak naprawdę pracują.</p>
-    <a class="hook rv" href="uslugi/#google"><span><b>Więcej klientów z Google</b> Profil w Mapach, opinie i SMS do klienta po każdym zapytaniu</span><em>{price('zapytania')}</em></a>
-    <div class="btns rv"><a class="btn btn-light" href="kontakt/?temat=konsultacja">Umów bezpłatną konsultację {ARROW}</a><a class="btn btn-line" href="realizacje/">Zobacz realizacje</a></div>
-    <dl class="facts rv"><div><dt>10</dt><dd>projektów stron</dd></div><div><dt>37</dt><dd>podstron</dd></div><div><dt>od {P['landing']}</dt><dd>zł za stronę</dd></div></dl>
+    rows = ''.join(f'''<a class="srow rv" href="uslugi/#{i}"><h3>{t}</h3><p>{d}</p><span class="srow-p">{p}</span></a>''' for i, t, d, p in SERVICES if t != 'SEO i treści')  # SEO jest w dodatkach
+    body = f'''<section class="hero hero3d" id="hero">
+  <div class="hero-pin">
+    <canvas id="scene" aria-hidden="true" data-base="img/3d/"></canvas><i class="hero-shade"></i>
+    <noscript><img class="hero-still" src="img/3d/still.webp" alt="" width="1600" height="1000"></noscript>
+    <div class="wrap hero-in">
+      <h1 class="h1 hero-h rv">Od szkicu <span class="tone">do strony.</span></h1>
+      <p class="lead rv">Projektujemy i budujemy strony internetowe dla firm. Robimy do nich też wideo, animacje i 3D.</p>
+      <div class="btns rv"><a class="btn btn-light" href="kontakt/?temat=konsultacja">Bezpłatna konsultacja {ARROW}</a><a class="btn btn-line" href="realizacje/">Zobacz realizacje</a></div>
+      <p class="hero-fact rv">Strona {price('landing')}, domena w cenie.</p>
+    </div>
+  </div>
+</section>
+<section class="sec sec-dark">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2 rv">Wybrane realizacje</h2><p class="rv">Projekty koncepcyjne dla prawdziwych branż. Każdy otwiera się jako działająca strona.</p></div>
+    {works(['zlota-godzina', 'oktan', 'polysk-detailing'])}
+    <a class="btn btn-line rv" href="realizacje/">Wszystkie realizacje (10)</a>
   </div>
 </section>
 <section class="sec">
@@ -187,34 +250,14 @@ def home():
     <div class="srows">{rows}</div>
   </div>
 </section>
-<section class="sec sec-dark">
-  <div class="wrap">
-    <div class="sec-head"><h2 class="h2 rv">Wybrane realizacje</h2><p class="rv">Projekty koncepcyjne dla prawdziwych branż. Pokazują, jak pracujemy, zanim podpiszemy umowę.</p></div>
-    <div class="works">{feat}</div>
-    <a class="btn btn-line rv" href="realizacje/">Wszystkie realizacje (10)</a>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap">
-    <h2 class="h2 rv">W każdej stronie <span class="tone">bez dopłat.</span></h2>
-    <ul class="inc">{inc}</ul>
-  </div>
-</section>
-<section class="sec sec-paper">
-  <div class="wrap">
-    <h2 class="h2 rv">Jak pracujemy</h2>
-    <ol class="steps">{steps}</ol>
-  </div>
-</section>
-<section class="cta">
-  <picture class="bg"><source media="(max-width:800px)" srcset="img/p893-m.webp"><img src="img/p893.webp" alt="" width="1600" height="1067" loading="lazy"></picture>
-  <div class="wrap cta-in">
-    <h2 class="h2 rv">Ile kosztuje Twoja strona? <span class="tone">Policz w minutę.</span></h2>
-    <p class="lead rv">Wybierz pakiet i dodatki, a kalkulator pokaże cenę. Zestawienie wyślesz nam jednym kliknięciem.</p>
-    <div class="btns rv"><a class="btn btn-light" href="uslugi/#kalkulator">Otwórz kalkulator</a><a class="btn btn-line" href="kontakt/">Napisz do nas</a></div>
-  </div>
-</section>'''
-    return page('', 'Szkico: strony internetowe dla firm', f'Projektujemy i budujemy strony internetowe dla firm w Polsce: strony firmowe, redesign, sklepy. Stała cena od {P["landing"]} zł, domena w cenie.', body, photo='p983')
+{BEFORE_AFTER.replace('{r}', '')}
+<section class="sec sec-dark" id="wideo"><div class="wrap">
+  <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Spot na stronę główną, rolka na Instagram albo produkt w 3D. W tym samym stylu co strona.</p></div>
+  {films()}
+</div></section>
+{person()}
+{quickcalc()}'''
+    return page('', 'Szkico: strony internetowe dla firm', f'Projektujemy i budujemy strony internetowe dla firm w Polsce: strony firmowe, redesign, sklepy, wideo i 3D. Stała cena od {P["landing"]} zł, domena w cenie.', body)
 
 
 def opt(group, val, label, cost, unit='', checked=False, kind='radio', note=None):
@@ -276,7 +319,11 @@ def uslugi():
 </div></section>
 <section class="sec sec-paper" id="redesign"><div class="wrap split">
   <div><h2 class="h2 rv">Redesign</h2><p class="rv">Masz stronę, ale wstydzisz się ją wysłać klientowi? Robimy ją od nowa i zostawiamy to, co już pracuje.</p></div>
-  <div class="prose rv"><p>Zachowujemy adres strony i domenę, przenosimy treści, które się sprawdzają, i ustawiamy przekierowania, żeby nie stracić pozycji w Google. Zmieniamy wygląd, szybkość, wersję na telefon i drogę klienta do kontaktu.</p><p>Cena redesignu jest taka sama jak pakietu o podobnej liczbie podstron. Na bezpłatnej konsultacji powiemy, co w obecnej stronie zmienić.</p></div>
+  <div class="prose rv"><p>Zachowujemy adres strony i domenę, przenosimy treści, które się sprawdzają, i ustawiamy przekierowania, żeby nie stracić pozycji w Google. Zmieniamy wygląd, szybkość, wersję na telefon i drogę klienta do kontaktu.</p><p>Redesign kosztuje {price('wizytowka')}. Przy większej stronie cena jest taka jak pakietu o tej samej liczbie podstron. Na bezpłatnej konsultacji powiemy, co w obecnej stronie zmienić.</p></div>
+</div></section>
+<section class="sec sec-dark" id="wideo"><div class="wrap">
+  <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Film na stronę główną, rolki do social mediów, animowane logo, produkt w 3D. Cenę podajemy po krótkiej rozmowie, przed startem.</p></div>
+  {films('../')}
 </div></section>
 <section class="sec" id="dodatki"><div class="wrap split">
   <div><h2 class="h2 rv">Dodatki</h2><p class="rv">Dobierasz tylko to, czego potrzebujesz. Wszystko wpisujemy do wyceny przed startem.</p></div>
@@ -313,11 +360,11 @@ CASES = [
 def realizacje():
     r = '../'
     cases = ''.join(f'''<article class="case rv">
-  <a class="case-img" href="{next(u for s0, _, _, _, u in WORKS if s0 == s)}" target="_blank" rel="noopener">{shot(s, n, r)}{EXT}</a>
+  <a class="case-img" href="{href(next(u for s0, _, _, _, u in WORKS if s0 == s), r)}" target="_blank" rel="noopener">{shot(s, n, r)}{EXT}</a>
   <div class="case-txt"><p class="meta">{w} · projekt koncepcyjny</p><h2 class="h2">{n}</h2>
     <h3>Zadanie</h3><p>{z}</p><h3>Rozwiązanie</h3><p>{d}</p></div>
 </article>''' for s, n, w, z, d in CASES)
-    rows = ''.join(f'''<a class="wrow rv" href="{u}" target="_blank" rel="noopener"><span class="wrow-img"><img src="../../portfolio/{s}-d.webp" alt="" width="960" height="600" loading="lazy"></span><b>{n}</b><span>{w}</span><span class="meta">{pg}</span>{EXT}</a>''' for s, n, w, pg, u in WORKS)
+    rows = ''.join(f'''<a class="wrow rv" href="{href(u, r)}" target="_blank" rel="noopener"><span class="wrow-img"><img src="../../portfolio/{s}-d.webp" alt="" width="960" height="600" loading="lazy"></span><b>{n}</b><span>{w}</span><span class="meta">{pg}</span>{EXT}</a>''' for s, n, w, pg, u in WORKS)
     body = pagehead('p887', 'Realizacje', '', 'Wszystkie projekty poniżej są koncepcyjne: przygotowaliśmy je dla prawdziwych branż, żeby pokazać sposób pracy. Każdy otwiera się jako działająca strona.') + f'''
 <section class="sec"><div class="wrap cases">{cases}</div></section>
 <section class="sec sec-paper"><div class="wrap">
@@ -339,11 +386,11 @@ def studio():
 <section class="sec"><div class="wrap split">
   <h2 class="h2 rv">Po co jesteśmy</h2>
   <div class="prose rv"><p>Stara strona, która nie działa na telefonie, przypadkowe zdjęcia, cennik „na zapytanie”. Tak wygląda w sieci wiele firm, które w rzeczywistości pracują świetnie. Klient widzi jednak tylko to, co na ekranie.</p>
-  <p>Szkico projektuje i buduje strony internetowe. Jedna osoba prowadzi projekt od rozmowy, przez projekt i kod, po publikację, dlatego nic nie ginie między grafikiem a programistą, a Ty wiesz, do kogo dzwonić.</p>
   <p>Pracujemy głównie z firmami z Polski: nieruchomości, budownictwo i produkcja, motoryzacja, gastronomia i usługi lokalne.</p></div>
 </div></section>
-<section class="sec sec-paper"><div class="wrap split"><h2 class="h2 rv">Zasady</h2><div class="srows">{rr}</div></div></section>
-<section class="sec"><div class="wrap"><h2 class="h2 rv">Proces</h2><ol class="steps">{steps}</ol>
+{person('../', more=False)}
+<section class="sec"><div class="wrap split"><h2 class="h2 rv">Zasady</h2><div class="srows">{rr}</div></div></section>
+<section class="sec sec-paper"><div class="wrap"><h2 class="h2 rv">Proces</h2><ol class="steps">{steps}</ol>
   <p class="rv note">Od Ciebie potrzebujemy: dostępu do obecnej strony lub domeny, logo (jeśli jest), informacji o ofercie i cenach. Resztę przygotujemy razem.</p></div></section>
 <section class="sec sec-dark"><div class="wrap split"><h2 class="h2 rv">Czego nie robimy</h2>
   <div class="prose rv"><p>Nie sprzedajemy gotowego szablonu jako projektu na wyłączność. Nie piszemy wymyślonych opinii ani statystyk. Nie obiecujemy pierwszego miejsca w Google w tydzień. Nie zostawiamy klienta z plikami, których nikt poza nami nie umie zmienić.</p></div></div></section>'''
@@ -377,6 +424,58 @@ def kontakt():
     return page('kontakt/', 'Kontakt i bezpłatna konsultacja | Szkico', 'Napisz do Szkico: nowa strona, redesign, sklep albo opieka. Umów bezpłatną konsultację, odpowiadamy w ciągu dnia roboczego.', body, photo='p605')
 
 
+def local(path, title, desc, photo, h1a, h1b, lead, why_h, why, needs_h, needs, slugs, works_h, faq, area):
+    """Strona dla miasta lub branży. Każda ma własną treść: bez kopiowania między miastami."""
+    r = '../'
+    rows = ''.join(f'<div class="prow"><b>{a}</b><span>{b}</span>{c}</div>' for a, b, c in needs)
+    qa = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
+    body = pagehead(photo, h1a, h1b, lead) + f'''
+<section class="sec"><div class="wrap split"><h2 class="h2 rv">{why_h}</h2><div class="prose rv">{''.join(f'<p>{x}</p>' for x in why)}</div></div></section>
+<section class="sec sec-paper"><div class="wrap split"><h2 class="h2 rv">{needs_h}</h2><div class="prows rv">{rows}</div></div></section>
+<section class="sec sec-dark"><div class="wrap"><div class="sec-head"><h2 class="h2 rv">{works_h}</h2><p class="rv">Projekty koncepcyjne. Każdy otwiera się jako działająca strona.</p></div>{works(slugs, r)}<a class="btn btn-line rv" href="../realizacje/">Wszystkie realizacje (10)</a></div></section>
+<section class="sec"><div class="wrap split"><h2 class="h2 rv">Pytania</h2><div class="faq rv">{qa}</div></div></section>
+{quickcalc(r)}'''
+    return page(path, title, desc, body, photo=photo, area=area)
+
+
+def locals_():
+    city = lambda n: {'@type': 'City', 'name': n}
+    a = local('strony-internetowe-srem/', 'Strony internetowe Śrem | Szkico', f'Strony internetowe dla firm ze Śremu i okolic. Spotkanie na miejscu, stała cena od {P["landing"]} zł, domena w cenie.', 'p892',
+        'Strony internetowe', 'w Śremie.', 'Dla warsztatów, salonów, lokali i usług ze Śremu i okolic. Spotkamy się u Ciebie i pokażemy, jak może wyglądać Twoja strona.',
+        'Pracujemy na miejscu', ['Szkico działa ze Śremu. Przyjedziemy do firmy, zobaczymy, jak pracujesz, i na tej podstawie ułożymy stronę. Nie musisz pisać długich opisów w mailach.',
+         'W mieście tej wielkości klienci często znają firmę z polecenia i szukają tylko telefonu, godzin albo ceny. Dobra strona podaje te trzy rzeczy od razu, zanim ktoś zadzwoni do konkurencji.'],
+        'Od czego zacząć', [('Wizytówka', 'Oferta, cennik, godziny i mapa na jednej stronie. Wystarcza większości lokalnych firm.', price('wizytowka', '')),
+         ('Profil w Google', 'Żeby firma pojawiała się w Mapach z aktualnymi godzinami i zdjęciami.', price('google', '')),
+         ('Zestaw do opinii', 'Kod QR na ladę i krótki link, dzięki którym zadowolony klient wystawi opinię od ręki.', price('opinie', ''))],
+        ['polysk-detailing', 'zlota-godzina', 'oktan'], 'Jak to wygląda w praktyce',
+        [('Czy możemy spotkać się w Śremie?', 'Tak. Pierwsza rozmowa trwa około 20 minut i jest bezpłatna, u Ciebie w firmie albo przez telefon.'),
+         ('Mam tylko Facebooka. Czy strona ma sens?', 'Facebook nie pokaże cennika w wyszukiwarce i część osób nie ma tam konta. Strona zbiera ofertę w jednym miejscu, a z Facebooka możesz do niej linkować.'),
+         ('Pracujecie też poza Śremem?', 'Tak, w okolicznych miejscowościach spotykamy się na miejscu, a z resztą Polski pracujemy zdalnie.')], city('Śrem'))
+    b = local('strony-internetowe-poznan/', 'Strony internetowe Poznań | Szkico', f'Strony internetowe dla firm z Poznania: osobne podstrony usług, szybkie ładowanie, stała cena od {P["landing"]} zł.', 'p1031',
+        'Strony internetowe', 'w Poznaniu.', 'W dużym mieście klient porównuje kilka firm naraz. Pomożemy mu szybko zrozumieć, czym się różnisz i ile to kosztuje.',
+        'Klient ma otwartych pięć kart', ['W Poznaniu na każdą usługę jest wielu wykonawców. O wyborze decydują pierwsze sekundy: co robisz, w której dzielnicy, za ile i jak się umówić.',
+         'Dlatego zamiast jednej strony „o wszystkim” robimy osobną podstronę dla każdej ważnej usługi. Klient trafia od razu na to, czego szukał, a Google wie, na jakie pytanie odpowiada dana podstrona.'],
+        'Co się przydaje w Poznaniu', [('Strona firmowa', 'Do 5 podstron: oferta, realizacje, o firmie, cennik i kontakt.', price('firmowa', '')),
+         ('Podstrona usługi', 'Osobny adres dla każdej usługi lub dzielnicy, w której pracujesz.', price('podstrona', '')),
+         ('Odpowiedź na zapytanie', 'Klient od razu dostaje SMS lub e-mail z potwierdzeniem, więc nie szuka dalej.', price('zapytania', ''))],
+        ['oktan', 'polysk-detailing', 'zlota-godzina'], 'Projekty dla usług z dużego miasta',
+        [('Czy przyjedziecie do Poznania?', 'Tak, pracujemy ze Śremu, więc spotkanie w Poznaniu nie jest problemem. Można też wszystko ustalić przez telefon.'),
+         ('Czy strona będzie pierwsza w Google na „Poznań”?', 'Tego nikt uczciwie nie obieca. Przygotujemy podstrony, treści i Profil Firmy tak, żeby Google rozumiał ofertę, a efekty sprawdzisz w Search Console.'),
+         ('Mam starą stronę. Zaczynać od zera?', 'Nie zawsze. Przy redesignie zostawiamy adres, dobre treści i przekierowania, a zmieniamy wygląd, szybkość i wersję na telefon.')], city('Poznań'))
+    c = local('strony-dla-motoryzacji/', 'Strony dla firm motoryzacyjnych | Szkico', f'Strony dla wypożyczalni, detailingu, komisów i warsztatów: cennik według auta, kalendarz, oferta samochodów. Od {P["landing"]} zł.', 'p1076',
+        'Strony', 'dla motoryzacji.', 'Wypożyczalnie, detailing, komisy i warsztaty. Klient sprawdza cenę dla swojego auta i rezerwuje termin bez dzwonienia.',
+        'Pierwsze pytanie brzmi: ile za moje auto?', ['W motoryzacji cena zależy od samochodu, dlatego „od… do…” niewiele mówi. Na stronie detailingu klient wybiera wielkość auta i widzi swoją cenę.',
+         'W wypożyczalni liczy się wolny termin, a w komisie aktualna oferta. Każdy z tych projektów ma inną główną funkcję, bo klient przychodzi po coś innego.'],
+        'Funkcje, które warto mieć', [('Cennik według auta', 'Przełącznik wielkości samochodu zamiast tabeli z dziesięcioma wyjątkami.', 'w stronie firmowej'),
+         ('Kalendarz rezerwacji', 'Wolne dni i formularz, który liczy dopłaty za odbiór lub dostawę.', 'wycena po rozmowie'),
+         ('Film o aucie', 'Spot lub rolka: od prostego montażu po samochód w 3D.', 'wycena po rozmowie')],
+        ['oktan', 'polysk-detailing', 'komis-auto'], 'Trzy firmy, trzy różne zadania',
+        [('Czy sam dodam nowe auto do oferty?', 'Tak. Listę samochodów trzymamy w jednym pliku lub prostym panelu i dostajesz do niego krótką instrukcję.'),
+         ('Czy potrzebuję profesjonalnych zdjęć?', 'Na start wystarczą dobre zdjęcia z telefonu przy dziennym świetle. Podpowiemy, jak je zrobić, a film możemy przygotować osobno.'),
+         ('Ile trwa taka strona?', 'Strona firmowa powstaje zwykle w 2–3 tygodnie od momentu, gdy mamy treści i zdjęcia.')], 'PL')
+    return [a, b, c]
+
+
 def polityka():
     body = f'''<section class="sec sec-top"><div class="wrap prose legal">
 <h1 class="h2">Polityka prywatności</h1>
@@ -384,7 +483,7 @@ def polityka():
 <h2>Administrator danych</h2><p>Administratorem danych jest Szkico (strony internetowe). Kontakt w sprawie danych: <a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a>, tel. <a href="tel:{PHONE.replace(" ", "")}">{PHONE}</a>.</p>
 <h2>Jakie dane zbieramy i po co</h2><p>Dane z formularza kontaktowego (imię, firma, e-mail lub telefon, treść wiadomości, adres strony) przetwarzamy wyłącznie, aby odpowiedzieć na zapytanie i przygotować ofertę (art. 6 ust. 1 lit. b i f RODO). Nie sprzedajemy danych i nie wysyłamy newslettera bez osobnej zgody.</p>
 <h2>Jak długo</h2><p>Do zakończenia rozmowy o współpracy, a jeśli do niej nie dojdzie, najdłużej 12 miesięcy. Dane klientów przechowujemy tak długo, jak wymagają tego przepisy podatkowe.</p>
-<h2>Komu przekazujemy dane</h2><p>Dostawcy poczty e-mail i, jeśli jest włączony, dostawcy formularza (Web3Forms), wyłącznie w celu dostarczenia wiadomości. Strona jest hostowana na Vercel (Vercel Inc.), poczta e-mail w OVHcloud.</p>
+<h2>Komu przekazujemy dane</h2><p>Dostawcy poczty e-mail i, jeśli jest włączony, dostawcy formularza (Web3Forms), wyłącznie w celu dostarczenia wiadomości. Strona jest hostowana na Cloudflare Pages (Cloudflare, Inc.), poczta e-mail w OVHcloud.</p>
 <h2>Pliki cookies i pamięć przeglądarki</h2><p>Strona zapisuje w pamięci przeglądarki (localStorage) Twój wybór dotyczący cookies pod kluczem <code>szkico-consent</code>. Narzędzia analityczne (Google Analytics 4) ładujemy dopiero po zgodzie na kategorię „analityczne”. Piksel Meta (Facebook, Instagram) ładujemy dopiero po zgodzie na kategorię „marketingowe”; służy do mierzenia skuteczności naszych reklam (wyświetlenie strony i wysłanie formularza). Jeśli wejdziesz na stronę z naszej reklamy, w treści zapytania zapisujemy jej oznaczenie (np. nazwę kampanii), żeby wiedzieć, która reklama działa. Liczbę odwiedzin mierzymy też narzędziem Cloudflare Web Analytics: nie używa ono cookies ani pamięci przeglądarki i nie tworzy profilu odwiedzającego (zlicza tylko wyświetlenia stron). Zgodę zmienisz w każdej chwili: <button type="button" class="linkbtn" data-cookie-settings>Ustawienia cookies</button>.</p>
 <h2>Twoje prawa</h2><p>Masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia, sprzeciwu oraz skargi do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</p>
 </div></section>'''
@@ -394,12 +493,12 @@ def polityka():
 def notfound():
     body = '''<section class="sec sec-top"><div class="wrap nf"><p class="meta">404</p><h1 class="h1">Poza kadrem.</h1><p class="lead">Tej strony nie ma albo zmieniła adres.</p><div class="btns"><a class="btn btn-solid" href="/hatori/szkico/">Strona główna</a><a class="btn btn-line btn-line-dark" href="/hatori/szkico/kontakt/">Kontakt</a></div></div></section>'''
     url = page('404/', 'Nie znaleziono strony | Szkico', 'Ta strona nie istnieje.', body, dark_top=False)
-    (HERE / '404.html').write_text((HERE / '404/index.html').read_text().replace('href="../', 'href="/hatori/szkico/').replace('src="../', 'src="/hatori/szkico/'))
+    (HERE / '404.html').write_text((HERE / '404/index.html').read_text(encoding='utf-8').replace('href="../', 'href="/hatori/szkico/').replace('src="../', 'src="/hatori/szkico/'))
     (HERE / '404/index.html').unlink(); (HERE / '404').rmdir()
 
 
 if __name__ == '__main__':
-    urls = [home(), uslugi(), realizacje(), studio(), kontakt(), polityka()]
+    urls = [home(), uslugi(), realizacje(), studio(), kontakt(), *locals_(), polityka()]
     notfound()
     (HERE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     (HERE / 'robots.txt').write_text(('User-agent: *\nDisallow: /\n' if DEMO else 'User-agent: *\nAllow: /\n') + f'Sitemap: {BASE}sitemap.xml\n')
