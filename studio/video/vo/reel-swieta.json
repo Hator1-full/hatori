@@ -1,0 +1,12 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic", "model": "eleven_v3", "tempo": 1.1,
+ "settings": {"stability": 0.5, "similarity_boost": 0.8, "use_speaker_boost": true},
+ "lines": [
+  {"id": "s1", "text": "Pierwszy dzień świąt, a Twoja firma smacznie śpi.", "tag": "[warm]"},
+  {"id": "s2", "text": "Tymczasem ktoś na kanapie szuka terminu na styczeń.", "tag": "[curious]"},
+  {"id": "s3", "text": "Dzwoni do pierwszej firmy i nikt nie odbiera.", "tag": "[sighs]"},
+  {"id": "s4", "text": "Wchodzi na stronę drugiej i rezerwuje w minutę.", "tag": "[excited]"},
+  {"id": "s5", "text": "A właściciel w tym czasie je sernik.", "tag": "[mischievously]"},
+  {"id": "s6", "text": "Wyślij to komuś, kto dziś odbiera telefony pod stołem.", "tag": "[warm]"}
+ ]
+}

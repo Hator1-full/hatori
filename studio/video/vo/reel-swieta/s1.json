@@ -1,0 +1,50 @@
+{
+ "key": "fa6415a220",
+ "text": "Pierwszy dzień świąt, a Twoja firma smacznie śpi.",
+ "tight": 1,
+ "dur": 2.873469,
+ "end": 2.873469,
+ "stt": "Pierwszy dzień świąt, a twoja firma smacznie śpi.",
+ "words": [
+  {
+   "w": "Pierwszy",
+   "s": 0.08,
+   "e": 0.38
+  },
+  {
+   "w": "dzień",
+   "s": 0.4,
+   "e": 0.56
+  },
+  {
+   "w": "świąt,",
+   "s": 0.6,
+   "e": 0.94
+  },
+  {
+   "w": "a",
+   "s": 1.14,
+   "e": 1.22
+  },
+  {
+   "w": "Twoja",
+   "s": 1.28,
+   "e": 1.52
+  },
+  {
+   "w": "firma",
+   "s": 1.58,
+   "e": 1.9
+  },
+  {
+   "w": "smacznie",
+   "s": 2.04,
+   "e": 2.4
+  },
+  {
+   "w": "śpi.",
+   "s": 2.44,
+   "e": 2.6
+  }
+ ]
+}

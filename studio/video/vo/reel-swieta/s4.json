@@ -1,0 +1,50 @@
+{
+ "key": "8bf0f403ca",
+ "text": "Wchodzi na stronę drugiej i rezerwuje w minutę.",
+ "tight": 1,
+ "dur": 2.795102,
+ "end": 2.795102,
+ "stt": "Wchodzi na stronę drugiej i rezerwuje w minutę.",
+ "words": [
+  {
+   "w": "Wchodzi",
+   "s": 0.12,
+   "e": 0.38
+  },
+  {
+   "w": "na",
+   "s": 0.44,
+   "e": 0.52
+  },
+  {
+   "w": "stronę",
+   "s": 0.58,
+   "e": 0.84
+  },
+  {
+   "w": "drugiej",
+   "s": 0.9,
+   "e": 1.16
+  },
+  {
+   "w": "i",
+   "s": 1.44,
+   "e": 1.5
+  },
+  {
+   "w": "rezerwuje",
+   "s": 1.62,
+   "e": 2.12
+  },
+  {
+   "w": "w",
+   "s": 2.16,
+   "e": 2.18
+  },
+  {
+   "w": "minutę.",
+   "s": 2.22,
+   "e": 2.56
+  }
+ ]
+}

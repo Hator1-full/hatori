@@ -1,0 +1,60 @@
+{
+ "key": "a0df62b853",
+ "text": "Wyślij nam link do swojej strony, sprawdzimy ją za darmo.",
+ "tight": 1,
+ "dur": 2.977959,
+ "end": 2.977959,
+ "stt": "Wyślij nam link do swojej strony. Sprawdzimy ją za darmo.",
+ "words": [
+  {
+   "w": "Wyślij",
+   "s": 0.12,
+   "e": 0.44
+  },
+  {
+   "w": "nam",
+   "s": 0.5,
+   "e": 0.64
+  },
+  {
+   "w": "link",
+   "s": 0.66,
+   "e": 0.86
+  },
+  {
+   "w": "do",
+   "s": 0.9,
+   "e": 0.96
+  },
+  {
+   "w": "swojej",
+   "s": 1.02,
+   "e": 1.22
+  },
+  {
+   "w": "strony,",
+   "s": 1.32,
+   "e": 1.62
+  },
+  {
+   "w": "sprawdzimy",
+   "s": 1.78,
+   "e": 2.2
+  },
+  {
+   "w": "ją",
+   "s": 2.26,
+   "e": 2.36
+  },
+  {
+   "w": "za",
+   "s": 2.42,
+   "e": 2.48
+  },
+  {
+   "w": "darmo.",
+   "s": 2.54,
+   "e": 2.76
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "key": "e633ad1c2c",
+ "text": "Dzwoni do pierwszej firmy i nikt nie odbiera.",
+ "tight": 1,
+ "dur": 2.690612,
+ "end": 2.690612,
+ "stt": "Dzwoni do pierwszej firmy i nikt nie odbiera.",
+ "words": [
+  {
+   "w": "Dzwoni",
+   "s": 0.26,
+   "e": 0.52
+  },
+  {
+   "w": "do",
+   "s": 0.58,
+   "e": 0.66
+  },
+  {
+   "w": "pierwszej",
+   "s": 0.74,
+   "e": 1.06
+  },
+  {
+   "w": "firmy",
+   "s": 1.12,
+   "e": 1.4
+  },
+  {
+   "w": "i",
+   "s": 1.58,
+   "e": 1.7
+  },
+  {
+   "w": "nikt",
+   "s": 1.78,
+   "e": 2.02
+  },
+  {
+   "w": "nie",
+   "s": 2.06,
+   "e": 2.12
+  },
+  {
+   "w": "odbiera.",
+   "s": 2.16,
+   "e": 2.48
+  }
+ ]
+}

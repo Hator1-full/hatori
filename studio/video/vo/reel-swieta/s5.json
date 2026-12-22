@@ -1,0 +1,45 @@
+{
+ "key": "65adcd5ab0",
+ "text": "A właściciel w tym czasie je sernik.",
+ "tight": 1,
+ "dur": 2.45551,
+ "end": 2.45551,
+ "stt": "A właściciel w tym czasie je sernik.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0.1,
+   "e": 0.16
+  },
+  {
+   "w": "właściciel",
+   "s": 0.22,
+   "e": 0.68
+  },
+  {
+   "w": "w",
+   "s": 0.72,
+   "e": 0.74
+  },
+  {
+   "w": "tym",
+   "s": 0.78,
+   "e": 0.88
+  },
+  {
+   "w": "czasie",
+   "s": 0.92,
+   "e": 1.2
+  },
+  {
+   "w": "je",
+   "s": 1.6,
+   "e": 1.7
+  },
+  {
+   "w": "sernik.",
+   "s": 1.8,
+   "e": 2.18
+  }
+ ]
+}

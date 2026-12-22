@@ -1,0 +1,13 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic", "model": "eleven_v3", "tempo": 1.1,
+ "settings": {"stability": 0.5, "similarity_boost": 0.8, "use_speaker_boost": true},
+ "lines": [
+  {"id": "k1", "text": "Zanim oddamy Ci stronę, próbujemy ją zepsuć.", "tag": "[mischievously]"},
+  {"id": "k2", "text": "Najpierw ściskamy ją do najmniejszego telefonu.", "tag": "[confident]"},
+  {"id": "k3", "text": "Potem klikamy przycisk dziesięć razy pod rząd.", "tag": "[excited]"},
+  {"id": "k4", "text": "Wpisujemy numer telefonu, w którym brakuje cyfry.", "tag": "[mischievously]"},
+  {"id": "k5", "text": "I czytamy ją w pełnym słońcu.", "tag": "[confident]"},
+  {"id": "k6", "text": "Przeżyła wszystko? Dopiero wtedy jest Twoja.", "tag": "[warm]"},
+  {"id": "k7", "text": "Wyślij nam link do swojej strony, sprawdzimy ją za darmo.", "tag": "[excited]"}
+ ]
+}

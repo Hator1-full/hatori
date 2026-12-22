@@ -1,0 +1,45 @@
+{
+ "key": "0bcb7adc32",
+ "text": "Zanim oddamy Ci stronę, próbujemy ją zepsuć.",
+ "tight": 1,
+ "dur": 2.977959,
+ "end": 2.977959,
+ "stt": "Zanim oddamy ci stronę, próbujemy ją zepsuć.",
+ "words": [
+  {
+   "w": "Zanim",
+   "s": 0.12,
+   "e": 0.38
+  },
+  {
+   "w": "oddamy",
+   "s": 0.48,
+   "e": 0.84
+  },
+  {
+   "w": "Ci",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "stronę,",
+   "s": 1.04,
+   "e": 1.34
+  },
+  {
+   "w": "próbujemy",
+   "s": 1.5,
+   "e": 1.92
+  },
+  {
+   "w": "ją",
+   "s": 1.96,
+   "e": 2.14
+  },
+  {
+   "w": "zepsuć.",
+   "s": 2.2,
+   "e": 2.62
+  }
+ ]
+}

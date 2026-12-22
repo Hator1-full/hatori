@@ -1,0 +1,45 @@
+{
+ "key": "6ae1d5a797",
+ "text": "Wpisujemy numer telefonu, w którym brakuje cyfry.",
+ "tight": 1,
+ "dur": 3.056327,
+ "end": 3.056327,
+ "stt": "Wpisujemy numer telefonu, w którym brakuje cyfry.",
+ "words": [
+  {
+   "w": "Wpisujemy",
+   "s": 0.12,
+   "e": 0.62
+  },
+  {
+   "w": "numer",
+   "s": 0.66,
+   "e": 0.86
+  },
+  {
+   "w": "telefonu,",
+   "s": 0.92,
+   "e": 1.36
+  },
+  {
+   "w": "w",
+   "s": 1.4,
+   "e": 1.42
+  },
+  {
+   "w": "którym",
+   "s": 1.46,
+   "e": 1.72
+  },
+  {
+   "w": "brakuje",
+   "s": 1.9,
+   "e": 2.24
+  },
+  {
+   "w": "cyfry.",
+   "s": 2.32,
+   "e": 2.62
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "key": "8636e35a3a",
+ "text": "Najpierw ściskamy ją do najmniejszego telefonu.",
+ "tight": 1,
+ "dur": 2.716735,
+ "end": 2.716735,
+ "stt": "Najpierw ściskamy ją do najmniejszego telefonu.",
+ "words": [
+  {
+   "w": "Najpierw",
+   "s": 0.12,
+   "e": 0.5
+  },
+  {
+   "w": "ściskamy",
+   "s": 0.62,
+   "e": 1.04
+  },
+  {
+   "w": "ją",
+   "s": 1.1,
+   "e": 1.22
+  },
+  {
+   "w": "do",
+   "s": 1.3,
+   "e": 1.4
+  },
+  {
+   "w": "najmniejszego",
+   "s": 1.48,
+   "e": 2.02
+  },
+  {
+   "w": "telefonu.",
+   "s": 2.08,
+   "e": 2.44
+  }
+ ]
+}

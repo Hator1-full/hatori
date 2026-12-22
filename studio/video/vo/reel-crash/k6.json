@@ -1,0 +1,40 @@
+{
+ "key": "f09fe2c291",
+ "text": "Przeżyła wszystko? Dopiero wtedy jest Twoja.",
+ "tight": 1,
+ "dur": 2.847347,
+ "end": 2.847347,
+ "stt": "Przeżyła wszystko? Dopiero wtedy jest twoja.",
+ "words": [
+  {
+   "w": "Przeżyła",
+   "s": 0.06,
+   "e": 0.42
+  },
+  {
+   "w": "wszystko?",
+   "s": 0.44,
+   "e": 0.82
+  },
+  {
+   "w": "Dopiero",
+   "s": 1.2,
+   "e": 1.5
+  },
+  {
+   "w": "wtedy",
+   "s": 1.56,
+   "e": 1.88
+  },
+  {
+   "w": "jest",
+   "s": 1.92,
+   "e": 2.14
+  },
+  {
+   "w": "Twoja.",
+   "s": 2.2,
+   "e": 2.52
+  }
+ ]
+}

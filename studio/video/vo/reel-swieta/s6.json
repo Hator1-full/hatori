@@ -1,0 +1,55 @@
+{
+ "key": "a3e0a4988d",
+ "text": "Wyślij to komuś, kto dziś odbiera telefony pod stołem.",
+ "tight": 1,
+ "dur": 3.239184,
+ "end": 3.239184,
+ "stt": "Wyślij to komuś, kto dziś odbiera telefony pod stołem.",
+ "words": [
+  {
+   "w": "Wyślij",
+   "s": 0.12,
+   "e": 0.38
+  },
+  {
+   "w": "to",
+   "s": 0.44,
+   "e": 0.54
+  },
+  {
+   "w": "komuś,",
+   "s": 0.6,
+   "e": 0.86
+  },
+  {
+   "w": "kto",
+   "s": 0.94,
+   "e": 1.1
+  },
+  {
+   "w": "dziś",
+   "s": 1.18,
+   "e": 1.58
+  },
+  {
+   "w": "odbiera",
+   "s": 1.64,
+   "e": 1.98
+  },
+  {
+   "w": "telefony",
+   "s": 2.04,
+   "e": 2.44
+  },
+  {
+   "w": "pod",
+   "s": 2.5,
+   "e": 2.64
+  },
+  {
+   "w": "stołem.",
+   "s": 2.7,
+   "e": 2.98
+  }
+ ]
+}

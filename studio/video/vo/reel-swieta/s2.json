@@ -1,0 +1,50 @@
+{
+ "key": "8b571ea1b9",
+ "text": "Tymczasem ktoś na kanapie szuka terminu na styczeń.",
+ "tight": 1,
+ "dur": 3.004082,
+ "end": 3.004082,
+ "stt": "Tymczasem ktoś na kanapie szuka terminu na styczeń.",
+ "words": [
+  {
+   "w": "Tymczasem",
+   "s": 0.08,
+   "e": 0.42
+  },
+  {
+   "w": "ktoś",
+   "s": 0.48,
+   "e": 0.66
+  },
+  {
+   "w": "na",
+   "s": 0.7,
+   "e": 0.76
+  },
+  {
+   "w": "kanapie",
+   "s": 0.8,
+   "e": 1.14
+  },
+  {
+   "w": "szuka",
+   "s": 1.48,
+   "e": 1.78
+  },
+  {
+   "w": "terminu",
+   "s": 1.84,
+   "e": 2.2
+  },
+  {
+   "w": "na",
+   "s": 2.24,
+   "e": 2.32
+  },
+  {
+   "w": "styczeń.",
+   "s": 2.38,
+   "e": 2.72
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "key": "c5027183a7",
+ "text": "Potem klikamy przycisk dziesięć razy pod rząd.",
+ "tight": 1,
+ "dur": 2.612245,
+ "end": 2.612245,
+ "stt": "Potem klikamy przycisk dziesięć razy pod rząd.",
+ "words": [
+  {
+   "w": "Potem",
+   "s": 0.04,
+   "e": 0.38
+  },
+  {
+   "w": "klikamy",
+   "s": 0.48,
+   "e": 0.8
+  },
+  {
+   "w": "przycisk",
+   "s": 0.84,
+   "e": 1.18
+  },
+  {
+   "w": "dziesięć",
+   "s": 1.38,
+   "e": 1.72
+  },
+  {
+   "w": "razy",
+   "s": 1.76,
+   "e": 1.96
+  },
+  {
+   "w": "pod",
+   "s": 2.0,
+   "e": 2.1
+  },
+  {
+   "w": "rząd.",
+   "s": 2.14,
+   "e": 2.34
+  }
+ ]
+}
