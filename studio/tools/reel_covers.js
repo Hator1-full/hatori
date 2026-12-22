@@ -23,6 +23,8 @@ const C = [
   ['reel-onas', .36, 420, `Nikt nie czyta<br>Twojego ${r('„O&nbsp;nas”.')}`],
   ['reel-mapa', .37, 420, `Szukają mechanika.<br>${r('Znajdują sąsiada.')}`],
   ['reel-zapytanie', .5, 420, `Klient wysłał<br>formularz.<br>${r('I&nbsp;co dalej?')}`],
+  ['reel-swieta', .65, 170, `25&nbsp;grudnia.<br>${r('Kto dziś odbiera<br>telefony?')}`],
+  ['reel-crash', .70, 180, `Zanim oddamy stronę,<br>${r('próbujemy ją zepsuć.')}`],
 ];
 const css = `@font-face{font-family:J;font-weight:100 900;src:url(${pathToFileURL(R + '/studio/video/hf/reel-zamow/assets/fonts/jost-latin-ext-wght-normal.woff2').href});unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:J;font-weight:100 900;src:url(${pathToFileURL(R + '/studio/video/hf/reel-zamow/assets/fonts/jost-latin-wght-normal.woff2').href});unicode-range:U+0000-00FF,U+2000-206F}

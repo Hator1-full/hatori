@@ -810,6 +810,30 @@
         "https://hator1-full.github.io/hatori/media/ig/st-ciocia.jpg"
       ],
       "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "reel-swieta",
+      "date": "2026-12-25",
+      "at": "2026-12-25T12:13",
+      "caption": "25 grudnia, godzina 14:05. Telefon do firmy milczy, a rezerwacja na styczeń właśnie wpadła.\n\nKlient szuka terminu wtedy, kiedy ma chwilę. Czasem na kanapie, między barszczem a sernikiem. Jeśli na stronie może sam wybrać dzień i godzinę, Ty nie musisz nic odbierać. Ani dziś, ani po 18:00.\n\nKto u Was przy stole mówi „tylko jeden telefon i wracam”? Oznacz go. I niech zje sernik.\n\nWesołych Świąt od Szkico. Firmy w rolce są wymyślone.\n\n#stronainternetowa #rezerwacjaonline #małafirma #lokalnybiznes #szkico",
+      "type": "REELS",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/reel-swieta.mp4"
+      ],
+      "cover": "https://hator1-full.github.io/hatori/media/ig/reel-swieta_cover.jpg",
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "reel-crash",
+      "date": "2026-12-25",
+      "at": "2026-12-25T20:13",
+      "caption": "Auta rozbija się na torze, żeby potem nie zawiodły na drodze. Ze stroną robimy to samo, tylko taniej wychodzi sprzątanie.\n\nŚciskamy ją do 320 pikseli. Klikamy „Wyślij” jak ktoś, komu się bardzo spieszy. Wpisujemy numer bez jednej cyfry. Czytamy w pełnym słońcu. Dopiero potem oddajemy.\n\nA Twoja by to przeżyła? Wyślij nam link w wiadomości, sprawdzimy ją za darmo i powiemy, co pęka jako pierwsze.\n\nStrona na filmie to projekt koncepcyjny.\n\n#stronainternetowa #stronadlafirmy #webdesign #małafirma #szkico",
+      "type": "REELS",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/reel-crash.mp4"
+      ],
+      "cover": "https://hator1-full.github.io/hatori/media/ig/reel-crash_cover.jpg",
+      "status": "READY_TO_PUBLISH"
     }
   ]
 }
