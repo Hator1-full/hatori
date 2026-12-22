@@ -65,6 +65,15 @@ const S = [
   ['st-wizytowka', '2026-12-23', '15:13', 'l', `<p class="k">Test na dziś</p><h1>Wpisz w&nbsp;mapy w&nbsp;telefonie nazwę swojej branży i&nbsp;miasta.</h1>
    <p class="t" style="top:950px">Jesteś na pierwszym ekranie? Masz aktualne godziny i&nbsp;choć jedno zdjęcie?</p>
    <p class="t g" style="top:1250px">Jeśli nie, napisz do nas. Profil firmy w&nbsp;Google ustawiamy od 399&nbsp;zł.</p>`],
+  ['st-swieta', '2026-12-25', '10:13', 'rd', `<h1 style="font-size:150px;top:300px">Wesołych Świąt.</h1>
+   <div style="position:absolute;left:340px;top:880px;width:400px;height:700px;border-radius:64px;background:#17181A;transform:rotate(-14deg);box-shadow:0 50px 90px rgba(60,8,5,.5),inset 0 0 0 3px #303234">
+    <div style="position:absolute;left:36px;top:36px;width:130px;height:210px;border-radius:44px;background:#0D0E0F;box-shadow:inset 0 0 0 2px #2A2C2E"></div><div style="position:absolute;left:66px;top:62px;width:70px;height:70px;border-radius:50%;background:#26292C;box-shadow:inset 0 0 0 10px #101112"></div><div style="position:absolute;left:66px;top:152px;width:70px;height:70px;border-radius:50%;background:#26292C;box-shadow:inset 0 0 0 10px #101112"></div></div>
+   <p class="t" style="top:670px;font-size:50px">Niech dziś telefon poleży ekranem do&nbsp;dołu.</p>`],
+  ['st-ciocia', '2026-12-25', '15:13', 'l', `<p class="k">Przy świątecznym stole</p><h1 style="font-size:80px">Każdy, kto prowadzi firmę, zna tę rozmowę.</h1>
+   <div style="position:absolute;left:96px;top:760px;max-width:780px;background:#FFF;border-radius:44px 44px 44px 8px;padding:38px 48px;font-size:46px;line-height:1.3;box-shadow:0 20px 50px rgba(17,18,19,.1)"><b style="font-size:32px;color:#56585B">Ciocia</b><br>A&nbsp;Ty to dalej w&nbsp;tym internecie?</div>
+   <div style="position:absolute;right:96px;top:1010px;background:#111213;color:#F7F7F5;border-radius:44px 44px 8px 44px;padding:38px 48px;font-size:46px">Tak, ciociu.</div>
+   <div style="position:absolute;left:96px;top:1180px;max-width:800px;background:#FFF;border-radius:44px 44px 44px 8px;padding:38px 48px;font-size:46px;line-height:1.3;box-shadow:0 20px 50px rgba(17,18,19,.1)"><b style="font-size:32px;color:#56585B">Ciocia</b><br>To napraw mi drukarkę.</div>
+   <p class="t g" style="top:1470px;font-size:38px">Odpisz, o&nbsp;co dziś zapytali Ciebie.</p>`],
 ];
 (async () => {
   const want = process.argv.slice(2), q = JSON.parse(fs.readFileSync(Q, 'utf8')), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });

@@ -773,6 +773,43 @@
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-zapytanie_cover.jpg",
       "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "n2-car-okienka",
+      "date": "2026-12-25",
+      "at": "2026-12-25T17:13",
+      "caption": "Kalendarz adwentowy się skończył, ale zostało jeszcze 5 okienek. Na Twojej stronie.\n\nJedno dziennie, od niedzieli do sylwestra: rok w stopce, godziny na święta i Trzech Króli, ceny na 2027, baner po Black Friday i formularz, do którego warto napisać samemu. Każde zajmuje kilka minut.\n\nZapisz i otwieraj po jednym. Nie masz jak zmienić tego sam? Napisz nam w wiadomości: OKIENKO.\n\n#stronainternetowa #stronadlafirmy #małafirma #lokalnybiznes #szkico",
+      "type": "CAROUSEL",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-25_car_okienka_01.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-25_car_okienka_02.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-25_car_okienka_03.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-25_car_okienka_04.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-25_car_okienka_05.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-25_car_okienka_06.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-25_car_okienka_07.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "st-swieta",
+      "date": "2026-12-25",
+      "at": "2026-12-25T10:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-swieta.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "st-ciocia",
+      "date": "2026-12-25",
+      "at": "2026-12-25T15:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-ciocia.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
     }
   ]
 }

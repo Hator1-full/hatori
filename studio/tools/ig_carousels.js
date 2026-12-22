@@ -42,7 +42,16 @@ p.t{position:absolute;left:88px;right:88px;font-size:38px;line-height:1.3}
 .ui{position:absolute;background:#FFF;color:#111213;border-radius:8px;box-shadow:0 30px 70px rgba(0,0,0,.45);padding:34px 40px;font-size:30px}
 .ui .r2{display:flex;justify-content:space-between;padding:16px 0;box-shadow:0 1px 0 rgba(17,18,19,.1)}.ui .r2:last-child{box-shadow:none}
 .bub{position:absolute;background:#F7F7F5;color:#111213;font-size:36px;line-height:1.35;padding:30px 38px;border-radius:30px 30px 30px 6px;box-shadow:0 20px 44px rgba(0,0,0,.35)}
-.cur{position:absolute;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:52px solid #FFF;transform:rotate(-28deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}`;
+.cur{position:absolute;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:52px solid #FFF;transform:rotate(-28deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+/* okienka kalendarza */
+.win{position:absolute;left:330px;top:460px;width:640px;height:600px;perspective:1500px}
+.win .in{position:absolute;inset:0;background:#F7F7F5;color:#111213;border-radius:3px;box-shadow:inset 0 26px 50px rgba(17,18,19,.32),inset 18px 0 40px rgba(17,18,19,.2);overflow:hidden}
+.win .dr{position:absolute;inset:0;transform-origin:0 50%;transform:rotateY(-122deg);background:#A32A24;border-radius:3px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.l .win .in,.rd .win .in{background:#FFF}.rd .win .dr{background:#8E221C}
+.day{position:absolute;left:88px;top:180px;font-size:190px;line-height:1;font-weight:700;letter-spacing:-.05em}
+.cal{position:absolute;perspective:1600px}.cal .c{position:absolute;inset:0;background:#0A0B0B;border-radius:3px;box-shadow:inset 0 14px 34px rgba(0,0,0,.8)}
+.cal .f{position:absolute;inset:0;background:#C2362F;border-radius:3px;color:#FFF;font-weight:700;letter-spacing:-.05em;display:flex;align-items:center;justify-content:center;transform-origin:0 50%;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.old{color:#6B6D70;text-decoration:line-through;text-decoration-thickness:4px}`;
 
 // ekran telefonu „strona bez numeru” przewinięty o y
 const site = (y, footHL) => `<div class="sc"><div class="in" style="transform:translateY(${-y}px)">
@@ -52,7 +61,41 @@ const site = (y, footHL) => `<div class="sc"><div class="in" style="transform:tr
  <div class="hero" style="height:220px;background:linear-gradient(160deg,#79858F,#3C444B)"></div>${'<div class="bar"></div>'.repeat(3)}
  <div class="foot" style="margin:30px -26px 0">© Firma 2026<br>ul. Przykładowa 1<br><span style="${footHL ? 'color:#111213;background:#E8675F;padding:2px 6px' : ''}">tel. 600 000 000</span><br>Polityka prywatności</div></div></div>`;
 
+// kalendarz: dzień, tytuł, wnętrze okienka, dopisek
+const okno = (day, h, inn, note) => `<div class="day r">${day}</div><h2 style="top:200px;left:350px;font-size:58px">${h}</h2>
+ <div class="win"><div class="in">${inn}</div><div class="dr"></div></div><p class="t g" style="top:1200px;font-size:34px">${note}</p>`;
+const kal = (l, t, w, h, n, a) => `<div class="cal" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"><div class="c"${a ? ' style="background:#FBE9C6"' : ''}></div><div class="f" style="font-size:${Math.round(h * .5)}px;transform:rotateY(${-a}deg)">${n}</div></div>`;
+
 const C = {
+  okienka: { date: '2026-12-25', at: '2026-12-25T17:13',
+    caption: `Kalendarz adwentowy się skończył, ale zostało jeszcze 5 okienek. Na Twojej stronie.
+
+Jedno dziennie, od niedzieli do sylwestra: rok w stopce, godziny na święta i Trzech Króli, ceny na 2027, baner po Black Friday i formularz, do którego warto napisać samemu. Każde zajmuje kilka minut.
+
+Zapisz i otwieraj po jednym. Nie masz jak zmienić tego sam? Napisz nam w wiadomości: OKIENKO.
+
+#stronainternetowa #stronadlafirmy #małafirma #lokalnybiznes #szkico`,
+    s: [
+      ['d', `<h1 style="top:200px">Zostało 5&nbsp;okienek.<br><span class="r">Na Twojej stronie.</span></h1>
+        ${kal(88, 500, 290, 290, 27, 0)}${kal(395, 500, 290, 290, 28, 0)}${kal(702, 500, 290, 290, 29, 0)}${kal(88, 807, 443, 330, 30, 0)}${kal(549, 807, 443, 330, 31, 38)}
+        <p class="t g" style="top:1200px;font-size:34px">Jedno dziennie do końca roku. Otwieramy →</p>`],
+      ['l', okno(27, 'Rok w&nbsp;stopce', `<div style="position:absolute;left:60px;right:60px;top:80px"><div class="bar"></div><div class="bar"></div><div class="bar" style="width:55%"></div></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:330px;background:#1D1F21;color:#F7F7F5;padding:56px 60px;font-size:44px;font-weight:600"><span class="old" style="color:#A9AAAC">© 2023</span><br><span style="font-size:110px;line-height:1.15;letter-spacing:-.04em">© 2027</span></div>`, 'Stary rok w&nbsp;stopce wygląda, jakby firmy już nie było. Podmień go pierwszego stycznia albo ustaw, żeby zmieniał się sam.')],
+      ['d', okno(28, 'Godziny na&nbsp;święta', `<div style="padding:54px 56px;font-size:38px"><b style="font-size:46px">Kiedy otwarte?</b>
+        ${[['31&nbsp;grudnia', 'do 14:00'], ['1&nbsp;stycznia', 'nieczynne'], ['6&nbsp;stycznia', 'nieczynne'], ['7&nbsp;stycznia', '9:00–17:00']].map(r => `<div style="display:flex;justify-content:space-between;padding:26px 0;box-shadow:0 1px 0 rgba(17,18,19,.13)"><span>${r[0]}</span><b style="${r[1] === 'nieczynne' ? 'color:#B02E28' : ''}">${r[1]}</b></div>`).join('')}</div>`, 'Sylwester, Nowy Rok, Trzech Króli. Wpisz je na stronie i&nbsp;w&nbsp;profilu Google, zanim ktoś pocałuje klamkę.')],
+      ['l', okno(29, 'Ceny na&nbsp;2027', `<div style="padding:54px 56px;font-size:38px"><b style="font-size:46px">Cennik</b>
+        ${[['Strzyżenie', '60', '70'], ['Broda', '40', '45'], ['Komplet', '90', '105']].map(r => `<div style="display:flex;align-items:baseline;padding:34px 0;box-shadow:0 1px 0 rgba(17,18,19,.13)"><span>${r[0]}</span><span class="old" style="margin-left:auto;margin-right:30px;font-size:32px">${r[1]}&nbsp;zł</span><b style="font-size:46px">${r[2]}&nbsp;zł</b></div>`).join('')}</div>`, 'Podnosisz ceny od stycznia? Niech klient dowie się ze strony, a&nbsp;nie przy kasie. Ceny na obrazku są przykładowe.')],
+      ['d', okno(30, 'Baner, który&nbsp;został', `<div style="position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(160deg,#79858F,#4A545C)"></div><div style="position:absolute;left:-40px;top:150px;width:740px;height:170px;background:#C2362F;color:#FFF;font-size:76px;font-weight:700;letter-spacing:-.03em;line-height:170px;text-align:center;transform:rotate(-7deg)">BLACK FRIDAY</div>
+        <div style="position:absolute;left:60px;right:60px;top:410px;font-size:40px;line-height:1.3">Promocja do 27&nbsp;listopada.<br><b>Dziś jest 30&nbsp;grudnia.</b></div>`, 'Zdejmij promocje, których już nie ma. Klient poprosi o&nbsp;rabat i&nbsp;będzie miał rację.')],
+      ['l', okno(31, 'Napisz do&nbsp;siebie', `<div style="padding:50px 56px;font-size:34px"><b style="font-size:46px">Kontakt</b>
+        <div style="margin-top:34px;padding:26px 30px;border-radius:6px;box-shadow:inset 0 0 0 2px rgba(17,18,19,.16)">Ja, z&nbsp;kanapy</div><div style="margin-top:20px;height:150px;padding:26px 30px;border-radius:6px;box-shadow:inset 0 0 0 2px rgba(17,18,19,.16)">Halo, czy ktoś to w&nbsp;ogóle czyta?</div>
+        <div style="margin-top:20px;background:#111213;color:#FFF;font-size:36px;font-weight:600;text-align:center;padding:26px;border-radius:4px">Wyślij</div></div>`, 'Wyślij formularz ze swojej strony i&nbsp;sprawdź skrzynkę, spam też. Lepiej, żebyś to Ty odkrył ciszę, a&nbsp;nie klient.')],
+      ['rd', `<h1 style="top:220px">Zapisz i&nbsp;otwieraj<br>od niedzieli.</h1>
+        ${[27, 28, 29, 30, 31].map((n, i) => `<div style="position:absolute;left:${88 + i * 184}px;top:540px;width:168px;height:200px;background:#FFF;color:#B02E28;border-radius:3px;font-size:92px;font-weight:700;letter-spacing:-.05em;line-height:200px;text-align:center">${n}</div>`).join('')}
+        <p class="t" style="top:840px;font-size:44px">Nie masz jak zmienić tego sam?</p>
+        <div class="bub" style="right:88px;top:940px;font-size:56px;font-weight:700;border-radius:44px 44px 6px 44px;padding:34px 54px">OKIENKO</div>
+        <p class="t" style="top:1150px;font-size:36px">Napisz to słowo w&nbsp;wiadomości. Powiemy, co da się poprawić od ręki.</p>`],
+    ] },
   przygotuj: { date: '2026-12-21', at: '2026-12-21T17:13',
     caption: `Strona w tydzień? Da się, jeśli masz pod ręką te 5 rzeczy.
 
