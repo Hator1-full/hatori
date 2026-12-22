@@ -728,7 +728,9 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-zdjecie.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-zdjecie_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "17869044483694561",
+      "published_at": "2026-12-22T20:15+01:00"
     },
     {
       "id": "st-podstrony",
