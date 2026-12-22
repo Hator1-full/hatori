@@ -191,10 +191,10 @@ def films(r=''):
 
 def person(r='', more=True):
     link = f'<a class="btn btn-line btn-line-dark" href="{r}studio/">Zasady i proces</a>' if more else ''
-    return f'''<section class="sec sec-paper" id="kto"><div class="wrap who">
-  <img class="who-img rv" src="{r}img/new/anton.webp" alt="Anton Chelombitko, twórca Szkico" width="640" height="800" loading="lazy">
-  <div class="prose rv"><h2 class="h2">Rozmawiasz z osobą, która robi Twoją stronę.</h2>
-    <p>Cześć, jestem Anton Chelombitko i prowadzę Szkico. Projektuję strony, piszę do nich kod i publikuję je pod Twoim adresem. Wideo i animacją zajmuję się od 2022 roku, więc film do strony też powstaje u mnie.</p>
+    return f'''<section class="sec sec-paper" id="kto"><div class="wrap split">
+  <h2 class="h2 rv">Rozmawiasz z osobą, która robi Twoją stronę.</h2>
+  <div class="prose who rv"><div class="who-top"><img src="{r}img/new/anton.webp" alt="" width="288" height="288" loading="lazy"><p><b>Anton</b><span>prowadzi Szkico</span></p></div>
+    <p>Projektuję strony, piszę do nich kod i publikuję je pod Twoim adresem. Wideo i animacją zajmuję się od 2022 roku, więc film do strony też powstaje u mnie.</p>
     <p>Mieszkam w Śremie pod Poznaniem, pracuję z firmami z całej Polski. Od pierwszej rozmowy do publikacji masz jeden numer telefonu.</p>
     <div class="btns"><a class="btn btn-solid" href="{WA}" target="_blank" rel="noopener">Napisz na WhatsApp</a>{link}</div></div>
 </div></section>'''
