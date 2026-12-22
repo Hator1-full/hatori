@@ -52,3 +52,9 @@
 | `music/loyalty-sunglasses.mp3` | Loyalty Freak Music — «Sunglasses» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), фрагмент с ~0:26, demo-kestrel | CC0 1.0 |
 | `music/loyalty-snow-cakes.mp3` | Loyalty Freak Music — «Snow Cakes with friends» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-swieta | CC0 1.0 |
 | `music/loyalty-roller-fever.mp3` | Loyalty Freak Music — «Roller Fever» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-crash | CC0 1.0 |
+
+## Rolki na 25.12.2026 (reel-swieta, reel-crash)
+- Modele 3D, materiały i animacja: własne, zbudowane skryptem (`studio/content/pc/src/`), bez gotowych modeli i tekstur.
+- Oświetlenie otoczenia: HDRI `studio_small_09` (Poly Haven, CC0 1.0), tylko odbicia i światło, nie widać go w kadrze.
+- Zdjęcia na ekranach: `sites/polysk-detailing/img/` (fikcyjna firma Połysk). „Glancuś” to nazwa wymyślona.
+- Muzyka: Loyalty Freak Music, „Snow Cakes with friends” i „Roller Fever” (wiersze wyżej). Efekty: `sfx/wx` i `sfx/*.wav` z tabel wyżej.
