@@ -180,7 +180,8 @@ def works(slugs, r=''):
 
 
 def film(slug, title, desc, w, h, r=''):
-    return f'''<figure class="film{' film-v' if h > w else ''}"><div class="film-box"><video src="{r}video/{slug}.mp4" poster="{r}img/new/{slug}.webp" width="{w}" height="{h}" preload="none" playsinline></video><button type="button" class="play" aria-label="Odtwórz film: {title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button></div><figcaption><b>{title}</b><span>{desc}</span></figcaption></figure>'''
+    v = '?v=5' if slug == 'held-by-air' else ''  # nowa wersja pliku pod tą samą nazwą: zmienić numer, inaczej przeglądarka pokaże starą
+    return f'''<figure class="film{' film-v' if h > w else ''}"><div class="film-box"><video src="{r}video/{slug}.mp4{v}" poster="{r}img/new/{slug}.webp{v}" width="{w}" height="{h}" preload="none" playsinline></video><button type="button" class="play" aria-label="Odtwórz film: {title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button></div><figcaption><b>{title}</b><span>{desc}</span></figcaption></figure>'''
 
 
 def films(r=''):
@@ -233,7 +234,7 @@ def home():
       <h1 class="h1 hero-h rv">Od szkicu <span class="tone">do strony.</span></h1>
       <p class="lead rv">Projektujemy i budujemy strony internetowe dla firm. Robimy do nich też wideo, animacje i 3D.</p>
       <div class="btns rv"><a class="btn btn-light" href="kontakt/?temat=konsultacja">Bezpłatna konsultacja {ARROW}</a><a class="btn btn-line" href="realizacje/">Zobacz realizacje</a></div>
-      <a class="hero-vid rv" href="#wideo"><span><img src="img/new/held-by-air.webp" alt="" width="1280" height="720"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>Zobacz wideo i 3D</a>
+      <a class="hero-vid rv" href="#wideo"><span><img src="img/new/held-by-air.webp?v=5" alt="" width="1280" height="720"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>Zobacz wideo i 3D</a>
       <p class="hero-fact rv">Strona {price('landing')}, domena w cenie.</p>
     </div>
   </div>
