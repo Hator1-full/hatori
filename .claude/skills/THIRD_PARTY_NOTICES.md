@@ -443,3 +443,6 @@ Source: https://github.com/Leonxlnx/earshot, commit 7a7f7c5 (2026-11-20), Leon L
 
 ## mg-styles (16.12.2026, просьба владельца)
 Source: https://github.com/Vincentwei1021/mg-styles-15, commit d3b1e16 (2026-12-14), Vincentwei1021, MIT License (see .claude/skills/mg-styles/LICENSE). В репо — только SKILL.md (наш), prompts/, rubric.md, template.md. Полная библиотека (demos, harness, lib/audio, assets) на ПК владельца: ~/.claude/references/mg-styles-15.
+
+## trellis, nerfstudio (23.12.2026, просьба владельца по рилсу)
+Скиллы наши, сами программы ставятся отдельно на ПК. TRELLIS.2 (Microsoft, MIT) через ComfyUI (GPL-3.0), вырезание фона BiRefNet (MIT), кодировщик DINOv3 (своя лицензия Meta). Nerfstudio и gsplat: Apache-2.0. Намеренно не используем nvdiffrast, nvdiffrec и tiny-cuda-nn: лицензия NVIDIA только некоммерческая.
