@@ -14,7 +14,8 @@
       "story": "https://hator1-full.github.io/hatori/media/ig/reel-ad-cena_story.jpg",
       "story_id": "18107242511172675",
       "ig_media_id": "18117276164164143",
-      "published_at": "2026-12-15T22:23+01:00"
+      "published_at": "2026-12-15T22:23+01:00",
+      "media_removed": true
     },
     {
       "id": "w2-reel-cena",
@@ -30,7 +31,8 @@
       "story": "https://hator1-full.github.io/hatori/media/ig/w2-reel-cena_story.jpg",
       "story_id": "18322978492304041",
       "ig_media_id": "18124710367777761",
-      "published_at": "2026-12-15T22:00+01:00"
+      "published_at": "2026-12-15T22:00+01:00",
+      "media_removed": true
     },
     {
       "id": "reel-fanpage",
@@ -456,7 +458,8 @@
       ],
       "status": "PUBLISHED",
       "ig_media_id": "17993040098880817",
-      "published_at": "2026-12-15T21:40+01:00"
+      "published_at": "2026-12-15T21:40+01:00",
+      "media_removed": true
     },
     {
       "id": "w3-car-case-slodowa",
@@ -740,7 +743,9 @@
       "media": [
         "https://hator1-full.github.io/hatori/media/ig/st-podstrony.jpg"
       ],
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18131760352910916",
+      "published_at": "2026-12-23T10:14+01:00"
     },
     {
       "id": "st-wizytowka",
