@@ -786,7 +786,9 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-zapytanie.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-zapytanie_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18357593473280275",
+      "published_at": "2026-12-23T20:13+01:00"
     },
     {
       "id": "n2-car-okienka",
