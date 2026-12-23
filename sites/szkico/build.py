@@ -113,7 +113,6 @@ def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
 </div>
 <script src="{r}data/config.js"></script>
 <script src="{r}js/site.js"></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "2b52fc6a003c4121895c8990bc0470b6"}}'></script>
 </body>
 </html>
 '''
