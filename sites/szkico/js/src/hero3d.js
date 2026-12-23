@@ -10,10 +10,10 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 const PW = 2.5, PH = PW / 1.6;                    // kartka
 const LW = 3.3, LD = 2.2, SW = 3.1, SH = SW / 1.6; // laptop i ekran
 const HZ = -1.25, LID = 111 * Math.PI / 180;
-// elementy strony „Złota Godzina”: x, y, szerokość, wysokość w ułamku ekranu
+// elementy strony OKTAN: x, y, szerokość, wysokość w ułamku ekranu (z tekstury.py)
 const PARTS = [
-  [.0317, .0225, .152, .0563], [.565, .02, .150, .062], [.7255, .02, .095, .062], [.8295, .015, .143, .072],
-  [.026, .215, .376, .505], [.026, .732, .37, .094], [.028, .856, .144, .076], [.1735, .856, .14, .076], [.6445, .67, .328, .262]
+  [.0104, .0133, .1473, .0579], [.7106, .0065, .059, .0715], [.7599, .0065, .0688, .0715], [.819, .0065, .0762, .0715], [.8924, .0078, .0971, .0689],
+  [.0104, .3597, .61, .2178], [.0104, .5776, .5354, .1431], [.0104, .754, .4445, .1204], [.0104, .8789, .1915, .0778], [.2019, .8789, .1062, .0778], [.5358, .8322, .4538, .1245]
 ];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -51,7 +51,7 @@ export async function start(hero, cv, base) {
   R.shadowMap.enabled = true; R.shadowMap.type = PCFSoftShadowMap;
   const aniso = Math.min(8, R.capabilities.getMaxAnisotropy());
   const L = new TextureLoader(), load = async n => { const t = await L.loadAsync(base + n); t.colorSpace = SRGBColorSpace; t.anisotropy = aniso; return t; };
-  const [tBg, tUi, tSkBg, tSkUi, tM, tLogo] = await Promise.all(['zg-bg.webp', 'zg-ui.webp', 'zg-sk-bg.webp', 'zg-sk-ui.webp', 'zg-m.webp', 'znak.webp'].map(load));
+  const [tBg, tUi, tSkBg, tSkUi, tM, tLogo] = await Promise.all(['ok-bg.webp', 'ok-ui.webp', 'ok-sk-bg.webp', 'ok-sk-ui.webp', 'ok-m.webp', 'znak.webp'].map(load));
 
   const S = new Scene(), cam = new PerspectiveCamera(30, 1, .1, 60);
 
@@ -66,7 +66,7 @@ export async function start(hero, cv, base) {
   key.castShadow = true; key.shadow.mapSize.set(small.matches ? 1024 : 2048, small.matches ? 1024 : 2048); key.shadow.radius = 5; key.shadow.bias = -.0004; key.shadow.normalBias = .02;
   key.shadow.camera.near = 2; key.shadow.camera.far = 14;
   const rim = new DirectionalLight(0xc4d3f2, .45); rim.position.set(3.5, 3, -6);
-  const glow = new PointLight(0xffb566, 0, 7, 1.7); glow.position.set(0, 1.25, -.2);
+  const glow = new PointLight(0xd5dcea, 0, 7, 1.7); glow.position.set(0, 1.25, -.2);
   S.add(key, key.target, rim, glow);
 
   // biurko, które gaśnie ku krawędziom
@@ -113,7 +113,7 @@ export async function start(hero, cv, base) {
   const back = add(new PlaneGeometry(PW, PH), paperMat.clone(), page); back.renderOrder = 3; back.material.transparent = true;
   const layer = (g, sk, site, z, ord) => { const a = new Mesh(g, lead(sk)), b = new Mesh(g, new MeshBasicMaterial({ map: site, transparent: true, toneMapped: false, depthWrite: false, opacity: 0 })); a.renderOrder = ord; b.renderOrder = ord + 1; const o = new Group(); o.add(a, b); page.add(o); return { o, a: a.material, b: b.material, z }; };
   const photo = layer(new PlaneGeometry(PW, PH), tSkBg, tBg, 0, 4);
-  const depth = [.34, .30, .42, .52, .78, .56, .70, .60, .92];
+  const depth = [.34, .30, .36, .42, .52, .78, .88, .56, .70, .60, .92];
   const bits = PARTS.map((r, i) => layer(crop(r), tSkUi, tUi, depth[i], 6 + i * 2));
 
   // telefon

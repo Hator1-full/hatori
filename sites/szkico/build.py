@@ -234,6 +234,7 @@ def home():
       <h1 class="h1 hero-h rv">Od szkicu <span class="tone">do strony.</span></h1>
       <p class="lead rv">Projektujemy i budujemy strony internetowe dla firm. Robimy do nich też wideo, animacje i 3D.</p>
       <div class="btns rv"><a class="btn btn-light" href="kontakt/?temat=konsultacja">Bezpłatna konsultacja {ARROW}</a><a class="btn btn-line" href="realizacje/">Zobacz realizacje</a></div>
+      <a class="hero-vid rv" href="#wideo"><span><img src="img/new/held-by-air.webp" alt="" width="1280" height="720"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>Zobacz wideo i 3D</a>
       <p class="hero-fact rv">Strona {price('landing')}, domena w cenie.</p>
     </div>
   </div>
