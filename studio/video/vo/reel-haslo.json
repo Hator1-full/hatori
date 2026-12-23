@@ -1,0 +1,47 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic",
+ "model": "eleven_v3",
+ "tempo": 1.1,
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "use_speaker_boost": true
+ },
+ "lines": [
+  {
+   "id": "h1",
+   "text": "Kto ma hasło do Twojej strony? Zaczynamy śledztwo.",
+   "tag": "[mysterious]"
+  },
+  {
+   "id": "h2",
+   "text": "Ty myślisz, że ma je Kasia z biura.",
+   "tag": "[curious]"
+  },
+  {
+   "id": "h3",
+   "text": "Kasia mówi, że stronę robił Marek.",
+   "tag": "[curious]"
+  },
+  {
+   "id": "h4",
+   "text": "A Marek od trzech lat hoduje alpaki w Bieszczadach.",
+   "tag": "[deadpan]"
+  },
+  {
+   "id": "h5",
+   "text": "Hasło było na karteczce pod starą klawiaturą.",
+   "tag": "[sighs]"
+  },
+  {
+   "id": "h6",
+   "text": "Dlatego domena, hosting i panel mają być zapisane na Ciebie.",
+   "tag": "[confident]"
+  },
+  {
+   "id": "h7",
+   "text": "Wyślij to komuś, kto właśnie szuka swojego Marka.",
+   "tag": "[mischievously]"
+  }
+ ]
+}

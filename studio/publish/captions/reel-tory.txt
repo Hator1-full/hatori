@@ -1,0 +1,11 @@
+Nowa strona potrafi zgubić klientów już pierwszego dnia. Stare adresy przestają działać, a Google jeszcze przez jakiś czas odsyła właśnie do nich.
+
+Rozwiązanie ma nudną nazwę: przekierowanie 301. W praktyce to tor ze starego adresu na nowy. Stary cennik prowadzi do nowego cennika, a nie w ścianę z napisem 404.
+
+Dlatego najpierw spisujemy wszystkie stare adresy, potem uruchamiamy nową stronę, a starą wyłączamy na końcu.
+
+Szykujesz zmianę strony? Napisz do nas, zanim ktoś kliknie „wyłącz”.
+
+Strona w rolce to projekt koncepcyjny.
+
+#stronainternetowa #nowastrona #seo #małafirma #szkico

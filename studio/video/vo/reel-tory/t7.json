@@ -1,0 +1,50 @@
+{
+ "key": "f16d5fe05e",
+ "text": "Zmieniasz stronę? Napisz do nas, zanim wyłączysz starą.",
+ "tight": 1,
+ "dur": 3.186939,
+ "end": 3.186939,
+ "stt": "Zmieniasz stronę? Napisz do nas, zanim wyłączysz starą.",
+ "words": [
+  {
+   "w": "Zmieniasz",
+   "s": 0.14,
+   "e": 0.44
+  },
+  {
+   "w": "stronę?",
+   "s": 0.5,
+   "e": 0.78
+  },
+  {
+   "w": "Napisz",
+   "s": 1.14,
+   "e": 1.42
+  },
+  {
+   "w": "do",
+   "s": 1.46,
+   "e": 1.52
+  },
+  {
+   "w": "nas,",
+   "s": 1.56,
+   "e": 1.72
+  },
+  {
+   "w": "zanim",
+   "s": 1.92,
+   "e": 2.16
+  },
+  {
+   "w": "wyłączysz",
+   "s": 2.2,
+   "e": 2.6
+  },
+  {
+   "w": "starą.",
+   "s": 2.66,
+   "e": 2.9
+  }
+ ]
+}

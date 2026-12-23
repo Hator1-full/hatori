@@ -1,0 +1,50 @@
+{
+ "key": "9717d56bba",
+ "text": "Wyślij to komuś, kto właśnie szuka swojego Marka.",
+ "tight": 1,
+ "dur": 2.951837,
+ "end": 2.951837,
+ "stt": "Wyślij to komuś, kto właśnie szuka swojego Marka.",
+ "words": [
+  {
+   "w": "Wyślij",
+   "s": 0.12,
+   "e": 0.42
+  },
+  {
+   "w": "to",
+   "s": 0.46,
+   "e": 0.56
+  },
+  {
+   "w": "komuś,",
+   "s": 0.6,
+   "e": 0.92
+  },
+  {
+   "w": "kto",
+   "s": 0.98,
+   "e": 1.14
+  },
+  {
+   "w": "właśnie",
+   "s": 1.2,
+   "e": 1.48
+  },
+  {
+   "w": "szuka",
+   "s": 1.52,
+   "e": 1.8
+  },
+  {
+   "w": "swojego",
+   "s": 1.96,
+   "e": 2.32
+  },
+  {
+   "w": "Marka.",
+   "s": 2.38,
+   "e": 2.68
+  }
+ ]
+}

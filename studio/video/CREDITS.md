@@ -58,3 +58,5 @@
 - Oświetlenie otoczenia: HDRI `studio_small_09` (Poly Haven, CC0 1.0), tylko odbicia i światło, nie widać go w kadrze.
 - Zdjęcia na ekranach: `sites/polysk-detailing/img/` (fikcyjna firma Połysk). „Glancuś” to nazwa wymyślona.
 - Muzyka: Loyalty Freak Music, „Snow Cakes with friends” i „Roller Fever” (wiersze wyżej). Efekty: `sfx/wx` i `sfx/*.wav` z tabel wyżej.
+| `music/malaventura-breeze-funk.mp3` | Malaventura — «Breeze Funk» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-haslo | CC0 1.0 |
+| `music/loyalty-love-train.mp3` | Loyalty Freak Music — «Love Train» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-tory | CC0 1.0 |

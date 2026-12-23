@@ -1,0 +1,50 @@
+{
+ "key": "822f088b52",
+ "text": "Kto ma hasło do Twojej strony? Zaczynamy śledztwo.",
+ "tight": 1,
+ "dur": 3.056327,
+ "end": 3.056327,
+ "stt": "Kto ma hasło do twojej strony? Zaczynamy śledztwo.",
+ "words": [
+  {
+   "w": "Kto",
+   "s": 0.08,
+   "e": 0.24
+  },
+  {
+   "w": "ma",
+   "s": 0.28,
+   "e": 0.38
+  },
+  {
+   "w": "hasło",
+   "s": 0.42,
+   "e": 0.74
+  },
+  {
+   "w": "do",
+   "s": 0.76,
+   "e": 0.86
+  },
+  {
+   "w": "Twojej",
+   "s": 0.9,
+   "e": 1.14
+  },
+  {
+   "w": "strony?",
+   "s": 1.22,
+   "e": 1.54
+  },
+  {
+   "w": "Zaczynamy",
+   "s": 1.92,
+   "e": 2.34
+  },
+  {
+   "w": "śledztwo.",
+   "s": 2.38,
+   "e": 2.78
+  }
+ ]
+}

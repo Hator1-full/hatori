@@ -1,0 +1,45 @@
+{
+ "key": "7b57ef6ddf",
+ "text": "Klient nawet nie zauważy, że się przeprowadziłeś.",
+ "tight": 1,
+ "dur": 2.533878,
+ "end": 2.533878,
+ "stt": "Klient nawet nie zauważy, że się przeprowadziłeś.",
+ "words": [
+  {
+   "w": "Klient",
+   "s": 0.08,
+   "e": 0.38
+  },
+  {
+   "w": "nawet",
+   "s": 0.44,
+   "e": 0.68
+  },
+  {
+   "w": "nie",
+   "s": 0.74,
+   "e": 0.84
+  },
+  {
+   "w": "zauważy,",
+   "s": 0.9,
+   "e": 1.34
+  },
+  {
+   "w": "że",
+   "s": 1.4,
+   "e": 1.46
+  },
+  {
+   "w": "się",
+   "s": 1.48,
+   "e": 1.58
+  },
+  {
+   "w": "przeprowadziłeś.",
+   "s": 1.62,
+   "e": 2.26
+  }
+ ]
+}

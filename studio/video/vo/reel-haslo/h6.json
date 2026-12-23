@@ -1,0 +1,60 @@
+{
+ "key": "ad5fa075ce",
+ "text": "Dlatego domena, hosting i panel mają być zapisane na Ciebie.",
+ "tight": 1,
+ "dur": 3.84,
+ "end": 3.84,
+ "stt": "Dlatego domena, hosting i panel mają być zapisane na ciebie.",
+ "words": [
+  {
+   "w": "Dlatego",
+   "s": 0.08,
+   "e": 0.46
+  },
+  {
+   "w": "domena,",
+   "s": 0.58,
+   "e": 0.98
+  },
+  {
+   "w": "hosting",
+   "s": 1.14,
+   "e": 1.54
+  },
+  {
+   "w": "i",
+   "s": 1.58,
+   "e": 1.62
+  },
+  {
+   "w": "panel",
+   "s": 1.74,
+   "e": 2.04
+  },
+  {
+   "w": "mają",
+   "s": 2.28,
+   "e": 2.5
+  },
+  {
+   "w": "być",
+   "s": 2.54,
+   "e": 2.7
+  },
+  {
+   "w": "zapisane",
+   "s": 2.74,
+   "e": 3.16
+  },
+  {
+   "w": "na",
+   "s": 3.2,
+   "e": 3.28
+  },
+  {
+   "w": "Ciebie.",
+   "s": 3.32,
+   "e": 3.56
+  }
+ ]
+}

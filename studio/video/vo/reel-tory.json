@@ -1,0 +1,47 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic",
+ "model": "eleven_v3",
+ "tempo": 1.1,
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "use_speaker_boost": true
+ },
+ "lines": [
+  {
+   "id": "t1",
+   "text": "Masz nową stronę, ale Google pamięta starą.",
+   "tag": "[curious]"
+  },
+  {
+   "id": "t2",
+   "text": "Klient klika w wynik i wjeżdża w ścianę.",
+   "tag": "[annoyed]"
+  },
+  {
+   "id": "t3",
+   "text": "Strona nie istnieje, więc jedzie do konkurencji.",
+   "tag": "[sighs]"
+  },
+  {
+   "id": "t4",
+   "text": "Dlatego przed startem spisujemy wszystkie stare adresy.",
+   "tag": "[confident]"
+  },
+  {
+   "id": "t5",
+   "text": "I od każdego kładziemy tor do nowej strony.",
+   "tag": "[excited]"
+  },
+  {
+   "id": "t6",
+   "text": "Klient nawet nie zauważy, że się przeprowadziłeś.",
+   "tag": "[warm]"
+  },
+  {
+   "id": "t7",
+   "text": "Zmieniasz stronę? Napisz do nas, zanim wyłączysz starą.",
+   "tag": "[confident]"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "key": "036a8387f4",
+ "text": "Strona nie istnieje, więc jedzie do konkurencji.",
+ "tight": 1,
+ "dur": 2.66449,
+ "end": 2.66449,
+ "stt": "Strona nie istnieje, więc jedzie do konkurencji.",
+ "words": [
+  {
+   "w": "Strona",
+   "s": 0.24,
+   "e": 0.5
+  },
+  {
+   "w": "nie",
+   "s": 0.54,
+   "e": 0.64
+  },
+  {
+   "w": "istnieje,",
+   "s": 0.68,
+   "e": 1.12
+  },
+  {
+   "w": "więc",
+   "s": 1.2,
+   "e": 1.42
+  },
+  {
+   "w": "jedzie",
+   "s": 1.58,
+   "e": 1.76
+  },
+  {
+   "w": "do",
+   "s": 1.8,
+   "e": 1.88
+  },
+  {
+   "w": "konkurencji.",
+   "s": 1.92,
+   "e": 2.44
+  }
+ ]
+}

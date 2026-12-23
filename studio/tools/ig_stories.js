@@ -74,6 +74,14 @@ const S = [
    <div style="position:absolute;right:96px;top:1010px;background:#111213;color:#F7F7F5;border-radius:44px 44px 8px 44px;padding:38px 48px;font-size:46px">Tak, ciociu.</div>
    <div style="position:absolute;left:96px;top:1180px;max-width:800px;background:#FFF;border-radius:44px 44px 44px 8px;padding:38px 48px;font-size:46px;line-height:1.3;box-shadow:0 20px 50px rgba(17,18,19,.1)"><b style="font-size:32px;color:#56585B">Ciocia</b><br>To napraw mi drukarkę.</div>
    <p class="t g" style="top:1470px;font-size:38px">Odpisz, o&nbsp;co dziś zapytali Ciebie.</p>`],
+  ['st-salatka', '2026-12-26', '10:13', 'l', `<p class="k">Drugi dzień świąt</p><h1>Termin przydatności:</h1>
+   <div class="row" style="top:720px;height:150px"><span>Sałatka jarzynowa</span><b>3&nbsp;dni</b></div><div class="row" style="top:870px;height:150px"><span>Sernik</span><b>do wieczora</b></div>
+   <div class="row" style="top:1020px;height:150px"><span>„Aktualności” na stronie</span><b class="r">marzec 2021</b></div>
+   <p class="t g" style="top:1260px">Sałatki szkoda. Stare aktualności po prostu usuń, nikt nie zapyta.</p>`],
+  ['st-zdanie', '2026-12-26', '15:13', 'd', `<p class="k">Test na dziś</p><h1>Przeczytaj na głos pierwsze zdanie ze swojej strony.</h1>
+   <p class="t" style="top:860px;font-size:50px"><span class="g" style="text-decoration:line-through">„Witamy na naszej stronie internetowej.”</span></p>
+   <p class="t" style="top:1040px;font-size:60px;font-weight:700">„Naprawiamy rowery w&nbsp;Śremie. Zwykle na jutro.”</p>
+   <p class="t g" style="top:1330px">Obcy człowiek ma po nim wiedzieć, co robisz i&nbsp;gdzie.</p>`],
 ];
 (async () => {
   const want = process.argv.slice(2), q = JSON.parse(fs.readFileSync(Q, 'utf8')), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });

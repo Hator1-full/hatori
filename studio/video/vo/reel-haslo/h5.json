@@ -1,0 +1,45 @@
+{
+ "key": "126d53bbf7",
+ "text": "Hasło było na karteczce pod starą klawiaturą.",
+ "tight": 1,
+ "dur": 2.66449,
+ "end": 2.66449,
+ "stt": "Hasło było na karteczce pod starą klawiaturą.",
+ "words": [
+  {
+   "w": "Hasło",
+   "s": 0.2,
+   "e": 0.52
+  },
+  {
+   "w": "było",
+   "s": 0.56,
+   "e": 0.74
+  },
+  {
+   "w": "na",
+   "s": 0.78,
+   "e": 0.86
+  },
+  {
+   "w": "karteczce",
+   "s": 0.92,
+   "e": 1.42
+  },
+  {
+   "w": "pod",
+   "s": 1.48,
+   "e": 1.64
+  },
+  {
+   "w": "starą",
+   "s": 1.7,
+   "e": 1.94
+  },
+  {
+   "w": "klawiaturą.",
+   "s": 1.98,
+   "e": 2.4
+  }
+ ]
+}

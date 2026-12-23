@@ -1,0 +1,45 @@
+{
+ "key": "6a39a1cdc4",
+ "text": "Dlatego przed startem spisujemy wszystkie stare adresy.",
+ "tight": 1,
+ "dur": 3.030204,
+ "end": 3.030204,
+ "stt": "Dlatego przed startem spisujemy wszystkie stare adresy.",
+ "words": [
+  {
+   "w": "Dlatego",
+   "s": 0.08,
+   "e": 0.48
+  },
+  {
+   "w": "przed",
+   "s": 0.56,
+   "e": 0.76
+  },
+  {
+   "w": "startem",
+   "s": 0.84,
+   "e": 1.2
+  },
+  {
+   "w": "spisujemy",
+   "s": 1.28,
+   "e": 1.72
+  },
+  {
+   "w": "wszystkie",
+   "s": 1.76,
+   "e": 2.16
+  },
+  {
+   "w": "stare",
+   "s": 2.24,
+   "e": 2.46
+  },
+  {
+   "w": "adresy.",
+   "s": 2.5,
+   "e": 2.76
+  }
+ ]
+}

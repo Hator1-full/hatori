@@ -836,6 +836,50 @@
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-crash_cover.jpg",
       "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "st-salatka",
+      "date": "2026-12-26",
+      "at": "2026-12-26T10:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-salatka.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "st-zdanie",
+      "date": "2026-12-26",
+      "at": "2026-12-26T15:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-zdanie.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "reel-haslo",
+      "date": "2026-12-26",
+      "at": "2026-12-26T12:13",
+      "caption": "Każda firma ma swojego Marka. Zrobił stronę w 2019, był miły, tani i miał wszystkie hasła. A potem wyjechał.\n\nTrzy rzeczy, które warto mieć zapisane na siebie, a nie na znajomego:\ndomena (czyli adres strony), hosting (miejsce, na którym stoi) i panel, w którym zmieniasz ceny.\n\nSprawdź to na spokojnie, zanim będzie pilne. Na kogo jest Twoja domena?\n\nWyślij to komuś, kto właśnie szuka swojego Marka. Postacie w rolce są wymyślone, alpaka też.\n\n#stronainternetowa #małafirma #domena #własnafirma #szkico",
+      "type": "REELS",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/reel-haslo.mp4"
+      ],
+      "cover": "https://hator1-full.github.io/hatori/media/ig/reel-haslo_cover.jpg",
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "reel-tory",
+      "date": "2026-12-26",
+      "at": "2026-12-26T20:13",
+      "caption": "Nowa strona potrafi zgubić klientów już pierwszego dnia. Stare adresy przestają działać, a Google jeszcze przez jakiś czas odsyła właśnie do nich.\n\nRozwiązanie ma nudną nazwę: przekierowanie 301. W praktyce to tor ze starego adresu na nowy. Stary cennik prowadzi do nowego cennika, a nie w ścianę z napisem 404.\n\nDlatego najpierw spisujemy wszystkie stare adresy, potem uruchamiamy nową stronę, a starą wyłączamy na końcu.\n\nSzykujesz zmianę strony? Napisz do nas, zanim ktoś kliknie „wyłącz”.\n\nStrona w rolce to projekt koncepcyjny.\n\n#stronainternetowa #nowastrona #seo #małafirma #szkico",
+      "type": "REELS",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/reel-tory.mp4"
+      ],
+      "cover": "https://hator1-full.github.io/hatori/media/ig/reel-tory_cover.jpg",
+      "status": "READY_TO_PUBLISH"
     }
   ]
 }
