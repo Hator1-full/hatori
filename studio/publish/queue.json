@@ -662,7 +662,9 @@
         "https://hator1-full.github.io/hatori/media/ig/2026-12-23_car_numer_06.jpg",
         "https://hator1-full.github.io/hatori/media/ig/2026-12-23_car_numer_07.jpg"
       ],
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18137718322795093",
+      "published_at": "2026-12-23T17:14+01:00"
     },
     {
       "id": "st-google",
