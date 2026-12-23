@@ -48,7 +48,8 @@
       "story": "https://hator1-full.github.io/hatori/media/ig/reel-fanpage_story.jpg",
       "story_id": "18151593664596955",
       "ig_media_id": "18033107855873675",
-      "published_at": "2026-12-16T12:15+01:00"
+      "published_at": "2026-12-16T12:15+01:00",
+      "media_removed": true
     },
     {
       "id": "reel-vo-3s",
@@ -755,7 +756,9 @@
       "media": [
         "https://hator1-full.github.io/hatori/media/ig/st-wizytowka.jpg"
       ],
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "17996951238084870",
+      "published_at": "2026-12-23T15:13+01:00"
     },
     {
       "id": "reel-mapa",
