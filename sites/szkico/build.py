@@ -186,7 +186,8 @@ def film(slug, title, desc, w, h, r=''):
 
 def films(r=''):
     return ('<div class="films">' + film('held-by-air', 'Held by Air', 'Spot samochodowy 3D. Nieoficjalny projekt koncepcyjny, niezwiązany z Porsche AG.', 1280, 720, r)
-            + film('test-strony', 'Test zderzeniowy strony', 'Rolka 3D, projekt własny.', 720, 1280, r) + film('kula', 'Kto dziś odbiera telefony?', 'Rolka świąteczna 3D, projekt własny.', 720, 1280, r) + '</div>')
+            + film('kula', 'Kto dziś odbiera telefony?', 'Rolka świąteczna 3D, projekt własny.', 720, 1280, r)
+            + film('pusty-pokoj', 'Pusty pokój, urządzony', 'Pokój ze zdjęcia 360°, meble dodane w 3D. Projekt własny.', 720, 1280, r) + '</div>')
 
 
 def person(r='', more=True):
@@ -365,11 +366,15 @@ def realizacje():
     <h3>Zadanie</h3><p>{z}</p><h3>Rozwiązanie</h3><p>{d}</p></div>
 </article>''' for s, n, w, z, d in CASES)
     rows = ''.join(f'''<a class="wrow rv" href="{href(u, r)}" target="_blank" rel="noopener"><span class="wrow-img"><img src="../../portfolio/{s}-d.webp" alt="" width="960" height="600" loading="lazy"></span><b>{n}</b><span>{w}</span><span class="meta">{pg}</span>{EXT}</a>''' for s, n, w, pg, u in WORKS)
-    body = pagehead('p887', 'Realizacje', '', 'Wszystkie projekty poniżej są koncepcyjne: przygotowaliśmy je dla prawdziwych branż, żeby pokazać sposób pracy. Każdy otwiera się jako działająca strona.') + f'''
+    body = pagehead('p887', 'Realizacje', '', 'Wszystkie projekty poniżej są koncepcyjne: przygotowaliśmy je dla prawdziwych branż, żeby pokazać sposób pracy. Każda strona działa i można ją otworzyć, a na dole są filmy.') + f'''
 <section class="sec"><div class="wrap cases">{cases}</div></section>
 <section class="sec sec-paper"><div class="wrap">
   <h2 class="h2 rv">Wszystkie projekty <span class="tone">10 stron, 37 podstron.</span></h2>
   <div class="wrows">{rows}</div>
+</div></section>
+<section class="sec sec-dark" id="wideo"><div class="wrap">
+  <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Spot, rolka i film dla nieruchomości. Kliknij, żeby obejrzeć z dźwiękiem.</p></div>
+  {films(r)}
 </div></section>'''
     body = body.replace('src="../../../portfolio', 'src="../../portfolio')
     return page('realizacje/', 'Realizacje: projekty stron internetowych | Szkico', 'Projekty koncepcyjne stron dla wynajmu aut, detailingu, gastronomii, salonów i komisów. Zobacz działające strony i opis rozwiązań.', body, photo='p887')
