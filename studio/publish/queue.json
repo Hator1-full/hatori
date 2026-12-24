@@ -490,7 +490,8 @@
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-godziny_cover.jpg",
       "status": "PUBLISHED",
       "ig_media_id": "18118318496135066",
-      "published_at": "2026-12-16T20:14+01:00"
+      "published_at": "2026-12-16T20:14+01:00",
+      "media_removed": true
     },
     {
       "id": "st-test5",
@@ -502,7 +503,8 @@
       ],
       "status": "PUBLISHED",
       "ig_media_id": "18103629488449697",
-      "published_at": "2026-12-17T10:14+01:00"
+      "published_at": "2026-12-17T10:14+01:00",
+      "media_removed": true
     },
     {
       "id": "st-mit",
@@ -674,7 +676,9 @@
       "media": [
         "https://hator1-full.github.io/hatori/media/ig/st-google.jpg"
       ],
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18091238462322646",
+      "published_at": "2026-12-24T10:14+01:00"
     },
     {
       "id": "st-ssl",
