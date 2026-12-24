@@ -651,7 +651,9 @@
         "https://hator1-full.github.io/hatori/media/ig/2026-12-21_car_przygotuj_06.jpg",
         "https://hator1-full.github.io/hatori/media/ig/2026-12-21_car_przygotuj_07.jpg"
       ],
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18150555274577743",
+      "published_at": "2026-12-24T17:13+01:00"
     },
     {
       "id": "n2-car-numer",
