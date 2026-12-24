@@ -518,7 +518,8 @@
       ],
       "status": "PUBLISHED",
       "ig_media_id": "18023525969978025",
-      "published_at": "2026-12-17T15:14+01:00"
+      "published_at": "2026-12-17T15:14+01:00",
+      "media_removed": true
     },
     {
       "id": "st-kulisy",
@@ -691,7 +692,9 @@
       "media": [
         "https://hator1-full.github.io/hatori/media/ig/st-ssl.jpg"
       ],
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18113484449343261",
+      "published_at": "2026-12-24T15:14+01:00"
     },
     {
       "id": "st-kulisy2",
