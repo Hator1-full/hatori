@@ -13,6 +13,7 @@ import en  # noqa: E402
 BASE = 'https://hator1-full.github.io/hatori/szkico/'
 CFG = (HERE / 'data/config.js').read_text(encoding='utf-8')
 EN = sys.argv[1:] == ['en']  # drugi przebieg: wersja angielska z własnym cennikiem (pricesEn, w dolarach)
+EN_PUBLIC = False  # decyzja właściciela 24.12.2026: /en/ tylko z linku (bez przełącznika, mapy strony i Google), bo ceny są inne niż w zł
 P = {k: int(v) for k, v in re.findall(r'(\w+):\s*(\d+)\s*[,\n]', CFG.split('pricesEn:' if EN else 'prices:')[1].split('}')[0])}
 DEMO = 'demo: true' in CFG
 EMAIL = re.search(r"email:\s*'([^']*)'", CFG)[1]
@@ -50,6 +51,8 @@ EXT = '<span class="sr"> (otwiera się w nowej karcie)</span>'
 
 def langs(cur, pl, en_):
     """Przełącznik języka: adresy względem bieżącej strony."""
+    if not EN_PUBLIC:
+        return ''
     a = lambda code, name, h: f'<a data-lang href="{h}" lang="{code}" hreflang="{code}" aria-label="{name}"{" aria-current=true" if code == cur else ""}>{code.upper()}</a>'
     return f'<div class="langs">{a("pl", "Polski", pl)}{a("en", "English", en_)}</div>'
 
@@ -67,7 +70,7 @@ def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
     pre = f'<link rel="preload" href="{r}img/{photo}-m.webp" as="image" media="(max-width:800px)"><link rel="preload" href="{r}img/{photo}.webp" as="image" media="(min-width:801px)">' if photo else ''
     credit = ' Dźwięk silnika w „Held by Air”: Mr.Alexandre, „Porsche 992 - engine and exhaust sound”, CC BY 3.0, zmieniony.' if '/held-by-air.mp4' in body or 'video/held-by-air' in body else ''
     other = en.PAGES.get(path)
-    alt = f'<link rel="alternate" hreflang="pl" href="{url}"><link rel="alternate" hreflang="en" href="{BASE + other}"><link rel="alternate" hreflang="x-default" href="{BASE + other}">' if other and path != '404/' else ''
+    alt = f'<link rel="alternate" hreflang="pl" href="{url}"><link rel="alternate" hreflang="en" href="{BASE + other}"><link rel="alternate" hreflang="x-default" href="{BASE + other}">' if EN_PUBLIC and other and path != '404/' else ''
     html = f'''<!doctype html>
 <html lang="pl">
 <head>
@@ -75,7 +78,7 @@ def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-{'<meta name="robots" content="noindex, nofollow">' if DEMO else ''}
+{'<meta name="robots" content="noindex, nofollow">' if DEMO or (EN and not EN_PUBLIC) else ''}
 <link rel="canonical" href="{url}">{alt}
 <meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:site_name" content="Szkico">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
@@ -136,7 +139,7 @@ def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
     elif other:
         back = '../' * other.count('/')
         ld |= {'description': 'Website design and development for businesses: company websites, redesigns, online shops and ongoing care.', 'url': BASE + 'en/', 'priceRange': f'from ${P["landing"]}'}
-        h = html.replace(langs('pl', './', r + other), langs('en', back + path, './')).replace('<html lang="pl">', '<html lang="en">').replace('pl_PL', 'en_GB').replace(WA, WA_EN)
+        h = (html.replace(langs('pl', './', r + other), langs('en', back + path, './')) if EN_PUBLIC else html).replace('<html lang="pl">', '<html lang="en">').replace('pl_PL', 'en_GB').replace(WA, WA_EN)
         h = h.replace(f'rel="canonical" href="{url}"', f'rel="canonical" href="{BASE + other}"').replace(f'og:url" content="{url}"', f'og:url" content="{BASE + other}"')
         h = re.sub(r'(<script type="application/ld\+json">).*?(</script>)', lambda m: m[1] + json.dumps(ld, ensure_ascii=False) + m[2], h)
         out = HERE / other / 'index.html'
@@ -525,7 +528,9 @@ def notfound():
         if d != HERE:  # odnośniki do angielskich stron
             s = re.sub(r'(href=")\.\./(?!\.\./)', r'\1/hatori/szkico/en/', s).replace('href="/hatori/szkico/"', 'href="/hatori/szkico/en/"').replace('href="/hatori/szkico/kontakt/"', 'href="/hatori/szkico/en/contact/"')
         s = s.replace(f'href="{up}', 'href="/hatori/szkico/').replace(f'src="{up}', 'src="/hatori/szkico/')
-        (d / '404.html').write_text(s.replace(langs('pl', './', '/hatori/szkico/en/404/'), langs('pl', '/hatori/szkico/', '/hatori/szkico/en/')).replace(langs('en', '/hatori/szkico/404/', './'), langs('en', '/hatori/szkico/', '/hatori/szkico/en/')), encoding='utf-8')
+        if EN_PUBLIC:
+            s = s.replace(langs('pl', './', '/hatori/szkico/en/404/'), langs('pl', '/hatori/szkico/', '/hatori/szkico/en/')).replace(langs('en', '/hatori/szkico/404/', './'), langs('en', '/hatori/szkico/', '/hatori/szkico/en/'))
+        (d / '404.html').write_text(s, encoding='utf-8')
         (d / '404/index.html').unlink(); (d / '404').rmdir()
 
 
@@ -535,7 +540,7 @@ if __name__ == '__main__':
     if EN:
         sys.exit()
     subprocess.run([sys.executable, '-X', 'utf8', __file__, 'en'], check=True)
-    urls += [BASE + v for k, v in en.PAGES.items() if k != '404/']
+    urls += [BASE + v for k, v in en.PAGES.items() if k != '404/' and EN_PUBLIC]
     (HERE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     (HERE / 'robots.txt').write_text(('User-agent: *\nDisallow: /\n' if DEMO else 'User-agent: *\nAllow: /\n') + f'Sitemap: {BASE}sitemap.xml\n')
     print('zbudowano', len(urls), 'stron (pl + en) + 404')
