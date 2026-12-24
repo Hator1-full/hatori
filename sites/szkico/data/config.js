@@ -10,7 +10,8 @@ window.SZKICO = {
     phone: '+48 796 764 404',
     instagram: 'https://www.instagram.com/szkico.pl/',                     // np. 'https://www.instagram.com/szkico.studio/' po rejestracji
     city: 'Polska, praca zdalnie i na miejscu',
-    hours: 'pon.–pt. 9:00–17:00'
+    hours: 'pon.–pt. 9:00–17:00',
+    hoursEn: 'Mon–Fri 9:00–17:00, Polish time'
   },
   form: {
     // Web3Forms: darmowy klucz na web3forms.com (klucz publiczny, nie jest sekretem).
@@ -29,5 +30,12 @@ window.SZKICO = {
     podstrona: 80, animacje: 100, seo: 150, tresci: 80,
     google: 399, opinie: 299, zapytania: 249,
     opieka: 69, zmiany: 50
+  },
+  // Ceny wersji angielskiej (/en/) w dolarach, dla klientów z zagranicy. Te same klucze.
+  pricesEn: {
+    landing: 450, wizytowka: 650, firmowa: 1200, premium: 1900, sklep: 2400,
+    podstrona: 90, animacje: 150, seo: 200, tresci: 120,
+    google: 190, opinie: 120, zapytania: 190,
+    opieka: 49, zmiany: 35
   }
 };

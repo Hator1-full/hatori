@@ -1,7 +1,8 @@
 /* Szkico: menu, odsłanianie, baner cookies, kalkulator, formularz. Dane: data/config.js (window.SZKICO). */
 (() => {
   const C = window.SZKICO || {}, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const zl = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0zł';
+  const EN = document.documentElement.lang === 'en', t = (pl, en) => EN ? en : pl, ROOT = new URL('../', document.currentScript.src);
+  const zl = n => { const s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, t('\u00a0', ',')); return t(s + '\u00a0zł', '$' + s); }, PRICES = t(C.prices, C.pricesEn);
 
   // nagłówek i menu
   const hdr = $('#hdr'), burger = $('#burger'), nav = $('#nav');
@@ -26,7 +27,7 @@
     const gl = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
     if (matchMedia('(prefers-reduced-motion:reduce)').matches || (navigator.connection || {}).saveData || !gl()) still();
     else {
-      const go = () => import(new URL('js/hero3d.js', document.baseURI)).then(m => m.start(hero, cv, base)).catch(still);
+      const go = () => import(new URL('js/hero3d.js', ROOT)).then(m => m.start(hero, cv, base)).catch(still);
       document.readyState === 'complete' ? go() : addEventListener('load', go);
     }
   }
@@ -61,10 +62,10 @@
   });
 
   // ceny i kontakt z konfiguracji
-  if (C.prices) $$('[data-price]').forEach(el => { const v = C.prices[el.dataset.price]; if (v != null) el.textContent = el.dataset.prefix + zl(v) + el.dataset.suffix; });
+  if (PRICES) $$('[data-price]').forEach(el => { const v = PRICES[el.dataset.price]; if (v != null) el.textContent = el.dataset.prefix + zl(v) + el.dataset.suffix; });
   const ct = C.contact || {};
   $$('[data-contact]').forEach(el => {
-    const k = el.dataset.contact, v = ct[k];
+    const k = el.dataset.contact, v = (EN && ct[k + 'En']) || ct[k];
     if (!v) { if (k !== 'email') el.hidden = true; return; }
     if (k === 'email') { el.href = 'mailto:' + v; el.textContent = v; }
     else if (k === 'phone') { el.innerHTML = `<a href="tel:${v.replace(/\s/g, '')}">${v}</a>`; }
@@ -99,10 +100,10 @@
     const b = e.target.closest('[data-ck]'); if (!b) return;
     if (b.dataset.ck === 'all') save({ analytics: true, marketing: true });
     else if (b.dataset.ck === 'none') save({ analytics: false, marketing: false });
-    else if (opts.hidden) { opts.hidden = false; setBtn.textContent = 'Zapisz wybór'; setBtn.setAttribute('aria-expanded', 'true'); }
+    else if (opts.hidden) { opts.hidden = false; setBtn.textContent = t('Zapisz wybór', 'Save choice'); setBtn.setAttribute('aria-expanded', 'true'); }
     else save({ analytics: an.checked, marketing: mk.checked });
   });
-  $$('[data-cookie-settings]').forEach(b => b.addEventListener('click', () => { show(); opts.hidden = false; setBtn.textContent = 'Zapisz wybór'; }));
+  $$('[data-cookie-settings]').forEach(b => b.addEventListener('click', () => { show(); opts.hidden = false; setBtn.textContent = t('Zapisz wybór', 'Save choice'); }));
   const saved = read(); if (saved) apply(saved); else box.hidden = false;
 
   // kalkulator ceny strony
@@ -130,19 +131,19 @@
   if (f) {
     const q = new URLSearchParams(location.search), st = $('#lead-status'), hint = $('#contact-hint');
     if (q.get('temat')) $$('[name=temat]', f).forEach(i => { if (i.value === q.get('temat')) i.checked = true; });
-    if (q.get('zestaw')) f.wiadomosc.value = 'Interesuje mnie: ' + q.get('zestaw') + '.\n\n';
+    if (q.get('zestaw')) f.wiadomosc.value = t('Interesuje mnie: ', 'I’m interested in: ') + q.get('zestaw') + '.\n\n';
     f.addEventListener('submit', async e => {
       e.preventDefault(); st.className = 'status'; st.textContent = '';
       $$('[aria-invalid]', f).forEach(i => i.removeAttribute('aria-invalid')); hint.classList.remove('err');
       const email = f.email.value.trim(), tel = f.telefon.value.replace(/[\s-]/g, '');
       let bad = null;
-      if (!f.imie.value.trim()) { bad = f.imie; st.textContent = 'Podaj imię.'; }
-      if (!email && !tel) { hint.classList.add('err'); hint.textContent = 'Podaj e-mail lub telefon, żebyśmy mogli odpowiedzieć.'; bad = bad || f.email; f.email.setAttribute('aria-invalid', 'true'); }
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { f.email.setAttribute('aria-invalid', 'true'); bad = bad || f.email; st.textContent = 'Sprawdź adres e-mail.'; }
-      if (tel && !/^\+?\d{7,15}$/.test(tel)) { f.telefon.setAttribute('aria-invalid', 'true'); bad = bad || f.telefon; st.textContent = 'Sprawdź numer telefonu.'; }
-      if (!f.zgoda.checked) { bad = bad || f.zgoda; st.textContent = st.textContent || 'Zaznacz zgodę na kontakt.'; }
+      if (!f.imie.value.trim()) { bad = f.imie; st.textContent = t('Podaj imię.', 'Enter your name.'); }
+      if (!email && !tel) { hint.classList.add('err'); hint.textContent = t('Podaj e-mail lub telefon, żebyśmy mogli odpowiedzieć.', 'Leave an email or a phone number so we can reply.'); bad = bad || f.email; f.email.setAttribute('aria-invalid', 'true'); }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { f.email.setAttribute('aria-invalid', 'true'); bad = bad || f.email; st.textContent = t('Sprawdź adres e-mail.', 'Check the email address.'); }
+      if (tel && !/^\+?\d{7,15}$/.test(tel)) { f.telefon.setAttribute('aria-invalid', 'true'); bad = bad || f.telefon; st.textContent = t('Sprawdź numer telefonu.', 'Check the phone number.'); }
+      if (!f.zgoda.checked) { bad = bad || f.zgoda; st.textContent = st.textContent || t('Zaznacz zgodę na kontakt.', 'Tick the box to agree to be contacted.'); }
       if (!f.imie.value.trim()) f.imie.setAttribute('aria-invalid', 'true');
-      if (bad) { st.classList.add('err'); st.textContent = st.textContent || 'Uzupełnij zaznaczone pola.'; bad.focus(); return; }
+      if (bad) { st.classList.add('err'); st.textContent = st.textContent || t('Uzupełnij zaznaczone pola.', 'Complete the marked fields.'); bad.focus(); return; }
       if (f.botcheck.value) return;
       const tematy = $$('[name=temat]:checked', f).map(i => i.value).join(', ') || 'nie wybrano';
       const text = `Imię: ${f.imie.value}\nFirma: ${f.firma.value}\nE-mail: ${email}\nTelefon: ${tel}\nTemat: ${tematy}\nObecna strona: ${f.link.value}\nŹródło: ${sessionStorage.getItem('szkico-utm') || 'bezpośrednio'}\n\n${f.wiadomosc.value}`;
@@ -150,15 +151,15 @@
       const lead = () => { if (window.fbq) fbq('track', 'Lead'); if (window.gtag) gtag('event', 'generate_lead'); };
       if (!key) {
         location.href = `mailto:${ct.email}?subject=${encodeURIComponent('Zapytanie ze strony: ' + tematy)}&body=${encodeURIComponent(text)}`;
-        lead(); st.classList.add('ok'); st.textContent = 'Otwieramy Twój program pocztowy z gotową wiadomością.'; return;
+        lead(); st.classList.add('ok'); st.textContent = t('Otwieramy Twój program pocztowy z gotową wiadomością.', 'Opening your email app with the message ready.'); return;
       }
-      const btn = f.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = 'Wysyłanie…';
+      const btn = f.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = t('Wysyłanie…', 'Sending…');
       try {
         const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ access_key: key, subject: 'Szkico: ' + tematy, from_name: 'Strona Szkico', message: text, botcheck: '' }) });
         if (!r.ok) throw 0;
-        f.reset(); lead(); st.classList.add('ok'); st.textContent = 'Dziękujemy. Odpowiemy zwykle w ciągu jednego dnia roboczego.';
-      } catch { st.classList.add('err'); st.textContent = `Nie udało się wysłać. Napisz bezpośrednio: ${ct.email}`; }
+        f.reset(); lead(); st.classList.add('ok'); st.textContent = t('Dziękujemy. Odpowiemy zwykle w ciągu jednego dnia roboczego.', 'Thank you. We usually reply within one working day.');
+      } catch { st.classList.add('err'); st.textContent = t('Nie udało się wysłać. Napisz bezpośrednio: ', 'Could not send. Please write to us directly: ') + ct.email; }
       btn.disabled = false;
     });
   }

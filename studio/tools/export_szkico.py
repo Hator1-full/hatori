@@ -19,7 +19,7 @@ OLD, NEW = 'https://hator1-full.github.io/hatori/szkico/', f'https://{domain}/'
 for p in out.iterdir() if out.exists() else []:  # wyczyść poprzedni eksport, zostaw .git i README
     if p.name not in ('.git', 'README.md', '.github'):
         shutil.rmtree(p) if p.is_dir() else p.unlink()
-shutil.copytree(SRC, out, dirs_exist_ok=True, ignore=shutil.ignore_patterns('build.py', '__pycache__', 'src'))
+shutil.copytree(SRC, out, dirs_exist_ok=True, ignore=shutil.ignore_patterns('*.py', '__pycache__', 'src'))
 DEMOS = ('oktan', 'polysk-detailing', 'komis-auto', 'zlota-godzina')  # tylko fikcyjne firmy
 for d in DEMOS:
     shutil.copytree(ROOT / 'sites' / d, out / 'demo' / d, ignore=shutil.ignore_patterns('*.md', '*.py', 'sitemap.xml', 'robots.txt', '__pycache__'))

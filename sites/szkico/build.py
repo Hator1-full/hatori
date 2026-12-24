@@ -1,21 +1,24 @@
 """Generator stron Szkico: wspólny nagłówek, stopka, baner cookies i SEO dla wszystkich podstron.
     python3 sites/szkico/build.py && python3 design/tools/cache_bust.py sites/
 Treści stron są niżej w PAGES. Ceny bierze z data/config.js (jedno miejsce)."""
-import json, re, sys
+import json, re, subprocess, sys
 from pathlib import Path
 from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'studio/tools'))
 from nbsp import fix_text  # noqa: E402
+import en  # noqa: E402
 
 BASE = 'https://hator1-full.github.io/hatori/szkico/'
 CFG = (HERE / 'data/config.js').read_text(encoding='utf-8')
-P = {k: int(v) for k, v in re.findall(r'(\w+):\s*(\d+)\s*[,\n]', CFG.split('prices:')[1].split('}')[0])}
+EN = sys.argv[1:] == ['en']  # drugi przebieg: wersja angielska z własnym cennikiem (pricesEn, w dolarach)
+P = {k: int(v) for k, v in re.findall(r'(\w+):\s*(\d+)\s*[,\n]', CFG.split('pricesEn:' if EN else 'prices:')[1].split('}')[0])}
 DEMO = 'demo: true' in CFG
 EMAIL = re.search(r"email:\s*'([^']*)'", CFG)[1]
 PHONE = re.search(r"phone:\s*'([^']*)'", CFG)[1]
 WA = "https://wa.me/" + re.sub(r"\D", "", PHONE) + "?text=" + quote("Dzień dobry, chcę umówić bezpłatną konsultację.")
+WA_EN = WA.split("?")[0] + "?text=" + quote("Hello, I'd like to book a free consultation.")
 LOGO = (HERE.parents[1] / 'studio/brand/logo/szkico-lockup-current.svg').read_text(encoding='utf-8').strip()
 LOGO = LOGO.replace('<svg ', '<svg class="logo" ', 1)
 
@@ -38,13 +41,20 @@ WORKS = [
     ('h3lo-visual', 'h3lo.visual', 'Filmowiec motoryzacyjny', '1 strona', 'https://hator1-full.github.io/h3lo-visual/'),
 ]
 LOCAL_NAV = [('strony-internetowe-srem/', 'Firmy ze Śremu'), ('strony-internetowe-poznan/', 'Firmy z Poznania'), ('strony-dla-motoryzacji/', 'Motoryzacja')]
+if EN:
+    LOCAL_NAV = LOCAL_NAV[2:]  # strony miast są tylko po polsku
 NAV = [('uslugi/', 'Usługi'), ('realizacje/', 'Realizacje'), ('studio/', 'Studio'), ('kontakt/', 'Kontakt')]
 ARROW = '<svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 EXT = '<span class="sr"> (otwiera się w nowej karcie)</span>'
 
 
+def langs(cur, pl, en_):
+    """Przełącznik języka: adresy względem bieżącej strony."""
+    a = lambda code, name, h: f'<a data-lang href="{h}" lang="{code}" hreflang="{code}" aria-label="{name}"{" aria-current=true" if code == cur else ""}>{code.upper()}</a>'
+    return f'<div class="langs">{a("pl", "Polski", pl)}{a("en", "English", en_)}</div>'
+
+
 def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
-    depth = path.count('/') - (0 if path.endswith('/') else 0)
     r = '../' * path.count('/')
     url = BASE + path
     nav = ''.join(f'<a href="{r}{h}"{" aria-current=page" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
@@ -56,6 +66,8 @@ def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
     }
     pre = f'<link rel="preload" href="{r}img/{photo}-m.webp" as="image" media="(max-width:800px)"><link rel="preload" href="{r}img/{photo}.webp" as="image" media="(min-width:801px)">' if photo else ''
     credit = ' Dźwięk silnika w „Held by Air”: Mr.Alexandre, „Porsche 992 - engine and exhaust sound”, CC BY 3.0, zmieniony.' if '/held-by-air.mp4' in body or 'video/held-by-air' in body else ''
+    other = en.PAGES.get(path)
+    alt = f'<link rel="alternate" hreflang="pl" href="{url}"><link rel="alternate" hreflang="en" href="{BASE + other}"><link rel="alternate" hreflang="x-default" href="{BASE + other}">' if other and path != '404/' else ''
     html = f'''<!doctype html>
 <html lang="pl">
 <head>
@@ -64,7 +76,7 @@ def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {'<meta name="robots" content="noindex, nofollow">' if DEMO else ''}
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{alt}
 <meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:site_name" content="Szkico">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}img/og.jpg">
@@ -82,6 +94,7 @@ def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
   <div class="wrap hdr-in">
     <a class="brand" href="{r or './'}" aria-label="Szkico, strona główna">{LOGO}</a>
     <nav class="nav" id="nav" aria-label="Główna">{nav}<a class="btn btn-sm btn-solid nav-cta" href="{r}kontakt/?temat=konsultacja">Bezpłatna konsultacja</a></nav>
+    {langs('pl', './', r + (other or 'en/'))}
     <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span class="sr">Menu</span><i></i><i></i></button>
   </div>
 </header>
@@ -116,11 +129,19 @@ def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
 </body>
 </html>
 '''
-    out = HERE / (path + 'index.html' if path.endswith('/') or not path else path)
-    if not path:
-        out = HERE / 'index.html'
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(fix_text(html, html=True), encoding='utf-8')
+    if not EN:
+        out = HERE / path / 'index.html'
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(fix_text(html, html=True), encoding='utf-8')
+    elif other:
+        back = '../' * other.count('/')
+        ld |= {'description': 'Website design and development for businesses: company websites, redesigns, online shops and ongoing care.', 'url': BASE + 'en/', 'priceRange': f'from ${P["landing"]}'}
+        h = html.replace(langs('pl', './', r + other), langs('en', back + path, './')).replace('<html lang="pl">', '<html lang="en">').replace('pl_PL', 'en_GB').replace(WA, WA_EN)
+        h = h.replace(f'rel="canonical" href="{url}"', f'rel="canonical" href="{BASE + other}"').replace(f'og:url" content="{url}"', f'og:url" content="{BASE + other}"')
+        h = re.sub(r'(<script type="application/ld\+json">).*?(</script>)', lambda m: m[1] + json.dumps(ld, ensure_ascii=False) + m[2], h)
+        out = HERE / other / 'index.html'
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(en.to_en(h, path), encoding='utf-8')
     return url
 
 
@@ -499,13 +520,22 @@ def polityka():
 def notfound():
     body = '''<section class="sec sec-top"><div class="wrap nf"><p class="meta">404</p><h1 class="h1">Poza kadrem.</h1><p class="lead">Tej strony nie ma albo zmieniła adres.</p><div class="btns"><a class="btn btn-solid" href="/hatori/szkico/">Strona główna</a><a class="btn btn-line btn-line-dark" href="/hatori/szkico/kontakt/">Kontakt</a></div></div></section>'''
     url = page('404/', 'Nie znaleziono strony | Szkico', 'Ta strona nie istnieje.', body, dark_top=False)
-    (HERE / '404.html').write_text((HERE / '404/index.html').read_text(encoding='utf-8').replace('href="../', 'href="/hatori/szkico/').replace('src="../', 'src="/hatori/szkico/'))
-    (HERE / '404/index.html').unlink(); (HERE / '404').rmdir()
+    for d, up in [(HERE / 'en', '../../') if EN else (HERE, '../')]:  # adresy bezwzględne: 404 otwiera się pod dowolnym adresem
+        s = (d / '404/index.html').read_text(encoding='utf-8')
+        if d != HERE:  # odnośniki do angielskich stron
+            s = re.sub(r'(href=")\.\./(?!\.\./)', r'\1/hatori/szkico/en/', s).replace('href="/hatori/szkico/"', 'href="/hatori/szkico/en/"').replace('href="/hatori/szkico/kontakt/"', 'href="/hatori/szkico/en/contact/"')
+        s = s.replace(f'href="{up}', 'href="/hatori/szkico/').replace(f'src="{up}', 'src="/hatori/szkico/')
+        (d / '404.html').write_text(s.replace(langs('pl', './', '/hatori/szkico/en/404/'), langs('pl', '/hatori/szkico/', '/hatori/szkico/en/')).replace(langs('en', '/hatori/szkico/404/', './'), langs('en', '/hatori/szkico/', '/hatori/szkico/en/')), encoding='utf-8')
+        (d / '404/index.html').unlink(); (d / '404').rmdir()
 
 
 if __name__ == '__main__':
     urls = [home(), uslugi(), realizacje(), studio(), kontakt(), *locals_(), polityka()]
     notfound()
+    if EN:
+        sys.exit()
+    subprocess.run([sys.executable, '-X', 'utf8', __file__, 'en'], check=True)
+    urls += [BASE + v for k, v in en.PAGES.items() if k != '404/']
     (HERE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     (HERE / 'robots.txt').write_text(('User-agent: *\nDisallow: /\n' if DEMO else 'User-agent: *\nAllow: /\n') + f'Sitemap: {BASE}sitemap.xml\n')
-    print('zbudowano', len(urls), 'stron + 404')
+    print('zbudowano', len(urls), 'stron (pl + en) + 404')
