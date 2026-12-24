@@ -24,12 +24,12 @@ window.SZKICO = {
     // Ładuje się WYŁĄCZNIE po zgodzie „marketingowe”. Zdarzenie Lead po wysłaniu formularza.
     metaPixel: ''   // np. '123456789012345' (Menedżer zdarzeń Meta)
   },
-  // Ceny w zł (zatwierdzony cennik). Klucze: kalkulator i teksty (data-price="...").
+  // Ceny w zł (cennik od 24.12.2026, trochę poniżej rynku). Klucze: kalkulator i teksty (data-price="...").
   prices: {
-    landing: 499, wizytowka: 799, firmowa: 1199, premium: 1899, sklep: 1999,
-    podstrona: 80, animacje: 100, seo: 150, tresci: 80,
-    google: 399, opinie: 299, zapytania: 249,
-    opieka: 69, zmiany: 50
+    landing: 1299, wizytowka: 1899, firmowa: 3499, premium: 4999, sklep: 5499,
+    podstrona: 200, animacje: 300, seo: 400, tresci: 200,
+    google: 499, opinie: 349, zapytania: 499,
+    opieka: 149, zmiany: 100
   },
   // Ceny wersji angielskiej (/en/) w dolarach, dla klientów z zagranicy. Te same klucze.
   pricesEn: {
