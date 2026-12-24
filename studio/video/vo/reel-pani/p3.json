@@ -1,0 +1,35 @@
+{
+ "key": "98ffad07eb",
+ "text": "U dentysty zaprasza na fotel.",
+ "tight": 1,
+ "dur": 2.115918,
+ "end": 2.115918,
+ "stt": "U dentysty zaprasza na fotel.",
+ "words": [
+  {
+   "w": "U",
+   "s": 0.12,
+   "e": 0.18
+  },
+  {
+   "w": "dentysty",
+   "s": 0.24,
+   "e": 0.72
+  },
+  {
+   "w": "zaprasza",
+   "s": 1.0,
+   "e": 1.36
+  },
+  {
+   "w": "na",
+   "s": 1.4,
+   "e": 1.5
+  },
+  {
+   "w": "fotel.",
+   "s": 1.54,
+   "e": 1.84
+  }
+ ]
+}

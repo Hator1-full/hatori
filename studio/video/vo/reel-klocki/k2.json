@@ -1,0 +1,50 @@
+{
+ "key": "1e0a6fdf01",
+ "text": "Same szare klocki, bez zdjęć i bez kolorów.",
+ "tight": 1,
+ "dur": 3.108571,
+ "end": 3.108571,
+ "stt": "Same szare klocki, bez zdjęć i bez kolorów.",
+ "words": [
+  {
+   "w": "Same",
+   "s": 0.08,
+   "e": 0.3
+  },
+  {
+   "w": "szare",
+   "s": 0.38,
+   "e": 0.58
+  },
+  {
+   "w": "klocki,",
+   "s": 0.68,
+   "e": 1.08
+  },
+  {
+   "w": "bez",
+   "s": 1.36,
+   "e": 1.52
+  },
+  {
+   "w": "zdjęć",
+   "s": 1.64,
+   "e": 2.08
+  },
+  {
+   "w": "i",
+   "s": 2.14,
+   "e": 2.18
+  },
+  {
+   "w": "bez",
+   "s": 2.28,
+   "e": 2.44
+  },
+  {
+   "w": "kolorów.",
+   "s": 2.5,
+   "e": 2.84
+  }
+ ]
+}

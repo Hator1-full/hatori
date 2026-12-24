@@ -1,0 +1,40 @@
+{
+ "key": "b9fedf88cf",
+ "text": "W zakładzie pogrzebowym też się uśmiecha.",
+ "tight": 1,
+ "dur": 2.429388,
+ "end": 2.429388,
+ "stt": "W zakładzie pogrzebowym też się uśmiecha.",
+ "words": [
+  {
+   "w": "W",
+   "s": 0.02,
+   "e": 0.06
+  },
+  {
+   "w": "zakładzie",
+   "s": 0.12,
+   "e": 0.46
+  },
+  {
+   "w": "pogrzebowym",
+   "s": 0.5,
+   "e": 1.08
+  },
+  {
+   "w": "też",
+   "s": 1.38,
+   "e": 1.6
+  },
+  {
+   "w": "się",
+   "s": 1.64,
+   "e": 1.74
+  },
+  {
+   "w": "uśmiecha.",
+   "s": 1.8,
+   "e": 2.16
+  }
+ ]
+}

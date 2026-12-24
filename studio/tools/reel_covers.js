@@ -27,6 +27,8 @@ const C = [
   ['reel-crash', .70, 180, `Zanim oddamy stronę,<br>${r('próbujemy ją zepsuć.')}`],
   ['reel-haslo', .47, 175, `Kto ma ${r('hasło')}<br>do Twojej strony?`],
   ['reel-tory', .24, 170, `Nowa strona działa.<br>${r('Klienci jadą<br>na starą.')}`],
+  ['reel-pani', .004, 420, `Ta pani pracuje<br>${r('w&nbsp;6&nbsp;firmach naraz.')}`],
+  ['reel-klocki', .515, 165, `Pierwsza wersja<br>Twojej strony<br>${r('będzie brzydka.')}`],
 ];
 const css = `@font-face{font-family:J;font-weight:100 900;src:url(${pathToFileURL(R + '/studio/video/hf/reel-zamow/assets/fonts/jost-latin-ext-wght-normal.woff2').href});unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:J;font-weight:100 900;src:url(${pathToFileURL(R + '/studio/video/hf/reel-zamow/assets/fonts/jost-latin-wght-normal.woff2').href});unicode-range:U+0000-00FF,U+2000-206F}

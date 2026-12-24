@@ -1,0 +1,52 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic",
+ "model": "eleven_v3",
+ "tempo": 1.1,
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "use_speaker_boost": true
+ },
+ "lines": [
+  {
+   "id": "p1",
+   "text": "Ta pani pracuje w sześciu firmach naraz.",
+   "tag": "[deadpan]"
+  },
+  {
+   "id": "p2",
+   "text": "U hydraulika odbiera telefony.",
+   "tag": "[curious]"
+  },
+  {
+   "id": "p3",
+   "text": "U dentysty zaprasza na fotel.",
+   "tag": "[curious]"
+  },
+  {
+   "id": "p4",
+   "text": "W zakładzie pogrzebowym też się uśmiecha.",
+   "tag": "[deadpan]"
+  },
+  {
+   "id": "p5",
+   "text": "To gotowe zdjęcie z internetu i może je mieć każdy.",
+   "tag": "[sighs]"
+  },
+  {
+   "id": "p6",
+   "text": "A klient chce wiedzieć, kto do niego przyjedzie.",
+   "tag": "[confident]"
+  },
+  {
+   "id": "p7",
+   "text": "Wystarczy jedno zdjęcie telefonem, przy własnym aucie.",
+   "tag": "[confident]"
+  },
+  {
+   "id": "p8",
+   "text": "Wyślij to komuś, kto dalej ją zatrudnia.",
+   "tag": "[mischievously]"
+  }
+ ]
+}

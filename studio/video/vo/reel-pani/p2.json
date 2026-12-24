@@ -1,0 +1,30 @@
+{
+ "key": "d9d7399285",
+ "text": "U hydraulika odbiera telefony.",
+ "tight": 1,
+ "dur": 2.194286,
+ "end": 2.194286,
+ "stt": "U hydraulika odbiera telefony.",
+ "words": [
+  {
+   "w": "U",
+   "s": 0.12,
+   "e": 0.2
+  },
+  {
+   "w": "hydraulika",
+   "s": 0.26,
+   "e": 0.84
+  },
+  {
+   "w": "odbiera",
+   "s": 1.04,
+   "e": 1.36
+  },
+  {
+   "w": "telefony.",
+   "s": 1.42,
+   "e": 1.9
+  }
+ ]
+}

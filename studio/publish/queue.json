@@ -894,6 +894,50 @@
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-tory_cover.jpg",
       "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "reel-pani",
+      "date": "2026-12-27",
+      "at": "2026-12-27T12:13",
+      "caption": "Uśmiechnięta pani ze słuchawkami. Odbiera telefony u hydraulika, u dentysty i w zakładzie pogrzebowym. Wszędzie tak samo szczęśliwa.\n\nTo gotowe zdjęcie z internetu. Ładne, tylko nic nie mówi o Twojej firmie.\n\nKlient wpuszcza kogoś do domu albo oddaje mu auto. Chce wcześniej zobaczyć twarz. Wystarczy jedno zdjęcie telefonem: Ty, Twoje auto, dzienne światło.\n\nKogo widać na Twojej stronie, Ciebie czy tę panią? Wyślij to komuś, kto dalej ją zatrudnia.\n\nFirmy i osoby w rolce są wymyślone.\n\n#stronainternetowa #małafirma #usługi #własnafirma #szkico",
+      "type": "REELS",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/reel-pani.mp4"
+      ],
+      "cover": "https://hator1-full.github.io/hatori/media/ig/reel-pani_cover.jpg",
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "reel-klocki",
+      "date": "2026-12-27",
+      "at": "2026-12-27T20:13",
+      "caption": "Pierwszy projekt strony, który pokazujemy, jest szary i brzydki. Bez zdjęć, bez kolorów, same prostokąty z podpisami.\n\nRobimy to celowo. Kiedy na stole leżą tylko klocki, rozmawiamy o tym, co ważne: czy telefon ma być na górze, czy najpierw ceny, czy najpierw zdjęcie. Przesunięcie klocka to chwila. Przerabianie gotowej strony to już dużo więcej pracy.\n\nDopiero gdy kolejność się zgadza, dokładamy kolory, zdjęcia i Twoje ceny.\n\nCo klient powinien zobaczyć u Ciebie jako pierwsze? Napisz do nas, od tego zaczniemy.\n\nStrona w rolce to projekt koncepcyjny.\n\n#stronainternetowa #projektowaniestron #małafirma #nowastrona #szkico",
+      "type": "REELS",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/reel-klocki.mp4"
+      ],
+      "cover": "https://hator1-full.github.io/hatori/media/ig/reel-klocki_cover.jpg",
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "st-lista",
+      "date": "2026-12-27",
+      "at": "2026-12-27T10:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-lista.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "st-klik",
+      "date": "2026-12-27",
+      "at": "2026-12-27T15:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-klik.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
     }
   ]
 }

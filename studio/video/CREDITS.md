@@ -60,3 +60,5 @@
 - Muzyka: Loyalty Freak Music, „Snow Cakes with friends” i „Roller Fever” (wiersze wyżej). Efekty: `sfx/wx` i `sfx/*.wav` z tabel wyżej.
 | `music/malaventura-breeze-funk.mp3` | Malaventura — «Breeze Funk» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-haslo | CC0 1.0 |
 | `music/loyalty-love-train.mp3` | Loyalty Freak Music — «Love Train» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-tory | CC0 1.0 |
+| `music/bartmann-another-grappa.mp3` | John Bartmann — «Another Grappa, Monsieur?» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-pani | CC0 1.0 |
+| `music/loyalty-take-a-break.mp3` | Loyalty Freak Music — «Take A Break» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-klocki | CC0 1.0 |

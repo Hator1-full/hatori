@@ -1,0 +1,60 @@
+{
+ "key": "e5e8c7aa0f",
+ "text": "Masz pomysł na stronę? Napisz do nas, zaczniemy od klocków.",
+ "tight": 1,
+ "dur": 3.448163,
+ "end": 3.448163,
+ "stt": "Masz pomysł na stronę? Napisz do nas. Zaczniemy od klocków.",
+ "words": [
+  {
+   "w": "Masz",
+   "s": 0.1,
+   "e": 0.28
+  },
+  {
+   "w": "pomysł",
+   "s": 0.32,
+   "e": 0.64
+  },
+  {
+   "w": "na",
+   "s": 0.66,
+   "e": 0.74
+  },
+  {
+   "w": "stronę?",
+   "s": 0.8,
+   "e": 1.08
+  },
+  {
+   "w": "Napisz",
+   "s": 1.48,
+   "e": 1.76
+  },
+  {
+   "w": "do",
+   "s": 1.8,
+   "e": 1.86
+  },
+  {
+   "w": "nas,",
+   "s": 1.9,
+   "e": 2.04
+  },
+  {
+   "w": "zaczniemy",
+   "s": 2.28,
+   "e": 2.66
+  },
+  {
+   "w": "od",
+   "s": 2.7,
+   "e": 2.8
+  },
+  {
+   "w": "klocków.",
+   "s": 2.82,
+   "e": 3.18
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "key": "b8751cedad",
+ "text": "To gotowe zdjęcie z internetu i może je mieć każdy.",
+ "tight": 1,
+ "dur": 3.213061,
+ "end": 3.213061,
+ "stt": "To gotowe zdjęcie z internetu i może je mieć każdy.",
+ "words": [
+  {
+   "w": "To",
+   "s": 0.2,
+   "e": 0.28
+  },
+  {
+   "w": "gotowe",
+   "s": 0.32,
+   "e": 0.62
+  },
+  {
+   "w": "zdjęcie",
+   "s": 0.68,
+   "e": 0.98
+  },
+  {
+   "w": "z",
+   "s": 1.0,
+   "e": 1.04
+  },
+  {
+   "w": "internetu",
+   "s": 1.08,
+   "e": 1.58
+  },
+  {
+   "w": "i",
+   "s": 1.88,
+   "e": 1.94
+  },
+  {
+   "w": "może",
+   "s": 2.0,
+   "e": 2.22
+  },
+  {
+   "w": "je",
+   "s": 2.26,
+   "e": 2.34
+  },
+  {
+   "w": "mieć",
+   "s": 2.36,
+   "e": 2.54
+  },
+  {
+   "w": "każdy.",
+   "s": 2.58,
+   "e": 2.9
+  }
+ ]
+}

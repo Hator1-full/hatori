@@ -1,0 +1,50 @@
+{
+ "key": "802cc46c9b",
+ "text": "Dopiero potem wchodzą kolory, zdjęcia i Twoje ceny.",
+ "tight": 1,
+ "dur": 3.474286,
+ "end": 3.474286,
+ "stt": "Dopiero potem wchodzą kolory, zdjęcia i twoje ceny.",
+ "words": [
+  {
+   "w": "Dopiero",
+   "s": 0.1,
+   "e": 0.36
+  },
+  {
+   "w": "potem",
+   "s": 0.44,
+   "e": 0.7
+  },
+  {
+   "w": "wchodzą",
+   "s": 0.76,
+   "e": 1.08
+  },
+  {
+   "w": "kolory,",
+   "s": 1.14,
+   "e": 1.52
+  },
+  {
+   "w": "zdjęcia",
+   "s": 1.8,
+   "e": 2.22
+  },
+  {
+   "w": "i",
+   "s": 2.48,
+   "e": 2.56
+  },
+  {
+   "w": "Twoje",
+   "s": 2.68,
+   "e": 2.94
+  },
+  {
+   "w": "ceny.",
+   "s": 3.0,
+   "e": 3.24
+  }
+ ]
+}

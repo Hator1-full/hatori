@@ -82,6 +82,13 @@ const S = [
    <p class="t" style="top:860px;font-size:50px"><span class="g" style="text-decoration:line-through">„Witamy na naszej stronie internetowej.”</span></p>
    <p class="t" style="top:1040px;font-size:60px;font-weight:700">„Naprawiamy rowery w&nbsp;Śremie. Zwykle na jutro.”</p>
    <p class="t g" style="top:1330px">Obcy człowiek ma po nim wiedzieć, co robisz i&nbsp;gdzie.</p>`],
+  ['st-lista', '2026-12-27', '10:13', 'l', `<p class="k">Niedziela po świętach</p><h1>Lista na nowy rok:</h1>
+   <div class="row" style="top:640px;height:150px"><span>Schudnąć</span><b>sam</b></div><div class="row" style="top:790px;height:150px"><span>Wcześniej wstawać</span><b>sam</b></div>
+   <div class="row" style="top:940px;height:150px"><span>Oddzwonić do teściowej</span><b>sam</b></div><div class="row" style="top:1090px;height:150px"><span>Zrobić stronę firmy</span><b class="r">to nasze</b></div>
+   <p class="t g" style="top:1310px">Z siłownią nie pomożemy. Ostatni punkt możesz oddać.</p>`],
+  ['st-klik', '2026-12-27', '15:13', 'd', `<p class="k">Test na dziś</p><h1>Ile kliknięć dzieli klienta od rozmowy z Tobą?</h1>
+   <p class="t" style="top:830px">Otwórz swoją stronę na telefonie i licz, aż zacznie dzwonić.</p>
+   <div class="row" style="top:1040px;height:130px"><span>1 kliknięcie</span><b>świetnie</b></div><div class="row" style="top:1170px;height:130px"><span>2 lub 3</span><b>da się skrócić</b></div><div class="row" style="top:1300px;height:130px"><span>Przepisujesz numer ręcznie</span><b class="r">napisz do nas</b></div>`],
 ];
 (async () => {
   const want = process.argv.slice(2), q = JSON.parse(fs.readFileSync(Q, 'utf8')), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });

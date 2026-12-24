@@ -1,0 +1,45 @@
+{
+ "key": "0cd7261cc8",
+ "text": "Ta pani pracuje w sześciu firmach naraz.",
+ "tight": 1,
+ "dur": 2.220408,
+ "end": 2.220408,
+ "stt": "Ta pani pracuje w sześciu firmach naraz.",
+ "words": [
+  {
+   "w": "Ta",
+   "s": 0.06,
+   "e": 0.14
+  },
+  {
+   "w": "pani",
+   "s": 0.2,
+   "e": 0.4
+  },
+  {
+   "w": "pracuje",
+   "s": 0.46,
+   "e": 0.8
+  },
+  {
+   "w": "w",
+   "s": 0.84,
+   "e": 0.86
+  },
+  {
+   "w": "sześciu",
+   "s": 0.9,
+   "e": 1.16
+  },
+  {
+   "w": "firmach",
+   "s": 1.26,
+   "e": 1.58
+  },
+  {
+   "w": "naraz.",
+   "s": 1.64,
+   "e": 1.94
+  }
+ ]
+}

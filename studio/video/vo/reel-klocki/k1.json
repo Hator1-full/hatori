@@ -1,0 +1,60 @@
+{
+ "key": "5323ce0736",
+ "text": "Pierwsza wersja Twojej strony będzie brzydka. I tak ma być.",
+ "tight": 1,
+ "dur": 3.213061,
+ "end": 3.213061,
+ "stt": "Pierwsza wersja twojej strony będzie brzydka i tak ma być.",
+ "words": [
+  {
+   "w": "Pierwsza",
+   "s": 0.08,
+   "e": 0.38
+  },
+  {
+   "w": "wersja",
+   "s": 0.42,
+   "e": 0.68
+  },
+  {
+   "w": "Twojej",
+   "s": 0.72,
+   "e": 0.96
+  },
+  {
+   "w": "strony",
+   "s": 1.02,
+   "e": 1.28
+  },
+  {
+   "w": "będzie",
+   "s": 1.34,
+   "e": 1.58
+  },
+  {
+   "w": "brzydka.",
+   "s": 1.62,
+   "e": 1.96
+  },
+  {
+   "w": "I",
+   "s": 2.28,
+   "e": 2.34
+  },
+  {
+   "w": "tak",
+   "s": 2.44,
+   "e": 2.6
+  },
+  {
+   "w": "ma",
+   "s": 2.64,
+   "e": 2.72
+  },
+  {
+   "w": "być.",
+   "s": 2.76,
+   "e": 2.94
+  }
+ ]
+}

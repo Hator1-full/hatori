@@ -1,0 +1,47 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic",
+ "model": "eleven_v3",
+ "tempo": 1.1,
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "use_speaker_boost": true
+ },
+ "lines": [
+  {
+   "id": "k1",
+   "text": "Pierwsza wersja Twojej strony będzie brzydka. I tak ma być.",
+   "tag": "[deadpan]"
+  },
+  {
+   "id": "k2",
+   "text": "Same szare klocki, bez zdjęć i bez kolorów.",
+   "tag": "[curious]"
+  },
+  {
+   "id": "k3",
+   "text": "Bo teraz przesunięcie telefonu na górę zajmuje chwilę.",
+   "tag": "[confident]"
+  },
+  {
+   "id": "k4",
+   "text": "A w gotowej stronie ruszasz jeden klocek i sypie się reszta.",
+   "tag": "[sighs]"
+  },
+  {
+   "id": "k5",
+   "text": "Dlatego najpierw ustalamy, co klient ma zobaczyć jako pierwsze.",
+   "tag": "[confident]"
+  },
+  {
+   "id": "k6",
+   "text": "Dopiero potem wchodzą kolory, zdjęcia i Twoje ceny.",
+   "tag": "[excited]"
+  },
+  {
+   "id": "k7",
+   "text": "Masz pomysł na stronę? Napisz do nas, zaczniemy od klocków.",
+   "tag": "[mischievously]"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "key": "fb784704d0",
+ "text": "A klient chce wiedzieć, kto do niego przyjedzie.",
+ "tight": 1,
+ "dur": 2.45551,
+ "end": 2.45551,
+ "stt": "A klient chce wiedzieć, kto do niego przyjedzie.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0.1,
+   "e": 0.16
+  },
+  {
+   "w": "klient",
+   "s": 0.24,
+   "e": 0.56
+  },
+  {
+   "w": "chce",
+   "s": 0.58,
+   "e": 0.76
+  },
+  {
+   "w": "wiedzieć,",
+   "s": 0.8,
+   "e": 1.08
+  },
+  {
+   "w": "kto",
+   "s": 1.26,
+   "e": 1.44
+  },
+  {
+   "w": "do",
+   "s": 1.48,
+   "e": 1.54
+  },
+  {
+   "w": "niego",
+   "s": 1.58,
+   "e": 1.76
+  },
+  {
+   "w": "przyjedzie.",
+   "s": 1.82,
+   "e": 2.18
+  }
+ ]
+}

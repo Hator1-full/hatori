@@ -1,0 +1,45 @@
+{
+ "key": "751562e8ea",
+ "text": "Wyślij to komuś, kto dalej ją zatrudnia.",
+ "tight": 1,
+ "dur": 2.507755,
+ "end": 2.507755,
+ "stt": "Wyślij to komuś, kto dalej ją zatrudnia.",
+ "words": [
+  {
+   "w": "Wyślij",
+   "s": 0.1,
+   "e": 0.38
+  },
+  {
+   "w": "to",
+   "s": 0.42,
+   "e": 0.52
+  },
+  {
+   "w": "komuś,",
+   "s": 0.58,
+   "e": 0.9
+  },
+  {
+   "w": "kto",
+   "s": 0.98,
+   "e": 1.18
+  },
+  {
+   "w": "dalej",
+   "s": 1.28,
+   "e": 1.58
+  },
+  {
+   "w": "ją",
+   "s": 1.64,
+   "e": 1.76
+  },
+  {
+   "w": "zatrudnia.",
+   "s": 1.82,
+   "e": 2.24
+  }
+ ]
+}

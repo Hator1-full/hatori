@@ -1,0 +1,55 @@
+{
+ "key": "1244ce5fc8",
+ "text": "Dlatego najpierw ustalamy, co klient ma zobaczyć jako pierwsze.",
+ "tight": 1,
+ "dur": 3.317551,
+ "end": 3.317551,
+ "stt": "Dlatego najpierw ustalamy, co klient ma zobaczyć jako pierwsze.",
+ "words": [
+  {
+   "w": "Dlatego",
+   "s": 0.08,
+   "e": 0.38
+  },
+  {
+   "w": "najpierw",
+   "s": 0.42,
+   "e": 0.78
+  },
+  {
+   "w": "ustalamy,",
+   "s": 0.88,
+   "e": 1.3
+  },
+  {
+   "w": "co",
+   "s": 1.42,
+   "e": 1.52
+  },
+  {
+   "w": "klient",
+   "s": 1.6,
+   "e": 1.9
+  },
+  {
+   "w": "ma",
+   "s": 1.94,
+   "e": 2.02
+  },
+  {
+   "w": "zobaczyć",
+   "s": 2.08,
+   "e": 2.42
+  },
+  {
+   "w": "jako",
+   "s": 2.46,
+   "e": 2.64
+  },
+  {
+   "w": "pierwsze.",
+   "s": 2.68,
+   "e": 3.04
+  }
+ ]
+}

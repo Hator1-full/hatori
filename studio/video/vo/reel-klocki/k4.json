@@ -1,0 +1,65 @@
+{
+ "key": "ee0abfcb1f",
+ "text": "A w gotowej stronie ruszasz jeden klocek i sypie się reszta.",
+ "tight": 1,
+ "dur": 3.317551,
+ "end": 3.317551,
+ "stt": "A w gotowej stronie ruszasz jeden klocek i sypie się reszta.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0.12,
+   "e": 0.24
+  },
+  {
+   "w": "w",
+   "s": 0.28,
+   "e": 0.32
+  },
+  {
+   "w": "gotowej",
+   "s": 0.36,
+   "e": 0.66
+  },
+  {
+   "w": "stronie",
+   "s": 0.72,
+   "e": 1.02
+  },
+  {
+   "w": "ruszasz",
+   "s": 1.06,
+   "e": 1.32
+  },
+  {
+   "w": "jeden",
+   "s": 1.36,
+   "e": 1.54
+  },
+  {
+   "w": "klocek",
+   "s": 1.6,
+   "e": 1.98
+  },
+  {
+   "w": "i",
+   "s": 2.14,
+   "e": 2.2
+  },
+  {
+   "w": "sypie",
+   "s": 2.36,
+   "e": 2.62
+  },
+  {
+   "w": "się",
+   "s": 2.66,
+   "e": 2.76
+  },
+  {
+   "w": "reszta.",
+   "s": 2.78,
+   "e": 3.06
+  }
+ ]
+}
