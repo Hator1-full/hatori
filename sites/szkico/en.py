@@ -7,7 +7,7 @@ PAGES = {'': 'en/', 'uslugi/': 'en/services/', 'realizacje/': 'en/work/', 'studi
          'strony-dla-motoryzacji/': 'en/automotive/', 'animacje-3d/': 'en/3d-animation/', 'wideo-dla-saas/': 'en/saas-video/', 'polityka-prywatnosci/': 'en/privacy-policy/', '404/': 'en/404/'}
 T = {
     # nagłówek, stopka, cookies
-    'Przejdź do treści': 'Skip to content', 'Szkico, strona główna': 'Szkico, home page', 'Główna': 'Main', 'Usługi': 'Services', 'Realizacje': 'Work',
+    'Przejdź do treści': 'Skip to content', 'Szkico, strona główna': 'Szkico, home page', 'Główna': 'Main', 'Usługi': 'Services', 'Usługi i ceny': 'Services and prices', 'Realizacje': 'Work',
     'Kontakt': 'Contact', 'Bezpłatna konsultacja': 'Free consultation', '(otwiera się w nowej karcie)': '(opens in a new tab)',
     'Strony, wideo i 3D dla firm.': 'Websites, video and 3D for businesses.', 'Od szkicu do strony.': 'From sketch to site.', 'Dla kogo': 'Who we help',
     'Motoryzacja': 'Automotive', 'Mapa': 'Pages', 'Start': 'Home', 'Informacje': 'Information', 'Polityka prywatności': 'Privacy policy',

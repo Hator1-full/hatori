@@ -42,7 +42,7 @@ WORKS = [
     ('h3lo-visual', 'h3lo.visual', 'Filmowiec motoryzacyjny', '1 strona', 'https://hator1-full.github.io/h3lo-visual/'),
 ]
 FOR_WHOM = [('uslugi/#strony', 'Firmy usługowe'), ('animacje-3d/', 'Producenci i sklepy'), ('uslugi/#wideo', 'Nieruchomości'), ('wideo-dla-saas/', 'Aplikacje i SaaS'), ('strony-dla-motoryzacji/', 'Motoryzacja')]
-NAV = [('uslugi/', 'Usługi'), ('uslugi/#strony', 'Cennik'), ('realizacje/', 'Realizacje'), ('studio/', 'Studio'), ('kontakt/', 'Kontakt')]
+NAV = [('uslugi/', 'Usługi i ceny'), ('realizacje/', 'Realizacje'), ('studio/', 'Studio'), ('kontakt/', 'Kontakt')]
 ARROW = '<svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 EXT = '<span class="sr"> (otwiera się w nowej karcie)</span>'
 

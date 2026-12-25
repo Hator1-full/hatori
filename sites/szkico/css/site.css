@@ -63,7 +63,7 @@ h3{font-weight:560;font-size:21px;line-height:1.25}
 @media (hover:hover){.lang:hover{box-shadow:inset 0 0 0 1px currentColor}}
 .nav a:not(.btn){padding:10px 0;opacity:.85}
 .nav a[aria-current]{opacity:1;color:var(--red-text)}
-.top-dark .hdr:not(.solid) .nav a[aria-current]{color:var(--red-dark)}
+.top-dark .hdr:not(.solid) .nav a[aria-current]{color:var(--paper);box-shadow:0 2px 0 var(--red-dark)}
 .top-dark .hdr:not(.solid) .nav-cta{background:var(--paper);color:var(--ink)}
 @media (hover:hover){.nav a:not(.btn):hover{opacity:1}}
 .burger{display:none;width:48px;height:48px;background:none;border:0;cursor:pointer;position:relative}
@@ -79,7 +79,7 @@ h3{font-weight:560;font-size:21px;line-height:1.25}
   .nav a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line);font-size:19px;opacity:1}
   .nav .nav-cta{margin-top:18px;min-height:52px}
   .top-dark .hdr:not(.solid) .nav .nav-cta{background:var(--ink);color:var(--paper)}
-  .top-dark .hdr:not(.solid) .nav a[aria-current]{color:var(--red-text)}
+  .top-dark .hdr:not(.solid) .nav a[aria-current]{color:var(--red-text);box-shadow:none}
   .hdr.menu{background:var(--concrete);color:var(--ink)}
 }
 
