@@ -30,7 +30,7 @@ window.SZKICO = {
     podstrona: 200, animacje: 300, seo: 400, tresci: 200,
     google: 499, opinie: 349, zapytania: 499,
     opieka: 149, zmiany: 100,
-    logo: 890, pokoj: 890, rolka: 1490, produkt: 1990, spot: 4900
+    logo: 890, pokoj: 890, rolka: 1490, produkt: 1990, saas: 2190, spot: 4900
   },
   // Ceny wersji angielskiej (/en/) w dolarach, dla klientów z zagranicy. Te same klucze.
   pricesEn: {
@@ -38,6 +38,6 @@ window.SZKICO = {
     podstrona: 90, animacje: 150, seo: 200, tresci: 120,
     google: 190, opinie: 120, zapytania: 190,
     opieka: 49, zmiany: 35,
-    logo: 290, pokoj: 290, rolka: 490, produkt: 690, spot: 1700
+    logo: 290, pokoj: 290, rolka: 490, produkt: 690, saas: 590, spot: 1700
   }
 };

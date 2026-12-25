@@ -41,9 +41,8 @@ WORKS = [
     ('motoweiss', 'Motoweiss', 'Sklep i warsztat, Śrem', '1 strona', 'https://hator1-full.github.io/srem-demo/motoweiss/'),
     ('h3lo-visual', 'h3lo.visual', 'Filmowiec motoryzacyjny', '1 strona', 'https://hator1-full.github.io/h3lo-visual/'),
 ]
-LOCAL_NAV = [('strony-internetowe-srem/', 'Firmy ze Śremu'), ('strony-internetowe-poznan/', 'Firmy z Poznania'), ('strony-dla-motoryzacji/', 'Motoryzacja')]
-if EN:
-    LOCAL_NAV = LOCAL_NAV[2:]  # strony miast są tylko po polsku
+FOR_WHOM = [('uslugi/#strony', 'Firmy usługowe'), ('uslugi/#wideo', 'Producenci i sklepy'), ('uslugi/#wideo', 'Nieruchomości'), ('uslugi/#saas', 'Aplikacje i SaaS'), ('strony-dla-motoryzacji/', 'Motoryzacja')]
+CITIES = [] if EN else [('strony-internetowe-srem/', 'Strony Śrem'), ('strony-internetowe-poznan/', 'Strony Poznań')]  # strony miast są tylko po polsku
 NAV = [('uslugi/', 'Usługi'), ('uslugi/#strony', 'Cennik'), ('realizacje/', 'Realizacje'), ('studio/', 'Studio'), ('kontakt/', 'Kontakt')]
 ARROW = '<svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 EXT = '<span class="sr"> (otwiera się w nowej karcie)</span>'
@@ -110,11 +109,11 @@ def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
 </main>
 <footer class="ftr">
   <div class="wrap ftr-grid">
-    <div class="ftr-brand">{LOGO}<p>Strony internetowe dla firm.<br>Od szkicu do strony.</p></div>
-    <div><p class="meta">Dla kogo</p>{''.join(f'<a href="{r}{h}">{t}</a>' for h, t in LOCAL_NAV)}</div>
+    <div class="ftr-brand">{LOGO}<p>Strony, wideo i 3D dla firm.<br>Od szkicu do strony.</p></div>
+    <div><p class="meta">Dla kogo</p>{''.join(f'<a href="{r}{h}">{t}</a>' for h, t in FOR_WHOM)}</div>
     <div><p class="meta">Mapa</p><a href="{r or './'}">Start</a>{''.join(f'<a href="{r}{h}">{t}</a>' for h, t in NAV)}</div>
     <div><p class="meta">Kontakt</p><a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a><span data-contact="phone"></span><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a data-contact="instagram" href="#" hidden>Instagram</a><span data-contact="hours"></span></div>
-    <div><p class="meta">Informacje</p><a href="{r}polityka-prywatnosci/">Polityka prywatności</a><button type="button" class="linkbtn" data-cookie-settings>Ustawienia cookies</button></div>
+    <div><p class="meta">Informacje</p><a href="{r}polityka-prywatnosci/">Polityka prywatności</a><button type="button" class="linkbtn" data-cookie-settings>Ustawienia cookies</button>{''.join(f'<a href="{r}{h}">{t}</a>' for h, t in CITIES)}</div>
   </div>
   <div class="wrap ftr-low"><span>© 2026 Szkico</span><span class="meta">Zdjęcia: Unsplash (licencja Unsplash). Projekty w realizacjach są koncepcyjne.</span>{credit}</div>
 </footer>
@@ -178,6 +177,7 @@ SERVICES = [
     ('dodatki', 'SEO i treści', 'Teksty, które odpowiadają na pytania klientów, i konfiguracja pod Google.', price('seo')),
     ('google', 'Więcej klientów z Google', 'Profil Firmy w Google, zestaw do zbierania opinii i automatyczny SMS lub e-mail po każdym zapytaniu.', price('zapytania')),
     ('dodatki', 'Opieka i zmiany', 'Aktualizacje, kopie zapasowe i drobne poprawki, gdy nie masz na nie czasu.', price('opieka', suffix='/mies.')),
+    ('saas', 'Wideo dla aplikacji i SaaS', 'Ekran aplikacji w ruchu: na stronę, do reklam i na premierę.', price('saas')),
     ('wideo', 'Wideo i 3D', 'Film na stronę główną, rolki, animowane logo i produkt w 3D.', price('logo')),
 ]
 
@@ -218,6 +218,13 @@ FILMS = {
     'bmw-zima': ('Od siatki do filmu', f'Rolka 3D ze sceną z Blendera, od {zl(P["rolka"])}', 720, 1280),
     'kula': ('Kto dziś odbiera telefony?', f'Rolka 3D na święta, od {zl(P["rolka"])}', 720, 1280),
     'pusty-pokoj': ('Pusty pokój, urządzony', f'Pokój w 3D ze zdjęcia, od {zl(P["pokoj"])}', 720, 1280)}
+
+
+def saas(r):
+    return f'''<section class="sec sec-paper" id="saas"><div class="wrap split">
+  <div><h2 class="h2 rv">Wideo dla aplikacji <span class="tone">i SaaS</span></h2><p class="rv">Pokazujemy, co robi Twoja aplikacja, zanim ktoś założy konto. Film na stronę, do reklam i na premierę nowej funkcji.</p><p class="rv">Do 30 sekund {price('saas')}, zwykle w 2 tygodnie. Wystarczą zrzuty ekranu albo dostęp testowy.</p></div>
+  {film('elan', 'ELAN', 'Reklama wymyślonej aplikacji do planowania pracy. Projekt własny.', 1280, 720, r)}
+</div></section>'''
 
 
 def films(reels, r=''):
@@ -286,7 +293,7 @@ def home():
   <a class="btn btn-line films-cta" href="uslugi/#wideo">Cennik wideo i 3D</a>
 </div></section>
 <section class="sec"><div class="wrap split">
-  <div><h2 class="h2 rv">Strony dla firm.<br><span class="tone">Od projektu po opiekę.</span></h2><a class="more rv" href="uslugi/#kalkulator">Policz cenę w kalkulatorze</a></div>
+  <div><h2 class="h2 rv">Strony i wideo dla firm.<br><span class="tone">Od projektu po opiekę.</span></h2><a class="more rv" href="uslugi/#kalkulator">Policz cenę w kalkulatorze</a></div>
   <div class="srows">{rows}</div>
 </div></section>
 {person()}'''
@@ -317,6 +324,7 @@ VIDEO = [
     ('pokoj', 'Pokój w 3D', 'Pusty pokój ze zdjęcia, urządzony i pokazany w ruchu. Zwykle do tygodnia.'),
     ('rolka', 'Rolka 3D', 'Do 20 sekund, w pionie, na Instagram i TikTok. Zwykle 1–2 tygodnie.'),
     ('produkt', 'Produkt w 3D', 'Do 20 sekund: mebel, opakowanie lub urządzenie z każdej strony. Zwykle 2 tygodnie.'),
+    ('saas', 'Wideo dla SaaS', 'Do 30 sekund: ekran Twojej aplikacji w ruchu i jedna historia. Zwykle 2 tygodnie.'),
     ('spot', 'Spot reklamowy 3D', 'Do 30 sekund, kilka scen i własna historia. Zwykle 3–4 tygodnie.'),
 ]
 
@@ -403,11 +411,12 @@ def uslugi():
   <div class="sec-head"><h2 class="h2 rv">Przykłady z ceną</h2><p class="rv">Pod każdym filmem jest rodzaj i cena startowa podobnego zlecenia.</p></div>
   {films(['bmw-hotel', 'kula', 'pusty-pokoj'], '../')}
 </div></section>
+{saas('../')}
 <section class="sec"><div class="wrap split">
   <h2 class="h2 rv">Pytania o wideo</h2>
   <div class="faq rv">
     <details><summary>Od czego zależy cena?</summary><p>Od długości, liczby scen i tego, czy trzeba zbudować model od zera. Jeśli masz model 3D od producenta lub projektanta, wychodzi taniej. Dokładną kwotę podajemy przed startem.</p></details>
-    <details><summary>Co muszę przygotować?</summary><p>Zdjęcia i wymiary produktu, plik z logo albo zdjęcia pokoju. Jeśli czegoś brakuje, powiemy, co i jak sfotografować.</p></details>
+    <details><summary>Co muszę przygotować?</summary><p>Zdjęcia i wymiary produktu, plik z logo, zdjęcia pokoju albo zrzuty ekranu aplikacji. Jeśli czegoś brakuje, powiemy, co i jak sfotografować.</p></details>
     <details><summary>Od kiedy liczy się termin?</summary><p>Od dnia, gdy mamy materiały i zaliczkę. Najpierw pokazujemy nieruchome kadry, a po Twojej akceptacji robimy ruch.</p></details>
     <details><summary>W jakim formacie dostanę film?</summary><p>W pionie na Instagram i TikTok albo w poziomie na stronę i YouTube. Drugi format wyceniamy razem z pierwszym.</p></details>
     <details><summary>Jak wygląda płatność za wideo?</summary><p>50% zaliczki na start, reszta po akceptacji filmu i przed wysłaniem gotowego pliku.</p></details>
@@ -442,7 +451,8 @@ def realizacje():
 <section class="sec sec-dark" id="wideo"><div class="wrap">
   <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Spot, rolka i film dla nieruchomości. Kliknij, żeby obejrzeć z dźwiękiem.</p></div>
   {films(['bmw-hotel', 'bmw-zima', 'kula', 'pusty-pokoj'], r)}
-</div></section>'''
+</div></section>
+{saas(r)}'''
     body = body.replace('src="../../../portfolio', 'src="../../portfolio')
     return page('realizacje/', 'Realizacje: projekty stron internetowych | Szkico', 'Projekty koncepcyjne stron dla wynajmu aut, detailingu, gastronomii, salonów i komisów. Zobacz działające strony i opis rozwiązań.', body, photo='p887')
 
@@ -459,7 +469,7 @@ def studio():
 <section class="sec"><div class="wrap split">
   <h2 class="h2 rv">Po co jesteśmy</h2>
   <div class="prose rv"><p>Stara strona, która nie działa na telefonie, przypadkowe zdjęcia, cennik „na zapytanie”. Tak wygląda w sieci wiele firm, które w rzeczywistości pracują świetnie. Klient widzi jednak tylko to, co na ekranie.</p>
-  <p>Pracujemy głównie z firmami z Polski: nieruchomości, budownictwo i produkcja, motoryzacja, gastronomia i usługi lokalne.</p></div>
+  <p>Pracujemy głównie z firmami z Polski: nieruchomości, budownictwo i produkcja, motoryzacja, gastronomia, usługi, aplikacje i SaaS.</p></div>
 </div></section>
 {person('../', more=False)}
 <section class="sec"><div class="wrap split"><h2 class="h2 rv">Zasady</h2><div class="srows">{rr}</div></div></section>
