@@ -236,7 +236,8 @@
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-499_cover.jpg",
       "status": "PUBLISHED",
       "ig_media_id": "18475434328142737",
-      "published_at": "2026-12-18T20:14+01:00"
+      "published_at": "2026-12-18T20:14+01:00",
+      "media_removed": true
     },
     {
       "id": "w3-reel-google",
@@ -876,7 +877,9 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-crash.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-crash_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18143613175645503",
+      "published_at": "2026-12-25T20:14+01:00"
     },
     {
       "id": "st-salatka",
