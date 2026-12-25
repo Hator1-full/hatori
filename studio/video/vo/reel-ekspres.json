@@ -1,0 +1,42 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic",
+ "model": "eleven_v3",
+ "tempo": 1.1,
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "use_speaker_boost": true
+ },
+ "lines": [
+  {
+   "id": "e1",
+   "text": "Ekspres do firmy za trzy tysiące? Kupiony w pięć minut.",
+   "tag": "[excited]"
+  },
+  {
+   "id": "e2",
+   "text": "Strona za niecałe osiemset? Muszę to przemyśleć.",
+   "tag": "[deadpan]"
+  },
+  {
+   "id": "e3",
+   "text": "Ekspres robi kawę Tobie i Kasi z biura.",
+   "tag": "[curious]"
+  },
+  {
+   "id": "e4",
+   "text": "Strona pokazuje cennik klientom, nawet w niedzielę o północy.",
+   "tag": "[confident]"
+  },
+  {
+   "id": "e5",
+   "text": "Kawa jest ważna, tylko nie odpisze na zapytanie.",
+   "tag": "[deadpan]"
+  },
+  {
+   "id": "e6",
+   "text": "Wyślij to komuś, kto ma świetny ekspres i żadnej strony.",
+   "tag": "[mischievously]"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic",
+ "model": "eleven_v3",
+ "tempo": 1.1,
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "use_speaker_boost": true
+ },
+ "lines": [
+  {
+   "id": "r1",
+   "text": "Tak Twoją stronę widzi klient, a tak widzi ją Google.",
+   "tag": "[mysterious]"
+  },
+  {
+   "id": "r2",
+   "text": "Tytuł to strona główna. Tylko czyja?",
+   "tag": "[curious]"
+  },
+  {
+   "id": "r3",
+   "text": "Zdjęcie bez opisu to dla niego prawie pusta ramka.",
+   "tag": "[sighs]"
+  },
+  {
+   "id": "r4",
+   "text": "Miasta nie ma nigdzie, więc skąd ma wiedzieć, gdzie działasz?",
+   "tag": "[curious]"
+  },
+  {
+   "id": "r5",
+   "text": "Dlatego każdą stronę prześwietlamy, zanim ją oddamy.",
+   "tag": "[confident]"
+  },
+  {
+   "id": "r6",
+   "text": "Tytuł, opis zdjęcia, miasto i telefon są na swoim miejscu.",
+   "tag": "[confident]"
+  },
+  {
+   "id": "r7",
+   "text": "Chcesz zobaczyć prześwietlenie swojej? Napisz do nas.",
+   "tag": "[mischievously]"
+  }
+ ]
+}

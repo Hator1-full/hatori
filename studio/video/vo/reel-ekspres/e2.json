@@ -1,0 +1,45 @@
+{
+ "key": "365478d7d9",
+ "text": "Strona za niecałe osiemset? Muszę to przemyśleć.",
+ "tight": 1,
+ "dur": 2.977959,
+ "end": 2.977959,
+ "stt": "Strona za niecałe osiemset? Muszę to przemyśleć.",
+ "words": [
+  {
+   "w": "Strona",
+   "s": 0.12,
+   "e": 0.46
+  },
+  {
+   "w": "za",
+   "s": 0.52,
+   "e": 0.6
+  },
+  {
+   "w": "niecałe",
+   "s": 0.64,
+   "e": 1.02
+  },
+  {
+   "w": "osiemset?",
+   "s": 1.1,
+   "e": 1.58
+  },
+  {
+   "w": "Muszę",
+   "s": 1.9,
+   "e": 2.08
+  },
+  {
+   "w": "to",
+   "s": 2.12,
+   "e": 2.18
+  },
+  {
+   "w": "przemyśleć.",
+   "s": 2.22,
+   "e": 2.7
+  }
+ ]
+}

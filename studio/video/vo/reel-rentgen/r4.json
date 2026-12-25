@@ -1,0 +1,60 @@
+{
+ "key": "fdefa287e7",
+ "text": "Miasta nie ma nigdzie, więc skąd ma wiedzieć, gdzie działasz?",
+ "tight": 1,
+ "dur": 3.63102,
+ "end": 3.63102,
+ "stt": "Miasta nie ma nigdzie, więc skąd ma wiedzieć, gdzie działasz?",
+ "words": [
+  {
+   "w": "Miasta",
+   "s": 0.1,
+   "e": 0.52
+  },
+  {
+   "w": "nie",
+   "s": 0.56,
+   "e": 0.66
+  },
+  {
+   "w": "ma",
+   "s": 0.7,
+   "e": 0.78
+  },
+  {
+   "w": "nigdzie,",
+   "s": 0.82,
+   "e": 1.14
+  },
+  {
+   "w": "więc",
+   "s": 1.56,
+   "e": 1.78
+  },
+  {
+   "w": "skąd",
+   "s": 1.94,
+   "e": 2.16
+  },
+  {
+   "w": "ma",
+   "s": 2.2,
+   "e": 2.28
+  },
+  {
+   "w": "wiedzieć,",
+   "s": 2.32,
+   "e": 2.58
+  },
+  {
+   "w": "gdzie",
+   "s": 2.8,
+   "e": 2.96
+  },
+  {
+   "w": "działasz?",
+   "s": 3.0,
+   "e": 3.32
+  }
+ ]
+}

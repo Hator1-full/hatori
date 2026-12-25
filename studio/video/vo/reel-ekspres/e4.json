@@ -1,0 +1,55 @@
+{
+ "key": "e5ca1168c7",
+ "text": "Strona pokazuje cennik klientom, nawet w niedzielę o północy.",
+ "tight": 1,
+ "dur": 3.395918,
+ "end": 3.395918,
+ "stt": "Strona pokazuje cennik klientom nawet w niedzielę o północy.",
+ "words": [
+  {
+   "w": "Strona",
+   "s": 0.06,
+   "e": 0.32
+  },
+  {
+   "w": "pokazuje",
+   "s": 0.38,
+   "e": 0.78
+  },
+  {
+   "w": "cennik",
+   "s": 0.84,
+   "e": 1.24
+  },
+  {
+   "w": "klientom,",
+   "s": 1.28,
+   "e": 1.78
+  },
+  {
+   "w": "nawet",
+   "s": 1.9,
+   "e": 2.2
+  },
+  {
+   "w": "w",
+   "s": 2.24,
+   "e": 2.28
+  },
+  {
+   "w": "niedzielę",
+   "s": 2.32,
+   "e": 2.64
+  },
+  {
+   "w": "o",
+   "s": 2.66,
+   "e": 2.7
+  },
+  {
+   "w": "północy.",
+   "s": 2.78,
+   "e": 3.12
+  }
+ ]
+}

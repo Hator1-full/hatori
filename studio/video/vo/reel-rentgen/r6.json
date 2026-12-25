@@ -1,0 +1,60 @@
+{
+ "key": "788716243f",
+ "text": "Tytuł, opis zdjęcia, miasto i telefon są na swoim miejscu.",
+ "tight": 1,
+ "dur": 3.552653,
+ "end": 3.552653,
+ "stt": "Tytuł, opis zdjęcia, miasto i telefon są na swoim miejscu.",
+ "words": [
+  {
+   "w": "Tytuł,",
+   "s": 0.08,
+   "e": 0.36
+  },
+  {
+   "w": "opis",
+   "s": 0.56,
+   "e": 0.84
+  },
+  {
+   "w": "zdjęcia,",
+   "s": 0.9,
+   "e": 1.32
+  },
+  {
+   "w": "miasto",
+   "s": 1.42,
+   "e": 1.76
+  },
+  {
+   "w": "i",
+   "s": 1.8,
+   "e": 1.82
+  },
+  {
+   "w": "telefon",
+   "s": 1.9,
+   "e": 2.26
+  },
+  {
+   "w": "są",
+   "s": 2.46,
+   "e": 2.56
+  },
+  {
+   "w": "na",
+   "s": 2.6,
+   "e": 2.66
+  },
+  {
+   "w": "swoim",
+   "s": 2.72,
+   "e": 2.94
+  },
+  {
+   "w": "miejscu.",
+   "s": 3.0,
+   "e": 3.28
+  }
+ ]
+}

@@ -953,6 +953,67 @@
         "https://hator1-full.github.io/hatori/media/ig/st-klik.jpg"
       ],
       "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "n2-car-niszczarka",
+      "date": "2026-12-28",
+      "at": "2026-12-28T17:13",
+      "caption": "Te pięć zdań stoi na tysiącach stron i żadne nic nie mówi. Przed nowym rokiem można je spokojnie wrzucić do niszczarki.\n\nProsty sprawdzian: jeśli to samo zdanie pasuje do dentysty, tartaku i szkoły tańca, klient go nie zapamięta. Zamiast niego wpisz konkret: miejsce, cenę, termin albo gwarancję.\n\nZapisz i przejrzyj swoją stronę w wolnej chwili. Które z tych zdań masz u siebie?\n\nFirma dekarska w przykładach jest wymyślona.\n\n#stronainternetowa #copywriting #małafirma #tekstynastrone #szkico",
+      "type": "CAROUSEL",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-28_car_niszczarka_01.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-28_car_niszczarka_02.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-28_car_niszczarka_03.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-28_car_niszczarka_04.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-28_car_niszczarka_05.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-28_car_niszczarka_06.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/2026-12-28_car_niszczarka_07.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "st-przycisk",
+      "date": "2026-12-28",
+      "at": "2026-12-28T10:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-przycisk.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "st-favicon",
+      "date": "2026-12-28",
+      "at": "2026-12-28T15:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-favicon.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "reel-ekspres",
+      "date": "2026-12-28",
+      "at": "2026-12-28T12:13",
+      "caption": "Ekspres do firmy: trzy tysiące, decyzja w pięć minut. Strona za 799 zł: „muszę to przemyśleć”. I tak od stycznia do kwietnia.\n\nNie mamy nic do kawy, sami pijemy za dużo. Tylko że ekspres pracuje dla Ciebie i Kasi, a strona dla klientów. Pokazuje cennik w niedzielę o północy, kiedy Ty śpisz, a ktoś właśnie wybiera stolarza.\n\nCo u Was w firmie kupiono szybciej: ekspres czy stronę?\n\nWyślij to komuś, kto ma świetny ekspres i żadnej strony. Stolarnia w rolce jest wymyślona, cena ekspresu przykładowa.\n\n#stronainternetowa #małafirma #własnafirma #biznes #szkico",
+      "type": "REELS",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/reel-ekspres.mp4"
+      ],
+      "cover": "https://hator1-full.github.io/hatori/media/ig/reel-ekspres_cover.jpg",
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "reel-rentgen",
+      "date": "2026-12-28",
+      "at": "2026-12-28T20:13",
+      "caption": "Klient widzi ładne zdjęcie. Google widzi plik IMG_2043.jpg bez opisu, tytuł „Strona główna” i ani słowa o tym, w jakim mieście działasz.\n\nCztery rzeczy, które warto sprawdzić u siebie:\ntytuł strony (czym się zajmujesz i gdzie),\nopisy zdjęć,\nnazwa miasta w tekście,\ntelefon zapisany cyframi, a nie na obrazku.\n\nTo nie daje gwarancji pierwszego miejsca, nikt uczciwy jej nie da. Bez tego wyszukiwarka po prostu ma mało informacji o Twojej firmie.\n\nChcesz zobaczyć prześwietlenie swojej strony? Napisz do nas.\n\nFirma w rolce jest wymyślona.\n\n#stronainternetowa #seo #małafirma #pozycjonowanie #szkico",
+      "type": "REELS",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/reel-rentgen.mp4"
+      ],
+      "cover": "https://hator1-full.github.io/hatori/media/ig/reel-rentgen_cover.jpg",
+      "status": "READY_TO_PUBLISH"
     }
   ]
 }

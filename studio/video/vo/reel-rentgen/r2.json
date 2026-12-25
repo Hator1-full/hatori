@@ -1,0 +1,40 @@
+{
+ "key": "549e572cb8",
+ "text": "Tytuł to strona główna. Tylko czyja?",
+ "tight": 1,
+ "dur": 2.66449,
+ "end": 2.66449,
+ "stt": "Tytuł to „Strona główna”. Tylko czyja?",
+ "words": [
+  {
+   "w": "Tytuł",
+   "s": 0.08,
+   "e": 0.36
+  },
+  {
+   "w": "to",
+   "s": 0.44,
+   "e": 0.54
+  },
+  {
+   "w": "strona",
+   "s": 0.56,
+   "e": 0.88
+  },
+  {
+   "w": "główna.",
+   "s": 0.94,
+   "e": 1.3
+  },
+  {
+   "w": "Tylko",
+   "s": 1.58,
+   "e": 1.9
+  },
+  {
+   "w": "czyja?",
+   "s": 2.1,
+   "e": 2.38
+  }
+ ]
+}

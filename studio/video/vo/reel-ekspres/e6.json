@@ -1,0 +1,60 @@
+{
+ "key": "b03b618dc3",
+ "text": "Wyślij to komuś, kto ma świetny ekspres i żadnej strony.",
+ "tight": 1,
+ "dur": 3.474286,
+ "end": 3.474286,
+ "stt": "Wyślij to komuś, kto ma świetny ekspres i żadnej strony.",
+ "words": [
+  {
+   "w": "Wyślij",
+   "s": 0.12,
+   "e": 0.4
+  },
+  {
+   "w": "to",
+   "s": 0.44,
+   "e": 0.52
+  },
+  {
+   "w": "komuś,",
+   "s": 0.58,
+   "e": 0.88
+  },
+  {
+   "w": "kto",
+   "s": 0.94,
+   "e": 1.1
+  },
+  {
+   "w": "ma",
+   "s": 1.16,
+   "e": 1.26
+  },
+  {
+   "w": "świetny",
+   "s": 1.42,
+   "e": 1.74
+  },
+  {
+   "w": "ekspres",
+   "s": 1.84,
+   "e": 2.26
+  },
+  {
+   "w": "i",
+   "s": 2.38,
+   "e": 2.44
+  },
+  {
+   "w": "żadnej",
+   "s": 2.6,
+   "e": 2.88
+  },
+  {
+   "w": "strony.",
+   "s": 2.94,
+   "e": 3.2
+  }
+ ]
+}

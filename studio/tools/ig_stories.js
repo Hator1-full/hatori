@@ -89,6 +89,16 @@ const S = [
   ['st-klik', '2026-12-27', '15:13', 'd', `<p class="k">Test na dziś</p><h1>Ile kliknięć dzieli klienta od rozmowy z Tobą?</h1>
    <p class="t" style="top:830px">Otwórz swoją stronę na telefonie i licz, aż zacznie dzwonić.</p>
    <div class="row" style="top:1040px;height:130px"><span>1 kliknięcie</span><b>świetnie</b></div><div class="row" style="top:1170px;height:130px"><span>2 lub 3</span><b>da się skrócić</b></div><div class="row" style="top:1300px;height:130px"><span>Przepisujesz numer ręcznie</span><b class="r">napisz do nas</b></div>`],
+  ['st-przycisk', '2026-12-28', '10:13', 'l', `<p class="k">Zgadnij</p><h1>Pod formularzem są dwa przyciski. Który wybierasz?</h1>
+   <div style="position:absolute;left:96px;right:96px;top:800px;height:170px;border-radius:8px;background:#56585B;color:#FFF;font-size:56px;font-weight:600;line-height:170px;text-align:center">Wyślij</div>
+   <div style="position:absolute;left:96px;right:96px;top:1010px;height:170px;border-radius:8px;background:#B02E28;color:#FFF;font-size:56px;font-weight:600;line-height:170px;text-align:center">Zapytaj o&nbsp;termin</div>
+   <p class="t g" style="top:1270px">Odpisz jednym słowem. Jutro powiemy, który stawiamy i&nbsp;dlaczego.</p>`],
+  ['st-favicon', '2026-12-28', '15:13', 'd', `<p class="k">Co to jest?</p><h1>Mały obrazek obok nazwy strony na karcie.</h1>
+   <div style="position:absolute;left:96px;right:96px;top:760px;height:118px;border-radius:22px 22px 0 0;background:#2A2D30"></div>
+   <div style="position:absolute;left:120px;top:780px;width:390px;height:98px;border-radius:18px 18px 0 0;background:#F4F4F1;color:#111213;font-size:34px;font-weight:600;line-height:98px;padding-left:92px">Moja Firma<i style="position:absolute;left:26px;top:25px;width:48px;height:48px;border-radius:8px;background:#C2362F"></i></div>
+   <div style="position:absolute;left:530px;top:780px;width:400px;height:98px;color:#C6C9CC;font-size:34px;line-height:98px;padding-left:84px">Bez nazwy<i style="position:absolute;left:22px;top:27px;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 4px #8D9094"></i></div>
+   <p class="t" style="top:960px"><b>Favicon.</b> Po nim klient znajduje Twoją stronę wśród dziesięciu otwartych kart.</p>
+   <p class="t g" style="top:1250px">Szare kółko oznacza, że ktoś o&nbsp;nim zapomniał.</p>`],
 ];
 (async () => {
   const want = process.argv.slice(2), q = JSON.parse(fs.readFileSync(Q, 'utf8')), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });

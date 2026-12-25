@@ -1,0 +1,50 @@
+{
+ "key": "a564f45aed",
+ "text": "Kawa jest ważna, tylko nie odpisze na zapytanie.",
+ "tight": 1,
+ "dur": 2.821224,
+ "end": 2.821224,
+ "stt": "Kawa jest ważna, tylko nie odpisze na zapytanie.",
+ "words": [
+  {
+   "w": "Kawa",
+   "s": 0.08,
+   "e": 0.3
+  },
+  {
+   "w": "jest",
+   "s": 0.34,
+   "e": 0.5
+  },
+  {
+   "w": "ważna,",
+   "s": 0.56,
+   "e": 0.86
+  },
+  {
+   "w": "tylko",
+   "s": 1.16,
+   "e": 1.4
+  },
+  {
+   "w": "nie",
+   "s": 1.52,
+   "e": 1.6
+  },
+  {
+   "w": "odpisze",
+   "s": 1.64,
+   "e": 1.96
+  },
+  {
+   "w": "na",
+   "s": 2.0,
+   "e": 2.08
+  },
+  {
+   "w": "zapytanie.",
+   "s": 2.12,
+   "e": 2.54
+  }
+ ]
+}

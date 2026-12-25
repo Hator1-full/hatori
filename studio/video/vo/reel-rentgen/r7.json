@@ -1,0 +1,45 @@
+{
+ "key": "b07cf0c6ad",
+ "text": "Chcesz zobaczyć prześwietlenie swojej? Napisz do nas.",
+ "tight": 1,
+ "dur": 2.977959,
+ "end": 2.977959,
+ "stt": "Chcesz zobaczyć prześwietlenie swojej? Napisz do nas.",
+ "words": [
+  {
+   "w": "Chcesz",
+   "s": 0.08,
+   "e": 0.36
+  },
+  {
+   "w": "zobaczyć",
+   "s": 0.4,
+   "e": 0.78
+  },
+  {
+   "w": "prześwietlenie",
+   "s": 0.82,
+   "e": 1.32
+  },
+  {
+   "w": "swojej?",
+   "s": 1.38,
+   "e": 1.68
+  },
+  {
+   "w": "Napisz",
+   "s": 2.04,
+   "e": 2.32
+  },
+  {
+   "w": "do",
+   "s": 2.36,
+   "e": 2.42
+  },
+  {
+   "w": "nas.",
+   "s": 2.48,
+   "e": 2.66
+  }
+ ]
+}

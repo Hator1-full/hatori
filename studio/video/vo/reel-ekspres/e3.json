@@ -1,0 +1,50 @@
+{
+ "key": "239be64965",
+ "text": "Ekspres robi kawę Tobie i Kasi z biura.",
+ "tight": 1,
+ "dur": 2.612245,
+ "end": 2.612245,
+ "stt": "Ekspres robi kawę tobie i Kasi z biura.",
+ "words": [
+  {
+   "w": "Ekspres",
+   "s": 0.1,
+   "e": 0.48
+  },
+  {
+   "w": "robi",
+   "s": 0.54,
+   "e": 0.72
+  },
+  {
+   "w": "kawę",
+   "s": 0.8,
+   "e": 1.08
+  },
+  {
+   "w": "Tobie",
+   "s": 1.22,
+   "e": 1.56
+  },
+  {
+   "w": "i",
+   "s": 1.6,
+   "e": 1.66
+  },
+  {
+   "w": "Kasi",
+   "s": 1.74,
+   "e": 1.98
+  },
+  {
+   "w": "z",
+   "s": 2.04,
+   "e": 2.06
+  },
+  {
+   "w": "biura.",
+   "s": 2.1,
+   "e": 2.34
+  }
+ ]
+}

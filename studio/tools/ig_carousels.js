@@ -53,6 +53,11 @@ p.t{position:absolute;left:88px;right:88px;font-size:38px;line-height:1.3}
 .cal .f{position:absolute;inset:0;background:#C2362F;border-radius:3px;color:#FFF;font-weight:700;letter-spacing:-.05em;display:flex;align-items:center;justify-content:center;transform-origin:0 50%;box-shadow:0 14px 30px rgba(0,0,0,.35)}
 .old{color:#6B6D70;text-decoration:line-through;text-decoration-thickness:4px}`;
 
+// niszczarka: kartka z frazesem wchodzi od góry, dołem lecą paski
+const shred = (txt, k, dy = 50) => `<div style="position:absolute;left:0;top:${dy}px;width:1080px;height:840px">
+ <div style="position:absolute;left:190px;top:230px;width:700px;height:330px;background:#FFF;color:#111213;box-shadow:0 24px 60px rgba(0,0,0,.28);transform:rotate(${[-1.5, 1.2, -1.8, 1.6, -1, 1.4][k]}deg);padding:46px 50px;font-size:54px;line-height:1.14;font-weight:600">${txt}</div>
+ ${Array.from({ length: 23 }, (_, i) => `<div style="position:absolute;left:${206 + i * 29}px;top:600px;width:20px;height:${110 + (i * 37 + k * 53) % 95}px;background:${(i + k) % 4 ? '#FFF' : '#E3E3DF'};box-shadow:0 8px 14px rgba(0,0,0,.18);transform-origin:50% 0;transform:rotate(${((i * 13 + k * 7) % 9) - 4}deg)"></div>`).join('')}
+ <div style="position:absolute;left:130px;top:470px;width:820px;height:160px;border-radius:18px 18px 8px 8px;background:linear-gradient(#4A5054,#24282A);box-shadow:0 30px 60px rgba(0,0,0,.4)"><div style="position:absolute;left:44px;right:44px;top:20px;height:16px;border-radius:8px;background:#0B0C0D"></div><div style="position:absolute;right:48px;top:76px;width:104px;height:44px;border-radius:22px;background:#C2362F"></div><div style="position:absolute;left:48px;top:76px;font-size:32px;color:#C9CED1;font-weight:500">niszczarka</div></div></div>`;
 // ekran telefonu „strona bez numeru” przewinięty o y
 const site = (y, footHL) => `<div class="sc"><div class="in" style="transform:translateY(${-y}px)">
  <div class="bar" style="width:40%;margin-bottom:34px"></div><div class="hero"></div><div class="ttl"></div>
@@ -168,6 +173,27 @@ Sprawdź swoją stronę na telefonie. Wyślij komuś, kto chowa numer w stopce.
         <div class="timer" style="left:88px;top:560px;font-size:260px">0:0?</div>
         <p class="t" style="top:900px;font-size:40px">Wyślij komuś, kto chowa numer w&nbsp;stopce.</p>
         <p class="t g" style="top:1170px;font-size:32px">Bezpłatna konsultacja · link w&nbsp;bio</p>`],
+    ] },
+  niszczarka: { date: '2026-12-28', at: '2026-12-28T17:13',
+    caption: `Te pięć zdań stoi na tysiącach stron i żadne nic nie mówi. Przed nowym rokiem można je spokojnie wrzucić do niszczarki.
+
+Prosty sprawdzian: jeśli to samo zdanie pasuje do dentysty, tartaku i szkoły tańca, klient go nie zapamięta. Zamiast niego wpisz konkret: miejsce, cenę, termin albo gwarancję.
+
+Zapisz i przejrzyj swoją stronę w wolnej chwili. Które z tych zdań masz u siebie?
+
+Firma dekarska w przykładach jest wymyślona.
+
+#stronainternetowa #copywriting #małafirma #tekstynastrone #szkico`,
+    s: [
+      ['rd', `<h1 style="top:190px">5&nbsp;zdań ze strony<br>do niszczarki.</h1><p class="t" style="top:400px;font-size:38px">Zrób porządek przed Nowym Rokiem.</p>` + shred('„Jesteśmy liderem na&nbsp;rynku.”', 0, 330)],
+      ['l', shred(`„Jesteśmy liderem na&nbsp;rynku.”`, 1) + `<p class="t g" style="top:920px;font-size:36px">Zamiast tego:</p><h2 style="top:980px;font-size:66px;line-height:1.14">„Kryjemy dachy w&nbsp;Śremie i&nbsp;okolicy od 2011&nbsp;roku.”</h2>`],
+      ['d', shred(`„Indywidualne podejście do klienta.”`, 2) + `<p class="t g" style="top:920px;font-size:36px">Zamiast tego:</p><h2 style="top:980px;font-size:66px;line-height:1.14">„Najpierw przyjeżdżamy zmierzyć. Pomiar nic nie kosztuje.”</h2>`],
+      ['l', shred(`„Najwyższa jakość usług.”`, 3) + `<p class="t g" style="top:920px;font-size:36px">Zamiast tego:</p><h2 style="top:980px;font-size:66px;line-height:1.14">„Na każdy dach dajemy 5&nbsp;lat gwarancji na piśmie.”</h2>`],
+      ['d', shred(`„Konkurencyjne ceny.”`, 4) + `<p class="t g" style="top:920px;font-size:36px">Zamiast tego:</p><h2 style="top:980px;font-size:66px;line-height:1.14">„Czyszczenie rynien od 300&nbsp;zł. Cały cennik niżej.”</h2>`],
+      ['l', shred(`„Zapraszamy do współpracy.”`, 5) + `<p class="t g" style="top:920px;font-size:36px">Zamiast tego:</p><h2 style="top:980px;font-size:66px;line-height:1.14">„Zadzwoń do 17:00, termin podamy od razu.”</h2>`],
+      ['rd', `<h1 style="top:220px">Które z&nbsp;nich masz u&nbsp;siebie?</h1><p class="t" style="top:470px;font-size:42px">Napisz w&nbsp;komentarzu. Podpowiemy, co wpisać zamiast.</p>
+        <div class="ui" style="left:88px;right:88px;top:700px;font-size:38px;line-height:1.4"><b>Szybki test</b><br>Podmień nazwę firmy na nazwę konkurencji. Zdanie dalej pasuje? Do niszczarki.</div>
+        <p class="t g" style="top:1180px;font-size:32px">Firma dekarska w&nbsp;przykładach jest wymyślona.</p>`],
     ] },
 };
 

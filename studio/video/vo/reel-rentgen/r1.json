@@ -1,0 +1,60 @@
+{
+ "key": "2b51cf1a89",
+ "text": "Tak Twoją stronę widzi klient, a tak widzi ją Google.",
+ "tight": 1,
+ "dur": 3.343673,
+ "end": 3.343673,
+ "stt": "Tak twoją stronę widzi klient, a tak widzi ją Google.",
+ "words": [
+  {
+   "w": "Tak",
+   "s": 0.08,
+   "e": 0.26
+  },
+  {
+   "w": "Twoją",
+   "s": 0.34,
+   "e": 0.6
+  },
+  {
+   "w": "stronę",
+   "s": 0.7,
+   "e": 0.96
+  },
+  {
+   "w": "widzi",
+   "s": 1.0,
+   "e": 1.2
+  },
+  {
+   "w": "klient,",
+   "s": 1.24,
+   "e": 1.58
+  },
+  {
+   "w": "a",
+   "s": 1.88,
+   "e": 1.98
+  },
+  {
+   "w": "tak",
+   "s": 2.1,
+   "e": 2.3
+  },
+  {
+   "w": "widzi",
+   "s": 2.34,
+   "e": 2.54
+  },
+  {
+   "w": "ją",
+   "s": 2.58,
+   "e": 2.72
+  },
+  {
+   "w": "Google.",
+   "s": 2.78,
+   "e": 3.04
+  }
+ ]
+}

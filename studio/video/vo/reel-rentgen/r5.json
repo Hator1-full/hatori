@@ -1,0 +1,45 @@
+{
+ "key": "f889f705fc",
+ "text": "Dlatego każdą stronę prześwietlamy, zanim ją oddamy.",
+ "tight": 1,
+ "dur": 3.213061,
+ "end": 3.213061,
+ "stt": "Dlatego każdą stronę prześwietlamy, zanim ją oddamy.",
+ "words": [
+  {
+   "w": "Dlatego",
+   "s": 0.1,
+   "e": 0.42
+  },
+  {
+   "w": "każdą",
+   "s": 0.52,
+   "e": 0.86
+  },
+  {
+   "w": "stronę",
+   "s": 0.94,
+   "e": 1.18
+  },
+  {
+   "w": "prześwietlamy,",
+   "s": 1.22,
+   "e": 1.82
+  },
+  {
+   "w": "zanim",
+   "s": 2.1,
+   "e": 2.34
+  },
+  {
+   "w": "ją",
+   "s": 2.38,
+   "e": 2.56
+  },
+  {
+   "w": "oddamy.",
+   "s": 2.62,
+   "e": 2.94
+  }
+ ]
+}
