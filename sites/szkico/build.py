@@ -44,7 +44,7 @@ WORKS = [
 LOCAL_NAV = [('strony-internetowe-srem/', 'Firmy ze Śremu'), ('strony-internetowe-poznan/', 'Firmy z Poznania'), ('strony-dla-motoryzacji/', 'Motoryzacja')]
 if EN:
     LOCAL_NAV = LOCAL_NAV[2:]  # strony miast są tylko po polsku
-NAV = [('uslugi/', 'Usługi'), ('realizacje/', 'Realizacje'), ('studio/', 'Studio'), ('kontakt/', 'Kontakt')]
+NAV = [('uslugi/', 'Usługi'), ('uslugi/#strony', 'Cennik'), ('realizacje/', 'Realizacje'), ('studio/', 'Studio'), ('kontakt/', 'Kontakt')]
 ARROW = '<svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 EXT = '<span class="sr"> (otwiera się w nowej karcie)</span>'
 
@@ -186,7 +186,7 @@ INCLUDED = [
     ('Podstawy SEO', 'Tytuły, opisy, mapa strony, dane firmy dla Google, szybkie ładowanie.'),
     ('Cookies i RODO', 'Baner zgód, który naprawdę blokuje analitykę, i polityka prywatności.'),
     ('Samodzielne zmiany', 'Ceny, godziny i kontakt w jednym pliku lub panelu, z instrukcją.'),
-    ('Działający formularz', 'Zapytania trafiają na Twój e-mail albo WhatsApp, nie w próżnię.'),
+    ('Działający formularz', 'Zapytania trafiają na Twój e-mail albo WhatsApp.'),
     ('Domena', 'Rejestracja lub przeniesienie domeny w cenie strony.'),
 ]
 
@@ -213,9 +213,9 @@ def film(slug, title, desc, w, h, r=''):
 
 
 FILMS = {
-    'held-by-air': ('Held by Air', 'Spot samochodowy 3D. Nieoficjalny projekt koncepcyjny, niezwiązany z Porsche AG.', 1280, 720),
-    'bmw-hotel': ('BMW przed hotelem', 'Rolka samochodowa 3D. Nieoficjalny projekt, niezwiązany z BMW AG.', 720, 1280),
-    'bmw-zima': ('Od siatki do filmu', 'Ta sama scena w Blenderze i po renderze. Nieoficjalny projekt, niezwiązany z BMW AG.', 720, 1280),
+    'held-by-air': ('Held by Air', 'Spot samochodowy 3D.', 1280, 720),
+    'bmw-hotel': ('BMW przed hotelem', 'Rolka samochodowa 3D.', 720, 1280),
+    'bmw-zima': ('Od siatki do filmu', 'Ta sama scena w Blenderze i po renderze.', 720, 1280),
     'kula': ('Kto dziś odbiera telefony?', 'Rolka świąteczna 3D, projekt własny.', 720, 1280),
     'pusty-pokoj': ('Pusty pokój, urządzony', 'Pokój ze zdjęcia 360°, meble dodane w 3D. Projekt własny.', 720, 1280)}
 
@@ -223,7 +223,7 @@ FILMS = {
 def films(reels, r=''):
     """Porsche szeroko, obok pionowe rolki; na telefonie rolki przesuwa się palcem."""
     one = lambda s: film(s, *FILMS[s], r)
-    return f'<div class="films" style="--n:{len(reels)}">{one("held-by-air")}<div class="reels" tabindex="0" role="group" aria-label="Rolki">{"".join(map(one, reels))}</div></div>'
+    return f'<div class="films" style="--n:{len(reels)}">{one("held-by-air")}<div class="reels" tabindex="0" role="group" aria-label="Rolki">{"".join(map(one, reels))}</div></div><p class="meta films-note">Filmy z autami to nieoficjalne projekty własne, niezwiązane z Porsche AG ani BMW AG.</p>'
 
 
 def person(r='', more=True):
@@ -285,7 +285,7 @@ def home():
   {films(['bmw-hotel', 'bmw-zima', 'kula'])}
 </div></section>
 <section class="sec"><div class="wrap split">
-  <div><h2 class="h2 rv">Strony dla firm. <span class="tone">Od projektu po opiekę.</span></h2><a class="more rv" href="uslugi/#kalkulator">Policz cenę w kalkulatorze</a></div>
+  <div><h2 class="h2 rv">Strony dla firm.<br><span class="tone">Od projektu po opiekę.</span></h2><a class="more rv" href="uslugi/#kalkulator">Policz cenę w kalkulatorze</a></div>
   <div class="srows">{rows}</div>
 </div></section>
 {person()}'''
@@ -294,12 +294,12 @@ def home():
 
 def opt(group, val, label, cost, unit='', checked=False, kind='radio', note=None):
     c = ' checked' if checked else ''
-    em = note or ('—' if not cost else zl(cost) + unit)
+    em = note or zl(cost) + unit
     return f'<label class="opt"><input type="{kind}" name="{group}" value="{val}" data-cost="{cost}" data-unit="{unit}"{c}><span>{label}<em>{em}</em></span></label>'
 
 
 PACKS = [('landing', 'Landing page', 'Jedna strona pod jedną usługę lub kampanię reklamową.'),
-         ('wizytowka', 'Wizytówka', 'Oferta, cennik, godziny, kontakt z mapą. Do 3 sekcji.'),
+         ('wizytowka', 'Wizytówka', 'Oferta, cennik, godziny, kontakt z mapą. Do 3 sekcji.'),
          ('firmowa', 'Strona firmowa', 'Do 5 podstron: oferta, realizacje, o firmie, kontakt z formularzem.'),
          ('premium', 'Premium', 'Do 8 podstron, animacje, rozbudowane SEO i pomoc w tekstach.'),
          ('sklep', 'Sklep', 'Katalog produktów, koszyk, płatności, dostawy. Produkty dodajesz sam.')]
@@ -394,7 +394,7 @@ def realizacje():
     r = '../'
     cases = ''.join(f'''<article class="case rv">
   <a class="case-img" href="{href(next(u for s0, _, _, _, u in WORKS if s0 == s), r)}" target="_blank" rel="noopener">{shot(s, n, r)}{EXT}</a>
-  <div class="case-txt"><p class="meta">{w} · projekt koncepcyjny</p><h2 class="h2">{n}</h2>
+  <div class="case-txt"><h2 class="h2">{n}</h2><p class="meta">{w}, projekt koncepcyjny</p>
     <h3>Zadanie</h3><p>{z}</p><h3>Rozwiązanie</h3><p>{d}</p></div>
 </article>''' for s, n, w, z, d in CASES)
     rows = ''.join(f'''<a class="wrow rv" href="{href(u, r)}" target="_blank" rel="noopener"><span class="wrow-img"><img src="../../portfolio/{s}-d.webp" alt="" width="960" height="600" loading="lazy"></span><b>{n}</b><span>{w}</span><span class="meta">{pg}</span>{EXT}</a>''' for s, n, w, pg, u in WORKS)
@@ -413,13 +413,14 @@ def realizacje():
 
 
 def studio():
-    rules = [('Konkret zamiast przymiotników', 'Piszemy, co dostaniesz, kiedy i za ile. Bez „kompleksowych rozwiązań”.'),
-             ('Pokazujemy, nie obiecujemy', 'Nie gwarantujemy pozycji w Google z góry. Robimy to, co od nas zależy, i pokazujemy efekty.'),
+    rules = [('Zakres, termin i cena na piśmie', 'Przed startem piszemy, co dostaniesz, kiedy i za ile.'),
+             ('Uczciwie o Google', 'Nikt nie może zagwarantować pierwszego miejsca. Robimy to, co od nas zależy, i pokazujemy efekty.'),
              ('Strona, którą sam zmienisz', 'Ceny, godziny i zdjęcia zmieniasz bez programisty. Nie uzależniamy Cię od siebie.'),
-             ('Liczy się zapytanie', 'Każda strona prowadzi do telefonu, formularza albo rezerwacji. Ładny wygląd to środek, nie cel.')]
+             ('Liczy się zapytanie', 'Każda strona prowadzi do telefonu, formularza albo rezerwacji.'),
+             ('Własny projekt i prawdziwe treści', 'Nie sprzedajemy gotowego szablonu jako projektu na wyłączność i nie piszemy wymyślonych opinii ani statystyk.')]
     rr = ''.join(f'<div class="srow srow-static rv"><h3>{a}</h3><p>{b}</p></div>' for a, b in rules)
     steps = ''.join(f'<li class="rv"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p></li>' for a, b, c in STEPS)
-    body = pagehead('p952', 'Studio', 'Szkico.', 'Dobra firma często wygląda w internecie gorzej niż w rzeczywistości. Ustawiamy ten kadr na nowo, zaczynając od strony.') + f'''
+    body = pagehead('p952', 'Studio', 'Szkico.', 'Dobra firma często wygląda w internecie gorzej niż w rzeczywistości. Zmieniamy to, zaczynając od strony.') + f'''
 <section class="sec"><div class="wrap split">
   <h2 class="h2 rv">Po co jesteśmy</h2>
   <div class="prose rv"><p>Stara strona, która nie działa na telefonie, przypadkowe zdjęcia, cennik „na zapytanie”. Tak wygląda w sieci wiele firm, które w rzeczywistości pracują świetnie. Klient widzi jednak tylko to, co na ekranie.</p>
@@ -428,10 +429,8 @@ def studio():
 {person('../', more=False)}
 <section class="sec"><div class="wrap split"><h2 class="h2 rv">Zasady</h2><div class="srows">{rr}</div></div></section>
 <section class="sec sec-paper"><div class="wrap"><h2 class="h2 rv">Proces</h2><ol class="steps">{steps}</ol>
-  <p class="rv note">Od Ciebie potrzebujemy: dostępu do obecnej strony lub domeny, logo (jeśli jest), informacji o ofercie i cenach. Resztę przygotujemy razem.</p></div></section>
-<section class="sec sec-dark"><div class="wrap split"><h2 class="h2 rv">Czego nie robimy</h2>
-  <div class="prose rv"><p>Nie sprzedajemy gotowego szablonu jako projektu na wyłączność. Nie piszemy wymyślonych opinii ani statystyk. Nie obiecujemy pierwszego miejsca w Google w tydzień. Nie zostawiamy klienta z plikami, których nikt poza nami nie umie zmienić.</p></div></div></section>'''
-    return page('studio/', 'Studio Szkico: kim jesteśmy i jak pracujemy', 'Szkico projektuje i buduje strony internetowe dla firm. Zasady współpracy, proces krok po kroku i czego nie robimy.', body, photo='p952')
+  <p class="rv note">Od Ciebie potrzebujemy: dostępu do obecnej strony lub domeny, logo (jeśli jest), informacji o ofercie i cenach. Resztę przygotujemy razem.</p></div></section>'''
+    return page('studio/', 'Studio Szkico: kim jesteśmy i jak pracujemy', 'Szkico projektuje i buduje strony internetowe dla firm. Zasady współpracy, proces krok po kroku i osoba, która robi stronę.', body, photo='p952')
 
 
 def kontakt():

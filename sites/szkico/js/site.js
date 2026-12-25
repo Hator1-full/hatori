@@ -13,6 +13,7 @@
     const open = burger.getAttribute('aria-expanded') !== 'true';
     burger.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); hdr.classList.toggle('menu', open);
   });
+  nav.addEventListener('click', e => { if (e.target.closest('a') && nav.classList.contains('open')) burger.click(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) burger.click(); });
 
   // odsłanianie przy przewijaniu („ostrzenie”)
