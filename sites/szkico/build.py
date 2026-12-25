@@ -205,7 +205,7 @@ def works(slugs, r=''):
 
 def film(slug, title, desc, w, h, r=''):
     v = '?v=5' if slug == 'held-by-air' else ''  # nowa wersja pliku pod tą samą nazwą: zmienić numer, inaczej przeglądarka pokaże starą
-    return f'''<figure class="film{' film-v' if h > w else ''}"><div class="film-box"><video src="{r}video/{slug}.mp4{v}" poster="{r}img/new/{slug}.webp{v}" width="{w}" height="{h}" preload="none" playsinline></video><button type="button" class="play" aria-label="Odtwórz film: {title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button></div><figcaption><b>{title}</b><span>{desc}</span></figcaption></figure>'''
+    return f'''<figure class="film{' film-v' if h > w else ''}"><div class="film-box"><video poster="{r}img/new/{slug}.webp{v}" width="{w}" height="{h}" preload="none" playsinline><source src="{r}video/{slug}-m.mp4{v}" media="(max-width:860px)" type="video/mp4"><source src="{r}video/{slug}.mp4{v}" type="video/mp4"></video><button type="button" class="play" aria-label="Odtwórz film: {title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button></div><figcaption><b>{title}</b><span>{desc}</span></figcaption></figure>'''
 
 
 def films(r=''):

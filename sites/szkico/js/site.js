@@ -23,11 +23,15 @@
   const hero = $('.hero3d');
   if (hero) {
     const cv = $('#scene'), base = cv.dataset.base;
+    hero.style.setProperty('--tb', $('.hero-in').offsetHeight + 'px');
     const still = () => { hero.classList.add('still'); cv.remove(); const i = new Image(); i.className = 'hero-still'; i.alt = ''; i.src = base + (innerWidth < 861 ? 'still-m.webp' : 'still.webp'); $('.hero-pin').prepend(i); };
     const gl = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
     if (matchMedia('(prefers-reduced-motion:reduce)').matches || (navigator.connection || {}).saveData || !gl()) still();
     else {
-      const go = () => import(new URL('js/hero3d.js', ROOT)).then(m => m.start(hero, cv, base)).catch(still);
+      // moduł i tekstury pobierają się równolegle, scena rusza po załadowaniu strony
+      ['ok-bg', 'ok-ui', 'ok-sk-bg', 'ok-sk-ui', 'ok-m', 'znak'].forEach(n => { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = base + n + '.webp'; });
+      const mod = import(new URL('js/hero3d.js', ROOT)); mod.catch(() => {});
+      const go = () => mod.then(m => m.start(hero, cv, base)).catch(still);
       document.readyState === 'complete' ? go() : addEventListener('load', go);
     }
   }
