@@ -29,13 +29,15 @@ window.SZKICO = {
     landing: 1299, wizytowka: 1899, firmowa: 3499, premium: 4999, sklep: 5499,
     podstrona: 200, animacje: 300, seo: 400, tresci: 200,
     google: 499, opinie: 349, zapytania: 499,
-    opieka: 149, zmiany: 100
+    opieka: 149, zmiany: 100,
+    logo: 890, pokoj: 890, rolka: 1490, produkt: 1990, spot: 4900
   },
   // Ceny wersji angielskiej (/en/) w dolarach, dla klientów z zagranicy. Te same klucze.
   pricesEn: {
     landing: 450, wizytowka: 650, firmowa: 1200, premium: 1900, sklep: 2400,
     podstrona: 90, animacje: 150, seo: 200, tresci: 120,
     google: 190, opinie: 120, zapytania: 190,
-    opieka: 49, zmiany: 35
+    opieka: 49, zmiany: 35,
+    logo: 290, pokoj: 290, rolka: 490, produkt: 690, spot: 1700
   }
 };

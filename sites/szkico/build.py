@@ -174,11 +174,11 @@ def shot(slug, name, r):
 SERVICES = [
     ('strony', 'Nowa strona firmowa', 'Projekt od zera pod Twoją branżę: od jednej strony po osiem podstron. Bez gotowych szablonów.', price('landing')),
     ('redesign', 'Redesign starej strony', 'Nowy wygląd, szybkość i wersja na telefon. Zachowujemy adres i to, co działa w Google.', price('wizytowka')),
-    ('wideo', 'Wideo, animacja i 3D', 'Film na stronę główną, rolki, animowane logo i produkt w 3D.', 'wycena po rozmowie'),
     ('strony', 'Sklep internetowy', 'Katalog, koszyk, płatności i dostawy. Produkty i ceny dodajesz sam.', price('sklep')),
     ('dodatki', 'SEO i treści', 'Teksty, które odpowiadają na pytania klientów, i konfiguracja pod Google.', price('seo')),
     ('google', 'Więcej klientów z Google', 'Profil Firmy w Google, zestaw do zbierania opinii i automatyczny SMS lub e-mail po każdym zapytaniu.', price('zapytania')),
     ('dodatki', 'Opieka i zmiany', 'Aktualizacje, kopie zapasowe i drobne poprawki, gdy nie masz na nie czasu.', price('opieka', suffix='/mies.')),
+    ('wideo', 'Wideo i 3D', 'Film na stronę główną, rolki, animowane logo i produkt w 3D.', price('logo')),
 ]
 
 INCLUDED = [
@@ -213,11 +213,11 @@ def film(slug, title, desc, w, h, r=''):
 
 
 FILMS = {
-    'held-by-air': ('Held by Air', 'Spot samochodowy 3D.', 1280, 720),
-    'bmw-hotel': ('BMW przed hotelem', 'Rolka samochodowa 3D.', 720, 1280),
-    'bmw-zima': ('Od siatki do filmu', 'Ta sama scena w Blenderze i po renderze.', 720, 1280),
-    'kula': ('Kto dziś odbiera telefony?', 'Rolka świąteczna 3D, projekt własny.', 720, 1280),
-    'pusty-pokoj': ('Pusty pokój, urządzony', 'Pokój ze zdjęcia 360°, meble dodane w 3D. Projekt własny.', 720, 1280)}
+    'held-by-air': ('Held by Air', f'Spot reklamowy 3D, od {zl(P["spot"])}', 1280, 720),
+    'bmw-hotel': ('BMW przed hotelem', f'Rolka 3D, od {zl(P["rolka"])}', 720, 1280),
+    'bmw-zima': ('Od siatki do filmu', f'Rolka 3D ze sceną z Blendera, od {zl(P["rolka"])}', 720, 1280),
+    'kula': ('Kto dziś odbiera telefony?', f'Rolka 3D na święta, od {zl(P["rolka"])}', 720, 1280),
+    'pusty-pokoj': ('Pusty pokój, urządzony', f'Pokój w 3D ze zdjęcia, od {zl(P["pokoj"])}', 720, 1280)}
 
 
 def films(reels, r=''):
@@ -270,7 +270,7 @@ def home():
       <p class="lead rv">Projektujemy i budujemy strony internetowe dla firm. Robimy do nich też wideo, animacje i 3D.</p>
       <div class="btns rv"><a class="btn btn-light" href="kontakt/?temat=konsultacja">Bezpłatna konsultacja {ARROW}</a><a class="btn btn-line" href="realizacje/">Zobacz realizacje</a></div>
       <a class="hero-vid rv" href="#wideo"><span><img src="img/new/held-by-air.webp?v=5" alt="" width="1280" height="720"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>Zobacz wideo i 3D</a>
-      <p class="hero-fact rv">Strona {price('landing')}, domena w cenie.</p>
+      <p class="hero-fact rv">Strona {price('landing')}, rolka 3D {price('rolka')}.</p>
     </div>
   </div>
 </section>
@@ -283,6 +283,7 @@ def home():
 <section class="sec sec-dark sec-next" id="wideo"><div class="wrap">
   <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Spot na stronę główną, rolka na Instagram albo produkt w 3D. W tym samym stylu co strona.</p></div>
   {films(['bmw-hotel', 'bmw-zima', 'kula'])}
+  <a class="btn btn-line films-cta" href="uslugi/#wideo">Cennik wideo i 3D</a>
 </div></section>
 <section class="sec"><div class="wrap split">
   <div><h2 class="h2 rv">Strony dla firm.<br><span class="tone">Od projektu po opiekę.</span></h2><a class="more rv" href="uslugi/#kalkulator">Policz cenę w kalkulatorze</a></div>
@@ -311,6 +312,15 @@ GOOGLE = [('Profil Firmy w Google', 'Zakładamy lub porządkujemy wizytówkę w 
 GKEYS = ['google', 'opinie', 'zapytania']
 
 
+VIDEO = [
+    ('logo', 'Animowane logo', 'Do 8 sekund, na początek filmu, stronę i rolki. Zwykle 3–5 dni.'),
+    ('pokoj', 'Pokój w 3D', 'Pusty pokój ze zdjęcia, urządzony i pokazany w ruchu. Zwykle do tygodnia.'),
+    ('rolka', 'Rolka 3D', 'Do 20 sekund, w pionie, na Instagram i TikTok. Zwykle 1–2 tygodnie.'),
+    ('produkt', 'Produkt w 3D', 'Do 20 sekund: mebel, opakowanie lub urządzenie z każdej strony. Zwykle 2 tygodnie.'),
+    ('spot', 'Spot reklamowy 3D', 'Do 30 sekund, kilka scen i własna historia. Zwykle 3–4 tygodnie.'),
+]
+
+
 def uslugi():
     srows = ''.join(f'<div class="prow"><b>{n}</b><span>{d}</span>{price(k, "od " if k == "sklep" else "")}</div>' for k, n, d in PACKS)
     adds = [('Dodatkowa podstrona', 'Np. osobna strona dla każdej usługi.', price('podstrona', '')),
@@ -323,7 +333,8 @@ def uslugi():
     grows = ''.join(f'<div class="prow"><b>{a}</b><span>{b}</span>{c}</div>' for a, b, c in GOOGLE)
     gopts = ''.join(opt('g', a, a, P[k], kind='checkbox') for (a, _, _), k in zip(GOOGLE, GKEYS))
     packs = ''.join(opt('s', n, n + (' (od)' if k == 'sklep' else ''), P[k], checked=(k == 'firmowa')) for k, n, _ in PACKS)
-    inc = ''.join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>' for a, b in INCLUDED)
+    inc = ''.join(f'<details><summary>{a}</summary><p>{b}</p></details>' for a, b in INCLUDED)
+    vrows = ''.join(f'<div class="prow"><b>{n}</b><span>{d}</span>{price(k)}</div>' for k, n, d in VIDEO)
     calc = f'''<section class="sec sec-paper" id="kalkulator">
   <div class="wrap calc">
     <div><h2 class="h2 rv">Kalkulator <span class="tone">ceny strony</span></h2>
@@ -344,7 +355,9 @@ def uslugi():
     </form>
   </div>
 </section>'''
-    body = pagehead('p618', 'Strony', 'i ceny.', 'Stała cena przed startem. Domena w cenie. Każda strona działa na telefonie i ma podstawy SEO.') + f'''
+    body = pagehead('p618', 'Usługi', 'i ceny.', 'Strona internetowa, dodatki do niej oraz wideo i 3D. Cenę ustalamy przed startem.') + f'''
+<nav class="tabs" aria-label="Rodzaj usługi"><div class="wrap"><a href="#strony" aria-current="true">Strony</a><a href="#dodatki">Dodatki</a><a href="#wideo">Wideo i 3D</a></div></nav>
+<div class="panel on">
 <section class="sec" id="strony"><div class="wrap split">
   <div><h2 class="h2 rv">Pakiety</h2><p class="rv">Projekt od zera pod Twoją branżę, bez gotowych szablonów. Nie wiesz, który pakiet wybrać? Zacznij od bezpłatnej konsultacji, podpowiemy.</p></div>
   <div class="prows rv">{srows}</div>
@@ -354,19 +367,10 @@ def uslugi():
   <div class="prose rv"><p>Zachowujemy adres strony i domenę, przenosimy treści, które się sprawdzają, i ustawiamy przekierowania, żeby nie stracić pozycji w Google. Zmieniamy wygląd, szybkość, wersję na telefon i drogę klienta do kontaktu.</p><p>Redesign kosztuje {price('wizytowka')}. Przy większej stronie cena jest taka jak pakietu o tej samej liczbie podstron. Na bezpłatnej konsultacji powiemy, co w obecnej stronie zmienić.</p></div>
 </div></section>
 {BEFORE_AFTER.replace('{r}', '../')}
-<section class="sec sec-dark" id="wideo"><div class="wrap">
-  <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Film na stronę główną, rolki do social mediów, animowane logo, produkt w 3D. Cenę podajemy po krótkiej rozmowie, przed startem.</p></div>
-  {films(['bmw-hotel', 'kula', 'pusty-pokoj'], '../')}
+<section class="sec" id="w-cenie"><div class="wrap split">
+  <h2 class="h2 rv">W każdej stronie <span class="tone">bez dopłat.</span></h2>
+  <div class="faq rv">{inc}</div>
 </div></section>
-<section class="sec" id="dodatki"><div class="wrap split">
-  <div><h2 class="h2 rv">Dodatki</h2><p class="rv">Dobierasz tylko to, czego potrzebujesz. Wszystko wpisujemy do wyceny przed startem.</p></div>
-  <div class="prows rv">{arows}</div>
-</div></section>
-<section class="sec sec-paper" id="google"><div class="wrap split">
-  <div><h2 class="h2 rv">Więcej klientów <span class="tone">z Google</span></h2><p class="rv">Klient najpierw szuka firmy w Mapach Google i patrzy na opinie. Dopiero potem wchodzi na stronę albo dzwoni. Te trzy rzeczy można zamówić razem ze stroną albo osobno.</p></div>
-  <div class="prows rv">{grows}</div>
-</div></section>
-<section class="sec" id="w-cenie"><div class="wrap"><h2 class="h2 rv">W każdej stronie <span class="tone">bez dopłat.</span></h2><ul class="inc">{inc}</ul></div></section>
 {calc}
 <section class="sec"><div class="wrap split">
   <h2 class="h2 rv">Pytania</h2>
@@ -378,9 +382,40 @@ def uslugi():
     <details><summary>Czy muszę mieć zdjęcia i teksty?</summary><p>Nie. Na start możemy użyć licencjonowanych zdjęć, a teksty napisać za Ciebie (dodatek „Treści”).</p></details>
     <details><summary>Jak wygląda płatność?</summary><p>50% zaliczki na start, reszta po akceptacji projektu i przed publikacją. Opieka płatna z góry za miesiąc.</p></details>
   </div>
-</div></section>'''
+</div></section>
+</div>
+<div class="panel">
+<section class="sec" id="dodatki"><div class="wrap split">
+  <div><h2 class="h2 rv">Dodatki</h2><p class="rv">Dobierasz tylko to, czego potrzebujesz. Wszystko wpisujemy do wyceny przed startem.</p></div>
+  <div class="prows rv">{arows}</div>
+</div></section>
+<section class="sec sec-paper" id="google"><div class="wrap split">
+  <div><h2 class="h2 rv">Więcej klientów <span class="tone">z Google</span></h2><p class="rv">Klient najpierw szuka firmy w Mapach Google i patrzy na opinie. Dopiero potem wchodzi na stronę albo dzwoni. Te trzy rzeczy można zamówić razem ze stroną albo osobno.</p></div>
+  <div class="prows rv">{grows}</div>
+</div></section>
+</div>
+<div class="panel">
+<section class="sec" id="wideo"><div class="wrap split">
+  <div><h2 class="h2 rv">Wideo i 3D</h2><p class="rv">Scenę, światło i ruch kamery robimy w komputerze, więc nie potrzebujesz planu zdjęciowego. W cenie: scenariusz, muzyka i dwie rundy poprawek.</p><a class="btn btn-solid rv" href="../kontakt/">Zapytaj o wideo</a></div>
+  <div class="prows rv">{vrows}</div>
+</div></section>
+<section class="sec sec-dark"><div class="wrap">
+  <div class="sec-head"><h2 class="h2 rv">Przykłady z ceną</h2><p class="rv">Pod każdym filmem jest rodzaj i cena startowa podobnego zlecenia.</p></div>
+  {films(['bmw-hotel', 'kula', 'pusty-pokoj'], '../')}
+</div></section>
+<section class="sec"><div class="wrap split">
+  <h2 class="h2 rv">Pytania o wideo</h2>
+  <div class="faq rv">
+    <details><summary>Od czego zależy cena?</summary><p>Od długości, liczby scen i tego, czy trzeba zbudować model od zera. Jeśli masz model 3D od producenta lub projektanta, wychodzi taniej. Dokładną kwotę podajemy przed startem.</p></details>
+    <details><summary>Co muszę przygotować?</summary><p>Zdjęcia i wymiary produktu, plik z logo albo zdjęcia pokoju. Jeśli czegoś brakuje, powiemy, co i jak sfotografować.</p></details>
+    <details><summary>Od kiedy liczy się termin?</summary><p>Od dnia, gdy mamy materiały i zaliczkę. Najpierw pokazujemy nieruchome kadry, a po Twojej akceptacji robimy ruch.</p></details>
+    <details><summary>W jakim formacie dostanę film?</summary><p>W pionie na Instagram i TikTok albo w poziomie na stronę i YouTube. Drugi format wyceniamy razem z pierwszym.</p></details>
+    <details><summary>Jak wygląda płatność za wideo?</summary><p>50% zaliczki na start, reszta po akceptacji filmu i przed wysłaniem gotowego pliku.</p></details>
+  </div>
+</div></section>
+</div>'''
 
-    return page('uslugi/', 'Strony internetowe: pakiety i ceny | Szkico', f'Landing od {P["landing"]} zł, wizytówka {P["wizytowka"]} zł, strona firmowa {P["firmowa"]} zł, sklep od {P["sklep"]} zł. Redesign, dodatki i kalkulator ceny.', body, photo='p618')
+    return page('uslugi/', 'Strony, dodatki, wideo 3D: ceny | Szkico', f'Landing od {P["landing"]} zł, wizytówka {P["wizytowka"]} zł, strona firmowa {P["firmowa"]} zł, sklep od {P["sklep"]} zł. Rolka 3D od {P["rolka"]} zł. Kalkulator ceny.', body, photo='p618')
 
 
 CASES = [
@@ -447,7 +482,7 @@ def kontakt():
     <div class="f2"><label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email"></label><label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel"></label></div>
     <p class="hint" id="contact-hint">Podaj e-mail lub telefon, jak wolisz.</p>
     <fieldset class="chips"><legend>Czego potrzebujesz?</legend>
-      <label><input type="checkbox" name="temat" value="konsultacja"> Bezpłatna konsultacja</label><label><input type="checkbox" name="temat" value="nowa strona"> Nowa strona</label><label><input type="checkbox" name="temat" value="redesign"> Redesign</label><label><input type="checkbox" name="temat" value="sklep"> Sklep</label><label><input type="checkbox" name="temat" value="opieka"> Opieka i zmiany</label>
+      <label><input type="checkbox" name="temat" value="konsultacja"> Bezpłatna konsultacja</label><label><input type="checkbox" name="temat" value="nowa strona"> Nowa strona</label><label><input type="checkbox" name="temat" value="redesign"> Redesign</label><label><input type="checkbox" name="temat" value="sklep"> Sklep</label><label><input type="checkbox" name="temat" value="wideo"> Wideo i 3D</label><label><input type="checkbox" name="temat" value="opieka"> Opieka i zmiany</label>
     </fieldset>
     <label><span>Adres obecnej strony <span class="opt-l">(opcjonalnie)</span></span><input name="link" inputmode="url" placeholder="np. mojafirma.pl"></label>
     <label>Wiadomość<textarea name="wiadomosc" rows="5"></textarea></label>
@@ -504,7 +539,7 @@ def locals_():
          'W wypożyczalni liczy się wolny termin, a w komisie aktualna oferta. Każdy z tych projektów ma inną główną funkcję, bo klient przychodzi po coś innego.'],
         'Funkcje, które warto mieć', [('Cennik według auta', 'Przełącznik wielkości samochodu zamiast tabeli z dziesięcioma wyjątkami.', 'w stronie firmowej'),
          ('Kalendarz rezerwacji', 'Wolne dni i formularz, który liczy dopłaty za odbiór lub dostawę.', 'wycena po rozmowie'),
-         ('Film o aucie', 'Spot lub rolka: od prostego montażu po samochód w 3D.', 'wycena po rozmowie')],
+         ('Film o aucie', 'Rolka lub spot z samochodem w 3D.', price('rolka'))],
         ['oktan', 'polysk-detailing', 'komis-auto'], 'Trzy firmy, trzy różne zadania',
         [('Czy sam dodam nowe auto do oferty?', 'Tak. Listę samochodów trzymamy w jednym pliku lub prostym panelu i dostajesz do niego krótką instrukcję.'),
          ('Czy potrzebuję profesjonalnych zdjęć?', 'Na start wystarczą dobre zdjęcia z telefonu przy dziennym świetle. Podpowiemy, jak je zrobić, a film możemy przygotować osobno.'),

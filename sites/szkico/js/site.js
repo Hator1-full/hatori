@@ -16,6 +16,19 @@
   nav.addEventListener('click', e => { if (e.target.closest('a') && nav.classList.contains('open')) burger.click(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) burger.click(); });
 
+  // zakładki na stronie usług: adres z # otwiera właściwą część, bez JS widać wszystkie
+  const tabs = $$('.tabs a');
+  if (tabs.length) {
+    const show = () => {
+      const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), p = el && el.closest('.panel');
+      if (!p) return;
+      $$('.panel').forEach(x => { x.classList.toggle('on', x === p); if (x !== p) $$('video', x).forEach(v => v.pause()); });
+      tabs.forEach(a => p.querySelector(a.hash) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      el.scrollIntoView({ behavior: 'instant' });
+    };
+    addEventListener('hashchange', show); show();
+  }
+
   // odsłanianie przy przewijaniu („ostrzenie”)
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
