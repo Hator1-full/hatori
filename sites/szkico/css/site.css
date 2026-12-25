@@ -310,7 +310,6 @@ h3{font-weight:560;font-size:21px;line-height:1.25}
 
 .meta,.facts dd,.srow-p,.prow [data-price],.opt em{font-variant-numeric:tabular-nums;letter-spacing:0}
 .hero-h .tone{white-space:nowrap}
-.wa{margin-top:22px}
 .nw{white-space:nowrap}
 
 
@@ -416,7 +415,8 @@ h3{font-weight:560;font-size:21px;line-height:1.25}
 .panel:not(.on){display:none}
 @media (scripting:none){.panel:not(.on){display:block}}
 .panel [id]{scroll-margin-top:52px}
-.split .btn{margin-top:28px}
+.split .btn,.split .btns{margin-top:28px}
+.split .btns .btn{margin-top:0}
 
 /* strona główna: jedna realizacja obok opisu */
 .one{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,5vw,80px);align-items:center}

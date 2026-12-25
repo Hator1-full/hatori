@@ -475,7 +475,7 @@ def kontakt():
     <p>Po wiadomości umawiamy 20-minutową rozmowę. Konsultacja jest bezpłatna i do niczego nie zobowiązuje: po niej dostajesz propozycję zakresu i stałą cenę.</p>
     <p class="cinfo"><span class="meta">E-mail</span><a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a></p>
     <p class="cinfo" data-contact-wrap="phone" hidden><span class="meta">Telefon</span><span data-contact="phone"></span></p>
-    <a class="btn btn-line btn-line-dark wa" href="{WA}" target="_blank" rel="noopener">Napisz na WhatsApp</a>
+    <div class="btns"><a class="btn btn-line btn-line-dark" href="{WA}" target="_blank" rel="noopener">Napisz na WhatsApp</a><a class="btn btn-line btn-line-dark" data-contact="instagram" href="#" hidden>Instagram</a></div>
   </div>
   <form class="form rv" id="lead" novalidate>
     <div class="f2"><label>Imię<input name="imie" autocomplete="given-name" required></label><label>Firma<input name="firma" autocomplete="organization"></label></div>
