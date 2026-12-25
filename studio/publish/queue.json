@@ -209,7 +209,8 @@
       ],
       "status": "PUBLISHED",
       "ig_media_id": "17911921401607203",
-      "published_at": "2026-12-18T17:13+01:00"
+      "published_at": "2026-12-18T17:13+01:00",
+      "media_removed": true
     },
     {
       "id": "w2-post-cennik",
@@ -823,7 +824,9 @@
         "https://hator1-full.github.io/hatori/media/ig/2026-12-25_car_okienka_06.jpg",
         "https://hator1-full.github.io/hatori/media/ig/2026-12-25_car_okienka_07.jpg"
       ],
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18367990795217859",
+      "published_at": "2026-12-25T17:13+01:00"
     },
     {
       "id": "st-swieta",
