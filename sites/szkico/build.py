@@ -13,7 +13,7 @@ import en  # noqa: E402
 BASE = 'https://hator1-full.github.io/hatori/szkico/'
 CFG = (HERE / 'data/config.js').read_text(encoding='utf-8')
 EN = sys.argv[1:] == ['en']  # drugi przebieg: wersja angielska z własnym cennikiem (pricesEn, w dolarach)
-EN_PUBLIC = False  # decyzja właściciela 24.12.2026: /en/ tylko z linku (bez przełącznika, mapy strony i Google), bo ceny są inne niż w zł
+EN_PUBLIC = True  # decyzja właściciela 25.12.2026: przełącznik PL/EN w nagłówku na telefonie i komputerze (wcześniej /en/ było tylko z linku)
 P = {k: int(v) for k, v in re.findall(r'(\w+):\s*(\d+)\s*[,\n]', CFG.split('pricesEn:' if EN else 'prices:')[1].split('}')[0])}
 DEMO = 'demo: true' in CFG
 EMAIL = re.search(r"email:\s*'([^']*)'", CFG)[1]
@@ -50,11 +50,15 @@ EXT = '<span class="sr"> (otwiera się w nowej karcie)</span>'
 
 
 def langs(cur, pl, en_):
-    """Przełącznik języka: adresy względem bieżącej strony."""
+    """Jeden przycisk do drugiej wersji językowej: adres względem bieżącej strony."""
     if not EN_PUBLIC:
         return ''
-    a = lambda code, name, h: f'<a data-lang href="{h}" lang="{code}" hreflang="{code}" aria-label="{name}"{" aria-current=true" if code == cur else ""}>{code.upper()}</a>'
-    return f'<div class="langs">{a("pl", "Polski", pl)}{a("en", "English", en_)}</div>'
+    code, name, h = ('en', 'English', en_) if cur == 'pl' else ('pl', 'Polski', pl)
+    return f'<a class="lang" data-lang href="{h}" lang="{code}" hreflang="{code}" aria-label="{code.upper()}: {name}">{code.upper()}</a>'
+
+
+CREDITS = [('held-by-air', 'Dźwięk silnika w „Held by Air”: Mr.Alexandre, „Porsche 992 - engine and exhaust sound”, CC BY 3.0, zmieniony.'),
+           ('bmw-hotel', 'Dźwięk silnika w „BMW przed hotelem”: FiExhaust, MEC DESIGN, MOVE Automotive (YouTube, CC BY), zmieniony. Fasada hotelu na podstawie zdjęcia: Jakob Signer, CC BY 3.0.')]
 
 
 def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
@@ -68,7 +72,7 @@ def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
         'priceRange': f'od {P["landing"]} zł',
     }
     pre = f'<link rel="preload" href="{r}img/{photo}-m.webp" as="image" media="(max-width:800px)"><link rel="preload" href="{r}img/{photo}.webp" as="image" media="(min-width:801px)">' if photo else ''
-    credit = ' Dźwięk silnika w „Held by Air”: Mr.Alexandre, „Porsche 992 - engine and exhaust sound”, CC BY 3.0, zmieniony.' if '/held-by-air.mp4' in body or 'video/held-by-air' in body else ''
+    credit = ''.join(f'<span class="meta">{t}</span>' for k, t in CREDITS if f'video/{k}.mp4' in body)
     other = en.PAGES.get(path)
     alt = f'<link rel="alternate" hreflang="pl" href="{url}"><link rel="alternate" hreflang="en" href="{BASE + other}"><link rel="alternate" hreflang="x-default" href="{BASE + other}">' if EN_PUBLIC and other and path != '404/' else ''
     html = f'''<!doctype html>
@@ -112,7 +116,7 @@ def page(path, title, desc, body, photo=None, dark_top=True, area='PL'):
     <div><p class="meta">Kontakt</p><a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a><span data-contact="phone"></span><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a data-contact="instagram" href="#" hidden>Instagram</a><span data-contact="hours"></span></div>
     <div><p class="meta">Informacje</p><a href="{r}polityka-prywatnosci/">Polityka prywatności</a><button type="button" class="linkbtn" data-cookie-settings>Ustawienia cookies</button></div>
   </div>
-  <div class="wrap ftr-low"><span>© 2026 Szkico</span><span class="meta">Zdjęcia: Unsplash (licencja Unsplash). Projekty w realizacjach są koncepcyjne.{credit}</span></div>
+  <div class="wrap ftr-low"><span>© 2026 Szkico</span><span class="meta">Zdjęcia: Unsplash (licencja Unsplash). Projekty w realizacjach są koncepcyjne.</span>{credit}</div>
 </footer>
 <div class="cookie" id="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-t" hidden>
   <p id="cookie-t"><b>Pliki cookies.</b> Analityczne i marketingowe włączymy tylko za Twoją zgodą. <a href="{r}polityka-prywatnosci/">Szczegóły</a></p>
@@ -208,10 +212,18 @@ def film(slug, title, desc, w, h, r=''):
     return f'''<figure class="film{' film-v' if h > w else ''}"><div class="film-box"><video poster="{r}img/new/{slug}.webp{v}" width="{w}" height="{h}" preload="none" playsinline><source src="{r}video/{slug}-m.mp4{v}" media="(max-width:860px)" type="video/mp4"><source src="{r}video/{slug}.mp4{v}" type="video/mp4"></video><button type="button" class="play" aria-label="Odtwórz film: {title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button></div><figcaption><b>{title}</b><span>{desc}</span></figcaption></figure>'''
 
 
-def films(r=''):
-    return ('<div class="films">' + film('held-by-air', 'Held by Air', 'Spot samochodowy 3D. Nieoficjalny projekt koncepcyjny, niezwiązany z Porsche AG.', 1280, 720, r)
-            + film('kula', 'Kto dziś odbiera telefony?', 'Rolka świąteczna 3D, projekt własny.', 720, 1280, r)
-            + film('pusty-pokoj', 'Pusty pokój, urządzony', 'Pokój ze zdjęcia 360°, meble dodane w 3D. Projekt własny.', 720, 1280, r) + '</div>')
+FILMS = {
+    'held-by-air': ('Held by Air', 'Spot samochodowy 3D. Nieoficjalny projekt koncepcyjny, niezwiązany z Porsche AG.', 1280, 720),
+    'bmw-hotel': ('BMW przed hotelem', 'Rolka samochodowa 3D. Nieoficjalny projekt, niezwiązany z BMW AG.', 720, 1280),
+    'bmw-zima': ('Od siatki do filmu', 'Ta sama scena w Blenderze i po renderze. Nieoficjalny projekt, niezwiązany z BMW AG.', 720, 1280),
+    'kula': ('Kto dziś odbiera telefony?', 'Rolka świąteczna 3D, projekt własny.', 720, 1280),
+    'pusty-pokoj': ('Pusty pokój, urządzony', 'Pokój ze zdjęcia 360°, meble dodane w 3D. Projekt własny.', 720, 1280)}
+
+
+def films(reels, r=''):
+    """Porsche szeroko, obok pionowe rolki; na telefonie rolki przesuwa się palcem."""
+    one = lambda s: film(s, *FILMS[s], r)
+    return f'<div class="films" style="--n:{len(reels)}">{one("held-by-air")}<div class="reels" tabindex="0" role="group" aria-label="Rolki">{"".join(map(one, reels))}</div></div>'
 
 
 def person(r='', more=True):
@@ -244,12 +256,11 @@ BEFORE_AFTER = '''<section class="sec sec-paper" id="przed-po"><div class="wrap"
     <div class="ba-old"><img src="{r}img/new/przed.webp" alt="Przed zmianą: przestarzała strona z drobnym tekstem i bez cennika" width="1440" height="900" loading="lazy"></div>
     <span class="ba-tag ba-l">Przed</span><span class="ba-tag ba-r">Po</span><i class="ba-bar"></i>
     <input type="range" min="0" max="100" value="42" aria-label="Porównaj starą i nową stronę"></div>
-  <a class="more" href="{r}uslugi/#redesign">Jak wygląda redesign i ile kosztuje</a>
 </div></section>'''
 
 
 def home():
-    rows = ''.join(f'''<a class="srow rv" href="uslugi/#{i}"><h3>{t}</h3><p>{d}</p><span class="srow-p">{p}</span></a>''' for i, t, d, p in SERVICES if t != 'SEO i treści')  # SEO jest w dodatkach
+    rows = ''.join(f'''<a class="srow rv" href="uslugi/#{i}"><h3>{t}</h3><span class="srow-p">{p}</span></a>''' for i, t, d, p in SERVICES if t != 'SEO i treści')  # SEO jest w dodatkach
     body = f'''<section class="hero hero3d" id="hero">
   <div class="hero-pin">
     <canvas id="scene" aria-hidden="true" data-base="img/3d/"></canvas><i class="hero-shade"></i>
@@ -263,26 +274,21 @@ def home():
     </div>
   </div>
 </section>
-<section class="sec sec-dark">
-  <div class="wrap">
-    <div class="sec-head"><h2 class="h2 rv">Wybrane realizacje</h2><p class="rv">Projekty koncepcyjne dla prawdziwych branż. Każdy otwiera się jako działająca strona.</p></div>
-    {works(['zlota-godzina', 'oktan', 'polysk-detailing'])}
-    <a class="btn btn-line rv" href="realizacje/">Wszystkie realizacje (10)</a>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap split">
-    <h2 class="h2 rv">Strony dla firm. <span class="tone">Od projektu po opiekę.</span></h2>
-    <div class="srows">{rows}</div>
-  </div>
-</section>
-{BEFORE_AFTER.replace('{r}', '')}
-<section class="sec sec-dark" id="wideo"><div class="wrap">
-  <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Spot na stronę główną, rolka na Instagram albo produkt w 3D. W tym samym stylu co strona.</p></div>
-  {films()}
+<section class="sec sec-dark" id="realizacje"><div class="wrap one">
+  {works(['oktan'])}
+  <div><h2 class="h2 rv">Realizacje</h2>
+    <p class="rv">OKTAN to wypożyczalnia aut sportowych: flota, cennik i rezerwacja z kalendarzem. Projekt otwiera się jako działająca strona.</p>
+    <a class="btn btn-line rv" href="realizacje/">Wszystkie realizacje (10)</a></div>
 </div></section>
-{person()}
-{quickcalc()}'''
+<section class="sec sec-dark sec-next" id="wideo"><div class="wrap">
+  <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Spot na stronę główną, rolka na Instagram albo produkt w 3D. W tym samym stylu co strona.</p></div>
+  {films(['bmw-hotel', 'bmw-zima', 'kula'])}
+</div></section>
+<section class="sec"><div class="wrap split">
+  <div><h2 class="h2 rv">Strony dla firm. <span class="tone">Od projektu po opiekę.</span></h2><a class="more rv" href="uslugi/#kalkulator">Policz cenę w kalkulatorze</a></div>
+  <div class="srows">{rows}</div>
+</div></section>
+{person()}'''
     return page('', 'Szkico: strony internetowe dla firm', f'Projektujemy i budujemy strony internetowe dla firm w Polsce: strony firmowe, redesign, sklepy, wideo i 3D. Stała cena od {P["landing"]} zł, domena w cenie.', body)
 
 
@@ -347,9 +353,10 @@ def uslugi():
   <div><h2 class="h2 rv">Redesign</h2><p class="rv">Masz stronę, ale wstydzisz się ją wysłać klientowi? Robimy ją od nowa i zostawiamy to, co już pracuje.</p></div>
   <div class="prose rv"><p>Zachowujemy adres strony i domenę, przenosimy treści, które się sprawdzają, i ustawiamy przekierowania, żeby nie stracić pozycji w Google. Zmieniamy wygląd, szybkość, wersję na telefon i drogę klienta do kontaktu.</p><p>Redesign kosztuje {price('wizytowka')}. Przy większej stronie cena jest taka jak pakietu o tej samej liczbie podstron. Na bezpłatnej konsultacji powiemy, co w obecnej stronie zmienić.</p></div>
 </div></section>
+{BEFORE_AFTER.replace('{r}', '../')}
 <section class="sec sec-dark" id="wideo"><div class="wrap">
   <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Film na stronę główną, rolki do social mediów, animowane logo, produkt w 3D. Cenę podajemy po krótkiej rozmowie, przed startem.</p></div>
-  {films('../')}
+  {films(['bmw-hotel', 'kula', 'pusty-pokoj'], '../')}
 </div></section>
 <section class="sec" id="dodatki"><div class="wrap split">
   <div><h2 class="h2 rv">Dodatki</h2><p class="rv">Dobierasz tylko to, czego potrzebujesz. Wszystko wpisujemy do wyceny przed startem.</p></div>
@@ -399,7 +406,7 @@ def realizacje():
 </div></section>
 <section class="sec sec-dark" id="wideo"><div class="wrap">
   <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Spot, rolka i film dla nieruchomości. Kliknij, żeby obejrzeć z dźwiękiem.</p></div>
-  {films(r)}
+  {films(['bmw-hotel', 'bmw-zima', 'kula', 'pusty-pokoj'], r)}
 </div></section>'''
     body = body.replace('src="../../../portfolio', 'src="../../portfolio')
     return page('realizacje/', 'Realizacje: projekty stron internetowych | Szkico', 'Projekty koncepcyjne stron dla wynajmu aut, detailingu, gastronomii, salonów i komisów. Zobacz działające strony i opis rozwiązań.', body, photo='p887')

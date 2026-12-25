@@ -13,8 +13,13 @@ T = {
     'Motoryzacja': 'Automotive', 'Mapa': 'Pages', 'Start': 'Home', 'Informacje': 'Information', 'Polityka prywatności': 'Privacy policy',
     'Ustawienia cookies': 'Cookie settings',
     'Zdjęcia: Unsplash (licencja Unsplash). Projekty w realizacjach są koncepcyjne.': 'Photos: Unsplash (Unsplash licence). Projects shown under Work are concepts.',
-    'Zdjęcia: Unsplash (licencja Unsplash). Projekty w realizacjach są koncepcyjne. Dźwięk silnika w „Held by Air”: Mr.Alexandre, „Porsche 992 - engine and exhaust sound”, CC BY 3.0, zmieniony.':
-        'Photos: Unsplash (Unsplash licence). Projects shown under Work are concepts. Engine sound in “Held by Air”: Mr.Alexandre, “Porsche 992 - engine and exhaust sound”, CC BY 3.0, modified.',
+    'Dźwięk silnika w „Held by Air”: Mr.Alexandre, „Porsche 992 - engine and exhaust sound”, CC BY 3.0, zmieniony.': 'Engine sound in “Held by Air”: Mr.Alexandre, “Porsche 992 - engine and exhaust sound”, CC BY 3.0, modified.',
+    'Dźwięk silnika w „BMW przed hotelem”: FiExhaust, MEC DESIGN, MOVE Automotive (YouTube, CC BY), zmieniony. Fasada hotelu na podstawie zdjęcia: Jakob Signer, CC BY 3.0.':
+        'Engine sound in “BMW outside the hotel”: FiExhaust, MEC DESIGN, MOVE Automotive (YouTube, CC BY), modified. Hotel front based on a photo by Jakob Signer, CC BY 3.0.',
+    'BMW przed hotelem': 'BMW outside the hotel', 'Rolka samochodowa 3D. Nieoficjalny projekt, niezwiązany z BMW AG.': '3D car reel. Unofficial project, not affiliated with BMW AG.',
+    'Od siatki do filmu': 'From mesh to film', 'Ta sama scena w Blenderze i po renderze. Nieoficjalny projekt, niezwiązany z BMW AG.': 'The same scene in Blender and after rendering. Unofficial project, not affiliated with BMW AG.',
+    'Rolki': 'Reels', 'Policz cenę w kalkulatorze': 'Work out a price in the calculator',
+    'OKTAN to wypożyczalnia aut sportowych: flota, cennik i rezerwacja z kalendarzem. Projekt otwiera się jako działająca strona.': 'OKTAN is a sports car rental site: fleet, prices and booking with a calendar. The project opens as a working website, in Polish.',
     'Pliki cookies.': 'Cookies.', 'Analityczne i marketingowe włączymy tylko za Twoją zgodą.': 'We only turn on analytics and marketing cookies if you agree.',
     'Szczegóły': 'Details', 'Niezbędne (zawsze włączone)': 'Necessary (always on)', 'Analityczne': 'Analytics', 'Marketingowe': 'Marketing',
     'Akceptuję': 'Accept', 'Odrzucam': 'Decline', 'Ustawienia': 'Settings',
@@ -149,7 +154,7 @@ T = {
     'Nie znaleziono strony | Szkico': 'Page not found | Szkico', 'Ta strona nie istnieje.': 'This page does not exist.', 'Poza kadrem.': 'Out of frame.', 'Tej strony nie ma albo zmieniła adres.': 'This page is missing or has moved.', 'Strona główna': 'Home page',
 }
 # nazwy własne i słowa takie same w obu językach
-SAME = {'Studio', 'Studio Szkico.', 'Szkico.', 'Menu', 'Polski', 'English', 'PL', 'EN', 'OKTAN', 'Połysk', 'Złota Godzina', 'Słodowa bar', 'Słodowa', 'Brzozowa Auto', 'Siejak HAIR', 'Bokobrody',
+SAME = {'Studio', 'Studio Szkico.', 'Szkico.', 'Menu', 'EN: English', 'PL: Polski', 'PL', 'EN', 'OKTAN', 'Połysk', 'Złota Godzina', 'Słodowa bar', 'Słodowa', 'Brzozowa Auto', 'Siejak HAIR', 'Bokobrody',
         'Barbershop, Śrem', 'Auto Centrum Skrzycki', 'Motoweiss', 'h3lo.visual', 'Held by Air', 'Anton', 'Landing page', 'Premium', 'SEO', 'Redesign', 'WhatsApp', 'Instagram', '© 2026 Szkico', 'kontakt@szkico.pl', 'szkico-consent'}
 # powtarzalne podpisy
 RULES = [
