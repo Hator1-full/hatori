@@ -608,7 +608,8 @@
       "at": "2026-12-18T12:13",
       "date": "2026-12-18",
       "ig_media_id": "18292204693295966",
-      "published_at": "2026-12-18T12:13+01:00"
+      "published_at": "2026-12-18T12:13+01:00",
+      "media_removed": true
     },
     {
       "id": "reel-formularz",
@@ -855,7 +856,9 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-swieta.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-swieta_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18100649963267556",
+      "published_at": "2026-12-25T12:14+01:00"
     },
     {
       "id": "reel-crash",
