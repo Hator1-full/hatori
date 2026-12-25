@@ -95,7 +95,7 @@ h3{font-weight:560;font-size:21px;line-height:1.25}
 .hero-in{width:100%;padding-top:132px;padding-bottom:clamp(36px,6vw,72px)}
 .hero-meta{margin-bottom:22px}
 .hero-h{max-width:10.5em}
-.hero .lead{margin-top:26px}
+.hero .lead{margin-top:26px;font-weight:400}
 .hero .btns{margin-top:34px}
 .hook{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:28px;max-width:40em;padding:14px 18px;min-height:52px;border-radius:2px;background:rgba(17,18,19,.9);border:1px solid rgba(247,247,245,.14);color:var(--paper);font-size:16px;line-height:1.45;transition:background .25s}
 .hook b{font-weight:600;margin-right:6px}

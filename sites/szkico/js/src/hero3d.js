@@ -189,5 +189,7 @@ export async function start(hero, cv, base) {
   // klatka na żądanie: testy i plakaty
   cv.still = (q, i = 1) => { manual = q; cancelAnimationFrame(raf); size(); pose(q, i, 0, 0); R.render(S, cam); };
 
-  size(); read(); p = target; if (p > .04) intro = 1; last = performance.now(); pose(p, intro, 0, 0); R.render(S, cam); hero.classList.add('ready'); kick();
+  size(); read(); p = target; if (p > .04) intro = 1; pose(p, intro, 0, 0);
+  await R.compileAsync(S, cam); // shadery kompilują się w tle, telefon nie zamiera
+  last = performance.now(); R.render(S, cam); hero.classList.add('ready'); kick();
 }
