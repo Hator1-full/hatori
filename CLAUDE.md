@@ -82,7 +82,7 @@
 
 **Цены (с 24.12.2026; источник истины — `sites/szkico/data/config.js`, перед любым контентом с ценой сверять с ним)**
 - Landing page 1 299 zł · Wizytówka 1 899 zł · Strona firmowa 3 499 zł · Premium 4 999 zł · Sklep od 5 499 zł.
-- Dodatkowa podstrona 200 zł · domena w cenie · animacje od 300 zł · SEO od 400 zł · treści od 200 zł · opieka od 149 zł/mies. · zmiany 100 zł/godz.
+- Dodatkowa podstrona 200 zł · **domena w cenie** (владелец 26.12.2026: так писать везде; про хостинг: «koszt ustalamy przed startem») · animacje od 300 zł · SEO od 400 zł · treści od 200 zł · opieka od 149 zł/mies. · zmiany 100 zł/godz.
 - Доп. услуга «Więcej klientów z Google» (15.12.2026, цены подняты на 100 zł по просьбе владельца): Profil Firmy w Google 499 zł · Zestaw do opinii 349 zł (короткая ссылка на отзыв, QR на стойку/чек, шаблоны SMS/WhatsApp) · Odpowiedź na każde zapytanie 499 zł (форма → Google-таблица + SMS или e-mail клиенту через Apps Script; SMS оплачивает клиент у оператора). На /uslugi/#google, в калькуляторе, строкой на главной и **хуком на первом экране** (тёмная плашка «Więcej klientów z Google … od 249 zł», цена красным #E8675F; контраст на фото считать по самому светлому пикселю под плашкой, без её рамки); цены в `sites/szkico/data/config.js` (google, opinie, zapytania). Верификацию профиля делает сам клиент (код от Google). Подтверждение по SMS возможно: Apps Script → SMS-шлюз (напр. SMSAPI.pl), аккаунт и предоплата SMS у клиента, только текст-подтверждение без рекламы.
 - PNG-прайсы в `marketing/cennik/` кроме v4 (обновлён 26.12) ещё со старыми ценами (v2, en) — при обновлении пересобрать.
 

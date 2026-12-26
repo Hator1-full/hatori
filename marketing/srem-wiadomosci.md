@@ -59,4 +59,4 @@ Pozdrawiam
 
 ## Krótka wersja (gdy trzeba zmieścić się w jednym SMS-ie)
 
-Dzień dobry! Zrobiłem przykładową stronę internetową dla Państwa firmy: [LINK]. Jeśli się spodoba, uruchomię ją pod własnym adresem za [499–799 / 799–1 199] zł (zależnie od liczby podstron i funkcji), domena w cenie. Pozdrawiam
+Dzień dobry! Zrobiłem przykładową stronę internetową dla Państwa firmy: [LINK]. Jeśli się spodoba, uruchomię ją pod własnym adresem za [1 299–1 899 / 1 899–3 499] zł (zależnie od liczby podstron i funkcji), domena w cenie. Pozdrawiam

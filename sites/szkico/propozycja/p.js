@@ -28,7 +28,7 @@ const n=(x,d=0)=>x.toLocaleString('pl-PL',{maximumFractionDigits:d});
 const S={k:'c',n:'Dzień wizyty',t:'date'};
 const D=[
 FIRMA(S,hrs,n)];
-const PR={wizytowka:['Strona wizytówka','799 zł'],firmowa:['Strona firmowa','od 1199 zł'],premium:['Strona premium','od 1899 zł'],sklep:['Sklep internetowy','od 1999 zł']};
+const PR={wizytowka:['Strona wizytówka','1 899 zł'],firmowa:['Strona firmowa','3 499 zł'],premium:['Strona premium','4 999 zł'],sklep:['Sklep internetowy','od 5 499 zł']};
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nb=s=>s.replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2').replace(/(^|[\s(„])([aiouwzAIOUWZ]|na|do|od|ze|po|za|to|Na|Do|Od|Po) (?=\S)/g,'$1$2\u00a0').replace(/(\d) (?=[a-zA-Zł%×\d])/g,'$1\u00a0');
