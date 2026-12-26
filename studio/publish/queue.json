@@ -1082,6 +1082,34 @@
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-glosowka_cover.jpg",
       "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "reel-przycisk",
+      "date": "2026-12-29",
+      "at": "2026-12-29T20:13",
+      "caption": "Najdroższy przycisk na stronie to taki, który nie działa. Wygląda dobrze, więc nikt nie zgłasza awarii.\n\nKtoś kiedyś wkleił numer jako obrazek. Klient stuka w niego dwa razy, widzi „Zapisz obraz” i wraca do wyników. Ty nie wiesz, że w ogóle był.\n\nTest trwa 5 sekund: otwórz swoją stronę na telefonie i dotknij numeru. Zadzwoniło? Napisz w komentarzu TAK albo NIE.\n\nJeśli NIE, wyślij nam adres strony. Sprawdzimy resztę za darmo, link w opisie profilu.\n\nFirmy w rolce są wymyślone.\n\n#stronainternetowa #małafirma #telefon #własnafirma #szkico",
+      "type": "REELS",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/reel-przycisk.mp4"
+      ],
+      "cover": "https://hator1-full.github.io/hatori/media/ig/reel-przycisk_cover.jpg",
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "car-start",
+      "date": "2026-12-28",
+      "at": "2026-12-28T12:13",
+      "caption": "Pierwszy raz u nas? To najkrótsza droga.\n\nSzkico robi strony internetowe dla firm: warsztatów, salonów, ekip remontowych, gabinetów, sklepów. Pracujemy w całej Polsce, a w Śremie i Poznaniu możemy się spotkać.\n\nNa slajdach: kto odbiera telefon, ile to kosztuje, na kogo jest domena i co przygotować.\n\nMasz już stronę? Wyślij nam jej adres w wiadomości albo wejdź na szkico.pl/test. Napiszemy, co pęka jako pierwsze. Za darmo.\n\n#stronainternetowa #stronadlafirmy #małafirma #śrem #szkico",
+      "type": "CAROUSEL",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/car-start_01.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-start_02.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-start_03.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-start_04.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-start_05.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-start_06.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
     }
   ]
 }
