@@ -23,7 +23,7 @@ Jeśli temat Państwa interesuje, chętnie pokażę za darmo, jak mogłoby to wy
 
 ## Gdy zapytają o cenę
 
-To zależy od liczby podstron: jedna strona to od 499 do 799 zł, trzy podstrony od 799 do 1 199 zł. Domena jest w cenie, a całość jest gotowa do tygodnia. Ceny i godziny można potem zmieniać samodzielnie.
+To zależy od liczby podstron: jedna strona to od 1 299 do 1 899 zł, trzy podstrony od 1 899 do 3 499 zł. Domena jest w cenie, a całość jest gotowa do tygodnia. Ceny i godziny można potem zmieniać samodzielnie.
 
 ## Przypomnienie (po 3–4 dniach, tylko raz)
 

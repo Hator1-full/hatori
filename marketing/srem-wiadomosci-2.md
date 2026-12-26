@@ -2,7 +2,7 @@
 
 Demo-strony są w repozytorium `srem-demo`, gałąź `nowe-5-firm`. **Linki zaczną działać dopiero po scaleniu tej gałęzi z main** (GitHub Pages publikuje tylko main).
 
-Wszystkie strony mają po 3 podstrony. W wiadomościach podajemy widełki **od 799 do 1 199 zł** (Wizytówka → Strona firmowa), zależnie od liczby podstron i funkcji. Domena w cenie.
+Wszystkie strony mają po 3 podstrony. W wiadomościach podajemy widełki **od 1 899 do 3 499 zł** (Wizytówka → Strona firmowa), zależnie od liczby podstron i funkcji. Domena w cenie.
 
 | Firma | Branża | Adres | Telefon | Kanał do wysłania | Demo |
 |---|---|---|---|---|---|
@@ -38,7 +38,7 @@ Na stronie jest wybór „Z czym przychodzisz?”: klientka zaznacza trądzik, p
 
 Można ją zobaczyć tutaj: https://hator1-full.github.io/srem-demo/kosmetologia/
 
-Ceny i opisy zabiegów wpisałem przykładowe. Jeśli strona się spodoba, uzupełnię ją Pani prawdziwym cennikiem i zdjęciami gabinetu i uruchomię pod własnym adresem. Koszt: od 799 do 1 199 zł, zależnie od liczby podstron i funkcji (np. kalkulator, formularz, galeria). Domena w cenie.
+Ceny i opisy zabiegów wpisałem przykładowe. Jeśli strona się spodoba, uzupełnię ją Pani prawdziwym cennikiem i zdjęciami gabinetu i uruchomię pod własnym adresem. Koszt: od 1 899 do 3 499 zł, zależnie od liczby podstron i funkcji (np. kalkulator, formularz, galeria). Domena w cenie.
 
 Pozdrawiam
 
@@ -47,7 +47,7 @@ Pozdrawiam
 Dzień dobry! Przygotowałem przykładową stronę internetową dla Molucelli: start, bukiety i kontakt.
 Strona sama pokazuje, czy kwiaciarnia jest teraz otwarta, a gdy jest zamknięta, kieruje do kwiatomatu. Jest też kreator zamówienia: klient wybiera okazję, budżet i kolory, a gotowa wiadomość idzie do Państwa SMS-em albo przez Messengera.
 Proszę zobaczyć: https://hator1-full.github.io/srem-demo/molucella/
-Jeśli się spodoba, dokończę ją z Państwa zdjęciami bukietów i uruchomię pod własnym adresem. Koszt: od 799 do 1 199 zł, zależnie od liczby podstron i funkcji (np. kalkulator, formularz, galeria). Domena w cenie.
+Jeśli się spodoba, dokończę ją z Państwa zdjęciami bukietów i uruchomię pod własnym adresem. Koszt: od 1 899 do 3 499 zł, zależnie od liczby podstron i funkcji (np. kalkulator, formularz, galeria). Domena w cenie.
 Pozdrawiam
 
 ### Pan Serniczek (Facebook / Instagram / SMS)
@@ -55,7 +55,7 @@ Pozdrawiam
 Dzień dobry! Przygotowałem przykładową stronę internetową dla Pana Serniczka: start, serniki i kontakt.
 Najciekawsze jest w zakładce z sernikami: klient wpisuje liczbę gości, a kalkulator dobiera rozmiar sernika, liczy cenę i wysyła zamówienie SMS-em. Mniej telefonów z pytaniem „ile mam zamówić na 20 osób?”.
 Link: https://hator1-full.github.io/srem-demo/pan-serniczek/
-Smaki i ceny wpisałem przykładowe. Jeśli się spodoba, uzupełnię je prawdziwymi i uruchomię stronę pod własnym adresem. Koszt: od 799 do 1 199 zł, zależnie od liczby podstron i funkcji (np. kalkulator, formularz, galeria). Domena w cenie.
+Smaki i ceny wpisałem przykładowe. Jeśli się spodoba, uzupełnię je prawdziwymi i uruchomię stronę pod własnym adresem. Koszt: od 1 899 do 3 499 zł, zależnie od liczby podstron i funkcji (np. kalkulator, formularz, galeria). Domena w cenie.
 Pozdrawiam
 
 ### ToTu TATU (Instagram / TikTok)
@@ -63,7 +63,7 @@ Pozdrawiam
 Cześć! Zrobiłem przykładową stronę dla ToTu TATU: start, cennik i wizyta.
 W cenniku są Wasze ceny z Booksy i podpowiedź, jaki rozmiar tatuażu którą usługę oznacza. W zakładce „Wizyta” jest gojenie dzień po dniu: klient przesuwa suwak i widzi, co robić w danym dniu. Zapisy prowadzą prosto do Booksy, prace do Instagrama.
 Zobacz: https://hator1-full.github.io/srem-demo/totu-tatu/
-Jeśli się spodoba, dokończę ją z Waszymi zdjęciami prac i uruchomię pod własnym adresem. Koszt: od 799 do 1 199 zł, zależnie od liczby podstron i funkcji (np. kalkulator, formularz, galeria). Domena w cenie.
+Jeśli się spodoba, dokończę ją z Waszymi zdjęciami prac i uruchomię pod własnym adresem. Koszt: od 1 899 do 3 499 zł, zależnie od liczby podstron i funkcji (np. kalkulator, formularz, galeria). Domena w cenie.
 Pozdrawiam
 
 ### Kącik Piękna (Messenger / SMS)
@@ -71,11 +71,11 @@ Pozdrawiam
 Dzień dobry! Przygotowałem przykładową stronę internetową dla Kącika Piękna: start, cennik i kontakt.
 Wpisałem Państwa prawdziwy cennik paznokci, a do tego jest kalkulator: klientka wybiera usługę, długość i dodatki (french, zdobienia), widzi cenę i rysunek paznokcia, a potem od razu pyta o termin SMS-em.
 Proszę zobaczyć: https://hator1-full.github.io/srem-demo/kacik-piekna/
-Jeśli strona się spodoba, dodam zdjęcia Państwa prac i uruchomię ją pod własnym adresem. Koszt: od 799 do 1 199 zł, zależnie od liczby podstron i funkcji (np. kalkulator, formularz, galeria). Domena w cenie.
+Jeśli strona się spodoba, dodam zdjęcia Państwa prac i uruchomię ją pod własnym adresem. Koszt: od 1 899 do 3 499 zł, zależnie od liczby podstron i funkcji (np. kalkulator, formularz, galeria). Domena w cenie.
 Pozdrawiam
 
 ---
 
 ## Krótka wersja (jeden SMS)
 
-Dzień dobry! Zrobiłem przykładową stronę internetową dla [nazwa firmy]: [link]. Jeśli się spodoba, dokończę ją i uruchomię pod Państwa adresem za 799–1 199 zł (zależnie od liczby podstron i funkcji), domena w cenie. Pozdrawiam
+Dzień dobry! Zrobiłem przykładową stronę internetową dla [nazwa firmy]: [link]. Jeśli się spodoba, dokończę ją i uruchomię pod Państwa adresem za 1 899–3 499 zł (zależnie od liczby podstron i funkcji), domena w cenie. Pozdrawiam

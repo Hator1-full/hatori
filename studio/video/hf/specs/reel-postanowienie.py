@@ -76,7 +76,7 @@ tl.to(document.querySelectorAll('#c2027 .mk')[2],{scaleX:1.24,duration:.3,ease:'
 tl.to('#ci ellipse',{strokeDashoffset:0,duration:.35,ease:'power2.inOut'},A.wto);
 [0,1,2,3,4].forEach(i=>tl.fromTo('#ph'+i,{opacity:0,y:700,z:300,rotation:(i-2)*14},{opacity:1,y:0,z:60+i*8,rotation:(i-2)*5,duration:.42,ease:'back.out(1.3)',immediateRender:false},A.wyb+i*.15));
 tl.set('#cur',{x:980,y:1420},A.wyb+.3);tl.to('#cur',{opacity:1,duration:.12},A.wyb+.35);mv('#cur',CURX,CURY,A.wyb+.35,.65);clk('#cur','#rip',A.zdj+.18);
-tl.to('#ck path',{strokeDashoffset:0,duration:.22,ease:'power2.out'},A.zdj+.22);tl.to('#cur',{opacity:0,duration:.15},A.zdj+.6);
+tl.to('#ck path',{strokeDashoffset:0,duration:.22,ease:'power2.out'},A.zdj+.22);tl.to('#cur',{opacity:0,duration:.15},A.zdj+.42);
 /* 5: szeroko; linijka przeskakuje z roku na rok */
 tl.to('.ph',{opacity:0,y:300,duration:.3,ease:'power2.in',stagger:.03},T[5]-.2);
 cam(300,60,760,-7,-16,T[5]-.15,.95);
@@ -86,7 +86,7 @@ tl.to('#hop',{x:20,z:90,duration:.45,ease:'power2.inOut'},A.prz+.32);tl.to('#hop
 tl.to('#hop',{rotation:24,y:760,x:260,opacity:0,duration:.5,ease:'power2.in'},A.rku+.15);
 cam(110,10,600,-6,8,A.rku+.1,DUR-A.rku-.1,'sine.inOut');
 tl.to('#top',{opacity:1,duration:.4},A.rku+.05);tl.fromTo('#lg',{opacity:0,y:30},{opacity:1,y:0,duration:.6,ease:'expo.out'},A.rku+.25);
-'''.replace('CURX', '205').replace('CURY', '795')
+'''.replace('CURX', '228').replace('CURY', '846')
 sfx = [('t_tick', .27, .2, .7), ('whoosh', A['zro'] - .1, .5, .2), ('whoosh', T[1] - .12, .5, .3), ('t_tick', A['rok'], .2, .7), ('whoosh', A['dwa'] - .08, .5, .3), ('t_tick', A['dwa'] + .55, .2, .7)] + [('stamp', A[k] + .02, .3, .5) for k in ('sez', 'rem', 'swi')] + [
       ('whoosh', T[3] - .05, .5, .22)] + [('t_tick', round(A['dot'] - .1 + i * (A['dzi'] - A['dot'] + .1) / 8, 2), .12, .6) for i in range(9)] + [('error', A['dzi'] + .3, .4, .22),
       ('whoosh', T[4] - .05, .7, .3), ('paper', A['wpi'] + .2, .22, .55), ('t_tick', A['wto'] + .05, .2, .7)] + [('pop', round(A['wyb'] + .16 + i * .15, 2), .14, .38) for i in range(5)] + [('click', A['zdj'] + .18, .06, .6), ('ding', A['zdj'] + .26, .5, .35),

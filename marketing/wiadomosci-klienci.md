@@ -2,7 +2,7 @@
 
 Zasady:
 - W każdej wiadomości jest tylko link do portfolio, https://szkico.pl. Bez linków do demo i bez ceny.
-- Cenę podawaj dopiero, gdy zapytają: 1 strona od 499 do 799 zł, 3 strony od 799 do 1 199 zł, domena w cenie.
+- Cenę podawaj dopiero, gdy zapytają: 1 strona od 1 299 do 1 899 zł, 3 strony od 1 899 do 3 499 zł, domena w cenie.
 - Przed wysłaniem otwórz profil firmy i sprawdź, czy nadal nie ma strony i czy firma działa.
 - Wysyłaj ręcznie, 10–20 dziennie, każdą osobno.
 - **Kanał** pod wiadomością to miejsce, gdzie ją wysłać. Facebook: Messenger na ich stronie. Booksy: czat w profilu salonu. Numer: SMS albo WhatsApp.

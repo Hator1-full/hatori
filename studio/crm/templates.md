@@ -25,7 +25,7 @@ Dzień dobry! Projektujemy strony internetowe dla firm. Podoba nam się, jak pok
 ## 3. Po zgodzie: propozycja
 
 Dziękuję za odpowiedź. Krótko:
-- strona od 499 zł, stała cena ustalona przed startem, domena w cenie;
+- strona od 1 299 zł, stała cena ustalona przed startem, domena w cenie;
 - wersja na telefon, podstawy SEO, cookies i RODO, formularz w każdym pakiecie;
 - przykłady: https://szkico.pl/realizacje/ (część to projekty koncepcyjne).
 

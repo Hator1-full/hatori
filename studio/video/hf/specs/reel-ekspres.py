@@ -1,9 +1,9 @@
 import sys, json; sys.path.insert(0, __file__.rsplit('/specs/', 1)[0])
 from _base import build, cursor, vo, wt, subs, subs_js, vo_attach, SUB_CSS
-# ОХВАТ: «Ekspres za 3 000 zł? Biorę. Strona za 799 zł? Przemyślę.» 3D-кухня: экспресс и телефон с ценниками, ночью отвечает только сайт. Фирма вымышлена.
+# ОХВАТ: «Ekspres za 3 000 zł? Biorę. Strona za 1 299 zł? Przemyślę.» 3D-кухня: экспресс и телефон с ценниками, ночью отвечает только сайт. Фирма вымышлена.
 L, T, end = vo('reel-ekspres', 'e', [.2, .24, .2, .22, .24, 0])
 DUR = round(end + 1.8, 2)
-A = dict(kup=wt(L, T, 0, 'kupiony'), min=wt(L, T, 0, 'minut'), osi=wt(L, T, 1, 'osiemset'), mus=wt(L, T, 1, 'muszę'), prz=wt(L, T, 1, 'przemyśleć'), kaw=wt(L, T, 2, 'kawę'), tob=wt(L, T, 2, 'tobie'), kas=wt(L, T, 2, 'kasi'),
+A = dict(kup=wt(L, T, 0, 'kupiony'), min=wt(L, T, 0, 'minut'), osi=wt(L, T, 1, 'trzysta'), mus=wt(L, T, 1, 'muszę'), prz=wt(L, T, 1, 'przemyśleć'), kaw=wt(L, T, 2, 'kawę'), tob=wt(L, T, 2, 'tobie'), kas=wt(L, T, 2, 'kasi'),
          cen=wt(L, T, 3, 'cennik'), nie=wt(L, T, 3, 'niedzielę'), pol=wt(L, T, 3, 'północy'), waz=wt(L, T, 4, 'ważna'), odp=wt(L, T, 4, 'odpisze'), zap=wt(L, T, 4, 'zapytanie'), eks=wt(L, T, 5, 'ekspres'), zad=wt(L, T, 5, 'żadnej'), str=wt(L, T, 5, 'strony'))
 css = SUB_CSS + '#sub{text-shadow:0 3px 18px rgba(4,20,16,.95)}#sub b.k{color:#FFA79F}' + r'''
 #room{position:absolute;inset:0;background:#0F2A24;overflow:hidden;perspective:2000px;perspective-origin:50% 42%}
@@ -41,14 +41,14 @@ css = SUB_CSS + '#sub{text-shadow:0 3px 18px rgba(4,20,16,.95)}#sub b.k{color:#F
 #ps .cta{margin:26px 20px;height:80px;line-height:80px;border-radius:8px;background:#B02E28;color:#fff;font-size:30px;font-weight:600;text-align:center}
 #nt{position:absolute;left:1362px;top:690px;width:470px;height:120px;border-radius:22px;background:#fff;color:#15181A;transform:translateZ(150px);box-shadow:0 20px 50px rgba(0,0,0,.5);opacity:0}#nt b{position:absolute;left:28px;top:16px;font-size:32px}#nt span{position:absolute;left:28px;top:62px;font-size:28px;color:#4C5356}
 .tg{position:absolute;padding:0 34px;height:112px;line-height:112px;border-radius:10px;background:#fff;color:#15181A;font-size:66px;font-weight:700;white-space:nowrap;letter-spacing:-.02em;box-shadow:0 16px 40px rgba(0,0,0,.4)}
-#t1{left:590px;top:352px}#t2{left:1476px;top:432px}
+#t1{left:590px;top:352px}#t2{left:1440px;top:432px}
 #ok{position:absolute;left:560px;top:560px;width:500px;height:150px;border-radius:14px;background:#B02E28;color:#fff;font-size:94px;font-weight:700;line-height:150px;text-align:center;box-shadow:inset 0 0 0 7px #B02E28,inset 0 0 0 13px #fff,0 24px 40px rgba(0,0,0,.45)}
 #cal{position:absolute;left:1115px;top:560px;width:330px;height:330px;transform:translateZ(-250px);transform-style:preserve-3d}
 #cal .pg{position:absolute;inset:0;border-radius:8px;background:#F6F6F3;color:#15181A;text-align:center;box-shadow:0 12px 26px rgba(0,0,0,.35);transform-origin:50% 0;backface-visibility:hidden}#cal .pg i{display:block;height:70px;background:#B02E28;border-radius:8px 8px 0 0}#cal .pg b{display:block;margin-top:62px;font-size:68px;font-weight:700;letter-spacing:-.02em}
 .say{position:absolute;background:#fff;color:#15181A;font-size:50px;font-weight:600;padding:20px 36px;border-radius:36px 36px 36px 6px;box-shadow:0 18px 40px rgba(0,0,0,.45);white-space:nowrap;line-height:1.15}.say.l{border-radius:36px 36px 6px 36px}
 #ng{position:absolute;inset:0;background:radial-gradient(62% 42% at 50% 48%,rgba(5,12,22,0) 0%,rgba(5,12,22,.05) 52%,rgba(5,12,22,.62) 74%,rgba(4,9,18,.86) 100%);opacity:0;z-index:4}
 #top{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(9,30,25,.95) 62%,transparent);z-index:9}#bot{position:absolute;left:0;right:0;bottom:0;height:580px;background:linear-gradient(transparent,rgba(9,30,25,.97) 27%);z-index:9}
-#hook{position:absolute;left:0;width:1080px;top:218px;text-align:center;z-index:20;font-weight:700;letter-spacing:-.025em;line-height:1.12;color:#fff}#hook .a{font-size:72px}#hook .b{font-size:72px;color:#FFA79F}
+#hook{position:absolute;left:0;width:1080px;top:218px;text-align:center;z-index:20;font-weight:700;letter-spacing:-.025em;line-height:1.12;color:#fff}#hook .a{font-size:72px}#hook .b{font-size:70px;color:#FFA79F}
 #lg{position:absolute;left:330px;top:228px;width:420px;z-index:25;opacity:0}#tag{position:absolute;left:0;width:1080px;top:366px;text-align:center;font-size:36px;color:#D6E4DE;z-index:25;opacity:0}
 '''.replace('#20262 14px', '#202628 14px')
 TABLE = '<svg viewBox="0 0 344 250" style="position:absolute;inset:0;width:344px;height:250px"><rect width="344" height="250" fill="#6F8778"/><rect y="176" width="344" height="74" fill="#4E5F54"/><path d="M60 110l-20 106h16l24-100zM284 110l20 106h-16l-24-100z" fill="#6B4322"/><path d="M50 82h244l26 34H24z" fill="#C08A50"/><path d="M24 116h296v14H24z" fill="#8F5E30"/><path d="M80 92h170M60 104h220" stroke="#A9743E" stroke-width="3"/><path d="M150 84c-4-30 6-44 22-44s26 14 22 44z" fill="#E9EDEB"/></svg>'
@@ -65,16 +65,16 @@ body = f'''
    <div class="cup" id="u1" style="left:134px">Ty</div><div class="cup" id="u2" style="left:336px">Kasia</div></div></div>
  <div id="p"><div class="bk"></div><div class="bd"><div id="ps"><div class="sb"><span id="h1">wtorek 10:12</span><span id="h2" style="position:absolute;left:0;right:0;opacity:0">niedziela 0:00</span></div><div id="pc"><div class="im">{TABLE}<b>Stolarnia<br>Dąb</b></div>
    {''.join(f'<div class="rw">{n}<b>{c}</b></div>' for n, c in [('Stół dębowy', 'od&nbsp;2400&nbsp;zł'), ('Blat na wymiar', 'od&nbsp;650&nbsp;zł'), ('Ława', 'od&nbsp;900&nbsp;zł'), ('Krzesło', 'od&nbsp;380&nbsp;zł'), ('Regał', 'od&nbsp;1100&nbsp;zł')])}<div class="cta">Zapytaj o&nbsp;termin</div></div></div></div></div>
- <div class="tg" id="t1" style="transform:translateZ(160px)">3&nbsp;000&nbsp;zł</div><div class="tg" id="t2" style="transform:translateZ(130px)">799&nbsp;zł</div>
+ <div class="tg" id="t1" style="transform:translateZ(160px)">3&nbsp;000&nbsp;zł</div><div class="tg" id="t2" style="transform:translateZ(130px)">1&nbsp;299&nbsp;zł</div>
  <div id="ok" style="transform:translateZ(190px)">KUPIONY</div>
  <div id="nt"><b>Nowe zapytanie</b><span>Stół dębowy, na kiedy?</span></div>
  <div class="say" id="s1" style="left:1730px;top:540px;transform:translateZ(170px)">Przemyślę.</div>
  <div class="say" id="s2" style="left:590px;top:770px;transform:translateZ(300px)">Ile za stół dębowy?</div>
 </div></div></div>
 <div id="ng"></div><div id="top"></div><div id="bot"></div>
-<div id="hook"><div class="a">Ekspres za 3&nbsp;000&nbsp;zł? Biorę.</div><div class="b">Strona za 799&nbsp;zł? Przemyślę.</div></div>
+<div id="hook"><div class="a">Ekspres za 3&nbsp;000&nbsp;zł? Biorę.</div><div class="b">Strona za 1&nbsp;299&nbsp;zł? Przemyślę.</div></div>
 <img id="lg" src="assets/szkico-lockup-light.svg" alt=""><div id="tag">Stolarnia w&nbsp;rolce jest wymyślona</div>
-{subs(L, {'tysiące', 'minut', 'osiemset', 'przemyśleć', 'kasi', 'cennik', 'północy', 'zapytanie', 'strony'})}
+{subs(L, {'tysiące', 'minut', 'trzysta', 'przemyśleć', 'kasi', 'cennik', 'północy', 'zapytanie', 'strony'})}
 {cursor()}
 '''
 js = subs_js(L, T) + f'const A={json.dumps(A)},DUR={DUR};' + r'''

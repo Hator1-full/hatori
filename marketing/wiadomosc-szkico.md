@@ -8,7 +8,7 @@ Dzień dobry! Krótko, bez owijania w bawełnę 🙂
 
 [Szukałem Państwa w Google: opinie super, ale strony z ofertą i cenami brak.] A klient zanim zadzwoni, chce szybko sprawdzić cenę, adres i godziny. Jak tego nie znajdzie, pisze do konkurencji.
 
-Robię strony pod konkretną firmę, nie z szablonu. Gotowe do tygodnia, a ceny czy godziny można potem zmieniać samemu. Wychodzi od 499 do 1 199 zł, zależnie od liczby podstron, domena w cenie.
+Robię strony pod konkretną firmę, nie z szablonu. Gotowe do tygodnia, a ceny czy godziny można potem zmieniać samemu. Wychodzi od 1 299 do 3 499 zł, zależnie od liczby podstron, domena w cenie.
 
 Przykłady: https://szkico.pl
 
@@ -18,7 +18,7 @@ Szkico, strony internetowe
 
 ## Krótka wersja (Instagram / SMS)
 
-Dzień dobry! [Nie znalazłem Państwa strony w Google, tylko profil.] Robię proste, ładne strony z cenami i przyciskiem „Zadzwoń”, gotowe do tygodnia, od 499 zł. Przykłady: https://szkico.pl
+Dzień dobry! [Nie znalazłem Państwa strony w Google, tylko profil.] Robię proste, ładne strony z cenami i przyciskiem „Zadzwoń”, gotowe do tygodnia, od 1 299 zł. Przykłady: https://szkico.pl
 Pokazać za darmo, jak mogłoby to wyglądać u Państwa?
 
 ## Przypomnienie (po 3–4 dniach)

@@ -10,7 +10,7 @@ Dzień dobry!
 Robimy strony internetowe dla firm ze Śremu i okolic: salonów, warsztatów, gastronomii, usług.
 
 Jeśli Twoja firma nie ma strony albo ma taką, której nie chcesz pokazywać klientom, możemy pomóc:
-• strona od 499 zł, domena w cenie,
+• strona od 1 299 zł, domena w cenie,
 • stała cena, znana przed startem,
 • strona dobrze działa na telefonie i jest przygotowana pod Google,
 • dodatkowo: wizytówka w Mapach Google, zestaw do zbierania opinii i SMS do klienta po każdym zapytaniu.

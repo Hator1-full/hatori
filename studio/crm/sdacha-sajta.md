@@ -55,7 +55,7 @@
 ### 8. Деньги и документы
 - [ ] Финальный платёж получен (zaliczka 50 % + остаток).
 - [ ] Протокол B подписан, копия у меня.
-- [ ] Предложена опека (od 69 zł/mies.), ответ записан в CRM.
+- [ ] Предложена опека (od 149 zł/mies.), ответ записан в CRM.
 - [ ] Через 2 недели — напомнить: всё ли работает, попросить отзыв (только настоящий).
 
 ---
@@ -86,7 +86,7 @@ Sposób: panel pod adresem https://______________/admin  ☐   plik z danymi  �
 
 ### Opieka
 ☐ Klient wybiera opiekę Szkico: ____ zł/mies. (drobne zmiany, aktualizacje, kontrola działania)
-☐ Klient nie wybiera opieki; zmiany wyceniane osobno: 50 zł/godz.
+☐ Klient nie wybiera opieki; zmiany wyceniane osobno: 100 zł/godz.
 
 ### Gwarancja
 Błędy w działaniu strony zgłoszone w ciągu 30 dni od przekazania Wykonawca poprawia bezpłatnie.

@@ -15,8 +15,8 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 
 ### Kreacja A · `nowa-strona_A_4x5.png + nowa-strona_A_9x16.png`
 
-- **Tekst główny:** Klienci oceniają firmę po stronie, zanim zadzwonią. Projektujemy i budujemy strony, które wyglądają tak dobrze, jak naprawdę pracujesz. Stała cena od 499 zł, start w 2–3 tygodnie.
-- **Nagłówek:** Strona firmowa od 499 zł
+- **Tekst główny:** Klienci oceniają firmę po stronie, zanim zadzwonią. Projektujemy i budujemy strony, które wyglądają tak dobrze, jak naprawdę pracujesz. Stała cena od 1 299 zł, start w 2–3 tygodnie.
+- **Nagłówek:** Strona firmowa od 1 299 zł
 - **Opis:** Bezpłatna konsultacja
 - **Przycisk:** Dowiedz się więcej
 - **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nowa-strona&utm_content=A
@@ -31,8 +31,8 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 
 ### Kreacja C · `nowa-strona_C_4x5.png`
 
-- **Tekst główny:** Landing 499 zł, wizytówka 799 zł, strona firmowa 1 199 zł. Domena w cenie, cena ustalona przed startem. Na bezpłatnej konsultacji dobierzemy pakiet.
-- **Nagłówek:** Stała cena od 499 zł
+- **Tekst główny:** Landing 1 299 zł, wizytówka 1 899 zł, strona firmowa 3 499 zł. Domena w cenie, cena ustalona przed startem. Na bezpłatnej konsultacji dobierzemy pakiet.
+- **Nagłówek:** Stała cena od 1 299 zł
 - **Opis:** Domena w cenie
 - **Przycisk:** Dowiedz się więcej
 - **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nowa-strona&utm_content=C
@@ -63,7 +63,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 ### Kreacja C · `redesign_C_4x5.png`
 
 - **Tekst główny:** Zostawiamy adresy, przenosimy treści, które działają, ustawiamy przekierowania. Klient widzi nową stronę, Google widzi ten sam adres. Cena jak pakietu o podobnej liczbie podstron.
-- **Nagłówek:** Redesign od 799 zł
+- **Nagłówek:** Redesign od 1 899 zł
 - **Opis:** Adres i domena zostają
 - **Przycisk:** Dowiedz się więcej
 - **Link:** https://szkico.pl/kontakt/?temat=redesign&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_redesign&utm_content=C
@@ -86,7 +86,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 ### Kreacja B · `nieruchomosci_B_4x5.png`
 
 - **Tekst główny:** Pięć rzeczy, bez których strona biura nieruchomości nie sprzedaje. Robimy je w każdym projekcie. Umów bezpłatną konsultację.
-- **Nagłówek:** Strona biura od 1 199 zł
+- **Nagłówek:** Strona biura od 3 499 zł
 - **Opis:** Katalog ofert w cenie
 - **Przycisk:** Dowiedz się więcej
 - **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_nieruchomosci&utm_content=B
@@ -117,7 +117,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 ### Kreacja B · `budowlanka_B_4x5.png`
 
 - **Tekst główny:** Strona firmy budowlanej ma zbierać zapytania o wycenę. Tak ją projektujemy. Umów bezpłatną konsultację i dostań stałą cenę przed startem.
-- **Nagłówek:** Strona firmowa od 1 199 zł
+- **Nagłówek:** Strona firmowa od 3 499 zł
 - **Opis:** Formularz wyceny w cenie
 - **Przycisk:** Dowiedz się więcej
 - **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_budowlanka&utm_content=B
@@ -156,7 +156,7 @@ Szczegóły testu, budżetu i śledzenia: `studio/ads/README.md`. Wyniki wpisywa
 ### Kreacja C · `auto_C_4x5.png`
 
 - **Tekst główny:** Klient wybiera rozmiar auta i od razu widzi cenę. Mniej pytań w wiadomościach, więcej rezerwacji. Zrobimy to dla Twojej firmy.
-- **Nagłówek:** Strona detailingu od 799 zł
+- **Nagłówek:** Strona detailingu od 1 899 zł
 - **Opis:** Cennik z przełącznikiem
 - **Przycisk:** Dowiedz się więcej
 - **Link:** https://szkico.pl/kontakt/?temat=nowa+strona&utm_source=meta&utm_medium=paid_social&utm_campaign=szkico_auto&utm_content=C

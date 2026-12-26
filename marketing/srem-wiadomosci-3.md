@@ -1,7 +1,7 @@
 # Śrem: 20 nowych firm bez strony (17.12.2026)
 
 Źródło: publiczne profile firm (Booksy, Fresha, Facebook, Instagram) z wyszukiwarki. Strony samych profili nie były otwierane z sesji, więc **przed wysłaniem otwórz profil firmy** (FB → Informacje, Google Maps → Witryna) i sprawdź, że nadal nie ma strony i że firma jest aktywna.
-Wysyłać ręcznie, 10–20 dziennie, każdą wiadomość osobno. Cena tylko, gdy zapytają (1 strona od 499 do 799 zł, 3 strony od 799 do 1 199 zł, domena w cenie).
+Wysyłać ręcznie, 10–20 dziennie, każdą wiadomość osobno. Cena tylko, gdy zapytają (1 strona od 1 299 do 1 899 zł, 3 strony od 1 899 do 3 499 zł, domena w cenie).
 
 ## Najlepsze na start
 1. Salon Fryzjerski Edwin Nowacki: 625 opinii 4,9★, w sieci dwa adresy i telefony.

@@ -29,7 +29,7 @@ const C = [
   ['reel-tory', .24, 170, `Nowa strona działa.<br>${r('Klienci jadą<br>na starą.')}`],
   ['reel-pani', .004, 420, `Ta pani pracuje<br>${r('w&nbsp;6&nbsp;firmach naraz.')}`],
   ['reel-klocki', .515, 165, `Pierwsza wersja<br>Twojej strony<br>${r('będzie brzydka.')}`],
-  ['reel-ekspres', .168, 195, `Ekspres za 3&nbsp;000&nbsp;zł?<br>Biorę. ${r('Strona za 799?<br>Przemyślę.')}`],
+  ['reel-ekspres', .168, 195, `Ekspres za 3&nbsp;000&nbsp;zł?<br>Biorę. ${r('Strona za 1&nbsp;299?<br>Przemyślę.')}`],
   ['reel-rentgen', .003, 430, `Tak widzi Cię klient.<br>${r('A&nbsp;tak widzi Cię<br>Google.')}`],
   ['reel-postanowienie', .4, 190, `Postanowienie:<br>strona firmy.<br>${r('Trzeci rok z&nbsp;rzędu.')}`],
   ['reel-glosowka', .56, 150, `Nie umiesz pisać<br>tekstów na stronę?<br>${r('Nagraj głosówkę.')}`],
