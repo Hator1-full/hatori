@@ -1,0 +1,30 @@
+{
+ "key": "4095d5847b",
+ "text": "Masz minutę? Nagraj pierwszą.",
+ "tight": 1,
+ "dur": 1.828571,
+ "end": 1.828571,
+ "stt": "Masz minutę? Nagraj pierwszą.",
+ "words": [
+  {
+   "w": "Masz",
+   "s": 0.12,
+   "e": 0.28
+  },
+  {
+   "w": "minutę?",
+   "s": 0.32,
+   "e": 0.62
+  },
+  {
+   "w": "Nagraj",
+   "s": 0.96,
+   "e": 1.24
+  },
+  {
+   "w": "pierwszą.",
+   "s": 1.28,
+   "e": 1.58
+  }
+ ]
+}

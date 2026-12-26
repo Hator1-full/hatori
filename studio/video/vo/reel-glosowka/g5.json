@@ -1,0 +1,45 @@
+{
+ "key": "ac79cf274b",
+ "text": "Z tego składamy nagłówek, cennik i przycisk.",
+ "tight": 1,
+ "dur": 3.160816,
+ "end": 3.160816,
+ "stt": "Z tego składamy nagłówek, cennik i przycisk.",
+ "words": [
+  {
+   "w": "Z",
+   "s": 0.12,
+   "e": 0.14
+  },
+  {
+   "w": "tego",
+   "s": 0.22,
+   "e": 0.42
+  },
+  {
+   "w": "składamy",
+   "s": 0.48,
+   "e": 0.88
+  },
+  {
+   "w": "nagłówek,",
+   "s": 0.92,
+   "e": 1.4
+  },
+  {
+   "w": "cennik",
+   "s": 1.68,
+   "e": 2.1
+  },
+  {
+   "w": "i",
+   "s": 2.36,
+   "e": 2.4
+  },
+  {
+   "w": "przycisk.",
+   "s": 2.48,
+   "e": 2.88
+  }
+ ]
+}

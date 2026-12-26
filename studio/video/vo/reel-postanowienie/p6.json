@@ -1,0 +1,55 @@
+{
+ "key": "e672f694b3",
+ "text": "Wyślij to komuś, kto przepisuje tę listę co roku.",
+ "tight": 1,
+ "dur": 2.951837,
+ "end": 2.951837,
+ "stt": "Wyślij to komuś, kto przepisuje tę listę co roku.",
+ "words": [
+  {
+   "w": "Wyślij",
+   "s": 0.12,
+   "e": 0.38
+  },
+  {
+   "w": "to",
+   "s": 0.42,
+   "e": 0.52
+  },
+  {
+   "w": "komuś,",
+   "s": 0.56,
+   "e": 0.88
+  },
+  {
+   "w": "kto",
+   "s": 0.94,
+   "e": 1.12
+  },
+  {
+   "w": "przepisuje",
+   "s": 1.18,
+   "e": 1.68
+  },
+  {
+   "w": "tę",
+   "s": 1.76,
+   "e": 1.92
+  },
+  {
+   "w": "listę",
+   "s": 1.96,
+   "e": 2.26
+  },
+  {
+   "w": "co",
+   "s": 2.34,
+   "e": 2.44
+  },
+  {
+   "w": "roku.",
+   "s": 2.48,
+   "e": 2.68
+  }
+ ]
+}

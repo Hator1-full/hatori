@@ -1,0 +1,35 @@
+{
+ "key": "b85b65c43a",
+ "text": "Wyrzucamy dygresje i puste słowa.",
+ "tight": 1,
+ "dur": 2.533878,
+ "end": 2.533878,
+ "stt": "Wyrzucamy dygresje i puste słowa.",
+ "words": [
+  {
+   "w": "Wyrzucamy",
+   "s": 0.16,
+   "e": 0.66
+  },
+  {
+   "w": "dygresje",
+   "s": 0.72,
+   "e": 1.28
+  },
+  {
+   "w": "i",
+   "s": 1.44,
+   "e": 1.48
+  },
+  {
+   "w": "puste",
+   "s": 1.64,
+   "e": 1.92
+  },
+  {
+   "w": "słowa.",
+   "s": 2.0,
+   "e": 2.26
+  }
+ ]
+}

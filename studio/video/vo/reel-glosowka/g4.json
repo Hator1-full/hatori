@@ -1,0 +1,80 @@
+{
+ "key": "47d976f33c",
+ "text": "Zostaje to, co klient chce wiedzieć: co robisz, gdzie, za ile i na kiedy.",
+ "tight": 1,
+ "dur": 4.937143,
+ "end": 4.937143,
+ "stt": "Zostaje to, co klient chce wiedzieć: co robisz, gdzie, za ile i na kiedy.",
+ "words": [
+  {
+   "w": "Zostaje",
+   "s": 0.12,
+   "e": 0.5
+  },
+  {
+   "w": "to,",
+   "s": 0.62,
+   "e": 0.76
+  },
+  {
+   "w": "co",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "klient",
+   "s": 1.0,
+   "e": 1.3
+  },
+  {
+   "w": "chce",
+   "s": 1.34,
+   "e": 1.5
+  },
+  {
+   "w": "wiedzieć:",
+   "s": 1.54,
+   "e": 1.84
+  },
+  {
+   "w": "co",
+   "s": 2.14,
+   "e": 2.22
+  },
+  {
+   "w": "robisz,",
+   "s": 2.28,
+   "e": 2.54
+  },
+  {
+   "w": "gdzie,",
+   "s": 2.86,
+   "e": 3.08
+  },
+  {
+   "w": "za",
+   "s": 3.52,
+   "e": 3.6
+  },
+  {
+   "w": "ile",
+   "s": 3.68,
+   "e": 3.86
+  },
+  {
+   "w": "i",
+   "s": 4.1,
+   "e": 4.16
+  },
+  {
+   "w": "na",
+   "s": 4.28,
+   "e": 4.36
+  },
+  {
+   "w": "kiedy.",
+   "s": 4.42,
+   "e": 4.66
+  }
+ ]
+}

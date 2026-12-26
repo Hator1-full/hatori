@@ -1,0 +1,47 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic",
+ "model": "eleven_v3",
+ "tempo": 1.1,
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "use_speaker_boost": true
+ },
+ "lines": [
+  {
+   "id": "g1",
+   "text": "Nie umiesz pisać tekstów na stronę? I dobrze.",
+   "tag": "[mischievously]"
+  },
+  {
+   "id": "g2",
+   "text": "Nagraj nam głosówkę i opowiedz o firmie tak jak koledze.",
+   "tag": "[excited]"
+  },
+  {
+   "id": "g3",
+   "text": "Wyrzucamy dygresje i puste słowa.",
+   "tag": "[confident]"
+  },
+  {
+   "id": "g4",
+   "text": "Zostaje to, co klient chce wiedzieć: co robisz, gdzie, za ile i na kiedy.",
+   "tag": "[confident]"
+  },
+  {
+   "id": "g5",
+   "text": "Z tego składamy nagłówek, cennik i przycisk.",
+   "tag": "[excited]"
+  },
+  {
+   "id": "g6",
+   "text": "Ty tylko czytasz i mówisz, czy to brzmi jak Ty.",
+   "tag": "[curious]"
+  },
+  {
+   "id": "g7",
+   "text": "Masz minutę? Nagraj pierwszą.",
+   "tag": "[mischievously]"
+  }
+ ]
+}

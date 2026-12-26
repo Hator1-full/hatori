@@ -1,0 +1,40 @@
+{
+ "key": "3c27460ee5",
+ "text": "Po sezonie, po remoncie, po świętach.",
+ "tight": 1,
+ "dur": 2.899592,
+ "end": 2.899592,
+ "stt": "Po sezonie, po remoncie, po świętach.",
+ "words": [
+  {
+   "w": "Po",
+   "s": 0.22,
+   "e": 0.3
+  },
+  {
+   "w": "sezonie,",
+   "s": 0.34,
+   "e": 0.78
+  },
+  {
+   "w": "po",
+   "s": 1.0,
+   "e": 1.06
+  },
+  {
+   "w": "remoncie,",
+   "s": 1.1,
+   "e": 1.56
+  },
+  {
+   "w": "po",
+   "s": 1.84,
+   "e": 1.92
+  },
+  {
+   "w": "świętach.",
+   "s": 2.0,
+   "e": 2.48
+  }
+ ]
+}

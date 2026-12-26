@@ -99,6 +99,15 @@ const S = [
    <div style="position:absolute;left:530px;top:780px;width:400px;height:98px;color:#C6C9CC;font-size:34px;line-height:98px;padding-left:84px">Bez nazwy<i style="position:absolute;left:22px;top:27px;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 4px #8D9094"></i></div>
    <p class="t" style="top:960px"><b>Favicon.</b> Po nim klient znajduje Twoją stronę wśród dziesięciu otwartych kart.</p>
    <p class="t g" style="top:1250px">Szare kółko oznacza, że ktoś o&nbsp;nim zapomniał.</p>`],
+  ['st-przycisk-odp', '2026-12-29', '10:13', 'd', `<p class="k">Odpowiedź</p><h1>Stawiamy „Zapytaj o&nbsp;termin”.</h1>
+   <div style="position:absolute;left:96px;right:96px;top:680px;height:170px;border-radius:8px;background:#B02E28;color:#FFF;font-size:56px;font-weight:600;line-height:170px;text-align:center">Zapytaj o&nbsp;termin</div>
+   <p class="t" style="top:910px">Mówi, co się stanie po kliknięciu. „Wyślij” brzmi jak formularz w&nbsp;urzędzie.</p>
+   <p class="t g" style="top:1150px">Sprawdź swój przycisk. Jeśli jest na nim „Wyślij”, podmień na to, po co klient przyszedł.</p>`],
+  ['st-zrzut', '2026-12-29', '15:13', 'l', `<p class="k">Jedna rzecz na dziś</p><h1>Zrób zrzut ekranu swojej strony.</h1>
+   ${[['grudzień 2026', 96, -3, 1], ['grudzień 2027', 556, 3, 0]].map(([d, l, r, on]) => `<div style="position:absolute;left:${l}px;top:700px;width:420px;height:480px;background:#FFF;box-shadow:0 24px 50px rgba(17,18,19,.22);transform:rotate(${r}deg)">
+     <div style="position:absolute;left:24px;right:24px;top:24px;height:350px;background:${on ? '#2A2D30' : '#E6E6E3'}">${on ? '<i style="position:absolute;left:28px;top:180px;width:250px;height:30px;background:#F4F4F1"></i><i style="position:absolute;left:28px;top:224px;width:180px;height:30px;background:#F4F4F1"></i><i style="position:absolute;left:28px;top:284px;width:130px;height:40px;background:#C2362F"></i>' : '<b style="position:absolute;inset:0;text-align:center;font-size:190px;line-height:350px;color:#6A6D70;font-weight:600">?</b>'}</div>
+     <b style="position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:38px;font-weight:600;color:#111213">${d}</b></div>`).join('')}
+   <p class="t" style="top:1240px">Za rok zrób drugi i&nbsp;połóż obok. Jeśli niczym się nie różnią, klient też to widzi.</p>`],
 ];
 (async () => {
   const want = process.argv.slice(2), q = JSON.parse(fs.readFileSync(Q, 'utf8')), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });

@@ -1,0 +1,40 @@
+{
+ "key": "97325c8bb4",
+ "text": "Siłownia dotrwała chociaż do dziewiątego stycznia.",
+ "tight": 1,
+ "dur": 2.951837,
+ "end": 2.951837,
+ "stt": "Siłownia dotrwała chociaż do dziewiątego stycznia.",
+ "words": [
+  {
+   "w": "Siłownia",
+   "s": 0.46,
+   "e": 0.8
+  },
+  {
+   "w": "dotrwała",
+   "s": 0.84,
+   "e": 1.26
+  },
+  {
+   "w": "chociaż",
+   "s": 1.3,
+   "e": 1.58
+  },
+  {
+   "w": "do",
+   "s": 1.62,
+   "e": 1.72
+  },
+  {
+   "w": "dziewiątego",
+   "s": 1.78,
+   "e": 2.26
+  },
+  {
+   "w": "stycznia.",
+   "s": 2.34,
+   "e": 2.68
+  }
+ ]
+}

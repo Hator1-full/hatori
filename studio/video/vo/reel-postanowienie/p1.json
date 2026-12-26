@@ -1,0 +1,35 @@
+{
+ "key": "b95ff19b5a",
+ "text": "Postanowienie noworoczne: zrobić stronę firmy.",
+ "tight": 1,
+ "dur": 2.821224,
+ "end": 2.821224,
+ "stt": "Postanowienie noworoczne: zrobić stronę firmy.",
+ "words": [
+  {
+   "w": "Postanowienie",
+   "s": 0.04,
+   "e": 0.54
+  },
+  {
+   "w": "noworoczne:",
+   "s": 0.58,
+   "e": 1.08
+  },
+  {
+   "w": "zrobić",
+   "s": 1.46,
+   "e": 1.82
+  },
+  {
+   "w": "stronę",
+   "s": 1.94,
+   "e": 2.2
+  },
+  {
+   "w": "firmy.",
+   "s": 2.28,
+   "e": 2.54
+  }
+ ]
+}

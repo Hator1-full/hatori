@@ -1,0 +1,60 @@
+{
+ "key": "765ac3c871",
+ "text": "Ty tylko czytasz i mówisz, czy to brzmi jak Ty.",
+ "tight": 1,
+ "dur": 2.951837,
+ "end": 2.951837,
+ "stt": "Ty tylko czytasz i mówisz. Czy to brzmi jak ty?",
+ "words": [
+  {
+   "w": "Ty",
+   "s": 0.08,
+   "e": 0.2
+  },
+  {
+   "w": "tylko",
+   "s": 0.28,
+   "e": 0.54
+  },
+  {
+   "w": "czytasz",
+   "s": 0.62,
+   "e": 0.96
+  },
+  {
+   "w": "i",
+   "s": 1.0,
+   "e": 1.04
+  },
+  {
+   "w": "mówisz,",
+   "s": 1.1,
+   "e": 1.48
+  },
+  {
+   "w": "czy",
+   "s": 1.66,
+   "e": 1.76
+  },
+  {
+   "w": "to",
+   "s": 1.84,
+   "e": 1.98
+  },
+  {
+   "w": "brzmi",
+   "s": 2.04,
+   "e": 2.3
+  },
+  {
+   "w": "jak",
+   "s": 2.34,
+   "e": 2.48
+  },
+  {
+   "w": "Ty.",
+   "s": 2.56,
+   "e": 2.68
+  }
+ ]
+}

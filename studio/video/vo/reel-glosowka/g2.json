@@ -1,0 +1,60 @@
+{
+ "key": "59402fb55c",
+ "text": "Nagraj nam głosówkę i opowiedz o firmie tak jak koledze.",
+ "tight": 1,
+ "dur": 3.134694,
+ "end": 3.134694,
+ "stt": "Nagraj nam głosówkę i opowiedz o firmie tak jak koledze.",
+ "words": [
+  {
+   "w": "Nagraj",
+   "s": 0.12,
+   "e": 0.42
+  },
+  {
+   "w": "nam",
+   "s": 0.44,
+   "e": 0.58
+  },
+  {
+   "w": "głosówkę",
+   "s": 0.62,
+   "e": 1.1
+  },
+  {
+   "w": "i",
+   "s": 1.14,
+   "e": 1.2
+  },
+  {
+   "w": "opowiedz",
+   "s": 1.32,
+   "e": 1.66
+  },
+  {
+   "w": "o",
+   "s": 1.7,
+   "e": 1.74
+  },
+  {
+   "w": "firmie",
+   "s": 1.8,
+   "e": 2.08
+  },
+  {
+   "w": "tak",
+   "s": 2.16,
+   "e": 2.3
+  },
+  {
+   "w": "jak",
+   "s": 2.34,
+   "e": 2.5
+  },
+  {
+   "w": "koledze.",
+   "s": 2.54,
+   "e": 2.86
+  }
+ ]
+}

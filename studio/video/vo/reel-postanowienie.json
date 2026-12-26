@@ -1,0 +1,42 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic",
+ "model": "eleven_v3",
+ "tempo": 1.1,
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "use_speaker_boost": true
+ },
+ "lines": [
+  {
+   "id": "p1",
+   "text": "Postanowienie noworoczne: zrobić stronę firmy.",
+   "tag": "[confident]"
+  },
+  {
+   "id": "p2",
+   "text": "To samo było rok temu. I dwa lata temu.",
+   "tag": "[mischievously]"
+  },
+  {
+   "id": "p3",
+   "text": "Po sezonie, po remoncie, po świętach.",
+   "tag": "[sighs]"
+  },
+  {
+   "id": "p4",
+   "text": "Siłownia dotrwała chociaż do dziewiątego stycznia.",
+   "tag": "[laughs]"
+  },
+  {
+   "id": "p5",
+   "text": "Zamiast postanowienia wpisz jedną rzecz na wtorek: wybrać pięć zdjęć.",
+   "tag": "[confident]"
+  },
+  {
+   "id": "p6",
+   "text": "Wyślij to komuś, kto przepisuje tę listę co roku.",
+   "tag": "[mischievously]"
+  }
+ ]
+}
