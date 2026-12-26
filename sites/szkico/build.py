@@ -456,20 +456,25 @@ def realizacje():
     <h3>Zadanie</h3><p>{z}</p><h3>Rozwiązanie</h3><p>{d}</p></div>
 </article>''' for s, n, w, z, d in CASES)
     rows = ''.join(f'''<a class="wrow rv" href="{href(u, r)}" target="_blank" rel="noopener"><span class="wrow-img"><img src="../../portfolio/{s}-d.webp" alt="" width="960" height="600" loading="lazy"></span><b>{n}</b><span>{w}</span><span class="meta">{pg}</span>{EXT}</a>''' for s, n, w, pg, u in WORKS)
-    body = pagehead('p887', 'Realizacje', '', 'Wszystkie projekty poniżej są koncepcyjne: przygotowaliśmy je dla prawdziwych branż, żeby pokazać sposób pracy. Każda strona działa i można ją otworzyć, a na dole są filmy.') + f'''
-<section class="sec"><div class="wrap cases">{cases}</div></section>
+    body = pagehead('p887', 'Realizacje', '', 'Strony i filmy to projekty koncepcyjne: przygotowaliśmy je dla prawdziwych branż, żeby pokazać sposób pracy. Każdą stronę można otworzyć, a każdy film obejrzeć z dźwiękiem.') + f'''
+<nav class="tabs" aria-label="Rodzaj realizacji"><div class="wrap"><a href="#strony" aria-current="true">Strony</a><a href="#wideo">Wideo i 3D</a></div></nav>
+<div class="panel on">
+<section class="sec" id="strony"><div class="wrap cases">{cases}</div></section>
 <section class="sec sec-paper"><div class="wrap">
   <h2 class="h2 rv">Wszystkie projekty <span class="tone">10 stron, 37 podstron.</span></h2>
   <div class="wrows">{rows}</div>
 </div></section>
+</div>
+<div class="panel">
 <section class="sec sec-dark" id="wideo"><div class="wrap">
   <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Spot, rolka i film dla nieruchomości. Kliknij, żeby obejrzeć z dźwiękiem.</p></div>
   {films(['bmw-hotel', 'bmw-zima', 'kula', 'pusty-pokoj'], r)}
 </div></section>
 {meble(r)}
-{saas(r)}'''
+{saas(r)}
+</div>'''
     body = body.replace('src="../../../portfolio', 'src="../../portfolio')
-    return page('realizacje/', 'Realizacje: projekty stron internetowych | Szkico', 'Projekty koncepcyjne stron dla wynajmu aut, detailingu, gastronomii, salonów i komisów. Zobacz działające strony i opis rozwiązań.', body, photo='p887')
+    return page('realizacje/', 'Realizacje: strony internetowe i wideo 3D | Szkico', 'Projekty koncepcyjne stron dla wynajmu aut, detailingu, gastronomii, salonów i komisów. Zobacz działające strony i opis rozwiązań.', body, photo='p887')
 
 
 def studio():
