@@ -96,10 +96,12 @@ def wt(L, T, i, word):
     for w in L[i]['words']:
         if w['w'].lower().strip('.,?:!„”').startswith(word): return round(T[i] + w['s'], 2)
     raise SystemExit(f'brak słowa {word} we frazie {i+1}')
+import re as _re
 def subs(L, key=()):
     out = ''
     for i, x in enumerate(L):
         ws = ''.join(f'<b class="w{i}{" k" if w["w"].lower().strip(".,?:!„”") in key else ""}">{w["w"]}</b> ' for w in x['words'])
+        ws = _re.sub(r'(<b class="[^"]*">[aiouwzAIOUWZ]</b>) (<b class="[^"]*">[^<]*</b>)', r'<span style="white-space:nowrap">\1 \2</span>', ws)  # „w”, „i” nie zostają na końcu wiersza
         out += f'<div class="ln" id="l{i}">{ws}</div>'
     return f'<div id="sub">{out}</div>'
 def subs_js(L, T):

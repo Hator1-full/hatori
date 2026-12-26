@@ -66,3 +66,5 @@
 | `music/komiku-first-infiltration.mp3` | Komiku — «Level 4: First infiltration in Unresponsible Tech» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-rentgen | CC0 1.0 |
 | `music/komiku-shopping-list.mp3` | Komiku — «Shopping List» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-postanowienie | CC0 1.0 |
 | `music/bartmann-kwela-fella.mp3` | John Bartmann — «A Kwela Fella» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-glosowka | CC0 1.0 |
+| `music/loyalty-walking-shoes.mp3` | Loyalty Freak Music — «Walking Shoes» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-przycisk | CC0 1.0 |
+| `brand/plates/*`, `hf/assets-przycisk/*` | własne rendery Blender (`studio/tools/blender_przedmiot.py`), światło: HDRI `interior.exr` z pakietu Blender | CC0 1.0 |
