@@ -216,6 +216,8 @@ def film(slug, title, desc, w, h, r=''):
 
 
 FILMS = {
+    'mollith': ('MOLLITH', f'Spot 3D wymyślonej marki mebli, od {zl(P["spot"])}', 1280, 720),
+    'mollith-pion': ('MOLLITH', f'Spot 3D wymyślonej marki mebli, od {zl(P["spot"])}', 720, 1280),
     'held-by-air': ('Held by Air', f'Spot reklamowy 3D, od {zl(P["spot"])}', 1280, 720),
     'bmw-hotel': ('BMW przed hotelem', f'Rolka 3D, od {zl(P["rolka"])}', 720, 1280),
     'bmw-zima': ('Od siatki do filmu', f'Rolka 3D ze sceną z Blendera, od {zl(P["rolka"])}', 720, 1280),
@@ -230,10 +232,17 @@ def saas(r):
 </div></section>'''
 
 
-def films(reels, r=''):
-    """Porsche szeroko, obok pionowe rolki; na telefonie rolki przesuwa się palcem."""
+def meble(r):
+    return f'''<section class="sec sec-paper" id="meble"><div class="wrap split">
+  <div><h2 class="h2 rv">Meble <span class="tone">w 3D</span></h2><p class="rv">Kamienna kula spada na sofę z kamienia, a kamień zmienia się w miękką tkaninę. Meble, wnętrze i światło powstały w komputerze.</p><p class="rv">Spot do 30 sekund {price('spot')}, prostszy film o jednym produkcie {price('produkt')}.</p><p class="rv"><a class="more" href="{r}animacje-3d/">Więcej o animacjach 3D</a></p></div>
+  {film('mollith', *FILMS['mollith'], r)}
+</div></section>'''
+
+
+def films(reels, r='', lead='held-by-air'):
+    """Jeden film szeroko, obok pionowe rolki; na telefonie rolki przesuwa się palcem."""
     one = lambda s: film(s, *FILMS[s], r)
-    return f'<div class="films" style="--n:{len(reels)}">{one("held-by-air")}<div class="reels" tabindex="0" role="group" aria-label="Rolki">{"".join(map(one, reels))}</div></div><p class="meta films-note">Filmy z autami to nieoficjalne projekty własne, niezwiązane z Porsche AG ani BMW AG.</p>'
+    return f'<div class="films" style="--n:{len(reels)}">{one(lead)}<div class="reels" tabindex="0" role="group" aria-label="Rolki">{"".join(map(one, reels))}</div></div><p class="meta films-note">Filmy z autami to nieoficjalne projekty własne, niezwiązane z Porsche AG ani BMW AG.</p>'
 
 
 def person(r='', more=True):
@@ -292,7 +301,7 @@ def home():
 </div></section>
 <section class="sec sec-dark sec-next" id="wideo"><div class="wrap">
   <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Spot na stronę główną, rolka na Instagram albo produkt w 3D. W tym samym stylu co strona.</p></div>
-  {films(['bmw-hotel', 'bmw-zima', 'kula'])}
+  {films(['mollith-pion', 'bmw-hotel', 'kula'])}
   <a class="btn btn-line films-cta" href="uslugi/#wideo">Cennik wideo i 3D</a>
 </div></section>
 <section class="sec"><div class="wrap split">
@@ -414,7 +423,7 @@ def uslugi():
 </div></section>
 <section class="sec sec-dark"><div class="wrap">
   <div class="sec-head"><h2 class="h2 rv">Przykłady z ceną</h2><p class="rv">Pod każdym filmem jest rodzaj i cena startowa podobnego zlecenia.</p></div>
-  {films(['bmw-hotel', 'kula', 'pusty-pokoj'], '../')}
+  {films(['bmw-hotel', 'kula', 'pusty-pokoj'], '../', 'mollith')}
 </div></section>
 {saas('../')}
 <section class="sec"><div class="wrap split">
@@ -457,6 +466,7 @@ def realizacje():
   <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Spot, rolka i film dla nieruchomości. Kliknij, żeby obejrzeć z dźwiękiem.</p></div>
   {films(['bmw-hotel', 'bmw-zima', 'kula', 'pusty-pokoj'], r)}
 </div></section>
+{meble(r)}
 {saas(r)}'''
     body = body.replace('src="../../../portfolio', 'src="../../portfolio')
     return page('realizacje/', 'Realizacje: projekty stron internetowych | Szkico', 'Projekty koncepcyjne stron dla wynajmu aut, detailingu, gastronomii, salonów i komisów. Zobacz działające strony i opis rozwiązań.', body, photo='p887')
@@ -584,7 +594,7 @@ def locals_():
         [('Ile kosztuje animacja 3D?', f'Rolka do 20 sekund kosztuje od {zl(P["rolka"])}, a spot do 30 sekund od {zl(P["spot"])}. W cenie jest scenariusz, muzyka i dwie rundy poprawek.'),
          ('Czy muszę wysłać produkt?', 'Nie. Wystarczą zdjęcia z kilku stron i wymiary, a najlepiej plik 3D od projektanta.'),
          ('Ile to trwa?', 'Rolka zwykle 1–2 tygodnie, spot 3–4 tygodnie od dnia, gdy mamy materiały i zaliczkę.')],
-        media=films(['bmw-hotel', 'kula', 'pusty-pokoj'], '../'))
+        media=films(['bmw-hotel', 'kula', 'pusty-pokoj'], '../', 'mollith'))
     e = local('wideo-dla-saas/', 'Wideo dla SaaS i aplikacji: explainer | Szkico', f'Explainer video i film promocyjny aplikacji do 30 sekund, od {P["saas"]} zł. Ekran Twojego produktu w ruchu, na stronę i do reklam.', 'p983',
         'Wideo dla SaaS', 'i aplikacji.', 'Krótki explainer, który pokazuje ekran Twojego produktu w ruchu i jedną historię użytkownika.',
         'Jeden problem, jeden film', ['Lista funkcji nikogo nie zatrzyma. Zaczynamy od sytuacji, którą zna Twój klient, i pokazujemy, jak aplikacja ją rozwiązuje.',

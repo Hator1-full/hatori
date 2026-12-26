@@ -17,6 +17,8 @@ T = {
     'Dźwięk silnika w „BMW przed hotelem”: FiExhaust, MEC DESIGN, MOVE Automotive (YouTube, CC BY), zmieniony. Fasada hotelu na podstawie zdjęcia: Jakob Signer, CC BY 3.0.':
         'Engine sound in “BMW outside the hotel”: FiExhaust, MEC DESIGN, MOVE Automotive (YouTube, CC BY), modified. Hotel front based on a photo by Jakob Signer, CC BY 3.0.',
     'BMW przed hotelem': 'BMW outside the hotel', 'Rolka samochodowa 3D.': '3D car reel.',
+    'Spot 3D wymyślonej marki mebli, od # zł': '3D commercial for an invented furniture brand, from #', 'Spot do 30 sekund': 'A commercial of up to 30 seconds:', ', prostszy film o jednym produkcie': ', a simpler film about one product:',
+    'Meble': 'Furniture', 'w 3D': 'in 3D', 'Kamienna kula spada na sofę z kamienia, a kamień zmienia się w miękką tkaninę. Meble, wnętrze i światło powstały w komputerze.': 'A stone ball drops onto a stone sofa, and the stone turns into soft fabric. The furniture, the room and the light were all made on a computer.',
     'Od siatki do filmu': 'From mesh to film', 'Ta sama scena w Blenderze i po renderze.': 'The same scene in Blender and after rendering.',
     'Rolki': 'Reels', 'Policz cenę w kalkulatorze': 'Work out a price in the calculator',
     'OKTAN to wypożyczalnia aut sportowych: flota, cennik i rezerwacja z kalendarzem. Projekt otwiera się jako działająca strona.': 'OKTAN is a sports car rental site: fleet, prices and booking with a calendar. The project opens as a working website, in Polish.',
@@ -261,7 +263,7 @@ T = {
 }
 # nazwy własne i słowa takie same w obu językach
 SAME = {'Studio', 'Studio Szkico.', 'Szkico.', 'Menu', 'EN: English', 'PL: Polski', 'PL', 'EN', 'OKTAN', 'Połysk', 'Złota Godzina', 'Słodowa bar', 'Słodowa', 'Brzozowa Auto', 'Siejak HAIR', 'Bokobrody',
-        'Barbershop, Śrem', 'Auto Centrum Skrzycki', 'Motoweiss', 'h3lo.visual', 'Held by Air', 'Anton', 'Landing page', 'Premium', 'SEO', 'Redesign', 'WhatsApp', 'Instagram', '© 2026 Szkico', 'kontakt@szkico.pl', 'szkico-consent'}
+        'Barbershop, Śrem', 'Auto Centrum Skrzycki', 'Motoweiss', 'h3lo.visual', 'Held by Air', 'MOLLITH', 'Anton', 'Landing page', 'Premium', 'SEO', 'Redesign', 'WhatsApp', 'Instagram', '© 2026 Szkico', 'kontakt@szkico.pl', 'szkico-consent'}
 # powtarzalne podpisy
 RULES = [
     (r'Strona (.+): widok na komputerze', lambda m: f'{m[1]} website on a desktop screen'),
