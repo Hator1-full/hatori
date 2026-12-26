@@ -155,7 +155,7 @@ def page(path, title, desc, body, photo=None, dark_top=True, area='Polska'):
 
 
 def pagehead(photo, h1a, h1b, lead, r='../'):
-    return f'''<section class="phead">
+    return f'''<section class="phead{' phead-btn' if photo == 'przycisk' else ''}">
   <picture class="bg"><source media="(max-width:800px)" srcset="{r}img/{photo}-m.webp"><img src="{r}img/{photo}.webp" alt="" width="1600" height="1067"></picture>
   <div class="wrap phead-in">
     <h1 class="h1 rv">{h1a} <span class="tone">{h1b}</span></h1>
@@ -545,7 +545,7 @@ def crashtest():
            ('Będziecie wydzwaniać?', 'Nie. Odpiszemy raz, tam, gdzie wskażesz.'),
            ('Pokażecie wynik publicznie?', 'Nie. Wynik dostajesz tylko Ty.')]
     qa = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
-    body = pagehead('p983', 'Wyślij adres strony.', 'Spróbujemy ją zepsuć.', 'Sprawdzimy ją jak klient: na telefonie, w pośpiechu, jednym kciukiem. Napiszemy, co pęka pierwsze. Za darmo.') + f'''
+    body = pagehead('przycisk', 'Wyślij adres strony.', 'Spróbujemy ją zepsuć.', 'Sprawdzimy ją jak klient: na telefonie, w pośpiechu, jednym kciukiem. Napiszemy, co pęka pierwsze. Za darmo.') + f'''
 <section class="sec"><div class="wrap split">
   <div class="rv"><h2 class="h2">Darmowy test</h2>
     <p>Dostajesz wiadomość z trzema rzeczami do poprawy, od najważniejszej. Zwykle w ciągu jednego dnia roboczego.</p>
@@ -570,7 +570,7 @@ def crashtest():
   <p class="prow-x">Cenę dostajesz na piśmie przed startem, a domenę rejestrujemy na Ciebie.</p>
   <div class="btns"><a class="btn btn-solid" href="{WA}" target="_blank" rel="noopener">Napisz na WhatsApp</a><a class="btn btn-line btn-line-dark" href="../uslugi/">Zobacz cennik</a></div></div></div></section>
 <section class="sec sec-paper"><div class="wrap split"><h2 class="h2 rv">Pytania</h2><div class="faq rv">{qa}</div></div></section>'''
-    return page('test/', 'Darmowy test strony internetowej | Szkico', 'Wyślij adres swojej strony. Sprawdzimy ją na telefonie, klikniemy każdy przycisk i napiszemy, co poprawić najpierw. Za darmo, bez haseł.', body, photo='p983')
+    return page('test/', 'Darmowy test strony internetowej | Szkico', 'Wyślij adres swojej strony. Sprawdzimy ją na telefonie, klikniemy każdy przycisk i napiszemy, co poprawić najpierw. Za darmo, bez haseł.', body, photo='przycisk')
 
 
 def local(path, title, desc, photo, h1a, h1b, lead, why_h, why, needs_h, needs, slugs, works_h, faq, area='Polska', media=None, extra=''):

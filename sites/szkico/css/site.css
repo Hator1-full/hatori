@@ -110,6 +110,10 @@ h3{font-weight:560;font-size:21px;line-height:1.25}
 .phead{padding:clamp(140px,18vw,220px) 0 clamp(48px,7vw,88px)}
 .phead-in{padding-top:28px;padding-bottom:28px}
 .phead .lead{margin-top:22px}
+/* /test/: zdjęcie przycisku ma być widoczne, tekst leży na ciemnej stronie */
+.phead-btn .bg::after{background:linear-gradient(180deg,rgba(17,18,19,.6),rgba(17,18,19,0) 34%),linear-gradient(90deg,rgba(17,18,19,.88) 0,rgba(17,18,19,.74) 44%,rgba(17,18,19,0) 72%)}
+@media (min-width:801px){.phead-btn .h1{font-size:clamp(44px,5.6vw,76px)}.phead-btn .bg img{object-position:50% 70%}.phead-btn .phead-in>*{max-width:min(560px,48vw)}}
+@media (max-width:800px){.phead-btn{padding-bottom:86vw}.phead-btn .bg img{position:absolute;bottom:0;height:auto;aspect-ratio:800/760}.phead-btn .bg::after{background:linear-gradient(0deg,rgba(17,18,19,0) 58vw,var(--ink) 95vw)}}
 
 .cta{padding:clamp(80px,12vw,150px) 0}
 .cta-in{padding-top:36px;padding-bottom:36px}
