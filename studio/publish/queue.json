@@ -1110,6 +1110,36 @@
         "https://hator1-full.github.io/hatori/media/ig/car-start_06.jpg"
       ],
       "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "st-cennik",
+      "date": "2026-12-28",
+      "at": "2026-12-28T10:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-cennik.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "st-zasady",
+      "date": "2026-12-30",
+      "at": "2026-12-30T10:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-zasady.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "st-test",
+      "date": "2027-01-02",
+      "at": "2027-01-02T10:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-test.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
     }
   ]
 }
