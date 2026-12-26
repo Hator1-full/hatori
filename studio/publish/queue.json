@@ -1049,6 +1049,30 @@
         "https://hator1-full.github.io/hatori/media/ig/st-zrzut.jpg"
       ],
       "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "reel-postanowienie",
+      "date": "2026-12-29",
+      "at": "2026-12-29T12:13",
+      "caption": "Siłownia, angielski, strona firmy. Ta sama lista w styczniu 2025, 2026 i teraz na 2027.\n\nZawsze jest dobry powód: po sezonie, po remoncie, po świętach. Problem w tym, że „zrobić stronę” to za duży punkt na listę. „Wybrać 5 zdjęć we wtorek” już nie.\n\nSpróbuj tak: wtorek 5 stycznia, pięć zdjęć Twojej pracy z telefonu, jeden folder. Tyle na pierwszy raz.\n\nCo przepisujesz na nowy rok po raz trzeci? Przyznaj się w komentarzu albo wyślij to komuś, kto też tak ma.\n\n#postanowienianoworoczne #stronainternetowa #małafirma #własnafirma #szkico",
+      "type": "REELS",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/reel-postanowienie.mp4"
+      ],
+      "cover": "https://hator1-full.github.io/hatori/media/ig/reel-postanowienie_cover.jpg",
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "reel-glosowka",
+      "date": "2026-12-29",
+      "at": "2026-12-29T20:13",
+      "caption": "Nie wiesz, co napisać na stronie? To nie pisz. Opowiedz.\n\nNagrywasz minutę tak, jak mówisz do kolegi. My wyrzucamy dygresje i puste słowa, a zostawiamy cztery rzeczy, których szuka klient: co robisz, gdzie, za ile i na kiedy. Z tego powstaje nagłówek, cennik i przycisk.\n\nPotem czytasz i poprawiasz. Jeśli u Was mówi się „kładę płytki”, a nie „układam”, na stronie też będzie „kładę”.\n\nMasz minutę? Wyślij nam głosówkę w wiadomości i napisz, z jakiej jesteś branży. Teksty na stronę robimy od 80 zł.\n\nFirma w rolce jest wymyślona.\n\n#stronainternetowa #tekstynastrone #copywriting #małafirma #szkico",
+      "type": "REELS",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/reel-glosowka.mp4"
+      ],
+      "cover": "https://hator1-full.github.io/hatori/media/ig/reel-glosowka_cover.jpg",
+      "status": "READY_TO_PUBLISH"
     }
   ]
 }

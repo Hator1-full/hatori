@@ -31,6 +31,8 @@ const C = [
   ['reel-klocki', .515, 165, `Pierwsza wersja<br>Twojej strony<br>${r('będzie brzydka.')}`],
   ['reel-ekspres', .168, 195, `Ekspres za 3&nbsp;000&nbsp;zł?<br>Biorę. ${r('Strona za 799?<br>Przemyślę.')}`],
   ['reel-rentgen', .003, 430, `Tak widzi Cię klient.<br>${r('A&nbsp;tak widzi Cię<br>Google.')}`],
+  ['reel-postanowienie', .4, 190, `Postanowienie:<br>strona firmy.<br>${r('Trzeci rok z&nbsp;rzędu.')}`],
+  ['reel-glosowka', .56, 150, `Nie umiesz pisać<br>tekstów na stronę?<br>${r('Nagraj głosówkę.')}`],
 ];
 const css = `@font-face{font-family:J;font-weight:100 900;src:url(${pathToFileURL(R + '/studio/video/hf/reel-zamow/assets/fonts/jost-latin-ext-wght-normal.woff2').href});unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:J;font-weight:100 900;src:url(${pathToFileURL(R + '/studio/video/hf/reel-zamow/assets/fonts/jost-latin-wght-normal.woff2').href});unicode-range:U+0000-00FF,U+2000-206F}

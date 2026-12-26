@@ -64,3 +64,5 @@
 | `music/loyalty-take-a-break.mp3` | Loyalty Freak Music — «Take A Break» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-klocki | CC0 1.0 |
 | `music/bartmann-allez-allez.mp3` | John Bartmann — «Allez Allez» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-ekspres | CC0 1.0 |
 | `music/komiku-first-infiltration.mp3` | Komiku — «Level 4: First infiltration in Unresponsible Tech» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-rentgen | CC0 1.0 |
+| `music/komiku-shopping-list.mp3` | Komiku — «Shopping List» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-postanowienie | CC0 1.0 |
+| `music/bartmann-kwela-fella.mp3` | John Bartmann — «A Kwela Fella» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-glosowka | CC0 1.0 |
