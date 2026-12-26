@@ -18,9 +18,10 @@ css = SUB_CSS + '#sub{color:#F7F7F5;text-shadow:0 2px 18px rgba(0,0,0,.45)}#sub 
 .url{position:absolute;left:34px;right:34px;top:92px;height:70px;border-radius:35px;background:#E6E9EC;color:#3B4853;font-size:30px;font-weight:500;line-height:68px;text-align:center}
 #p1 .hd{position:absolute;left:0;right:0;top:182px;height:104px;background:#1D4E79;color:#fff;font-size:40px;font-weight:700;line-height:104px;padding-left:36px}#p1 .hd i{position:absolute;right:36px;top:34px;width:46px;height:36px;border-top:6px solid #fff;border-bottom:6px solid #fff}#p1 .hd i:after{content:'';position:absolute;left:0;right:0;top:9px;height:6px;background:#fff}
 #p1 h2{position:absolute;left:36px;top:326px;font-size:68px;line-height:1.02;font-weight:700;letter-spacing:-.03em}
-#p1 p{position:absolute;left:36px;right:36px;top:1066px;font-size:33px;line-height:1.35;color:#465561}
+#p1 p{position:absolute;left:36px;right:36px;top:1122px;font-size:33px;line-height:1.35;color:#465561}
 #vid{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;z-index:5;overflow:hidden}#vid video{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
-#menu{position:absolute;left:336px;top:1010px;width:410px;border-radius:26px;background:rgba(250,250,250,.97);box-shadow:0 30px 70px rgba(10,20,30,.42);font-size:35px;font-weight:500;color:#13202B;z-index:8;opacity:0;transform-origin:50% 0}#menu div{height:88px;line-height:88px;padding:0 34px}#menu div+div{box-shadow:0 -1px 0 rgba(20,30,40,.12)}
+#tab{position:absolute;left:0;right:0;top:1556px;height:114px;background:#F4F1EA;color:#14181C;font-size:92px;font-weight:700;line-height:110px;text-align:center;letter-spacing:.01em;opacity:0}
+#menu{position:absolute;left:336px;top:940px;width:410px;border-radius:26px;background:rgba(250,250,250,.97);box-shadow:0 30px 70px rgba(10,20,30,.42);font-size:35px;font-weight:500;color:#13202B;z-index:8;opacity:0;transform-origin:50% 0}#menu div{height:88px;line-height:88px;padding:0 34px}#menu div+div{box-shadow:0 -1px 0 rgba(20,30,40,.12)}
 #p2 .q{position:absolute;left:36px;right:36px;top:196px;height:92px;border-radius:46px;box-shadow:0 0 0 2px rgba(20,30,40,.14),0 8px 24px rgba(20,30,40,.08);background:#fff;font-size:36px;line-height:90px;padding-left:40px;color:#13202B}
 .rs{position:absolute;left:36px;right:36px;height:238px;border-radius:22px;background:#fff;box-shadow:0 10px 30px rgba(20,30,40,.09);padding:28px 30px}.rs b{display:block;font-size:42px;font-weight:700;letter-spacing:-.02em}.rs span{display:block;font-size:29px;color:#566570;margin-top:2px}.rs u{position:absolute;left:30px;bottom:28px;height:68px;border-radius:34px;background:#157347;color:#fff;text-decoration:none;font-size:31px;font-weight:600;line-height:67px;padding:0 34px}
 #p3{background:linear-gradient(#14352A,#0B1F18);color:#fff;text-align:center}#p3 .n{position:absolute;left:0;right:0;top:300px;font-size:62px;font-weight:700;letter-spacing:-.02em}#p3 .s{position:absolute;left:0;right:0;top:384px;font-size:36px;color:#B9D3C7}
@@ -47,7 +48,7 @@ body = f'''
  <div class="pg" id="p3"><div class="sb"><span>18:08</span><span>82%</span></div><div class="n">Rura i Syn</div><div class="s">dzwonię…</div><i class="wv"></i><i class="wv"></i><i class="wv"></i><div class="av">R</div><div class="end"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M3 14c5-4 13-4 18 0l-2 3-4-1v-3c-2-.6-4-.6-6 0v3l-4 1z" fill="#fff"/></svg></div></div>
  <div id="gl"></div>
 </div>
-<div id="vid"><video id="bv" class="clip" data-start="0" data-duration="VDUR" data-track-index="2" muted playsinline src="assets/btn.mp4"></video></div>
+<div id="vid"><video id="bv" class="clip" data-start="0" data-duration="VDUR" data-track-index="2" muted playsinline src="assets/btn.mp4"></video><div id="tab">600 000 000</div></div>
 <div id="menu"><div>Zapisz obraz</div><div>Udostępnij obraz</div></div>
 <div id="shade"></div>
 {''.join(f'<div class="fp" id="f{i}" style="left:{x}px;top:{y}px;transform:rotate({r}deg)"><img src="assets/img/odcisk{i%3+1}.png" alt=""></div>' for i, (x, y, r) in enumerate(FPS))}
@@ -66,18 +67,19 @@ const FP=FPSJ;
 tl.to('#hook',{opacity:0,y:-40,duration:.25,ease:'power2.in'},A.nic-.1);
 /* 2: cały kadr to obrazek na stronie */
 const S=.538,VX=SX+34,VY=SY+478-520*S;
-tl.fromTo('#vid',{x:0,y:0,scale:1,clipPath:'inset(0px 0px 0px 0px round 0px)'},{x:VX,y:VY,scale:S,clipPath:'inset(520px 0px 360px 0px round 26px)',duration:.95,ease:'expo.inOut',immediateRender:false},A.obr-.42);
+tl.fromTo('#vid',{x:0,y:0,scale:1,clipPath:'inset(0px 0px 0px 0px round 0px)'},{x:VX,y:VY,scale:S,clipPath:'inset(520px 0px 250px 0px round 26px)',duration:.95,ease:'expo.inOut',immediateRender:false},A.obr-.42);
 FP.forEach((f,i)=>tl.to('#f'+i,{x:VX+f[0]*S-f[0],y:VY+f[1]*S-f[1],scale:S,opacity:0,duration:.8,ease:'expo.inOut'},A.obr-.42));
+tl.to('#tab',{opacity:1,duration:.25},A.obr-.12);
 /* 3: klient klika w zdjęcie: zamiast telefonu menu „Zapisz obraz” */
 const cx=VX+540*S,cy=VY+1000*S;
-[A.klk,A.klk+.3,A.num+.05].forEach((t,i)=>tap(cx+(i-1)*26,cy+(i%2)*22,t));
-tl.set('#tp',{x:cx+10,y:cy+16},A.wkl-.12);tl.fromTo('#tp',{opacity:0,scale:1.5},{opacity:1,scale:.8,duration:.16,ease:'power3.in',immediateRender:false},A.wkl-.1);tl.to('#tp',{opacity:0,duration:.25},A.zdj+.35);
+[[cx-26,cy,A.klk],[cx+20,cy+22,A.klk+.3],[cx+40,VY+1613*S,A.num+.05]].forEach(q=>tap(...q));
+tl.set('#tp',{x:cx+30,y:VY+1613*S},A.wkl-.12);tl.fromTo('#tp',{opacity:0,scale:1.5},{opacity:1,scale:.8,duration:.16,ease:'power3.in',immediateRender:false},A.wkl-.1);tl.to('#tp',{opacity:0,duration:.25},A.zdj+.35);
 tl.fromTo('#menu',{opacity:0,scale:.7,y:-20},{opacity:1,scale:1,y:0,duration:.32,ease:'back.out(1.5)',immediateRender:false},A.zdj-.05);
 /* 4: wraca do wyników i dzwoni do następnego */
 const out=A.on+.05;tl.to('#menu',{opacity:0,scale:.9,duration:.15},out-.05);
 tl.set('#p2',{opacity:1},out);tl.fromTo('#p2',{x:-190},{x:0,duration:.5,ease:'power3.out',immediateRender:false},out);
 tl.to('#p1',{x:650,duration:.5,ease:'power3.inOut'},out);tl.to('#vid',{x:VX+650,duration:.5,ease:'power3.inOut'},out);
-tl.fromTo('#vid',{clipPath:`inset(520px ${1080-(SX+SW-VX)/S}px 360px 0px round 26px)`},{clipPath:`inset(520px ${1080-(SX+SW-VX-650)/S}px 360px 0px round 26px)`,duration:.5,ease:'power3.inOut',immediateRender:false},out);tl.set('#vid',{opacity:0},out+.5);
+tl.fromTo('#vid',{clipPath:`inset(520px ${1080-(SX+SW-VX)/S}px 250px 0px round 26px)`},{clipPath:`inset(520px ${1080-(SX+SW-VX-650)/S}px 250px 0px round 26px)`,duration:.5,ease:'power3.inOut',immediateRender:false},out);tl.set('#vid',{opacity:0},out+.5);
 tap(SX+150,SY+602+176,A.zad+.12);tl.fromTo('#r2',{scale:1},{scale:.97,duration:.09,yoyo:true,repeat:1,immediateRender:false},A.zad+.1);
 tl.set('#p3',{opacity:1},A.zad+.22);tl.fromTo('#p3',{clipPath:'circle(0px at 150px 778px)'},{clipPath:'circle(1500px at 150px 778px)',duration:.55,ease:'power2.inOut',immediateRender:false},A.zad+.22);
 document.querySelectorAll('.wv').forEach((w,i)=>[0,1].forEach(k=>tl.fromTo(w,{opacity:.9,scale:1},{opacity:0,scale:2.3,duration:1,ease:'power1.out',immediateRender:false},A.nas-.1+i*.33+k*1)));
