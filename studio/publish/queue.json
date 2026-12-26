@@ -561,7 +561,8 @@
       ],
       "status": "PUBLISHED",
       "ig_media_id": "18146919343615848",
-      "published_at": "2026-12-19T10:14+01:00"
+      "published_at": "2026-12-19T10:14+01:00",
+      "media_removed": true
     },
     {
       "id": "st-ceny",
@@ -889,7 +890,9 @@
       "media": [
         "https://hator1-full.github.io/hatori/media/ig/st-salatka.jpg"
       ],
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18103603862398803",
+      "published_at": "2026-12-26T10:14+01:00"
     },
     {
       "id": "st-zdanie",
