@@ -914,7 +914,9 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-haslo.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-haslo_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18126705493766115",
+      "published_at": "2026-12-26T12:13+01:00"
     },
     {
       "id": "reel-tory",
