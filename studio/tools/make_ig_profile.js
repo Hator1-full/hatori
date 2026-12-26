@@ -11,9 +11,9 @@ const INK = '#111213', PAPER = '#F7F7F5', RED = '#C2362F', CONC = '#E6E6E3';
 // Wyróżnione relacje: krótkie nazwy (Instagram ucina ok. 15 znaków)
 const HL = [['cennik', 'tag', 'Cennik'], ['realizacje', 'monitor-smartphone', 'Realizacje'], ['proces', 'pencil-line', 'Proces'], ['faq', 'circle-help', 'Pytania'], ['kontakt', 'message-circle', 'Kontakt']];
 const BIO = {
-  name: 'Strony internetowe dla firm | Szkico',
+  name: 'Szkico · strony internetowe i 3D',
   category: 'Projektant stron internetowych',
-  lines: ['Strona dla Twojej firmy, od 1 299 zł.', 'Cena na piśmie, domena na Ciebie.', 'Masz już stronę? Wyślij adres, sprawdzimy ją za darmo ↓'],
+  lines: ['▪️ Wszystko w jednym miejscu', '▪️ Strony | Landing | Sklepy', '▪️ Filmy 3D | Wnętrza | Auta', '▪️ Mówimy PL / EN / RU'],
   link: 'szkico.pl/test'
 };
 async function shot(b, html, w, h, out) {
