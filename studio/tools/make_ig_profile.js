@@ -11,10 +11,10 @@ const INK = '#111213', PAPER = '#F7F7F5', RED = '#C2362F', CONC = '#E6E6E3';
 // Wyróżnione relacje: krótkie nazwy (Instagram ucina ok. 15 znaków)
 const HL = [['cennik', 'tag', 'Cennik'], ['realizacje', 'monitor-smartphone', 'Realizacje'], ['proces', 'pencil-line', 'Proces'], ['faq', 'circle-help', 'Pytania'], ['kontakt', 'message-circle', 'Kontakt']];
 const BIO = {
-  name: 'Szkico · strony internetowe',
+  name: 'Strony internetowe dla firm | Szkico',
   category: 'Projektant stron internetowych',
-  lines: ['Projektujemy i budujemy strony dla firm.', 'Od szkicu do strony, cena znana z góry.', 'Landing od 1 299 zł · domena w cenie', '↓ Bezpłatna konsultacja 20 min'],
-  link: 'szkico.pl'
+  lines: ['Strona dla Twojej firmy, od 1 299 zł.', 'Cena na piśmie, domena na Ciebie.', 'Masz już stronę? Wyślij adres, sprawdzimy ją za darmo ↓'],
+  link: 'szkico.pl/test'
 };
 async function shot(b, html, w, h, out) {
   const tmp = OUT + '.tmp.html';
@@ -32,14 +32,8 @@ async function shot(b, html, w, h, out) {
     await shot(b, `<style>body{background:${INK};display:grid;place-items:center}.ic{width:380px;height:380px;color:${PAPER};stroke-width:1.4}</style>${icon(ic)}`, 1080, 1920, OUT + `highlight-${id}.png`);
   }
   // podgląd profilu (makieta do oceny, nie do publikacji)
-  const plan = JSON.parse(rd('studio/content/plan-30.json')).items;
-  const grid = plan.slice(0, 9).map(it => {
-    const f = it.format === 'reel' ? `sites/media/ig/${it.file.replace('.mp4', '_cover.jpg')}` : it.format === 'carousel' ? `studio/content/out/${it.file.replace('*', '01')}` : `studio/content/out/${it.file}`;
-    const src = fs.existsSync(R + '/' + f) ? f : `sites/media/ig/${it.file.replace(/\.(png|mp4)$/, '').replace(/$/, it.format === 'carousel' ? '_01.jpg' : '.jpg')}`;
-    return `<div class="g" style="background-image:url(${R}/${src})">${it.format === 'reel' ? '<span>▶</span>' : it.format === 'carousel' ? '<span>❐</span>' : ''}</div>`;
-  });
-  // Instagram pokazuje siatkę od najnowszego: odwracamy kolejność
-  grid.reverse();
+  const grid = JSON.parse(rd('studio/publish/queue.json')).items.filter(i => i.type !== 'STORY' && i.status === 'READY_TO_PUBLISH').sort((a, b) => a.at < b.at ? 1 : -1).slice(0, 9)
+    .map(i => `<div class="g" style="background-image:url(${R}/sites/media/ig/${(i.cover || i.media[0]).split('/').pop()})"><span>${i.type === 'REELS' ? '▶' : '❐'}</span></div>`); // najbliższe publikacje, najnowsza pierwsza
   const hls = HL.map(([id, ic, n]) => `<div class="hl"><div class="hc"><img src="${OUT}highlight-${id}.png"></div><p>${n}</p></div>`).join('');
   await shot(b, `<style>body{background:#fff;color:#000;padding:28px 18px;font-size:15px}
 .top{display:flex;align-items:center;gap:28px}.av{width:96px;height:96px;border-radius:50%;overflow:hidden;flex:none}.av img{width:100%}
@@ -47,13 +41,13 @@ async function shot(b, html, w, h, out) {
 .bio{margin-top:14px;line-height:1.4}.bio .nm{font-weight:600}.bio .ct{color:#737373}.bio a{color:#00376B;font-weight:600;text-decoration:none}
 .btns{display:flex;gap:8px;margin-top:14px}.btns div{flex:1;background:#EFEFEF;border-radius:8px;text-align:center;padding:8px;font-weight:600}
 .hls{display:flex;gap:16px;margin:20px 0 18px}.hl{text-align:center;width:66px}.hc{width:66px;height:66px;border-radius:50%;border:1px solid #DBDBDB;padding:3px}.hc img{width:100%;height:100%;border-radius:50%;object-fit:cover}.hl p{font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0 -18px}.g{aspect-ratio:4/5;background:center/cover;position:relative}.g span{position:absolute;right:8px;top:6px;color:#fff;font-size:18px;text-shadow:0 1px 3px rgba(0,0,0,.6)}</style>
-<div class="un">szkico</div>
-<div class="top"><div class="av"><img src="${OUT}avatar.png"></div><div class="st"><div><b>9</b>posty</div><div><b>0</b>obserwujący</div><div><b>0</b>obserwowani</div></div></div>
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0 -18px}
+.g{aspect-ratio:3/4;background:center/cover;position:relative}.g span{position:absolute;right:8px;top:6px;color:#fff;font-size:18px;text-shadow:0 1px 3px rgba(0,0,0,.6)}</style>
+<div class="un">szkico.pl</div>
+<div class="top"><div class="av"><img src="${OUT}avatar.png"></div><div class="st"><div><b>…</b>posty</div><div><b>…</b>obserwujący</div></div></div>
 <div class="bio"><div class="nm">${BIO.name}</div><div class="ct">${BIO.category}</div>${BIO.lines.map(l => `<div>${l}</div>`).join('')}<a>${BIO.link}</a></div>
 <div class="btns"><div>Obserwuj</div><div>Wiadomość</div><div>Kontakt</div></div>
 <div class="hls">${hls}</div><div class="grid">${grid.join('')}</div>`, 430, 1280, OUT + 'podglad-profilu.png');
   await b.close();
-  fs.writeFileSync(OUT + 'bio.txt', [BIO.name, BIO.category, ...BIO.lines, BIO.link].join('\n') + '\n');
   console.log('ok', fs.readdirSync(OUT).join(' '));
 })();

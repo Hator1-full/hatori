@@ -155,16 +155,18 @@
       $$('[aria-invalid]', f).forEach(i => i.removeAttribute('aria-invalid')); hint.classList.remove('err');
       const email = f.email.value.trim(), tel = f.telefon.value.replace(/[\s-]/g, '');
       let bad = null;
-      if (!f.imie.value.trim()) { bad = f.imie; st.textContent = t('Podaj imię.', 'Enter your name.'); }
+      const v = n => f[n] ? f[n].value.trim() : ''; // krótki formularz (test/) nie ma wszystkich pól
+      if (f.imie && !v('imie')) { bad = f.imie; st.textContent = t('Podaj imię.', 'Enter your name.'); }
       if (!email && !tel) { hint.classList.add('err'); hint.textContent = t('Podaj e-mail lub telefon, żebyśmy mogli odpowiedzieć.', 'Leave an email or a phone number so we can reply.'); bad = bad || f.email; f.email.setAttribute('aria-invalid', 'true'); }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { f.email.setAttribute('aria-invalid', 'true'); bad = bad || f.email; st.textContent = t('Sprawdź adres e-mail.', 'Check the email address.'); }
       if (tel && !/^\+?\d{7,15}$/.test(tel)) { f.telefon.setAttribute('aria-invalid', 'true'); bad = bad || f.telefon; st.textContent = t('Sprawdź numer telefonu.', 'Check the phone number.'); }
       if (!f.zgoda.checked) { bad = bad || f.zgoda; st.textContent = st.textContent || t('Zaznacz zgodę na kontakt.', 'Tick the box to agree to be contacted.'); }
-      if (!f.imie.value.trim()) f.imie.setAttribute('aria-invalid', 'true');
+      if (f.link.required && !/^\S+\.\S{2,}$/.test(v('link'))) { f.link.setAttribute('aria-invalid', 'true'); bad = f.link; st.textContent = t('Podaj adres strony, np. mojafirma.pl.', 'Enter the website address.'); }
+      if (f.imie && !v('imie')) f.imie.setAttribute('aria-invalid', 'true');
       if (bad) { st.classList.add('err'); st.textContent = st.textContent || t('Uzupełnij zaznaczone pola.', 'Complete the marked fields.'); bad.focus(); return; }
       if (f.botcheck.value) return;
       const tematy = $$('[name=temat]:checked', f).map(i => i.value).join(', ') || 'nie wybrano';
-      const text = `Imię: ${f.imie.value}\nFirma: ${f.firma.value}\nE-mail: ${email}\nTelefon: ${tel}\nTemat: ${tematy}\nObecna strona: ${f.link.value}\nŹródło: ${sessionStorage.getItem('szkico-utm') || 'bezpośrednio'}\n\n${f.wiadomosc.value}`;
+      const text = `Imię: ${v('imie')}\nFirma: ${v('firma')}\nE-mail: ${email}\nTelefon: ${tel}\nTemat: ${tematy}\nObecna strona: ${v('link')}\nŹródło: ${sessionStorage.getItem('szkico-utm') || 'bezpośrednio'}\n\n${v('wiadomosc')}`;
       const key = C.form && C.form.web3formsKey;
       const lead = () => { if (window.fbq) fbq('track', 'Lead'); if (window.gtag) gtag('event', 'generate_lead'); };
       if (!key) {

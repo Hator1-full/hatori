@@ -1,0 +1,55 @@
+{
+ "key": "410e74942f",
+ "text": "On Ci o tym nie powie. Zadzwoni do następnego.",
+ "tight": 1,
+ "dur": 2.925714,
+ "end": 2.925714,
+ "stt": "On ci o tym nie powie. Zadzwoni do następnego.",
+ "words": [
+  {
+   "w": "On",
+   "s": 0.22,
+   "e": 0.34
+  },
+  {
+   "w": "Ci",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "o",
+   "s": 0.52,
+   "e": 0.56
+  },
+  {
+   "w": "tym",
+   "s": 0.62,
+   "e": 0.76
+  },
+  {
+   "w": "nie",
+   "s": 0.78,
+   "e": 0.9
+  },
+  {
+   "w": "powie.",
+   "s": 0.96,
+   "e": 1.26
+  },
+  {
+   "w": "Zadzwoni",
+   "s": 1.62,
+   "e": 1.98
+  },
+  {
+   "w": "do",
+   "s": 2.02,
+   "e": 2.1
+  },
+  {
+   "w": "następnego.",
+   "s": 2.12,
+   "e": 2.68
+  }
+ ]
+}

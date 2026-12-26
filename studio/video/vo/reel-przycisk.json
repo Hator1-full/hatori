@@ -1,0 +1,14 @@
+{
+ "voice": "hIssydxXZ1WuDorjx6Ic",
+ "model": "eleven_v3",
+ "tempo": 1.1,
+ "settings": {"stability": 0.5, "similarity_boost": 0.8, "use_speaker_boost": true},
+ "lines": [
+  {"id": "p1", "text": "Kliknij ten przycisk.", "tag": "[mischievously]"},
+  {"id": "p2", "text": "No, śmiało. Mocniej!", "tag": "[excited]"},
+  {"id": "p3", "text": "I nic. Bo to tylko obrazek.", "tag": "[deadpan]"},
+  {"id": "p4", "text": "Dokładnie tak klient klika w numer, który ktoś wkleił jako zdjęcie.", "tag": "[confident]"},
+  {"id": "p5", "text": "On Ci o tym nie powie. Zadzwoni do następnego.", "tag": "[sighs]"},
+  {"id": "p6", "text": "Otwórz swoją stronę na telefonie i kliknij swój numer. Dzwoni?", "tag": "[mischievously]"}
+ ]
+}

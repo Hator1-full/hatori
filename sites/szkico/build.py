@@ -508,6 +508,7 @@ def kontakt():
 <section class="sec"><div class="wrap split">
   <div class="rv"><h2 class="h2">Co dalej?</h2>
     <p>Po wiadomości umawiamy 20-minutową rozmowę. Konsultacja jest bezpłatna i do niczego nie zobowiązuje: po niej dostajesz propozycję zakresu i stałą cenę.</p>
+    {'' if EN else '<p>Masz już stronę? <a class="more" href="../test/">Zrobimy jej darmowy test.</a></p>'}
     <p class="cinfo"><span class="meta">E-mail</span><a data-contact="email" href="mailto:{EMAIL}">{EMAIL}</a></p>
     <p class="cinfo" data-contact-wrap="phone" hidden><span class="meta">Telefon</span><span data-contact="phone"></span></p>
     <div class="btns"><a class="btn btn-line btn-line-dark" href="{WA}" target="_blank" rel="noopener">Napisz na WhatsApp</a><a class="btn btn-line btn-line-dark" data-contact="instagram" href="#" hidden>Instagram</a></div>
@@ -528,6 +529,48 @@ def kontakt():
   </form>
 </div></section>'''
     return page('kontakt/', 'Kontakt i bezpłatna konsultacja | Szkico', 'Napisz do Szkico: nowa strona, redesign, sklep albo opieka. Umów bezpłatną konsultację, odpowiadamy w ciągu dnia roboczego.', body, photo='p605')
+
+
+def crashtest():
+    """Darmowy test strony: pierwszy, lekki krok dla osób z Instagrama (link w bio). Osobny adres, żeby było widać wejścia w Cloudflare."""
+    proby = [('Mały telefon', 'Ściskamy stronę do najwęższego ekranu i patrzymy, co się rozjeżdża.'),
+             ('Numer i przyciski', 'Klikamy każdy. Numer ma dzwonić, a przycisk dokądś prowadzić.'),
+             ('Formularz', 'Wysyłamy próbne zapytanie i pytamy Cię, czy doszło.'),
+             ('Cena i godziny', 'Szukamy ich jak klient, który się spieszy. Liczymy, ile to trwa.'),
+             ('Szybkość', 'Mierzymy, kiedy na telefonie widać cokolwiek.'),
+             ('Google', 'Sprawdzamy, co klient czyta o Tobie, zanim kliknie.')]
+    rows = ''.join(f'<div class="prow"><b>{a}</b><span>{b}</span></div>' for a, b in proby)
+    faq = [('Naprawdę za darmo?', 'Tak. Część osób zleca nam potem poprawki albo nową stronę i dlatego nam się to opłaca. Z listą możesz też pójść do kogoś innego.'),
+           ('Potrzebujecie haseł?', 'Nie. Wystarczy adres strony, oglądamy ją z zewnątrz jak każdy klient.'),
+           ('Będziecie wydzwaniać?', 'Nie. Odpiszemy raz, tam, gdzie wskażesz.'),
+           ('Pokażecie wynik publicznie?', 'Nie. Wynik dostajesz tylko Ty.')]
+    qa = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
+    body = pagehead('p983', 'Wyślij adres strony.', 'Spróbujemy ją zepsuć.', 'Sprawdzimy ją jak klient: na telefonie, w pośpiechu, jednym kciukiem. Napiszemy, co pęka pierwsze. Za darmo.') + f'''
+<section class="sec"><div class="wrap split">
+  <div class="rv"><h2 class="h2">Darmowy test</h2>
+    <p>Dostajesz wiadomość z trzema rzeczami do poprawy, od najważniejszej. Zwykle w ciągu jednego dnia roboczego.</p>
+    <p>Jeśli strona jest w porządku, napiszemy to wprost.</p></div>
+  <form class="form rv" id="lead" novalidate>
+    <input type="checkbox" name="temat" value="test strony" checked hidden>
+    <label>Adres strony<input name="link" inputmode="url" autocapitalize="none" autocomplete="url" placeholder="np. mojafirma.pl" required></label>
+    <div class="f2"><label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email"></label><label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel"></label></div>
+    <p class="hint" id="contact-hint">Podaj e-mail lub telefon, jak wolisz.</p>
+    <label class="hp" aria-hidden="true">Nie wypełniaj<input name="botcheck" tabindex="-1" autocomplete="off"></label>
+    <label class="consent"><input type="checkbox" name="zgoda" required><span>Zgadzam się na kontakt w sprawie mojego zapytania. Szczegóły w <a href="../polityka-prywatnosci/">polityce prywatności</a>.</span></label>
+    <button class="btn btn-solid" type="submit">Sprawdźcie moją stronę {ARROW}</button>
+    <p class="status" id="lead-status" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+<section class="sec sec-paper"><div class="wrap split"><h2 class="h2 rv">Sześć prób</h2><div class="prows rv">{rows}</div></div></section>
+<section class="sec sec-dark"><div class="wrap split"><h2 class="h2 rv">Tak to wygląda</h2><div class="rv test-film">{film('test-strony', 'Crash test', 'Film 3D. Strona w filmie to projekt koncepcyjny.', 720, 1280, '../')}</div></div></section>
+<section class="sec"><div class="wrap split"><h2 class="h2 rv">Nie masz jeszcze strony?</h2><div class="rv"><div class="prows">
+  <div class="prow"><b>Landing</b><span>Jedna usługa, jedna strona.</span>{price('landing', '')}</div>
+  <div class="prow"><b>Wizytówka</b><span>Oferta, cennik, godziny i mapa.</span>{price('wizytowka', '')}</div>
+  <div class="prow"><b>Strona firmowa</b><span>Do 5 podstron z realizacjami i formularzem.</span>{price('firmowa', '')}</div></div>
+  <p class="prow-x">Cenę dostajesz na piśmie przed startem, a domenę rejestrujemy na Ciebie.</p>
+  <div class="btns"><a class="btn btn-solid" href="{WA}" target="_blank" rel="noopener">Napisz na WhatsApp</a><a class="btn btn-line btn-line-dark" href="../uslugi/">Zobacz cennik</a></div></div></div></section>
+<section class="sec sec-paper"><div class="wrap split"><h2 class="h2 rv">Pytania</h2><div class="faq rv">{qa}</div></div></section>'''
+    return page('test/', 'Darmowy test strony internetowej | Szkico', 'Wyślij adres swojej strony. Sprawdzimy ją na telefonie, klikniemy każdy przycisk i napiszemy, co poprawić najpierw. Za darmo, bez haseł.', body, photo='p983')
 
 
 def local(path, title, desc, photo, h1a, h1b, lead, why_h, why, needs_h, needs, slugs, works_h, faq, area='Polska', media=None, extra=''):
@@ -660,7 +703,7 @@ def notfound():
 
 
 if __name__ == '__main__':
-    urls = [home(), uslugi(), realizacje(), studio(), kontakt(), *locals_(), polityka()]
+    urls = [home(), uslugi(), realizacje(), studio(), kontakt(), crashtest(), *locals_(), polityka()]
     notfound()
     if EN:
         sys.exit()

@@ -1,0 +1,65 @@
+{
+ "key": "4629c342c5",
+ "text": "Dokładnie tak klient klika w numer, który ktoś wkleił jako zdjęcie.",
+ "tight": 1,
+ "dur": 3.604898,
+ "end": 3.604898,
+ "stt": "Dokładnie tak. Klient klika w numer, który ktoś wkleił jako zdjęcie.",
+ "words": [
+  {
+   "w": "Dokładnie",
+   "s": 0.08,
+   "e": 0.42
+  },
+  {
+   "w": "tak",
+   "s": 0.48,
+   "e": 0.72
+  },
+  {
+   "w": "klient",
+   "s": 0.8,
+   "e": 1.1
+  },
+  {
+   "w": "klika",
+   "s": 1.18,
+   "e": 1.44
+  },
+  {
+   "w": "w",
+   "s": 1.48,
+   "e": 1.5
+  },
+  {
+   "w": "numer,",
+   "s": 1.56,
+   "e": 1.78
+  },
+  {
+   "w": "który",
+   "s": 1.86,
+   "e": 2.08
+  },
+  {
+   "w": "ktoś",
+   "s": 2.12,
+   "e": 2.34
+  },
+  {
+   "w": "wkleił",
+   "s": 2.38,
+   "e": 2.7
+  },
+  {
+   "w": "jako",
+   "s": 2.74,
+   "e": 2.92
+  },
+  {
+   "w": "zdjęcie.",
+   "s": 2.96,
+   "e": 3.36
+  }
+ ]
+}

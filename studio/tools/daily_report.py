@@ -44,6 +44,14 @@ try:
         print(f"    {g['dimensions']['date']}: wizyty {g['sum']['visits']}, odsłony {g['count']}")
 except Exception:
     print('    brak danych:', str(rum)[:200])
+q = '{viewer{accounts(filter:{accountTag:"%s"}){rumPageloadEventsAdaptiveGroups(limit:7,filter:{date_geq:"%s",date_leq:"%s",siteTag:"%s",bot:0,requestPath_like:"/test/%%"},orderBy:[date_ASC]){count sum{visits} dimensions{date}}}}}' % (ACC, since, day, SITE)
+t = get('https://api.cloudflare.com/client/v4/graphql', {'query': q})
+print('  Darmowy test, szkico.pl/test/ (link w bio na Instagramie):')
+try:
+    g = t['data']['viewer']['accounts'][0]['rumPageloadEventsAdaptiveGroups']
+    print('\n'.join(f"    {x['dimensions']['date']}: odsłony {x['count']}" for x in g) or '    brak wejść')
+except Exception:
+    print('    brak danych:', str(t)[:200])
 print('  GA4 (prawdziwi ludzie, zgłoszenia generate_lead): brak dostępu z sesji — patrz analytics.google.com → W czasie rzeczywistym / Konwersje')
 
 # 2. Instagram

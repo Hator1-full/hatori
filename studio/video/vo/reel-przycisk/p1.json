@@ -1,0 +1,25 @@
+{
+ "key": "775f629dd7",
+ "text": "Kliknij ten przycisk.",
+ "tight": 1,
+ "dur": 1.619592,
+ "end": 1.619592,
+ "stt": "Kliknij ten przycisk.",
+ "words": [
+  {
+   "w": "Kliknij",
+   "s": 0.08,
+   "e": 0.48
+  },
+  {
+   "w": "ten",
+   "s": 0.52,
+   "e": 0.66
+  },
+  {
+   "w": "przycisk.",
+   "s": 0.7,
+   "e": 1.18
+  }
+ ]
+}

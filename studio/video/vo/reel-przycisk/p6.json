@@ -1,0 +1,60 @@
+{
+ "key": "32c17fcecf",
+ "text": "Otwórz swoją stronę na telefonie i kliknij swój numer. Dzwoni?",
+ "tight": 1,
+ "dur": 3.604898,
+ "end": 3.604898,
+ "stt": "Otwórz swoją stronę na telefonie i kliknij swój numer. Dzwoni?",
+ "words": [
+  {
+   "w": "Otwórz",
+   "s": 0.1,
+   "e": 0.38
+  },
+  {
+   "w": "swoją",
+   "s": 0.44,
+   "e": 0.66
+  },
+  {
+   "w": "stronę",
+   "s": 0.74,
+   "e": 0.98
+  },
+  {
+   "w": "na",
+   "s": 1.02,
+   "e": 1.08
+  },
+  {
+   "w": "telefonie",
+   "s": 1.14,
+   "e": 1.56
+  },
+  {
+   "w": "i",
+   "s": 1.72,
+   "e": 1.78
+  },
+  {
+   "w": "kliknij",
+   "s": 1.88,
+   "e": 2.2
+  },
+  {
+   "w": "swój",
+   "s": 2.26,
+   "e": 2.42
+  },
+  {
+   "w": "numer.",
+   "s": 2.46,
+   "e": 2.7
+  },
+  {
+   "w": "Dzwoni?",
+   "s": 3.04,
+   "e": 3.34
+  }
+ ]
+}

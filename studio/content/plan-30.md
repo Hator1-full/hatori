@@ -1,3 +1,5 @@
+> **Архив.** Действует `studio/strategy/plan-ig-2027-01.md`.
+
 # Instagram Szkico: plan na 30 dni (4.01–2.02.2027)
 
 Start po świętach: firmy B2B wracają do decyzji w styczniu. 21.12–3.01 = przygotowanie profilu (bio, avatar, 3 przypięte posty). Częstotliwość dopasowana do studia jednoosobowego: 2 Reels + 2 karuzele + 1 post tygodniowo, Stories 3 razy w tygodniu.
