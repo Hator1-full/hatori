@@ -152,7 +152,8 @@
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-panel_cover.jpg",
       "status": "PUBLISHED",
       "ig_media_id": "18451739482177562",
-      "published_at": "2026-12-20T12:13+01:00"
+      "published_at": "2026-12-20T12:13+01:00",
+      "media_removed": true
     },
     {
       "id": "w2-reel-polysk",
@@ -946,7 +947,9 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-pani.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-pani_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18141426961656079",
+      "published_at": "2026-12-27T12:14+01:00"
     },
     {
       "id": "reel-klocki",
