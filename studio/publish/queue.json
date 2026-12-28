@@ -1116,7 +1116,9 @@
         "https://hator1-full.github.io/hatori/media/ig/car-start_05.jpg",
         "https://hator1-full.github.io/hatori/media/ig/car-start_06.jpg"
       ],
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18431947033156872",
+      "published_at": "2026-12-28T12:14+01:00"
     },
     {
       "id": "st-cennik",
