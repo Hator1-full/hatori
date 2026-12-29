@@ -737,7 +737,8 @@
       ],
       "status": "PUBLISHED",
       "ig_media_id": "18035148341881118",
-      "published_at": "2026-12-22T15:14+01:00"
+      "published_at": "2026-12-22T15:14+01:00",
+      "media_removed": true
     },
     {
       "id": "reel-mail",
@@ -1102,7 +1103,9 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-przycisk.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-przycisk_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "17997586071077858",
+      "published_at": "2026-12-29T20:14+01:00"
     },
     {
       "id": "car-start",
