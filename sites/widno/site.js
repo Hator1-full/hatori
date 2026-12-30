@@ -18,7 +18,11 @@ if (wy) {
     // reszta kadru ciemnieje, wybrane mieszkanie zostaje w świetle
     $$('.ob', wy).forEach(s => { const o = $(`.o[data-nr="${nr}"]`, s), b = s.viewBox.baseVal; $('.cien', s).setAttribute('d', o ? `M0 0H${b.width}V${b.height}H0Z${o.getAttribute('d')}` : ''); });
   };
-  wy.addEventListener('change', e => { if (e.target.name !== 'widok') return wybierz(+e.target.value);
+  // oba widoki czekają wczytane i zdekodowane, żeby przewijanie i zmiana widoku nie szarpały
+  const gotowy = d => { const i = $('img', d); i.loading = 'eager'; return i.decode().catch(() => {}); };
+  const zapas = () => dom.forEach(gotowy); document.readyState === 'complete' ? zapas() : addEventListener('load', zapas, {once: true});
+  wy.addEventListener('change', async e => { if (e.target.name !== 'widok') return wybierz(+e.target.value);
+    await gotowy(dom.find(d => d.dataset.u === e.target.value)); if (!e.target.checked) return;
     dom.forEach(d => d.hidden = d.dataset.u !== e.target.value); const I = $$(`[data-u=${e.target.value}] .num input`, wy); if (!I.some(i => i.checked)) wybierz(+(I.find(i => D.m[i.value].s === 'wolne') || I[0]).value); });
   O.forEach(o => { o.onclick = () => wybierz(+o.dataset.nr); const nad = v => e => e.pointerType === 'mouse' && O.forEach(x => x.classList.toggle('nad', v && x.dataset.nr === o.dataset.nr)); o.onpointerenter = nad(true); o.onpointerleave = nad(false); });
   $$('.widoki input', wy).forEach(i => i.checked = i.value === 'park'); wybierz(+$('[data-n]', wy).textContent);
