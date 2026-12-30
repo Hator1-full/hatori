@@ -227,7 +227,7 @@ FILMS = {
 
 def saas(r):
     return f'''<section class="sec sec-paper" id="saas"><div class="wrap split">
-  <div><h2 class="h2 rv">Wideo dla aplikacji <span class="tone">i SaaS</span></h2><p class="rv">Pokazujemy, co robi Twoja aplikacja, zanim ktoś założy konto. Film na stronę, do reklam i na premierę nowej funkcji.</p><p class="rv">Do 30 sekund {price('saas')}, zwykle w 2 tygodnie. Wystarczą zrzuty ekranu albo dostęp testowy.</p><p class="rv"><a class="more" href="{r}wideo-dla-saas/">Jak powstaje taki film</a></p></div>
+  <div><h2 class="h2 rv">Wideo dla aplikacji <span class="tone">i SaaS</span></h2><p class="rv">Pokazujemy, co robi Twoja aplikacja, zanim ktoś założy konto. Film na stronę, do reklam i na premierę nowej funkcji.</p><p class="rv">Do 30 sekund {price('saas')}, zwykle do tygodnia. Wystarczą zrzuty ekranu albo dostęp testowy.</p><p class="rv"><a class="more" href="{r}wideo-dla-saas/">Jak powstaje taki film</a></p></div>
   {film('elan', 'ELAN', 'Reklama wymyślonej aplikacji do planowania pracy. Projekt własny.', 1280, 720, r)}
 </div></section>'''
 
@@ -334,10 +334,10 @@ GKEYS = ['google', 'opinie', 'zapytania']
 VIDEO = [
     ('logo', 'Animowane logo', 'Do 8 sekund, na początek filmu, stronę i rolki. Zwykle 3–5 dni.'),
     ('pokoj', 'Pokój w 3D', 'Pusty pokój ze zdjęcia, urządzony i pokazany w ruchu. Zwykle do tygodnia.'),
-    ('rolka', 'Rolka 3D', 'Do 20 sekund, w pionie, na Instagram i TikTok. Zwykle 1–2 tygodnie.'),
-    ('produkt', 'Produkt w 3D', 'Do 20 sekund: mebel, opakowanie lub urządzenie z każdej strony. Zwykle 2 tygodnie.'),
-    ('saas', 'Wideo dla SaaS', 'Do 30 sekund: ekran Twojej aplikacji w ruchu i jedna historia. Zwykle 2 tygodnie.'),
-    ('spot', 'Spot reklamowy 3D', 'Do 30 sekund, kilka scen i własna historia. Zwykle 3–4 tygodnie.'),
+    ('rolka', 'Rolka 3D', 'Do 20 sekund, w pionie, na Instagram i TikTok. Zwykle do tygodnia.'),
+    ('produkt', 'Produkt w 3D', 'Do 20 sekund: mebel, opakowanie lub urządzenie z każdej strony. Zwykle do tygodnia.'),
+    ('saas', 'Wideo dla SaaS', 'Do 30 sekund: ekran Twojej aplikacji w ruchu i jedna historia. Zwykle do tygodnia.'),
+    ('spot', 'Spot reklamowy 3D', 'Do 30 sekund, kilka scen i własna historia. Termin podajemy po rozmowie.'),
 ]
 
 
@@ -641,7 +641,7 @@ def locals_():
         [], 'Przykłady z ceną',
         [('Ile kosztuje animacja 3D?', f'Rolka do 20 sekund kosztuje od {zl(P["rolka"])}, a spot do 30 sekund od {zl(P["spot"])}. W cenie jest scenariusz, muzyka i dwie rundy poprawek.'),
          ('Czy muszę wysłać produkt?', 'Nie. Wystarczą zdjęcia z kilku stron i wymiary, a najlepiej plik 3D od projektanta.'),
-         ('Ile to trwa?', 'Rolka zwykle 1–2 tygodnie, spot 3–4 tygodnie od dnia, gdy mamy materiały i zaliczkę.')],
+         ('Ile to trwa?', 'Rolka i produkt zwykle do tygodnia od dnia, gdy mamy materiały i zaliczkę. Termin spotu podajemy po rozmowie.')],
         media=films(['bmw-hotel', 'kula', 'pusty-pokoj'], '../', 'mollith'))
     e = local('wideo-dla-saas/', 'Wideo dla SaaS i aplikacji: explainer | Szkico', f'Explainer video i film promocyjny aplikacji do 30 sekund, od {P["saas"]} zł. Ekran Twojego produktu w ruchu, na stronę i do reklam.', 'p983',
         'Wideo dla SaaS', 'i aplikacji.', 'Krótki explainer, który pokazuje ekran Twojego produktu w ruchu i jedną historię użytkownika.',
@@ -650,7 +650,7 @@ def locals_():
         'Jak powstaje', [('Scenariusz', 'Jedno zdanie, jeden problem i kolejność ekranów.', 'w cenie'),
          ('Kadry', 'Nieruchome obrazy w kolorach Twojej marki, do akceptacji.', 'w cenie'),
          ('Ruch i dźwięk', 'Animacja, muzyka i dwie rundy poprawek.', 'w cenie'),
-         ('Gotowy film', 'Do 30 sekund, zwykle w 2 tygodnie.', price('saas'))],
+         ('Gotowy film', 'Do 30 sekund, zwykle do tygodnia.', price('saas'))],
         [], 'Przykład: ELAN',
         [('Co mam przygotować?', 'Zrzuty ekranu albo dostęp testowy, logo i kolory. Jeśli aplikacja nie jest gotowa, wystarczą makiety.'),
          ('W jakim języku będzie film?', 'Po polsku lub po angielsku. Drugą wersję językową wyceniamy razem z pierwszą.'),
