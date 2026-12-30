@@ -50,18 +50,19 @@ def wait(cid, limit=600):
 
 def publish(it):
     cap = it.get('caption', '')
+    ai = {'is_ai_generated': 'true'} if it.get('ai') else {}  # etykieta AI Instagrama: realistyczny głos lub obraz z AI (karuzela: tylko kontener nadrzędny)
     if it['type'] == 'STORY':  # samodzielna relacja (nie zapowiedź)
-        cid = api('POST', f'{UID}/media', media_type='STORIES', image_url=it['media'][0])['id']; wait(cid, 120)
+        cid = api('POST', f'{UID}/media', media_type='STORIES', image_url=it['media'][0], **ai)['id']; wait(cid, 120)
         return api('POST', f'{UID}/media_publish', creation_id=cid)['id']
     if it['type'] == 'IMAGE':
-        cid = api('POST', f'{UID}/media', image_url=it['media'][0], caption=cap)['id']
+        cid = api('POST', f'{UID}/media', image_url=it['media'][0], caption=cap, **ai)['id']
     elif it['type'] == 'CAROUSEL':
         kids = []
         for u in it['media']:
             k = api('POST', f'{UID}/media', image_url=u, is_carousel_item='true')['id']; wait(k, 120); kids.append(k)
-        cid = api('POST', f'{UID}/media', media_type='CAROUSEL', children=','.join(kids), caption=cap)['id']
+        cid = api('POST', f'{UID}/media', media_type='CAROUSEL', children=','.join(kids), caption=cap, **ai)['id']
     else:
-        cid = api('POST', f'{UID}/media', media_type='REELS', video_url=it['media'][0], cover_url=it['cover'], caption=cap, share_to_feed='true')['id']
+        cid = api('POST', f'{UID}/media', media_type='REELS', video_url=it['media'][0], cover_url=it['cover'], caption=cap, share_to_feed='true', **ai)['id']
     wait(cid)
     mid = api('POST', f'{UID}/media_publish', creation_id=cid)['id']
     if it.get('story'):  # zapowiedź w relacjach; błąd relacji nie cofa publikacji posta
@@ -86,6 +87,9 @@ def main():
     q = json.loads(QUEUE.read_text())
     now = NOW.strftime('%Y-%m-%dT%H:%M')  # pole "at" (godzina, czas PL); bez niego 18:13
     due = [i for i in q['items'] if i['status'] == 'READY_TO_PUBLISH' and i.get('at', i['date'] + 'T18:13') <= now]
+    for i in due:
+        if i.get('hold'): print('WSTRZYMANE', i['id'], i['hold'])
+    due = [i for i in due if not i.get('hold')]
     due.sort(key=lambda i: i.get('at', i['date'] + 'T18:13'))
     limit = int(os.environ.get('IG_MAX_PER_RUN', '1'))
     print(f"{NOW:%Y-%m-%d %H:%M} · w kolejce na dziś lub zaległe: {len(due)} · tryb: {'próbny' if DRY else 'publikacja'}")

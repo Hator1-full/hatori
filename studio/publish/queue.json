@@ -966,7 +966,8 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-klocki.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-klocki_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "READY_TO_PUBLISH",
+      "hold": "głos z AI bez etykiety Instagrama: czeka na decyzję właściciela (etykieta: \"ai\": true i usunąć \"hold\")"
     },
     {
       "id": "st-lista",
@@ -1035,7 +1036,8 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-ekspres.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-ekspres_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "READY_TO_PUBLISH",
+      "hold": "głos z AI bez etykiety Instagrama: czeka na decyzję właściciela (etykieta: \"ai\": true i usunąć \"hold\")"
     },
     {
       "id": "reel-rentgen",
@@ -1079,7 +1081,8 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-postanowienie.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-postanowienie_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "READY_TO_PUBLISH",
+      "hold": "głos z AI bez etykiety Instagrama: czeka na decyzję właściciela (etykieta: \"ai\": true i usunąć \"hold\")"
     },
     {
       "id": "reel-glosowka",
@@ -1091,7 +1094,8 @@
         "https://hator1-full.github.io/hatori/media/ig/reel-glosowka.mp4"
       ],
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-glosowka_cover.jpg",
-      "status": "READY_TO_PUBLISH"
+      "status": "READY_TO_PUBLISH",
+      "hold": "głos z AI bez etykiety Instagrama: czeka na decyzję właściciela (etykieta: \"ai\": true i usunąć \"hold\")"
     },
     {
       "id": "reel-przycisk",
