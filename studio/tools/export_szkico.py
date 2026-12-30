@@ -20,7 +20,7 @@ for p in out.iterdir() if out.exists() else []:  # wyczyść poprzedni eksport, 
     if p.name not in ('.git', 'README.md', '.github'):
         shutil.rmtree(p) if p.is_dir() else p.unlink()
 shutil.copytree(SRC, out, dirs_exist_ok=True, ignore=shutil.ignore_patterns('*.py', '__pycache__', 'src'))
-DEMOS = ('oktan', 'polysk-detailing', 'komis-auto', 'zlota-godzina')  # tylko fikcyjne firmy
+DEMOS = ('oktan', 'polysk-detailing', 'komis-auto', 'zlota-godzina', 'brzozowa', 'polysk', 'zapadka', 'widno', 'od-sciany', 'weekmend')  # tylko fikcyjne firmy; stare adresy zostają
 for d in DEMOS:
     shutil.copytree(ROOT / 'sites' / d, out / 'demo' / d, ignore=shutil.ignore_patterns('*.md', '*.py', 'sitemap.xml', 'robots.txt', '__pycache__'))
 

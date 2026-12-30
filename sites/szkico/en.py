@@ -315,6 +315,17 @@ def url(u, src, dst):
     return (out + '/' if goal is not None else out) + rest
 
 
+import cases  # noqa: E402
+PAGES |= {f'realizacje/{s}/': f'en/work/{s}/' for s in cases.CASES}
+T |= cases.teksty()
+SAME |= {c['name'] for c in cases.CASES.values()}
+T |= {f"Strona {c['name']}: widok na komputerze": f"{c['name']} website on a computer" for c in cases.CASES.values()} | {f"Strona {c['name']}: widok na telefonie": f"{c['name']} website on a phone" for c in cases.CASES.values()} | {'Starsze projekty': 'Earlier projects', 'Wszystkie realizacje': 'All our work'}
+for _s, _c in cases.CASES.items():
+    _t = [x[0].lower() + x[1:] for x in _c['trade']]
+    T[f'{_c["name"]}: {_t[0]} | Szkico'] = f'{_c["name"]}: {_t[1]} | Szkico'
+    T |= {f'{_c["name"]} na telefonie, widok {i}': f'{_c["name"]} on a phone, view {i}' for i in (1, 2, 3)}
+
+
 def to_en(html, src):
     dst = PAGES[src]
     def tag(t):

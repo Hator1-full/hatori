@@ -8,6 +8,7 @@ from urllib.parse import quote
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'studio/tools'))
 from nbsp import fix_text  # noqa: E402
+import cases  # noqa: E402
 import en  # noqa: E402
 
 BASE = 'https://hator1-full.github.io/hatori/szkico/'
@@ -29,16 +30,8 @@ def zl(n):
 def price(key, prefix='od ', suffix=''):
     return f'<span data-price="{key}" data-prefix="{prefix}" data-suffix="{suffix}">{prefix}{zl(P[key])}{suffix}</span>'
 
-WORKS = [
-    ('oktan', 'OKTAN', 'Wynajem aut sportowych, Warszawa', '5 podstron', 'demo/oktan/'),
-    ('slodowa', 'Słodowa bar', 'Bar i burgery, Śrem', '3 strony', 'https://hator1-full.github.io/srem-demo/slodowa/'),
-    ('polysk-detailing', 'Połysk', 'Detailing, Poznań', '4 podstrony', 'demo/polysk-detailing/'),
-    ('komis-auto', 'Brzozowa Auto', 'Komis samochodowy', '12 podstron', 'demo/komis-auto/'),
-    ('siejak-hair', 'Siejak HAIR', 'Salon fryzjerski dla kobiet, Śrem', '3 strony', 'https://hator1-full.github.io/srem-demo/siejak-hair/'),
+WORKS = [(s, c['name'], c['trade'][0], c['pages'][0], f'realizacje/{s}/') for s, c in cases.CASES.items()] + [
     ('zlota-godzina', 'Złota Godzina', 'Fotograf plenerowy', '6 podstron', 'demo/zlota-godzina/'),
-    ('bokobrody', 'Bokobrody', 'Barbershop, Śrem', '1 strona', 'https://hator1-full.github.io/srem-demo/bokobrody/'),
-    ('skrzycki', 'Auto Centrum Skrzycki', 'Mechanik i opony, Śrem', '1 strona', 'https://hator1-full.github.io/srem-demo/skrzycki/'),
-    ('motoweiss', 'Motoweiss', 'Sklep i warsztat, Śrem', '1 strona', 'https://hator1-full.github.io/srem-demo/motoweiss/'),
     ('h3lo-visual', 'h3lo.visual', 'Filmowiec motoryzacyjny', '1 strona', 'https://hator1-full.github.io/h3lo-visual/'),
 ]
 FOR_WHOM = [('uslugi/#strony', 'Firmy usługowe'), ('animacje-3d/', 'Producenci i sklepy'), ('uslugi/#wideo', 'Nieruchomości'), ('wideo-dla-saas/', 'Aplikacje i SaaS'), ('strony-dla-motoryzacji/', 'Motoryzacja')]
@@ -168,6 +161,10 @@ def href(u, r):
     return u if u.startswith('http') else r + u
 
 
+def nowa(u):
+    return '' if u.startswith('realizacje/') else ' target="_blank" rel="noopener"'  # własna strona otwiera się tutaj, demo w nowej karcie
+
+
 def shot(slug, name, r):
     return f'''<span class="shot"><img src="{r}../portfolio/{slug}-d.webp" alt="Strona {name}: widok na komputerze" width="960" height="600" loading="lazy"></span>
 <span class="phone"><img src="{r}../portfolio/{slug}-m.webp" alt="Strona {name}: widok na telefonie" width="390" height="844" loading="lazy"></span>'''
@@ -206,7 +203,7 @@ def works(slugs, r=''):
     out = ''
     for slug in slugs:
         s, n, w, pg, u = next(x for x in WORKS if x[0] == slug)
-        out += f'''<a class="work rv" href="{href(u, r)}" target="_blank" rel="noopener"><span class="tilt" data-tall="{r}img/new/{s}-tall.webp">{shot(s, n, r)}</span><span class="work-cap"><b>{n}</b><span>{w}</span><span class="meta">Projekt koncepcyjny, {pg}</span></span>{EXT}</a>'''
+        out += f'''<a class="work rv" href="{href(u, r)}"{nowa(u)}><span class="tilt" data-tall="{r}img/new/{s}-tall.webp">{shot(s, n, r)}</span><span class="work-cap"><b>{n}</b><span>{w}</span><span class="meta">Projekt koncepcyjny, {pg}</span></span>{EXT if nowa(u) else ''}</a>'''
     return f'<div class="works">{out}</div>'
 
 
@@ -294,10 +291,10 @@ def home():
   </div>
 </section>
 <section class="sec sec-dark" id="realizacje"><div class="wrap one">
-  {works(['oktan'])}
+  {works(['widno'])}
   <div><h2 class="h2 rv">Realizacje</h2>
-    <p class="rv">OKTAN to wypożyczalnia aut sportowych: flota, cennik i rezerwacja z kalendarzem. Projekt otwiera się jako działająca strona.</p>
-    <a class="btn btn-line rv" href="realizacje/">Wszystkie realizacje (10)</a></div>
+    <p class="rv">{cases.CASES['widno']['lead'][0]}</p>
+    <a class="btn btn-line rv" href="realizacje/">Wszystkie realizacje</a></div>
 </div></section>
 <section class="sec sec-dark sec-next" id="wideo"><div class="wrap">
   <div class="sec-head"><h2 class="h2 rv">Wideo, animacja i 3D</h2><p class="rv">Spot na stronę główną, rolka na Instagram albo produkt w 3D. W tym samym stylu co strona.</p></div>
@@ -441,27 +438,52 @@ def uslugi():
     return page('uslugi/', 'Cennik stron internetowych i wideo 3D | Szkico', f'Landing od {P["landing"]} zł, wizytówka {P["wizytowka"]} zł, strona firmowa {P["firmowa"]} zł, sklep od {P["sklep"]} zł. Rolka 3D od {P["rolka"]} zł. Kalkulator ceny.', body, photo='p618')
 
 
-CASES = [
-    ('oktan', 'OKTAN', 'Wynajem aut sportowych', 'Wynajem drogich aut wymaga zaufania od pierwszego ekranu i prostej rezerwacji.', 'Pięć podstron: flota w poziomej galerii, cennik, warunki z FAQ i rezerwacja z kalendarzem wolnych dni. Formularz liczy dopłatę za odbiór poza godzinami pracy.'),
-    ('polysk-detailing', 'Połysk', 'Detailing samochodowy', 'Klient detailingu chce znać cenę dla swojego auta, a nie „od… do…”.', 'Przełącznik cen według wielkości auta, galeria przed i po, czytelne pakiety. Ceny bez pytania w wiadomości prywatnej.'),
-    ('slodowa', 'Słodowa', 'Bar i burgery', 'Lokal jest jednocześnie burgerownią i barem. Goście szukali menu w zdjęciach na Facebooku.', 'Trzy strony: start, menu z przełącznikiem Burgery / Bar i kontakt ze statusem „otwarte teraz”. Butelkowa zieleń i złoto z wnętrza lokalu.'),
-]
+
+
+def kejs(slug, nast):
+    """Strona jednej realizacji: film z ekranu, zadanie, rozwiązanie, funkcje i podgląd na telefonie."""
+    c, r, n = cases.CASES[slug], '../../', cases.CASES[nast]
+    t = lambda k: c[k][0]
+    demo = f'{r}demo/{c["demo"]}/'
+    funcs = ''.join(f'<div class="srow srow-static rv"><h3>{h[0]}</h3><p>{p[0]}</p></div>' for h, p in c['funcs'])
+    phones = ''.join(f'<img src="{r}img/new/{slug}-t{i}.webp" alt="{c["name"]} na telefonie, widok {i}" width="585" height="1266" loading="lazy">' for i in (1, 2, 3))
+    body = f'''<section class="sec sec-dark kejs-top"><div class="wrap">
+  <h1 class="h1 rv">{c["name"]}</h1><p class="lead rv">{t("lead")}</p>
+  <div class="btns rv"><a class="btn btn-light" href="{demo}" target="_blank" rel="noopener">Otwórz stronę{EXT}</a><a class="btn btn-line" href="{r}kontakt/">Zapytaj o podobną</a></div>
+  {film('strona-' + slug, 'Zobacz stronę w działaniu', 'Film z ekranu, bez dźwięku', 1280, 800, r)}
+</div></section>
+<section class="sec"><div class="wrap kejs-dwa">
+  <div class="prose rv"><h2 class="h2">Zadanie</h2><p>{t("task")}</p></div>
+  <div class="prose rv"><h2 class="h2">Rozwiązanie</h2><p>{t("solution")}</p></div>
+</div></section>
+<section class="sec sec-paper"><div class="wrap split">
+  <h2 class="h2 rv">Co potrafi</h2><div class="srows">{funcs}</div>
+</div></section>
+<section class="sec sec-dark"><div class="wrap kejs-tel"><h2 class="h2 rv">Na telefonie</h2><div class="kejs-t" tabindex="0" role="group" aria-label="Na telefonie">{phones}</div></div></section>
+<section class="sec"><div class="wrap split">
+  <h2 class="h2 rv">Co z tego ma właściciel</h2>
+  <div class="prose rv"><p>{t("gain")}</p><p>Strona firmowa do 5 podstron kosztuje {price('firmowa', '')}. Kalendarz, konfigurator albo katalog wyceniamy przed startem.</p><p class="meta">To projekt koncepcyjny. Marka, ceny i dane na stronie są przykładowe.</p>
+  <div class="btns"><a class="btn btn-solid" href="{r}kontakt/">Zapytaj o podobną</a></div></div>
+</div></section>
+<a class="kejs-dalej" href="../{nast}/"><span class="wrap"><span class="meta">Następna realizacja</span><span class="h2">{n["name"]}</span><span>{n["trade"][0]}</span></span></a>'''
+    return page(f'realizacje/{slug}/', f'{c["name"]}: {t("trade")[0].lower() + t("trade")[1:]} | Szkico', t('lead'), body)
+
+
+def kejsy():
+    k = list(cases.CASES)
+    return [kejs(s, k[(i + 1) % len(k)]) for i, s in enumerate(k)]
 
 
 def realizacje():
     r = '../'
-    cases = ''.join(f'''<article class="case rv">
-  <a class="case-img" href="{href(next(u for s0, _, _, _, u in WORKS if s0 == s), r)}" target="_blank" rel="noopener">{shot(s, n, r)}{EXT}</a>
-  <div class="case-txt"><h2 class="h2">{n}</h2><p class="meta">{w}, projekt koncepcyjny</p>
-    <h3>Zadanie</h3><p>{z}</p><h3>Rozwiązanie</h3><p>{d}</p></div>
-</article>''' for s, n, w, z, d in CASES)
-    rows = ''.join(f'''<a class="wrow rv" href="{href(u, r)}" target="_blank" rel="noopener"><span class="wrow-img"><img src="../../portfolio/{s}-d.webp" alt="" width="960" height="600" loading="lazy"></span><b>{n}</b><span>{w}</span><span class="meta">{pg}</span>{EXT}</a>''' for s, n, w, pg, u in WORKS)
+    prace = ''.join(f'''<a class="praca rv" href="{s}/"><span class="praca-img"><img src="../../portfolio/{s}-d.webp" alt="Strona {c['name']}: widok na komputerze" width="1440" height="900" loading="{'eager' if i == 0 else 'lazy'}"><video muted loop playsinline preload="none" src="{r}video/strona-{s}-m.mp4" aria-hidden="true" tabindex="-1"></video></span><span class="praca-txt"><b>{c['name']}</b><span class="meta">{c['trade'][0]}</span><span>{c['lead'][0]}</span></span></a>''' for i, (s, c) in enumerate(cases.CASES.items()))
+    rows = ''.join(f'''<a class="wrow rv" href="{href(u, r)}" target="_blank" rel="noopener"><span class="wrow-img"><img src="../../portfolio/{s}-d.webp" alt="" width="960" height="600" loading="lazy"></span><b>{n}</b><span>{w}</span><span class="meta">{pg}</span>{EXT}</a>''' for s, n, w, pg, u in WORKS[len(cases.CASES):])
     body = pagehead('p887', 'Realizacje', '', 'Strony i filmy to projekty koncepcyjne: przygotowaliśmy je dla prawdziwych branż, żeby pokazać sposób pracy. Każdą stronę można otworzyć, a każdy film obejrzeć z dźwiękiem.') + f'''
 <nav class="tabs" aria-label="Rodzaj realizacji"><div class="wrap"><a href="#strony" aria-current="true">Strony</a><a href="#wideo">Wideo i 3D</a></div></nav>
 <div class="panel on">
-<section class="sec" id="strony"><div class="wrap cases">{cases}</div></section>
+<section class="sec" id="strony"><div class="wrap prace">{prace}</div></section>
 <section class="sec sec-paper"><div class="wrap">
-  <h2 class="h2 rv">Wszystkie projekty <span class="tone">10 stron, 37 podstron.</span></h2>
+  <h2 class="h2 rv">Starsze projekty</h2>
   <div class="wrows">{rows}</div>
 </div></section>
 </div>
@@ -581,7 +603,7 @@ def local(path, title, desc, photo, h1a, h1b, lead, why_h, why, needs_h, needs, 
     body = pagehead(photo, h1a, h1b, lead) + f'''
 <section class="sec"><div class="wrap split"><h2 class="h2 rv">{why_h}</h2><div class="prose rv">{''.join(f'<p>{x}</p>' for x in why)}</div></div></section>
 <section class="sec sec-paper"><div class="wrap split"><h2 class="h2 rv">{needs_h}</h2><div class="prows rv">{rows}</div></div></section>
-{extra}<section class="sec sec-dark"><div class="wrap"><div class="sec-head"><h2 class="h2 rv">{works_h}</h2><p class="rv">Projekty koncepcyjne. Każdy otwiera się jako działająca strona.</p></div>{works(slugs, r)}<a class="btn btn-line rv" href="../realizacje/">Wszystkie realizacje (10)</a></div></section>
+{extra}<section class="sec sec-dark"><div class="wrap"><div class="sec-head"><h2 class="h2 rv">{works_h}</h2><p class="rv">Projekty koncepcyjne. Każdy otwiera się jako działająca strona.</p></div>{works(slugs, r)}<a class="btn btn-line rv" href="../realizacje/">Wszystkie realizacje</a></div></section>
 <section class="sec"><div class="wrap split"><h2 class="h2 rv">Pytania</h2><div class="faq rv">{qa}</div></div></section>
 {quickcalc(r) if not media else ASK}'''
     if media:
@@ -602,7 +624,7 @@ def locals_():
         'Od czego zacząć', [('Wizytówka', 'Oferta, cennik, godziny i mapa na jednej stronie. Wystarcza większości lokalnych firm.', price('wizytowka', '')),
          ('Profil w Google', 'Żeby firma pojawiała się w Mapach z aktualnymi godzinami i zdjęciami.', price('google', '')),
          ('Zestaw do opinii', 'Kod QR na ladę i krótki link, dzięki którym zadowolony klient wystawi opinię od ręki.', price('opinie', ''))],
-        ['polysk-detailing', 'zlota-godzina', 'oktan'], 'Jak to wygląda w praktyce',
+        ['polysk', 'widno', 'od-sciany'], 'Jak to wygląda w praktyce',
         [('Czy możemy spotkać się w Śremie?', 'Tak. Pierwsza rozmowa trwa około 20 minut i jest bezpłatna, u Ciebie w firmie albo przez telefon.'),
          ('Mam tylko Facebooka. Czy strona ma sens?', 'Facebook nie pokaże cennika w wyszukiwarce i część osób nie ma tam konta. Strona zbiera ofertę w jednym miejscu, a z Facebooka możesz do niej linkować.'),
          ('Pracujecie też poza Śremem?', 'Tak, w okolicznych miejscowościach spotykamy się na miejscu, a z resztą Polski pracujemy zdalnie.')], city('Śrem'))
@@ -613,7 +635,7 @@ def locals_():
         'Co się przydaje w Poznaniu', [('Strona firmowa', 'Do 5 podstron: oferta, realizacje, o firmie, cennik i kontakt.', price('firmowa', '')),
          ('Podstrona usługi', 'Osobny adres dla każdej usługi lub dzielnicy, w której pracujesz.', price('podstrona', '')),
          ('Odpowiedź na zapytanie', 'Klient od razu dostaje SMS lub e-mail z potwierdzeniem, więc nie szuka dalej.', price('zapytania', ''))],
-        ['oktan', 'polysk-detailing', 'zlota-godzina'], 'Projekty dla usług z dużego miasta',
+        ['zapadka', 'od-sciany', 'polysk'], 'Projekty dla usług z dużego miasta',
         [('Czy przyjedziecie do Poznania?', 'Tak, pracujemy ze Śremu, więc spotkanie w Poznaniu nie jest problemem. Można też wszystko ustalić przez telefon.'),
          ('Czy strona będzie pierwsza w Google na „Poznań”?', 'Tego nikt uczciwie nie obieca. Przygotujemy podstrony, treści i Profil Firmy tak, żeby Google rozumiał ofertę, a efekty sprawdzisz w Search Console.'),
          ('Mam starą stronę. Zaczynać od zera?', 'Nie zawsze. Przy redesignie zostawiamy adres, dobre treści i przekierowania, a zmieniamy wygląd, szybkość i wersję na telefon.')], city('Poznań'))
@@ -624,7 +646,7 @@ def locals_():
         'Funkcje, które warto mieć', [('Cennik według auta', 'Przełącznik wielkości samochodu zamiast tabeli z dziesięcioma wyjątkami.', 'w stronie firmowej'),
          ('Kalendarz rezerwacji', 'Wolne dni i formularz, który liczy dopłaty za odbiór lub dostawę.', 'wycena po rozmowie'),
          ('Film o aucie', 'Rolka lub spot z samochodem w 3D.', price('rolka'))],
-        ['oktan', 'polysk-detailing', 'komis-auto'], 'Trzy firmy, trzy różne zadania',
+        ['oktan', 'brzozowa', 'zapadka'], 'Trzy firmy, trzy różne zadania',
         [('Ile kosztuje strona internetowa dla warsztatu samochodowego?', f'Jedna strona z usługami, cennikiem i telefonem kosztuje {zl(P["wizytowka"])}, a strona firmowa do 5 podstron {zl(P["firmowa"])}. Domena jest w cenie.'),
          ('Czy sam dodam nowe auto do oferty?', 'Tak. Listę samochodów trzymamy w jednym pliku lub prostym panelu i dostajesz do niego krótką instrukcję.'),
          ('Czy potrzebuję profesjonalnych zdjęć?', 'Na start wystarczą dobre zdjęcia z telefonu przy dziennym świetle. Podpowiemy, jak je zrobić, a film możemy przygotować osobno.'),
@@ -665,7 +687,7 @@ def locals_():
          ('Nowy projekt', 'Wygląd, układ i wersja na telefon od zera. Aktualne teksty i zdjęcia przenosimy.', price('wizytowka')),
          ('Przekierowania', 'Stary adres każdej podstrony prowadzi do nowego, więc linki dalej działają.', 'w cenie'),
          ('Zamiana', 'Stara strona działa do dnia, w którym publikujemy nową.', 'w cenie')],
-        ['polysk-detailing', 'komis-auto', 'oktan'], 'Strony, które zrobiliśmy',
+        ['widno', 'polysk', 'od-sciany'], 'Strony, które zrobiliśmy',
         [('Ile kosztuje przebudowa strony internetowej?', f'Mała strona od {zl(P["wizytowka"])}, strona firmowa do 5 podstron {zl(P["firmowa"])}, sklep od {zl(P["sklep"])}. Kwotę podajemy przed startem.'),
          ('Czy stracę pozycje w Google?', 'Po dużej zmianie pozycje mogą się wahać przez kilka tygodni. Dlatego zostawiamy adresy albo ustawiamy przekierowania i pilnujemy ich w Search Console. Konkretnego miejsca nikt uczciwie nie obieca.'),
          ('Ile to trwa?', 'Mała strona zwykle 1–2 tygodnie, strona firmowa 2–3 tygodnie od dnia, gdy mamy treści i dostępy.'),
@@ -703,7 +725,7 @@ def notfound():
 
 
 if __name__ == '__main__':
-    urls = [home(), uslugi(), realizacje(), studio(), kontakt(), crashtest(), *locals_(), polityka()]
+    urls = [home(), uslugi(), realizacje(), *kejsy(), studio(), kontakt(), crashtest(), *locals_(), polityka()]
     notfound()
     if EN:
         sys.exit()

@@ -459,3 +459,21 @@ h3{font-weight:560;font-size:21px;line-height:1.25}
 @media (max-width:900px){.cinfo a{display:inline-flex;align-items:center;min-height:44px}}
 @media (max-width:389px){.hero3d .btn{padding:0 6px;font-size:15px}}
 .test-film{max-width:320px}
+
+/* strona jednej realizacji */
+.kejs-top{padding-top:clamp(120px,13vw,190px)}.kejs-top .lead{margin-top:20px;color:#D3D5D7}.kejs-top .btns{margin:30px 0 clamp(36px,4.5vw,64px)}
+.kejs-top .film-box{aspect-ratio:16/10}.kejs-top .film figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}.kejs-top .film figcaption span{color:var(--fog)}
+.kejs-dwa{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px)}.kejs-dwa p{margin-top:20px;font-size:clamp(18px,1.5vw,21px)}.kejs-dwa .prose p:first-of-type{margin-top:20px}
+.kejs-tel{display:grid;gap:clamp(28px,4vw,56px)}.kejs-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);max-width:1020px}.kejs-t img{width:100%;border-radius:10px}.kejs-t img:nth-child(2){margin-top:clamp(24px,5vw,72px)}
+.kejs-dalej{display:block;background:var(--paper);padding:clamp(48px,6vw,88px) 0}.kejs-dalej .wrap{display:grid;gap:8px}.kejs-dalej .wrap>span:last-child{color:var(--muted)}
+@media (hover:hover){.kejs-dalej:hover .h2{color:var(--red-text)}}
+@media (max-width:760px){.kejs-dwa{grid-template-columns:1fr}.kejs-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--pad)*-1);padding-right:var(--pad)}.kejs-t img{flex:0 0 72%;min-width:0;scroll-snap-align:start}.kejs-t img:nth-child(2){margin-top:0}}
+/* lista realizacji: obraz, po najechaniu film z ekranu */
+.prace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,88px) clamp(20px,3vw,40px)}
+.praca:first-child{grid-column:1/-1}
+.praca-img{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--ink2);border-radius:2px}
+.praca-img img,.praca-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.praca-img video{opacity:0;transition:opacity .4s}.praca-img video.on{opacity:1}
+.praca-txt{display:grid;gap:4px;margin-top:20px;max-width:36em}.praca-txt b{font-weight:540;font-size:clamp(24px,2.2vw,32px);line-height:1.2;letter-spacing:-.01em}.praca-txt span:last-child{margin-top:6px}
+@media (hover:hover){.praca:hover b{color:var(--red-text)}}
+@media (max-width:760px){.prace{grid-template-columns:1fr;gap:52px}}

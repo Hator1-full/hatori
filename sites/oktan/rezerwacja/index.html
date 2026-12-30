@@ -1,139 +1,48 @@
 <!doctype html>
-<html lang="pl">
+<html lang=pl data-root="../">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rezerwacja — OKTAN, wolne terminy</title>
-<meta name="description" content="Sprawdź wolne terminy wynajmu samochodów sportowych w Warszawie i wyślij zapytanie o rezerwację.">
-<meta property="og:title" content="Rezerwacja — OKTAN, wolne terminy">
-<meta property="og:description" content="Sprawdź wolne terminy wynajmu samochodów sportowych w Warszawie i wyślij zapytanie o rezerwację.">
-<meta property="og:image" content="../img/hero-1200.webp">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pl_PL">
-<meta name="theme-color" content="#0E0F11">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,600..900&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../img/gt3.webp" imagesrcset="../img/gt3-800.webp 800w, ../img/gt3.webp 1600w" imagesizes="100vw">
-<link rel="stylesheet" href="../css/style.css?v=b5dfbb8a">
-<script>document.documentElement.classList.add('js')</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoRental","name":"OKTAN","description":"Wynajem samochodów sportowych i premium w Warszawie (strona demonstracyjna).","areaServed":"Warszawa","priceRange":"1190–3490 zł za dobę","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"16:00"}]}
-</script>
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rezerwacja auta sportowego w&nbsp;Warszawie | OKTAN</title>
+<meta name=description content="Wybierz auto, wolne dni i miejsce odbioru. Cenę i kaucję widzisz od razu, jeszcze przed wysłaniem formularza.">
+<meta name=robots content=noindex>
+<link rel=canonical href="https://szkico.pl/demo/oktan/rezerwacja/">
+<meta property=og:title content="Rezerwacja auta sportowego w Warszawie | OKTAN"><meta property=og:description content="Wybierz auto, wolne dni i miejsce odbioru. Cenę i kaucję widzisz od razu, jeszcze przed wysłaniem formularza."><meta property=og:type content=website><meta property=og:locale content=pl_PL><meta property=og:url content="https://szkico.pl/demo/oktan/rezerwacja/"><meta property=og:image content="https://szkico.pl/demo/oktan/img/og.jpg"><meta property=og:image:width content=1200><meta property=og:image:height content=630><meta name=twitter:card content=summary_large_image>
+<meta name=theme-color content="#0C0D0F"><link rel=icon href="../favicon.svg" type="image/svg+xml">
+<link rel=preload href="../fonts/anybody.woff2" as=font type="font/woff2" crossorigin><link rel=preload href="../fonts/hanken.woff2" as=font type="font/woff2" crossorigin>
+<link rel=stylesheet href="../css/style.css?9f911e2f">
+<script type=module src="../js/app.js?9f911e2f"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OKTAN", "item": "https://szkico.pl/demo/oktan/"}, {"@type": "ListItem", "position": 2, "name": "Rezerwacja", "item": "https://szkico.pl/demo/oktan/rezerwacja/"}]}</script>
 </head>
-<body data-root="../">
-<div id="app">
-<a class="skip" href="#main">Przejdź do treści</a>
-
-<header class="top" id="top">
-  <div class="wrap top-in">
-    <a class="logo" href="../" aria-label="OKTAN, strona główna"><b>OKTAN</b><span>Warszawa</span></a>
-    <nav class="menu" aria-label="Menu główne">
-      <a href="../flota/">Flota</a><a href="../cennik/">Cennik</a><a href="../warunki/">Warunki</a>
-      <a class="btn" href="../rezerwacja/" aria-current="page">Zarezerwuj</a>
-    </nav>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Otwórz menu"><i></i><i></i></button>
-  </div>
-</header>
-<div class="drawer" id="drawer" aria-hidden="true">
-  <nav aria-label="Menu mobilne"><a href="../flota/" style="--i:0"><span>Flota</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="../cennik/" style="--i:1"><span>Cennik</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="../warunki/" style="--i:2"><span>Warunki i FAQ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
-  <div class="drawer-foot">
-    <a class="btn" href="../rezerwacja/">Sprawdź wolne terminy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <p>Pn–Pt 9:00–20:00 · Sb 10:00–16:00<br>Warszawa, Mokotów</p>
-  </div>
-</div>
-<main id="main">
-  <section class="hero hero--page hero--slim" aria-labelledby="h1">
-    <div class="hero-media"><img src="../img/gt3.webp" srcset="../img/gt3-800.webp 800w, ../img/gt3.webp 1600w" sizes="100vw" alt="Biały Porsche 911 GT3 w górach" width="1600" height="1067" fetchpriority="high" style="object-position:50% 62%"></div>
-    <div class="wrap hero-in">
-      <h1 id="h1"><span class="ln"><span style="--i:0">Rezerwacja</span></span></h1>
-      <p class="hero-lead fade">Wybierz auto i zaznacz w kalendarzu dzień odbioru i zwrotu. Przekreślone dni są już zajęte.</p>
-    </div>
-  </section>
-<section class="dark-sec dark-sec--page" id="rezerwacja" aria-label="Formularz rezerwacji">
-    <div class="wrap">
-      <div class="book">
-        <div>
-          <div class="panel rv">
-            <h3 id="h-car">Samochód</h3>
-            <div class="cars-pick" role="radiogroup" aria-labelledby="h-car"><label><input type="radio" name="car" value="gt3" checked><img src="../img/gt3-800.webp" alt="" width="56" height="40" loading="lazy"><b>Porsche 911 GT3</b><span>2 190 zł / doba</span></label><label><input type="radio" name="car" value="huracan"><img src="../img/huracan-800.webp" alt="" width="56" height="40" loading="lazy"><b>Lamborghini Huracán EVO</b><span>3 290 zł / doba</span></label><label><input type="radio" name="car" value="mclaren"><img src="../img/mclaren-800.webp" alt="" width="56" height="40" loading="lazy"><b>McLaren 720S</b><span>3 490 zł / doba</span></label><label><input type="radio" name="car" value="amg"><img src="../img/amg-800.webp" alt="" width="56" height="40" loading="lazy"><b>Mercedes-AMG GT R</b><span>1 690 zł / doba</span></label><label><input type="radio" name="car" value="m5"><img src="../img/m5-800.webp" alt="" width="56" height="40" loading="lazy"><b>BMW M5 Competition</b><span>1 290 zł / doba</span></label><label><input type="radio" name="car" value="rs6"><img src="../img/rs6-800.webp" alt="" width="56" height="40" loading="lazy"><b>Audi RS6 Avant</b><span>1 190 zł / doba</span></label></div>
-          </div>
-          <div class="panel rv">
-            <div class="cal-top">
-              <h3 id="h-cal">Termin</h3>
-              <div class="cal-nav">
-                <button type="button" id="cal-prev" aria-label="Poprzedni miesiąc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                <button type="button" id="cal-next" aria-label="Następny miesiąc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-              </div>
-            </div>
-            <div class="months" id="months" aria-labelledby="h-cal"></div>
-            <div class="legend"><span><i></i>wolne</span><span><i class="l-busy"></i>zajęte</span><span><i class="l-sel"></i>Twój termin</span></div>
-            <p class="cal-msg" id="cal-msg" role="status" aria-live="polite"></p>
-          </div>
-        </div>
-
-        <div class="side">
-          <div class="panel rv" style="--d:.08s">
-            <h3>Podsumowanie</h3>
-            <div class="sum-car"><img id="s-img" src="../img/gt3-800.webp" alt="" width="88" height="60"><div><b id="s-name">Porsche 911 GT3</b><span id="s-dates">Wybierz daty w kalendarzu</span></div></div>
-            <ul class="sum-lines" id="s-lines"></ul>
-            <div class="sum-total"><span>Razem</span><b id="s-total">—</b></div>
-            <p class="sum-note" id="s-note">Kaucja zwrotna pobierana przy odbiorze.</p>
-          </div>
-
-          <div class="panel rv" style="--d:.12s">
-            <form class="form" id="form" novalidate>
-              <h3>Twoje dane</h3>
-              <div class="field"><label for="f-name">Imię i nazwisko</label><input id="f-name" name="name" autocomplete="name" required><span class="err" id="e-name">Podaj imię i nazwisko.</span></div>
-              <div class="f2">
-                <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="np. +48 600 000 000" required><span class="err" id="e-tel">Podaj numer telefonu.</span></div>
-                <div class="field"><label for="f-mail">E-mail <span class="opt">(opcjonalnie)</span></label><input id="f-mail" name="mail" type="email" autocomplete="email" placeholder="np. jan@poczta.pl"><span class="err" id="e-mail">Sprawdź adres e-mail albo zostaw to pole puste.</span></div>
-              </div>
-              <fieldset class="fs">
-                <legend>Odbiór samochodu</legend>
-                <label class="radio"><input type="radio" name="pickup" value="salon" checked><i></i><span>W salonie, Warszawa Mokotów <small>bez dopłaty</small></span></label>
-                <label class="radio"><input type="radio" name="pickup" value="dowoz"><i></i><span>Podstawienie pod adres w Warszawie <small>+150 zł</small></span></label>
-              </fieldset>
-              <div class="field reveal" id="addr-wrap" hidden><label for="f-addr">Adres podstawienia <span class="opt">(opcjonalnie)</span></label><input id="f-addr" name="addr" autocomplete="street-address" placeholder="np. ul. Puławska 1, Mokotów"><span class="hint">Możesz podać go też przez telefon.</span></div>
-              <div class="field"><label for="f-hour">Godzina odbioru</label>
-                <select id="f-hour" name="hour"></select>
-                <span class="hint" id="hour-hint">Salon: Pn–Pt 9:00–20:00, Sb 10:00–16:00.</span></div>
-              <fieldset class="field reveal fs-time" id="time-wrap" hidden><legend>Twoja godzina</legend>
-                <div class="time-row"><select id="f-th" name="th" aria-label="Godzina"><option>00</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option selected>21</option><option>22</option><option>23</option></select><span aria-hidden="true">:</span><select id="f-tm" name="tm" aria-label="Minuty"><option>00</option><option>15</option><option>30</option><option>45</option></select></div>
-                <span class="hint">Wybierz dowolną godzinę. Poza godzinami pracy salonu dopłata 100 zł.</span></fieldset>
-              <div class="field"><label for="f-msg">Uwagi <span class="opt">(opcjonalnie)</span></label><textarea id="f-msg" name="msg" placeholder="np. okazja, pytania"></textarea></div>
-              <label class="check" id="c-age"><input type="checkbox" name="age" required><i></i><span>Mam ukończone 25 lat i prawo jazdy kat. B od co najmniej 3 lat.</span></label>
-              <label class="check" id="c-rodo"><input type="checkbox" name="rodo" required><i></i><span>Zgadzam się na kontakt w sprawie tej rezerwacji.</span></label>
-              <span class="err" id="e-form" role="alert"></span>
-              <button class="btn" type="submit" id="send">Wyślij zapytanie o rezerwację <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-              <p class="sum-note">To jeszcze nie jest płatność. Oddzwonimy, żeby potwierdzić termin.</p>
-            </form>
-            <div class="done" id="done" role="status" aria-live="polite" tabindex="-1">
-              <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-              <h3>Dziękujemy, zapytanie wysłane</h3>
-              <p id="done-txt"></p>
-              <button class="btn btn--light" type="button" id="again">Nowe zapytanie</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<body class="rezerwacja jasna-str">
+<a class=skok href="#tresc">Przejdź do treści</a>
+<header class=gora><a class=logo translate=no href="../" aria-label="OKTAN, strona główna">Oktan</a>
+<nav aria-label="Główna"><ul><li><a href="../">Flota</a></li><li><a href="../cennik/">Cennik i&nbsp;warunki</a></li><li><a href="../rezerwacja/" aria-current=page>Rezerwacja</a></li></ul></nav>
+<button class=menu type=button aria-expanded=false aria-controls=szuflada><span>Menu</span></button></header>
+<div class=szuflada id=szuflada hidden><nav aria-label="Menu"><ul class=duze><li><a href="../911-gt3/">911 GT3</a></li><li><a href="../huracan-evo/">Huracán EVO</a></li><li><a href="../720s/">720S</a></li><li><a href="../amg-gt-r/">AMG GT R</a></li><li><a href="../m5-competition/">M5</a></li><li><a href="../rs6-avant/">RS6 Avant</a></li></ul><ul><li><a href="../">Flota</a></li><li><a href="../cennik/">Cennik i&nbsp;warunki</a></li><li><a href="../rezerwacja/" aria-current=page>Rezerwacja</a></li></ul><p><a href="tel:+48600000000">600 000 000</a></p></nav></div>
+<main id=tresc>
+<div class=rez id=rez>
+<form id=form novalidate><h1>Rezerwacja</h1>
+<fieldset><legend>Auto</legend><div class=wybrane><p aria-live=polite><b id=w-auto>911 GT3</b> <span id=w-cena>2&nbsp;190&nbsp;zł za dobę</span></p><button type=button class="btn cichy" id=w-zmien aria-expanded=false aria-controls=w-lista>Zmień auto</button></div><ul class=w-lista id=w-lista hidden><li hidden><button type=button data-auto=gt3><span>911 GT3</span> 2&nbsp;190&nbsp;zł za dobę</button></li><li><button type=button data-auto=huracan><span>Huracán EVO</span> 3&nbsp;290&nbsp;zł za dobę</button></li><li><button type=button data-auto=720s><span>720S</span> 3&nbsp;490&nbsp;zł za dobę</button></li><li><button type=button data-auto=gtr><span>AMG GT R</span> 1&nbsp;690&nbsp;zł za dobę</button></li><li><button type=button data-auto=m5><span>M5</span> 1&nbsp;290&nbsp;zł za dobę</button></li><li><button type=button data-auto=rs6><span>RS6 Avant</span> 1&nbsp;190&nbsp;zł za dobę</button></li></ul><input type=hidden name=auto value=gt3></fieldset>
+<fieldset id=s-termin aria-describedby=e-termin><legend>Termin</legend><div class=kal data-kal></div><p class=blad id=e-termin></p></fieldset>
+<fieldset><legend>Odbiór</legend><div class=gdzie><label><input type=radio name=miejsce value=salon checked><span>U&nbsp;nas, ul. Racławicka</span><small>bez dopłaty</small></label><label><input type=radio name=miejsce value=lotnisko><span>Lotnisko Chopina</span><small id=lot-c>150&nbsp;zł, od 3&nbsp;dób bez dopłaty</small></label><label><input type=radio name=miejsce value=adres><span>Twój adres w&nbsp;Warszawie</span><small>150&nbsp;zł</small></label></div>
+<div class=pole id=p-adres hidden><label for=f-adres>Ulica i&nbsp;numer budynku</label><input id=f-adres name=adres type=text autocomplete="address-line1" maxlength=120 aria-describedby="e-adres h-adres"><small id=h-adres>Przy hotelu dopisz jego nazwę.</small><p class=blad id=e-adres></p></div>
+<div class="pole waska"><label for=f-godz>Godzina odbioru</label><select id=f-godz name=godz aria-describedby="h-godz h-zwrot"></select><small id=h-godz></small><small id=h-zwrot></small></div></fieldset>
+<fieldset id=s-kierowca><legend>Kierowca</legend><div class=dane-r><div class=pole><label for=f-imie>Imię i&nbsp;nazwisko</label><input id=f-imie name=imie type=text autocomplete="name" maxlength=80 aria-describedby="e-imie"><p class=blad id=e-imie></p></div><div class=pole><label for=f-tel>Telefon</label><input id=f-tel name=tel type=tel autocomplete="tel" inputmode=tel maxlength=20 spellcheck=false aria-describedby="e-tel"><small>Zadzwonimy potwierdzić termin.</small><p class=blad id=e-tel></p></div><div class=pole><label for=f-mail>E-mail</label><input id=f-mail name=mail type=email autocomplete="email" maxlength=100 spellcheck=false aria-describedby="e-mail"><small>Tu wyślemy umowę do przeczytania.</small><p class=blad id=e-mail></p></div></div>
+<div class=zgoda><label><input type=checkbox name=wiek aria-describedby="e-wiek"><span id=t-wiek></span></label><p class=blad id=e-wiek></p></div>
+<div class=zgoda><label><input type=checkbox name=rodo aria-describedby="e-rodo"><span>Zgadzam się na użycie moich danych do obsługi rezerwacji. Szczegóły są w <a href="../polityka-prywatnosci/">polityce prywatności</a>.</span></label><p class=blad id=e-rodo></p></div></fieldset>
+<div class="pole szer" id=s-uwagi><label for=f-uwagi>Uwagi <small>(nieobowiązkowo)</small></label><textarea id=f-uwagi name=uwagi rows=3 maxlength=500 aria-describedby=h-uwagi></textarea><small id=h-uwagi>Wyjazd za granicę, drugi kierowca, dodatkowe informacje dotyczące odbioru.</small></div>
+<p class="blad zbior" id=e-form role=alert></p>
+<noscript><p>Formularz działa z&nbsp;włączonym JavaScriptem. Bez niego zadzwoń: <a href="tel:+48600000000">600 000 000</a>.</p></noscript>
+<div class=zaplata><p>Do tego kaucja <b id=z-kaucja></b>, zwracana po oględzinach auta.</p><button class=btn type=submit disabled><span>Zarezerwuj<span id=b-suma></span></span></button></div></form>
+<aside class=kwit id=kwit aria-label="Rachunek"><img id=k-foto src="../img/gt3-d-1600.webp" width=2400 height=1350 alt=""><h2 id=k-auto></h2><p id=k-termin></p><dl id=k-poz></dl><p class=suma><span>Razem</span><b id=k-suma></b></p><p class=kau id=k-kaucja></p><p class=kau id=k-km></p></aside>
+<a class=pasek href="#kwit"><span id=p-opis>Razem</span><b id=p-suma></b><small id=p-kaucja></small></a></div>
+<section class=gotowe id=gotowe hidden tabindex=-1><div class=g-foto><img id=g-foto src="../img/gt3-d-1600.webp" width=2400 height=1350 alt="" loading=lazy></div><h2 id=g-tyt></h2><div><p id=g-opis></p><p class=uwaga>To projekt koncepcyjny, zgłoszenie nie zostało wysłane.</p><dl id=g-dane class=dane></dl></div><div class=rachunek><dl id=g-poz></dl><p class=suma><span>Razem</span><b id=g-suma></b></p><p class=kau id=g-kaucja></p><p class=kau id=g-km></p><div class=ruch><button type=button class="btn ciemny" id=g-zmien>Zmień szczegóły</button><button type=button class="btn cichy" id=g-nowa>Zacznij od nowa</button></div></div></section>
 </main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p class="foot-big" aria-hidden="true">OKTAN</p>
-    <div class="foot-grid">
-      <div><h3>Salon</h3><p>Warszawa, Mokotów</p><p class="status" id="status">Pn–Pt 9:00–20:00</p></div>
-      <div><h3>Godziny</h3><p>Pn–Pt 9:00–20:00</p><p>Sobota 10:00–16:00</p><p>Niedziela po umówieniu</p></div>
-      <div><h3>Kontakt</h3><a href="../rezerwacja/">Formularz rezerwacji</a><p>tel. +48 22 000 00 00</p></div>
-      <div><h3>Strony</h3><a href="../flota/">Flota</a><a href="../cennik/">Cennik</a><a href="../warunki/">Warunki i FAQ</a></div>
-    </div>
-    <div class="foot-bottom"><span>Strona demonstracyjna. Marka OKTAN i dane kontaktowe są przykładowe.</span><span>Zdjęcia: Unsplash</span></div>
-  </div>
-</footer>
-</div>
-<script src="../js/cars.js?v=ed55bbc0"></script>
-<script src="../js/app.js?v=ccf9f568"></script>
-</body>
-</html>
+<footer class=stopka>
+<div class=dol><address><b class=znak translate=no>Oktan</b>ul. Racławicka, Warszawa Mokotów<br><a href="tel:+48600000000">600 000 000</a><br><a href="mailto:auta@oktan.example">auta@oktan.example</a></address>
+<dl><div><dt>Od poniedziałku do piątku</dt><dd>9:00 do 20:00</dd></div><div><dt>Sobota</dt><dd>10:00 do 16:00</dd></div><div><dt>Niedziela i&nbsp;święta</dt><dd>po umówieniu</dd></div></dl>
+<ul><li><a href="../911-gt3/">911 GT3</a></li><li><a href="../huracan-evo/">Huracán EVO</a></li><li><a href="../720s/">720S</a></li><li><a href="../amg-gt-r/">AMG GT R</a></li><li><a href="../m5-competition/">M5</a></li><li><a href="../rs6-avant/">RS6 Avant</a></li></ul>
+<ul><li><a href="../cennik/">Cennik i&nbsp;warunki</a></li><li><a href="../rezerwacja/">Rezerwacja</a></li><li><a href="../polityka-prywatnosci/">Polityka prywatności</a></li></ul></div>
+<p class=nota>Projekt koncepcyjny Szkico. Marka, ceny i&nbsp;dane są przykładowe. Zdjęcia: Unsplash.</p></footer>
+<script type="application/json" id=auta>{"gt3": {"marka": "Porsche", "model": "911 GT3", "lista": "911 GT3", "cena": 2190, "kaucja": 10000, "nadkm": 6, "wiek": 25, "prawko": 3, "plik": "911-gt3"}, "huracan": {"marka": "Lamborghini", "model": "Huracán EVO", "lista": "Huracán EVO", "cena": 3290, "kaucja": 20000, "nadkm": 8, "wiek": 30, "prawko": 5, "plik": "huracan-evo"}, "720s": {"marka": "McLaren", "model": "720S", "lista": "720S", "cena": 3490, "kaucja": 20000, "nadkm": 8, "wiek": 30, "prawko": 5, "plik": "720s"}, "gtr": {"marka": "Mercedes", "model": "AMG GT R", "lista": "AMG GT R", "cena": 1690, "kaucja": 8000, "nadkm": 6, "wiek": 25, "prawko": 3, "plik": "amg-gt-r"}, "m5": {"marka": "BMW", "model": "M5 Competition", "lista": "M5", "cena": 1290, "kaucja": 5000, "nadkm": 4, "wiek": 25, "prawko": 3, "plik": "m5-competition"}, "rs6": {"marka": "Audi", "model": "RS6 Avant", "lista": "RS6 Avant", "cena": 1190, "kaucja": 5000, "nadkm": 4, "wiek": 25, "prawko": 3, "plik": "rs6-avant"}}</script>
+</body></html>

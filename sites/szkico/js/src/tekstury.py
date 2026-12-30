@@ -18,20 +18,25 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet,
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = f'http://127.0.0.1:{srv.server_port}/oktan/'
 STOP = '*{animation:none!important;transition:none!important}'
-BG = '.top,.hero-in,.dock,.bar{visibility:hidden!important}'
-UI = 'html,body,.hero{background:transparent!important}.hero-media,.hero~*{visibility:hidden!important}'
-SEL = ['.logo', '.menu a:nth-child(1)', '.menu a:nth-child(2)', '.menu a:nth-child(3)', '.menu .btn', '.hero h1 .ln:nth-of-type(2)', '.hero h1 .ln:nth-of-type(3)', '.hero-lead', '.hero-cta .btn:nth-child(1)', '.hero-cta .btn:nth-child(2)', '.hero-facts']
+UKRYJ = '.gora *,.nazwa,.pulpit *{visibility:hidden!important}'
+BG = UKRYJ + '.pulpit .wybor{visibility:visible!important;color:transparent}'
+UI = 'html,body,.gora,.scena,.okno,.slajd,.pulpit,.infa,.info{background:transparent!important}.slajd::before,.kadr,.scena~*,footer{visibility:hidden!important}.gora{border-color:transparent!important}'
+AUTO = 'html,body,.gora,.scena,.okno,.slajd,.pulpit{background:transparent!important}body *,.slajd::before{visibility:hidden!important}.slajd.on .wierzch img{visibility:visible!important}'
+SEL = ['.gora .logo', '.gora li:nth-child(1) a', '.gora li:nth-child(2) a', '.gora li:nth-child(3) a', '.gora h1', '.slajd.on .nazwa', '.info.on .cena', '.info.on dl', '.info.on .btn:nth-child(1)', '.info.on .btn:nth-child(2)', '.wybor']
 
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome')
     def shot(w, h, dpr, css='', rects=False):
         g = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=dpr, reduced_motion='reduce')
-        g.goto(URL, wait_until='networkidle'); g.add_style_tag(content=STOP + css); g.wait_for_timeout(900)
+        g.goto(URL, wait_until='networkidle'); g.add_style_tag(content=STOP + css); g.evaluate("document.querySelectorAll('[data-wolny]').forEach(e=>e.textContent='sprawdź w kalendarzu')"); g.wait_for_timeout(900)
         im = Image.open(io.BytesIO(g.screenshot(omit_background=True))).convert('RGBA')
-        r = g.evaluate('''s=>s.map(q=>{let e=document.querySelector(q),r;if(q.includes('.ln')){r=document.createRange();r.selectNodeContents(e.querySelector('.on')||e);const a=r.getBoundingClientRect(),o=e.getBoundingClientRect();return [o.left,o.top,a.right-o.left,o.height]}r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height]})''', SEL) if rects else None
+        r = g.evaluate('''s=>s.map(q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.left,r.top,r.width,r.height]})''', SEL) if rects else None
         g.close(); return im, r
-    bg, _ = shot(1440, 900, 1.25, BG); ui, rects = shot(1440, 900, 1.25, UI, True); mob, _ = shot(390, 844, 1.5)
+    bg, _ = shot(1440, 900, 1.25, BG); ui, rects = shot(1440, 900, 1.25, UI, True); auto, _ = shot(1440, 900, 1.25, AUTO); mob, _ = shot(390, 844, 1.5)
     b.close()
+
+# nazwa stoi za autem: tam, gdzie auto, warstwa napisów jest pusta
+_u = np.asarray(ui, float).copy(); _u[..., 3] *= 1 - np.asarray(auto, float)[..., 3] / 255; ui = Image.fromarray(_u.round().astype(np.uint8))
 
 rng = np.random.default_rng(4)
 def wobble(a, amp, s):  # ręka lekko drży
@@ -47,7 +52,9 @@ g = np.asarray(bg.convert('L').resize((1280, 800)), float) / 255
 y, x = np.mgrid[:800, :1280]
 loc = nd.gaussian_filter(g, 1.4)
 edge = np.clip(grad(loc, 1.5) / (.018 + nd.gaussian_filter(grad(loc, 1.5), 40) * 2.2) - .55, 0, 1)
-hatch = np.clip(np.sin((x + y) * .55) * 2 - .6, 0, 1) * np.clip(.2 - nd.gaussian_filter(g, 6), 0, .12) * 4.6
+car = np.asarray(auto.getchannel('A').resize((1280, 800)), float) / 255
+hatch = np.clip(np.sin((x + y) * .55) * 2 - .6, 0, 1) * np.clip(.2 - nd.gaussian_filter(g, 6), 0, .12) * 4.6 * car  # kreskowane tylko auto, papier zostaje czysty
+edge *= np.clip(nd.gaussian_filter(car, 10) * 2, 0, 1)
 pencil(wobble(np.clip(edge * .8 + hatch, 0, 1), .7, 9)).save(OUT / 'ok-sk-bg.webp', quality=60, alpha_quality=45, method=6)
 
 u = np.asarray(ui, float) / 255; al = u[..., 3]; lum = u[..., :3].mean(-1) * al

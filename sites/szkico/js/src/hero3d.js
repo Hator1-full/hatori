@@ -12,8 +12,8 @@ const LW = 3.3, LD = 2.2, SW = 3.1, SH = SW / 1.6; // laptop i ekran
 const HZ = -1.25, LID = 111 * Math.PI / 180;
 // elementy strony OKTAN: x, y, szerokość, wysokość w ułamku ekranu (z tekstury.py)
 const PARTS = [
-  [.0104, .0133, .1473, .0579], [.7106, .0065, .059, .0715], [.7599, .0065, .0688, .0715], [.819, .0065, .0762, .0715], [.8924, .0078, .0971, .0689],
-  [.0104, .3597, .61, .2178], [.0104, .5776, .5354, .1431], [.0104, .754, .4445, .1204], [.0104, .8789, .1915, .0778], [.2019, .8789, .1062, .0778], [.5358, .8322, .4538, .1245]
+  [.0217, .0028, .107, .0744], [.1497, .002, .0398, .0759], [.2006, .002, .0997, .0759], [.3114, .002, .0727, .0759], [.7716, .0184, .2066, .0431],
+  [.0122, .1592, .9738, .1845], [.0217, .8041, .2521, .0696], [.3053, .8016, .1601, .0746], [.6958, .7978, .1656, .0822], [.8572, .7978, .1211, .0822], [0, .8967, 1, .1033]
 ];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -113,7 +113,7 @@ export async function start(hero, cv, base) {
   const back = add(new PlaneGeometry(PW, PH), paperMat.clone(), page); back.renderOrder = 3; back.material.transparent = true;
   const layer = (g, sk, site, z, ord) => { const a = new Mesh(g, lead(sk)), b = new Mesh(g, new MeshBasicMaterial({ map: site, transparent: true, toneMapped: false, depthWrite: false, opacity: 0 })); a.renderOrder = ord; b.renderOrder = ord + 1; const o = new Group(); o.add(a, b); page.add(o); return { o, a: a.material, b: b.material, z }; };
   const photo = layer(new PlaneGeometry(PW, PH), tSkBg, tBg, 0, 4);
-  const depth = [.34, .30, .36, .42, .52, .78, .88, .56, .70, .60, .92];
+  const depth = [.34, .3, .36, .42, .52, .16, .78, .56, .7, .6, .5]; // napis stoi za autem, więc odchodzi najmniej
   const bits = PARTS.map((r, i) => layer(crop(r), tSkUi, tUi, depth[i], 6 + i * 2));
 
   // telefon

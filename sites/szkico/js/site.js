@@ -61,6 +61,14 @@
     w.addEventListener('pointerleave', () => { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
   });
 
+  // realizacje: film z ekranu rusza po najechaniu, na telefonie zostaje obraz
+  if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) $$('.praca').forEach(w => {
+    const v = $('video', w);
+    v.addEventListener('playing', () => v.classList.add('on'));
+    w.addEventListener('pointerenter', () => v.play().catch(() => {}));
+    w.addEventListener('pointerleave', () => { v.pause(); v.classList.remove('on'); });
+  });
+
   // przed i po
   const ba = $('#ba');
   if (ba) {
