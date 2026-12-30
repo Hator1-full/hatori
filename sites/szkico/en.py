@@ -148,7 +148,7 @@ T = {
     'Opieka i zmiany': 'Care and changes', 'Aktualizacje, kopie zapasowe i drobne poprawki, gdy nie masz na nie czasu.': 'Updates, backups and small fixes when you have no time for them.',
     'Ta sama firma, inna strona.': 'Same company, different website.',
     'Przesuń suwak. Przykład poglądowy: obie wersje przygotowaliśmy sami dla fikcyjnego studia detailingu.': 'Drag the slider. This is an illustration: we made both versions ourselves for a fictional detailing studio in Poland.',
-    'Po zmianie: ciemna strona z wyraźną ofertą, ceną i przyciskiem rezerwacji': 'After: a dark website with a clear offer, a price and a booking button',
+    'Po zmianie: ciemna strona z wyraźną ofertą i przyciskiem zapisu': 'After: a dark website with a clear offer and a booking button',
     'Przed zmianą: przestarzała strona z drobnym tekstem i bez cennika': 'Before: an outdated website with tiny text and no prices',
     'Przed': 'Before', 'Po': 'After', 'Porównaj starą i nową stronę': 'Compare the old and the new website', 'Jak wygląda redesign i ile kosztuje': 'How a redesign works and what it costs',
     'Spot na stronę główną, rolka na Instagram albo produkt w 3D. W tym samym stylu co strona.': 'A spot for your home page, an Instagram reel or your product in 3D. In the same style as the website.',

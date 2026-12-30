@@ -1,13 +1,11 @@
-import * as C from './core.js?9f911e2f';
+import * as C from './core.js?25e1346e';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const AUTA = JSON.parse($('#auta').textContent), ID = Object.keys(AUTA), ROOT = document.documentElement.dataset.root;
 const spokojnie = matchMedia('(prefers-reduced-motion: reduce)');
 const txt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
-/** tylko całe liczby bez znaku: „-500” i „12,5” to błąd, a nie 500 i 125 */
-const liczba = (v, max) => { const s = String(v).trim(); return /^\d{1,4}$/.test(s) && +s <= max ? +s : NaN; };
 
 /* ---------- stan: jeden na całą stronę, żyje w karcie przeglądarki ---------- */
-const PUSTY = { auto: 'gt3', a: '', b: '', chce: 1, miejsce: 'salon', godz: 12, adres: '', imie: '', tel: '', mail: '', uwagi: '', wiek: '', rodo: false, rez: null };
+const PUSTY = { auto: 'gt3', a: '', b: '', chce: 1, miejsce: 'salon', godz: 12, adres: '', imie: '', tel: '', mail: '', uwagi: '', wiek: '', rez: null };
 let stan = { ...PUSTY };
 try { stan = { ...PUSTY, ...JSON.parse(sessionStorage.getItem('oktan') || '{}') }; } catch { /* zepsuty zapis = pusty stan */ }
 const zapisz = o => { Object.assign(stan, o); try { sessionStorage.setItem('oktan', JSON.stringify(stan)); } catch { /* tryb prywatny */ } };
@@ -26,7 +24,7 @@ const q = new URLSearchParams(location.search);
 if ([...q].length) {
   if (AUTA[q.get('auto')]) stan.auto = q.get('auto');
   // wejście z policzoną ceną: czego nie ma w linku, wraca do domyślnych, żeby kwota się nie zmieniła
-  if (q.has('doby') || q.has('od')) Object.assign(stan, { a: q.get('od') || '', b: q.get('do') || '', chce: liczba(q.get('doby'), 60) || 1, miejsce: q.get('miejsce') || 'salon', godz: +q.get('godz') || 12 });
+  if (q.has('od')) Object.assign(stan, { a: q.get('od') || '', b: q.get('do') || '', miejsce: q.get('miejsce') || 'salon', godz: +q.get('godz') || 12 });
   history.replaceState(null, '', location.pathname + location.hash);
 }
 porzadek(); if (stan.b) stan.chce = C.diff(C.parse(stan.a), C.parse(stan.b)); zapisz({});
@@ -96,7 +94,7 @@ if (scena) {
   };
   const koniec = (z, na) => {
     ruch = null; czysc(z); czysc(na); slajdy[z].classList.toggle('on', z === na); slajdy[na].classList.add('on');
-    akt = na; zapas(); zapisz({ auto: slajdy[na].id }); document.dispatchEvent(new Event('oktan:auto'));
+    akt = na; zapas(); zapisz({ auto: slajdy[na].id });
   };
   const jedz = (z, na, d, p0, cel, wolno) => {
     let t0 = 0, n = wolno ? 4 : 0; const T = wolno ? 420 : 900, r = ruch = { z, na, d, stop: () => { cancelAnimationFrame(r.id); koniec(z, cel ? na : z); if (!cel) czysc(na), slajdy[na].classList.remove('on'); } };
@@ -127,7 +125,6 @@ if (scena) {
   });
 
   /* przeciąganie palcem i myszą */
-  document.addEventListener('oktan:wybor', () => idz(nr(stan.auto))); // auto wybrane w cenniku niżej
   let c = null;
   okno.addEventListener('pointerdown', e => { if (e.button || !e.isPrimary) return; if (ruch) ruch.stop(); c = { x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId, d: 0, na: -1, dx: 0 }; });
   okno.addEventListener('pointermove', e => {
@@ -212,29 +209,19 @@ function kalendarz(el, { auto, zmiana }) {
   return { odswiez(info) { fokus = null; const a = C.parse(stan.a); if (a && (a < widok || a >= new Date(widok.getFullYear(), widok.getMonth() + (dwa() ? 2 : 1), 1))) widok = new Date(a.getFullYear(), a.getMonth(), 1); rysuj(); kom(info || zdanie()); } };
 }
 
-/* ---------- cennik na stronie głównej i wolne dni na stronie auta: ten sam blok ceny ---------- */
+/* ---------- wolne dni na stronie auta ---------- */
 const tIdz = $('#t-idz');
 if (tIdz) {
-  const sel = $('#t-auto'), ile = $$('input[name=ile]'), box = $('[data-kal]'); let kal = null;
-  if (!sel) { stan.auto = new URL(tIdz.href).searchParams.get('auto'); porzadek(); zapisz({}); }
-  const daty = () => !ile.length || ile.find(x => x.checked).value === 'daty'; // na stronie auta są tylko daty
+  stan.auto = new URL(tIdz.href).searchParams.get('auto'); porzadek(); zapisz({});
   const pokaz = () => {
-    const A = AUTA[stan.auto], d = daty(), t = d ? null : C.termin(stan.auto, +ile.find(x => x.checked).value), n = d ? noce() : +ile.find(x => x.checked).value;
-    const r = d ? rach() : C.rachunek(A, { n, pozaGodz: !!t && !!C.doplata(t[0]) }), w = (r?.pozycje.slice(1) ?? []).filter(p => p.ile).map(p => `${p.co[0].toLowerCase() + p.co.slice(1)} ${C.zl(p.ile)}`);
-    const bez = t && C.doplata(t[0]) ? C.termin(stan.auto, n, true) : null;
-    txt($('#t-opis'), !d ? (t ? `Najbliższy wolny termin: od ${C.dzien(t[0], false)} do ${C.dzien(t[1], false)}.${bez ? ` Bez dopłaty od ${C.dzien(bez[0], false)}.` : ''}` : 'Na tyle dób auto nie jest teraz wolne. Wybierz krótszy wynajem albo zadzwoń.') : stan.b ? `Odbiór: ${C.dzien(C.parse(stan.a))}, zwrot: ${C.dzien(C.parse(stan.b))}.` : stan.a ? `Odbiór: ${C.dzien(C.parse(stan.a))}. Zaznacz jeszcze dzień zwrotu.` : 'Zaznacz dzień odbioru i dzień zwrotu.');
-    txt($('#t-suma'), C.zl(r ? r.suma : A.cena)); txt($('#t-jak'), r ? `za ${n === 1 ? 'jedną dobę' : `${C.doby(n)}, czyli ${C.zl(r.stawka)} za dobę`}${w.length ? `. W tym ${w.join(', ')}` : ''}` : `za dobę, ${rabat(A)}`);
-    txt($('#t-kaucja'), `${C.zl(A.kaucja)}, zwracana po oględzinach auta`); txt($('#t-km'), C.limitKm(A));
-    if (sel) { sel.value = stan.auto; txt(tIdz, d && stan.b ? 'Zarezerwuj' : 'Wybierz termin'); }
-    tIdz.setAttribute('aria-disabled', d && !!stan.a && !stan.b);
-    tIdz.href = `${ROOT}rezerwacja/?auto=${stan.auto}` + (!d ? `&doby=${n}` : stan.b ? `&od=${stan.a}&do=${stan.b}&miejsce=${stan.miejsce}&godz=${stan.godz}` : '');
+    const r = rach(), n = noce(), w = (r?.pozycje.slice(1) ?? []).filter(p => p.ile).map(p => `${p.co[0].toLowerCase() + p.co.slice(1)} ${C.zl(p.ile)}`);
+    $('#t-suma').hidden = !r; txt($('#t-suma'), r ? C.zl(r.suma) : '');
+    txt($('#t-jak'), r ? `za ${n === 1 ? 'jedną dobę' : `${C.doby(n)}, czyli ${C.zl(r.stawka)} za dobę`}${w.length ? `. W tym ${w.join(', ')}` : ''}` : 'Zaznacz oba dni, a zobaczysz cenę.');
+    tIdz.setAttribute('aria-disabled', !!stan.a && !stan.b);
+    tIdz.href = `${ROOT}rezerwacja/?auto=${stan.auto}` + (stan.b ? `&od=${stan.a}&do=${stan.b}&miejsce=${stan.miejsce}&godz=${stan.godz}` : '');
   };
-  const daj = info => { if (daty()) { if (kal) kal.odswiez(info); else { box.hidden = false; kal = kalendarz(box, { auto: () => stan.auto, zmiana: pokaz }); } } box.hidden = !daty(); pokaz(); };
-  const auto = () => { const byl = stan.a; porzadek(); zapisz({}); daj(byl && !stan.a ? 'Tamten termin jest przy tym aucie zajęty. Zaznacz nowy.' : ''); };
-  tIdz.addEventListener('click', e => { if (daty() && stan.a && !stan.b) { e.preventDefault(); $('.d[tabindex="0"]').focus(); } });
-  ile.forEach(x => x.addEventListener('change', () => daj()));
-  sel?.addEventListener('change', () => { zapisz({ auto: sel.value }); auto(); document.dispatchEvent(new Event('oktan:wybor')); });
-  document.addEventListener('oktan:auto', auto); daj();
+  kalendarz($('[data-kal]'), { auto: () => stan.auto, zmiana: pokaz }); pokaz();
+  tIdz.addEventListener('click', e => { if (stan.a && !stan.b) { e.preventDefault(); $('.d[tabindex="0"]').focus(); } });
 }
 
 /* ---------- rezerwacja ---------- */
@@ -242,8 +229,8 @@ const form = $('#form');
 if (form) {
   const f = form.elements, rez = $('#rez'), got = $('#gotowe');
   if (!stan.a) { const s = C.termin(stan.auto, stan.chce); if (s) zapisz({ a: C.iso(s[0]), b: C.iso(s[1]) }); }
-  const GDZIE = { salon: 'u nas przy Racławickiej', lotnisko: 'na Lotnisku Chopina', adres: 'pod twoim adresem' };
-  const kwit = (p, r, A) => { pozycje($(`#${p}-poz`), r ?? { pozycje: [{ co: 'Wynajem za dobę', jak: rabat(A), ile: A.cena }] }); $(`#${p}-suma`).parentElement.hidden = !r; if (r) txt($(`#${p}-suma`), C.zl(r.suma)); txt($(`#${p}-kaucja`), `Do tego kaucja ${C.zl(A.kaucja)}. ${C.KAUCJA}`); txt($(`#${p}-km`), `${C.limitKm(A)}. Rozliczamy je przy zwrocie.`); };
+  const GDZIE = { salon: 'u\u00a0nas przy Racławickiej', lotnisko: 'na Lotnisku Chopina', adres: 'pod twoim adresem' };
+  const kwit = (p, r, A) => { pozycje($(`#${p}-poz`), r ?? { pozycje: [{ co: 'Wynajem za dobę', jak: rabat(A), ile: A.cena }] }); $(`#${p}-suma`).parentElement.hidden = !r; if (r) txt($(`#${p}-suma`), C.zl(r.suma)); txt($(`#${p}-kaucja`), `Do tego kaucja ${C.zl(A.kaucja)}. ${C.KAUCJA}`); txt($(`#${p}-km`), `${C.limitKm(A)}.`); };
   const godziny = () => {
     const a = C.parse(stan.a) || C.plus(C.today(), 1), g = C.godziny(a), w = [], p = [];
     for (let h = 6; h <= 22; h++) (C.poza(a, h) ? p : w).push(`<option value="${h}">${h}:00</option>`);
@@ -256,13 +243,13 @@ if (form) {
     txt($('#w-auto'), A.lista); txt($('#w-cena'), `${C.zl(A.cena)} za dobę`); $$('[data-auto]', form).forEach(x => { x.parentElement.hidden = x.dataset.auto === stan.auto; });
     txt($('#h-zwrot'), b ? `Zwrot: ${C.dzien(b)} do ${stan.godz}:00. ${C.zwrot(b, stan.godz)}` : '');
     const src = `${ROOT}img/${stan.auto}-d-1600.webp`; if (!$('#k-foto').src.endsWith(src.split('/').pop())) $('#k-foto').src = src;
-    txt($('#k-auto'), A.model); txt($('#k-termin'), stan.b ? `${okres()}, odbiór o ${stan.godz}:00 ${GDZIE[stan.miejsce]}` : stan.a ? `Odbiór: ${C.dzien(C.parse(stan.a))}, zaznacz dzień zwrotu` : 'Wybierz termin w kalendarzu');
+    txt($('#k-auto'), A.model); txt($('#k-termin'), stan.b ? `${okres()}, odbiór o\u00a0${stan.godz}:00 ${GDZIE[stan.miejsce]}` : stan.a ? `Odbiór: ${C.dzien(C.parse(stan.a))}, zaznacz dzień zwrotu` : 'Wybierz termin w kalendarzu');
     txt($('#z-kaucja'), C.zl(A.kaucja)); txt($('#p-kaucja'), `i kaucja ${C.zl(A.kaucja)}`);
     txt($('#b-suma'), r ? ` za ${C.zl(r.suma)}` : ''); txt($('#p-opis'), r ? 'Razem' : 'Za dobę'); txt($('#p-suma'), C.zl(r ? r.suma : A.cena));
     txt($('#lot-c'), noce() >= 3 ? 'bez dopłaty, bo bierzesz auto na co najmniej 3 doby' : `${C.zl(C.DOWOZ)}, od 3 dób bez dopłaty`);
     txt($('#t-wiek'), `Mam skończone ${A.wiek} lat i prawo jazdy od co najmniej ${A.prawko} lat.`); $('#p-adres').hidden = stan.miejsce !== 'adres';
   };
-  const wpisz = () => { ['adres', 'imie', 'tel', 'mail', 'uwagi'].forEach(k => f[k].value = stan[k]); f.wiek.checked = !!stan.wiek; f.rodo.checked = stan.rodo; f.auto.value = stan.auto; f.miejsce.value = stan.miejsce; godziny(); licz(); };
+  const wpisz = () => { ['adres', 'imie', 'tel', 'mail', 'uwagi'].forEach(k => f[k].value = stan[k]); f.wiek.checked = !!stan.wiek; f.auto.value = stan.auto; f.miejsce.value = stan.miejsce; godziny(); licz(); };
   const kal = kalendarz($('[data-kal]', form), { auto: () => stan.auto, zmiana: () => { blad('termin', ''); godziny(); licz(); } });
 
   const blad = (k, t) => { txt($('#e-' + k), t); const p = f[k]; if (p && p.setAttribute) { if (t) p.setAttribute('aria-invalid', 'true'); else p.removeAttribute('aria-invalid'); } return !t; };
@@ -291,14 +278,13 @@ if (form) {
   }));
   $$('[name=miejsce]', form).forEach(r => r.addEventListener('change', () => { zapisz({ miejsce: r.value }); blad('adres', ''); licz(); }));
   f.godz.addEventListener('change', () => { zapisz({ godz: +f.godz.value }); licz(); });
-  ['wiek', 'rodo'].forEach(k => f[k].addEventListener('change', () => { zapisz({ [k]: k === 'wiek' ? (f.wiek.checked ? wymog() : '') : f.rodo.checked }); if (f[k].checked) blad(k, ''); }));
+  f.wiek.addEventListener('change', () => { zapisz({ wiek: f.wiek.checked ? wymog() : '' }); if (f.wiek.checked) blad('wiek', ''); });
 
   form.addEventListener('submit', e => {
     e.preventDefault(); const byl = stan.a; porzadek(); if (byl && !stan.a) kal.odswiez('Tego terminu nie da się już wybrać.'); const zle = [];
     if (!blad('termin', stan.b ? '' : stan.a ? 'Zaznacz w kalendarzu dzień zwrotu.' : 'Zaznacz w kalendarzu dzień odbioru i zwrotu.')) zle.push($('.d[tabindex="0"]', form));
     Object.keys(REG).forEach(k => { if (!sprawdz(k)) zle.push(f[k]); });
     if (!blad('wiek', f.wiek.checked ? '' : 'Bez tego nie możemy wydać auta.')) zle.push(f.wiek);
-    if (!blad('rodo', f.rodo.checked ? '' : 'Potrzebujemy zgody, żeby odpowiedzieć na rezerwację.')) zle.push(f.rodo);
     txt($('#e-form'), zle.length ? (zle.length === 1 ? 'Popraw jedno pole zaznaczone na czerwono.' : `Popraw zaznaczone pola: ${zle.length}.`) : '');
     if (zle.length) { zle[0].focus({ preventScroll: true }); zle[0].closest('.pole,.zgoda,fieldset').scrollIntoView({ block: 'center', behavior: spokojnie.matches ? 'auto' : 'smooth' }); return; }
     const { rez, ...kopia } = stan; // migawka: późniejsze zmiany w formularzu jej nie ruszają

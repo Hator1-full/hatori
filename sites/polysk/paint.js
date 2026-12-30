@@ -146,7 +146,7 @@ void main(){
   vec3 rr=reflect(d,n0);float tc=rr.y>.02?(CE-p.y)/rr.y:8.;vec3 k=p+rr*min(tc,8.);
   vec3 c0=vec3(k.x,CE,.62),c1=vec3(k.x,CE,1.54);
   vec2 a0=slope(c0-p,v,T,B,n0),au=slope(c0+vec3(.4,0,0)-p,v,T,B,n0)-a0,b0=slope(c1-p,v,T,B,n0),bu=slope(c1+vec3(.4,0,0)-p,v,T,B,n0)-b0;
-  vec2 lvl=mix(vec2(.02,.10),uDef.xy,def);
+  vec2 lvl=mix(vec2(.02,.26),uDef.xy,def);
   float A=.82,h1,h2,h3;mat2 m1=mat2(1.,0.,0.,1.)*1.25,m2=mat2(cos(A),sin(A),-sin(A),cos(A))*2.3,m3=mat2(cos(2.2),sin(2.2),-sin(2.2),cos(2.2))*3.7;
   // gdzie rys jest gęsto, a gdzie prawie nic: gąbka nie dociska wszędzie tak samo
   float gest=nd(p.xy*4.3+2.7).x+.7*nd(p.xy*9.+17.).x+.35*nd(p.xy*23.+9.).y,rwa=.06+1.85*pow(smoothstep(-.9,1.3,gest),1.5);
@@ -241,7 +241,7 @@ void main(){ // rysa nie jest równą kreską: raz płytsza, raz głębsza
   }
 
   const VIEWS = {
-    wide: { cam: [-.46, .19, 1.30], tgt: [.03, -.012, 0], fov: .30, def: [2.3, 2.6, 6.5] },
+    wide: { cam: [-.46, .19, 1.30], tgt: [.03, -.012, 0], fov: .28, def: [3.1, 3.4, 8] },
     tall: { cam: [-.34, .18, 1.30], tgt: [.10, -.045, 0], fov: .27, def: [2.1, 1.9, 7] },
   };
 

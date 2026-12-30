@@ -86,15 +86,15 @@ export function bryla(cv,D,baza,opt={}){
  /** zamienia części na instancje */
  function instancje(s){
   const{b,c}=s,F=D.fronty.find(x=>x.id===c.f),K=D.korpusy.find(x=>x.id===c.k),W=c.w/1000,G=c.g/1000,I=[];
-  const mat={front:[F.tekstura,lin(F.tekstura?F.ton||'#ffffff':F.kolor),F.rodzaj==='lakier'?.62:.5],korpus:[K.tekstura,lin(K.tekstura?K.ton||'#ffffff':K.kolor),.55],metal:[0,lin('#26282a'),.35],chrom:[0,lin('#a9aeb0'),.25]};mat.hdf=[0,mat.korpus[1].map(x=>K.tekstura?x*.62:x*.94),.7];mat.plecyf=mat.front;const Fd=D.fronty.find(x=>x.id===c.d);if(Fd)mat.drzwi=[Fd.tekstura,lin(Fd.tekstura?Fd.ton||'#ffffff':Fd.kolor),Fd.rodzaj==='lakier'?.62:.5];if(K.tekstura)mat.hdf[0]=K.tekstura;
+  const mat={front:[F.tekstura,lin(F.tekstura?F.ton||'#ffffff':F.kolor),F.rodzaj==='lakier'?.62:.5],korpus:[K.tekstura,lin(K.tekstura?K.ton||'#ffffff':K.kolor),.55],metal:[0,lin('#26282a'),.35],chrom:[0,lin('#33363a'),.3]};mat.hdf=[0,mat.korpus[1].map(x=>K.tekstura?x*.62:x*.94),.7];mat.plecyf=mat.front;const Fd=D.fronty.find(x=>x.id===c.d);if(Fd)mat.drzwi=[Fd.tekstura,lin(Fd.tekstura?Fd.ton||'#ffffff':Fd.kolor),Fd.rodzaj==='lakier'?.62:.5];if(K.tekstura)mat.hdf[0]=K.tekstura;
   const dod=(tx,kol,ro,x,y,z,dx,dy,dz,px=0,pz=0,a=0,ty=0,uo=0,vo=0,poz=0,od=1)=>I.push({tx:(ty===2||ty===7?'~':ty===6?'@':ty===9?'%':'')+(tx||''),f:[x,y,z,dx,dy,dz,px,pz,a,od,...kol,ro,uo,vo,poz,ty]});
   for(const[iu,s0]of(s.ustawienie||[0]).entries()){const x0=-W/2+s0;
   const kom=c.t==='komoda',wy=wysuw(b,c);
   b.cz.forEach((q,i)=>{const[tx,kol,ro]=mat[q.mat],M=q.m<0?0:b.X[q.m]/1000,otw=s.otwarte?s.otwarte(q.m,iu):0,a=q.os!=null?otw*Math.PI/2*q.kier:0,lico=q.rola==='front'||q.rola==='szuflada',
-    poz=lico?+kom:!/Bok|boczna|Podpora|Przegroda|Plecy/.test(q.n)&&q.dx>q.dy?1:0,wys=q.rola==='szuflada'&&wy.id.has(q.id)?otw*wy.mm/1000:0;
+    poz=lico?+kom:!/Bok|boczna|Plecy/.test(q.n)&&q.dx>q.dy?1:0,wys=q.rola==='szuflada'&&wy.id.has(q.id)?otw*wy.mm/1000:0;
    const z=q.z/1000+wys,X=x0+q.x/1000,Y=q.y/1000,dx=q.dx/1000,dy=q.dy/1000;
    // fronty jednego mebla idą z tego samego arkusza forniru: słoje przechodzą przez szczeliny
-   const uo=lico?.37:(q.m<0?0:los(q.m+3)*1.7)-(M+x0)+(poz?los(i)*.9:0),vo=lico?(kom?.18:los(q.m+9)*1.3):poz?los(i*3+1)*1.7:/Bok|Podpora/.test(q.n)?los(i)*1.5:0;
+   const uo=lico?.37:(q.m<0?0:los(q.m+3)*1.7)-(M+x0)+(poz?los(i)*.9:0),vo=lico?(kom?.18:los(q.m+9)*1.3):poz?los(i*3+1)*1.7:/Bok/.test(q.n)?los(i)*1.5:0;
    dod(tx,kol,ro,X,Y,z,dx,dy,q.dz/1000,q.os!=null?x0+q.os/1000:0,0,a,q.kolo?3:tx?1:q.mat==='front'||q.mat==='drzwi'?8:0,poz?vo:uo,poz?uo:vo,poz,q.n?.975+.05*los(i*5+2):1);
    if(lico&&q.n&&!a&&!wys)dod('',[.004,.004,.004],1,X-.003,Y-.003,q.z/1000+.0004,dx+.006,dy+.006,.001);
    if(wys&&q.n){const[t2,k2,r2]=mat.korpus,D1=Math.max(.05,Math.min(G-.06,.42)),h=Math.min(dy-.06,.2),p=(x,y,zz,a,b,d)=>dod(t2,k2,r2,x,y,zz,a,b,d,0,0,0,t2?1:0,los(i),los(i+4),1);p(X+.02,Y+.03,z-D1,.013,h,D1);p(X+dx-.033,Y+.03,z-D1,.013,h,D1);p(X+.033,Y+.03,z-D1,dx-.066,h,.013);p(X+.033,Y+.03,z-D1,dx-.066,.01,D1);
@@ -140,7 +140,7 @@ export function bryla(cv,D,baza,opt={}){
   if(plot){if(gl.getSyncParameter(plot,gl.SYNC_STATUS)!==gl.SIGNALED)return dalej();gl.deleteSync(plot);plot=null;const dt=performance.now()-t0;if(dt>50&&krok>2)krok--;else if(dt<20&&krok<8)krok++;if(dt>180&&++wolno>1)CEL=16}
   if(k>=CEL)return opt.gotowe?.();bufor(cv.width,cv.height);for(let i=0;i<krok&&k<CEL;i++)przebieg();wynik();plot=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);t0=performance.now();gl.flush();dalej()}
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();utrata=true;opt.utrata?.()});
- return{ustaw,rozmiar(w,h,dpr){const m=Math.min(dpr,2,Math.sqrt(3.2e6/(w*h)));const a=Math.round(w*m),b=Math.round(h*m);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b;k=0}},gotowaTekstura:()=>Promise.all(Object.values(tex).map(t=>t.p)),licz(n){bufor(cv.width,cv.height);k=0;for(let i=0;i<n;i++)przebieg();wynik()},stop(){cancelAnimationFrame(raf);raf=0}}}
+ return{ustaw,rozmiar(w,h,dpr){const m=Math.min(dpr,2,Math.sqrt(3.2e6/(w*h)));const a=Math.round(w*m),b=Math.round(h*m);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b;k=0}},gotowaTekstura:()=>Promise.all(Object.values(tex).map(t=>t.p)),licz(n){bufor(cv.width,cv.height);k=0;for(let i=0;i<n;i++)przebieg();wynik()},/** gotowa klatka trafia do obrazka w tym samym zadaniu, zanim przeglądarka wyczyści bufor */zdjecie(x,y,w,h){wynik();const k=cv.width/cv.clientWidth,o=document.createElement('canvas');o.width=Math.min(1200,Math.round(w*k));o.height=Math.round(o.width*h/w);o.getContext('2d').drawImage(cv,x*k,y*k,w*k,h*k,0,0,o.width,o.height);return o.toDataURL('image/webp',.86)}}}
 
 /** rzut punktu (w metrach, x od środka) na ekran; lico frontu jest zawsze w skali 1:1 */
 export const rzut=(q,x,y,z=0)=>{const k=q.d/(q.d-z);return[q.cx+x*q.s*k,q.base-(q.yc+(y-q.yc)*k)*q.s]};

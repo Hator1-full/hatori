@@ -268,7 +268,7 @@ def quickcalc(r=''):
 
 BEFORE_AFTER = '''<section class="sec sec-paper" id="przed-po"><div class="wrap">
   <div class="sec-head"><h2 class="h2 rv">Ta sama firma, inna strona.</h2><p class="rv">Przesuń suwak. Przykład poglądowy: obie wersje przygotowaliśmy sami dla fikcyjnego studia detailingu.</p></div>
-  <div class="ba rv" id="ba"><img src="{r}img/new/po.webp" alt="Po zmianie: ciemna strona z wyraźną ofertą, ceną i przyciskiem rezerwacji" width="1440" height="900" loading="lazy">
+  <div class="ba rv" id="ba"><img src="{r}img/new/po.webp" alt="Po zmianie: ciemna strona z wyraźną ofertą i przyciskiem zapisu" width="1440" height="900" loading="lazy">
     <div class="ba-old"><img src="{r}img/new/przed.webp" alt="Przed zmianą: przestarzała strona z drobnym tekstem i bez cennika" width="1440" height="900" loading="lazy"></div>
     <span class="ba-tag ba-l">Przed</span><span class="ba-tag ba-r">Po</span><i class="ba-bar"></i>
     <input type="range" min="0" max="100" value="42" aria-label="Porównaj starą i nową stronę"></div>

@@ -4,41 +4,35 @@ export {data};
 export const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const PRO={she:['She','her','stays','has','was','reaches'],he:['He','his','stays','has','was','reaches'],they:['They','their','stay','have','were','reach']};
 const pro=p=>PRO[p.p||'they'];
-export const hh=h=>h+':00';
+/** 15 -> 3pm, the way a rota on a British kitchen wall says it. */
+export const hh=h=>(h%12||12)+(h%24<12?'am':'pm');
 export const gbp=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 export const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 export const who=(st,id)=>st.people.find(p=>p.id===id);
 export const len=s=>s.to-s.from;
 const start=s=>s.d*24+s.from,end=s=>s.d*24+s.to,on=(st,id)=>st.shifts.filter(s=>s.who===id);
 export const hours=(st,id)=>on(st,id).reduce((a,s)=>a+len(s),0);
-export const cost=(st,id)=>Math.round(st.shifts.reduce((a,s)=>a+(s.who&&(!id||s.who===id)?len(s)*who(st,s.who).wage:0),0)*100)/100;
 /** Adds an absence to a list: times of one day that overlap or touch become one. */
 export const absent=(off,d,from,to)=>{const hit=off.filter(o=>o.d===d&&o.from<=to&&o.to>=from);return[...off.filter(o=>!hit.includes(o)),{d,from:Math.min(from,...hit.map(o=>o.from)),to:Math.max(to,...hit.map(o=>o.to))}]};
-/** What is left of day `d` for this person, all absences together: '', 'Day off', 'Free until 17:00', 'Free from 12:00', 'Free 12:00 to 17:00' or 'Busy 10–12'. */
+/** What is left of day `d` for this person, all absences together: '', 'Day off', 'Off from 5pm', 'Off until 12pm', 'Free 12pm to 5pm' or 'Busy 10am to 11am'. */
 export const dayOff=(p,d)=>{
   const a=p.off.reduce((l,o)=>o.d===d?absent(l,d,o.from,o.to):l,[]).sort((x,y)=>x.from-y.from),z=a.at(-1);if(!z)return'';
   const early=a[0].from<=0,late=z.to>=24;
-  return early&&late&&a.length<2?'Day off':early&&late&&a.length===2?`Free ${hh(a[0].to)} to ${hh(z.from)}`:a.length<2&&early?`Free from ${hh(z.to)}`:a.length<2&&late?`Free until ${hh(z.from)}`:`Busy ${a.map(o=>`${o.from}–${o.to}`).join(', ')}`;
+  return early&&late&&a.length<2?'Day off':early&&late&&a.length===2?`Free ${hh(a[0].to)} to ${hh(z.from)}`:a.length<2&&early?`Off until ${hh(z.to)}`:a.length<2&&late?`Off from ${hh(z.from)}`:`Busy ${a.map(o=>`${hh(o.from)} to ${hh(o.to)}`).join(', ')}`;
 };
 
-// `st.last` is when each person finished in the week before, in hours counted from this Monday, so -2 is Sunday 22:00
-const nearest=(st,id,mine,s)=>mine.filter(x=>x.d!==s.d).map(x=>({by:x.id,gap:start(x)>start(s)?start(x)-end(s):start(s)-end(x)})).concat(st.last?.[id]==null?[]:{gap:start(s)-st.last[id]}).sort((a,b)=>a.gap-b.gap)[0];
-/** Hours between shift `s` and the closest other shift of that person. */
-export const restAround=(st,id,s)=>nearest(st,id,on(st,id).filter(x=>x.id!==s.id),s)?.gap;
+const nearest=(mine,s)=>mine.filter(x=>x.d!==s.d).map(x=>({by:x.id,gap:start(x)>start(s)?start(x)-end(s):start(s)-end(x)})).sort((a,b)=>a.gap-b.gap)[0];
 
 /** Everything that stops person `id` from working shift `s`. `skip`: shifts they would hand over first. */
 export function problems(st,id,s,skip=[]){
   const p=who(st,id),mine=on(st,id).filter(x=>x.id!==s.id&&!skip.includes(x.id)),out=[],{max,rest}=st.rules;
   if(s.skill&&!p.skills.includes(s.skill))out.push({k:'skill',t:data.skills[s.skill].no,s:data.skills[s.skill].lacks});
   const c=mine.find(x=>x.d===s.d);if(c)out.push({k:'clash',by:c.id,t:'Already working',s:`is already on from ${hh(c.from)} to ${hh(c.to)}`});
-  const o=p.off.find(o=>o.d===s.d&&o.from<s.to&&o.to>s.from);if(o){const w=dayOff(p,s.d);out.push({k:'off',t:w,s:w==='Day off'?`has ${DAYS[s.d]} off`:w[0]==='F'?`is only f${w.slice(1)}`:`is b${w.slice(1)}`})}
-  const r=nearest(st,id,mine,s);if(r&&r.gap<rest)out.push({k:'rest',by:r.by,gap:r.gap,t:`${r.gap} h rest`,s:`would get ${r.gap} hours of rest`});
-  const h=mine.reduce((a,x)=>a+len(x),0)+len(s);if(h>max)out.push({k:'hours',h,t:`${h} hours`,s:`would be at ${h} hours`});
+  const o=p.off.find(o=>o.d===s.d&&o.from<s.to&&o.to>s.from);if(o){const w=dayOff(p,s.d);out.push({k:'off',t:w,s:w==='Day off'?`has ${DAYS[s.d]} off`:w[0]==='F'?`is only f${w.slice(1)}`:`is ${w[0].toLowerCase()+w.slice(1)}`})}
+  const r=nearest(mine,s);if(r&&r.gap<rest)out.push({k:'rest',by:r.by,gap:r.gap,t:`Only ${r.gap} h rest`,s:`would get only ${r.gap} hours of rest`});
+  const h=mine.reduce((a,x)=>a+len(x),0)+len(s);if(h>max)out.push({k:'hours',h,t:`Over ${max} hours`,s:`would be at ${h} hours`});
   return out;
 }
-/** Every rule the rota breaks right now (only a person moving shifts by hand can cause these). */
-export const warnings=st=>{const seen=new Set,out=[];for(const s of st.shifts)if(s.who)for(const b of problems(st,s.who,s)){const key=[s.who,b.k,...(b.by?[s.id,b.by].sort():b.k==='hours'?[]:[s.id])].join();if(!seen.has(key)){seen.add(key);out.push({...b,who:s.who,shift:s.id,ids:[s.id,b.by].filter(Boolean)})}}return out};
-
 export function apply(st,moves){
   const n=structuredClone(st);
   for(const m of moves){
@@ -47,20 +41,17 @@ export function apply(st,moves){
   }
   return n;
 }
-/** Who can take shift `s`: first one person, then a chain of two moves. Most free hours goes first, then the lower wage. */
+/** Who can take shift `s`: first one person, then a chain of two moves. Fewest hours goes first. */
 export function cover(st,s,not=[]){
-  const rank=(a,b)=>hours(st,a.id)-hours(st,b.id)||a.wage-b.wage,free=st.people.filter(p=>!not.includes(p.id)).sort(rank);
+  const free=st.people.filter(p=>!not.includes(p.id)).sort((a,b)=>hours(st,a.id)-hours(st,b.id));
   const one=free.find(p=>!problems(st,p.id,s).length);if(one)return[{id:s.id,to:one.id}];
-  let best=null;
   for(const p of free)for(const x of on(st,p.id)){
     if(problems(st,p.id,s,[x.id]).length)continue;
     const t=apply(st,[{id:s.id,to:p.id},{id:x.id,to:null}]),q=free.find(q=>q!==p&&!problems(t,q.id,x).length);
-    if(q){const mv=[{id:s.id,to:p.id},{id:x.id,to:q.id}],c=cost(apply(st,mv));if(!best||c<best.c)best={mv,c}}
+    if(q)return[{id:s.id,to:p.id},{id:x.id,to:q.id}];
   }
-  return best&&best.mv;
+  return null;
 }
-/** True when everybody in `moves` can really work what they are given. Checked again right before an offer is accepted. */
-export const fine=(st,moves)=>{const n=apply(st,moves);return moves.flatMap(m=>m.at?[[m.id+'a',m.to],[m.id+'b',m.and]]:[[m.id,m.to]]).every(([id,p])=>!p||!problems(n,p,n.shifts.find(s=>s.id===id)).length)};
 /** Two people share one shift, at least three hours each. */
 export function split(st,s,not=[]){
   const can=(a,b)=>st.people.filter(p=>!not.includes(p.id)&&!problems(st,p.id,{...s,from:a,to:b}).length);
@@ -160,21 +151,17 @@ export function read(text,st,sender){
   return r;
 }
 const partWord=r=>r.from===0&&r.to===24?'':r.from===0&&r.to===12?' morning':r.from===12&&r.to===17?' afternoon':r.from===17&&r.to===24?' evening':r.from===0?` before ${hh(r.to)}`:r.to===24?` after ${hh(r.from)}`:` ${hh(r.from)} to ${hh(r.to)}`;
-export const readBack=(r,st)=>{const n=who(st,r.who).name,d=(r.days.length===7?'all week':list(r.days.map(x=>DAYS[x])))+partWord(r),o=r.other&&who(st,r.other).name;
-  return{off:`${n} can't work ${d}`,swap:`${n} wants to swap ${d} with ${o}`,give:`${n} asks ${o} to take ${d}`,take:`${n} can work ${d}`,mine:`${n} asks about ${pro(who(st,r.who))[1]} own shifts`}[r.kind]||''};
 
 // ---------- answering ----------
-export const label=s=>`${DAYS[s.d]} ${s.say} shift`,poss=n=>n+(n.endsWith('s')?"'":"'s");
+export const label=s=>`${DAYS[s.d]} ${s.say} shift`;
 function fits(st,p,s){ // one true sentence about why this person can do it; st is the week after the move
-  const[He,,stay,has,was,reach]=pro(p),h=hours(st,p.id),before=on(st,p.id).filter(x=>end(x)<=start(s)&&x.id!==s.id).map(end).concat(st.last?.[p.id]??[]),g=before.length?start(s)-Math.max(...before):99,M=st.rules.max;
+  const[He,,stay,has,was,reach]=pro(p),h=hours(st,p.id),before=on(st,p.id).filter(x=>end(x)<=start(s)&&x.id!==s.id).map(end),g=before.length?start(s)-Math.max(...before):99,M=st.rules.max;
   return`${He} ${h<M?`${stay} under ${M} hours`:`${reach} ${M} hours, the limit,`} and ${g<48?`${has} had ${g} hours of rest`:`${was} off the day before`}.`;
 }
-/** The rule in one plain sentence. `now`: it is already so, not just proposed. */
-export function refuse(st,p,s,b,now){
-  const x=b.by&&st.shifts.find(y=>y.id===b.by);
-  if(b.k==='rest'&&x){const[a,c]=start(x)<start(s)?[x,s]:[s,x];return`${p.name} ${now?'finishes':'would finish'} at ${hh(a.to)} on ${DAYS[a.d]} and ${now?'starts':'start'} at ${hh(c.from)} on ${DAYS[c.d]}. That is ${b.gap} hours of rest, and your rule is ${st.rules.rest}.`}
-  if(b.k==='rest'){const L=st.last[p.id],d=Math.floor((L-1)/24);return`${p.name} finished at ${hh(L-d*24)} last ${DAYS[d+7]} and ${now?'starts':'would start'} at ${hh(s.from)} on ${DAYS[s.d]}. That is ${b.gap} hours of rest, and your rule is ${st.rules.rest}.`}
-  if(b.k==='hours')return`${p.name} ${now?'is':'would be'} at ${b.h} hours, and your limit is ${st.rules.max}.`;
+/** The rule in one plain sentence. */
+function refuse(st,p,s,b){
+  if(b.k==='rest'){const x=st.shifts.find(y=>y.id===b.by),[a,c]=start(x)<start(s)?[x,s]:[s,x];return`${p.name} would finish at ${hh(a.to)} on ${DAYS[a.d]} and start at ${hh(c.from)} on ${DAYS[c.d]}. That is ${b.gap} hours of rest, and the minimum is ${st.rules.rest}.`}
+  if(b.k==='hours')return`${p.name} would be at ${b.h} hours, and the limit is ${st.rules.max}.`;
   return`${p.name} ${b.s}.`;
 }
 function whyNot(st,s,not){
@@ -185,23 +172,20 @@ function whyNot(st,s,not){
 const reason=b=>(b.find(x=>x.k==='clash')||b[0])?.t||'';
 export const reasons=(st,s,not=[])=>Object.fromEntries(st.people.filter(p=>!not.includes(p.id)).map(p=>[p.id,reason(problems(st,p.id,s))]));
 
-/** What can still be done about shift `id`, which nobody has. `not`: who can't work it. Worked out again when the rules change. */
-export function offer(st,id,not){
-  const s=st.shifts.find(x=>x.id===id),nm=i=>who(st,i).name,mv=cover(st,s,not),sp=!mv&&split(st,s,not);
-  if(mv){const[a,b]=mv,say=`${nm(a.to)} takes the ${label(s)}${b?`, and ${nm(b.to)} takes the ${label(st.shifts.find(x=>x.id===b.id))}`:''}.`;return{say:`The ${label(s)} can be covered now.`,opts:[{label:b?`Assign ${nm(a.to)} and ${nm(b.to)}`:`Assign ${nm(a.to)}`,moves:mv,say}]}}
-  if(sp)return{say:`No one is free for the whole ${label(s)}. ${nm(sp.to)} can work until ${hh(sp.at)} and ${nm(sp.and)} can start then.`,opts:[{label:`Split between ${nm(sp.to)} and ${nm(sp.and)}`,moves:[sp],say:`${nm(sp.to)} works ${sp.at-s.from} hours and ${nm(sp.and)} the other ${s.to-sp.at}. The shift is covered.`}]};
-  const near=st.people.filter(p=>!not.includes(p.id)).map(p=>[p,problems(st,p.id,s)]).filter(([,b])=>b.length===1&&['off','hours'].includes(b[0].k)).slice(0,2);
-  return{say:`No one can cover the ${label(s)}. ${whyNot(st,s,not)}`+(near.length?` You can still ask ${list(near.map(n=>n[0].name)).replace(' and ',' or ')}.`:' The shift stays unassigned.'),
-    opts:near.map(([p,b])=>({label:`Assign ${p.name} anyway`,force:true,moves:[{id,to:p.id}],say:`${p.name} takes the ${label(s)} as an exception. The shift stays marked, because ${pro(p)[0].toLowerCase()} ${b[0].s}.`}))};
+/** What can still be done about shift `s`, which nobody can take whole. `not`: who can't work it. */
+function offer(st,s,not){
+  const sp=split(st,s,not),nm=i=>who(st,i).name;
+  if(sp)return{say:`No one is free for the whole ${label(s)}. ${nm(sp.to)} can work until ${hh(sp.at)} and ${nm(sp.and)} can take over.`,opts:[{label:`Split between ${nm(sp.to)} and ${nm(sp.and)}`,moves:[sp],say:`${nm(sp.to)} works ${sp.at-s.from} hours and ${nm(sp.and)} works ${s.to-sp.at}. The shift is covered.`}]};
+  return{say:`No one can cover the ${label(s)}. ${whyNot(st,s,not)} The manager decides what happens next.`,opts:[]};
 }
 
 /** The shifts of the sender that a message touches. */
 export const hit=(st,r)=>st.shifts.filter(s=>s.who===r.who&&r.days.includes(s.d)&&s.from<r.to&&s.to>r.from);
 /** The one entry point: a message in, a new week and an honest sentence out. */
 export function handle(st,text,sender){
-  const r=read(text,st,sender),me=who(st,r.who),out={st,r,kind:r.kind,read:readBack(r,st),moves:[],why:{},opts:[],ok:false,say:''};
+  const r=read(text,st,sender),me=who(st,r.who),out={st,r,kind:r.kind,moves:[],why:{},opts:[],ok:false,say:''};
   const no=(say,opts=[])=>Object.assign(out,{say,opts});
-  if(r.kind==='mine'){const a=on(st,me.id).sort((x,y)=>start(x)-start(y));return Object.assign(out,{ok:true,say:a.length?`${me.name} is on ${list(a.map(s=>`${DAYS[s.d]} ${s.from}–${s.to}`))}. That is ${hours(st,me.id)} hours.`:`${me.name} has no shifts this week.`})}
+  if(r.kind==='mine'){const a=on(st,me.id).sort((x,y)=>start(x)-start(y));return Object.assign(out,{ok:true,say:a.length?`${me.name} is on ${list(a.map(s=>`${DAYS[s.d]} ${hh(s.from)} to ${hh(s.to)}`))}. That is ${hours(st,me.id)} hours.`:`${me.name} has no shifts this week.`})}
   if(r.kind==='late')return no("Being late does not change the rota. If you can't work at all, please say which day and I will look for cover.");
   if(r.kind==='nowho')return no('Please say who you want to swap with, for example "Can I swap Saturday with Ola?"'.replace('Ola',st.people.find(p=>p.id!==sender)?.name||'Ola'));
   if(r.kind==='noday')return no('Please say which day, for example "Can\'t do Friday evening".');
@@ -233,11 +217,9 @@ export function handle(st,text,sender){
     if(!mine.length)return no(`${me.name} isn't on ${list(r.days.map(x=>DAYS[x]))}${partWord(r)}, so there is nothing to hand over.`);
     const s=mine[0],x=r.kind==='swap'&&st.shifts.find(y=>y.who===o.id&&y.d===s.d);
     if(mine.length>1)return no(`That covers ${mine.length} shifts. Name one day and I'll check it with ${o.name}.`);
-    // the rules may change while the answer is on the screen
-    out.again=w=>{const q=handle(w,text,sender);return q.ok?{say:x?'This swap is possible now.':`${o.name} can take it now.`,opts:[{label:x?'Swap the shifts':`Give it to ${o.name}`,moves:q.moves,say:q.say}]}:q};
     const mv=x?[{id:s.id,to:o.id},{id:x.id,to:me.id}]:[{id:s.id,to:o.id}],free1=apply(st,mv.map(m=>({id:m.id,to:null}))),bo=problems(free1,o.id,s)[0],bm=x&&problems(free1,me.id,x)[0];
     if(bo||bm){
-      const p=bo?o:me,z=bo?s:x,alt=cover(st,s,[me.id,o.id]);out.why={[s.id]:{[p.id]:(bo||bm).t}};out.focus=[s.id,x&&x.id].filter(Boolean);
+      const p=bo?o:me,z=bo?s:x,alt=cover(st,s,[me.id,o.id]);
       return no(`${x?'This swap is not possible.':`${o.name} can't take it.`} ${refuse(free1,p,z,bo||bm)}`,alt&&alt.length===1?[{label:`Give it to ${who(st,alt[0].to).name} instead`,moves:alt,say:`${who(st,alt[0].to).name} takes the ${label(s)}.`}]:[]);
     }
     out.moves=mv;out.st=apply(st,mv);
@@ -260,58 +242,29 @@ export function handle(st,text,sender){
     const by={};for(const[,mv]of done)for(const m of mv)(by[m.to]??=new Set).add(DAYS[st.shifts.find(s=>s.id===m.id).d]);const n=Object.entries(by);
     say.push(list(n.map(([id,d])=>`${who(st,id).name} takes ${list([...d])}`))+`. ${n.length===1?'That stays':n.length===2?'Both stay':'All of them stay'} within ${st.rules.max} hours, with at least ${st.rules.rest} hours’ rest.`);
   }
-  if(stuck.length){const id=stuck[0].id,x=(out.again=w=>offer(w,id,[me.id]))(out.st);out.opts=x.opts;say.push(stuck.length>1?x.say.replace(/^No one can cover the/,`No one can cover ${stuck.length} of these shifts, starting with the`):x.say)}
+  if(stuck.length){const id=stuck[0].id,x=offer(out.st,out.st.shifts.find(s=>s.id===id),[me.id]);out.opts=x.opts;say.push(stuck.length>1?x.say.replace(/^No one can cover the/,`No one can cover ${stuck.length} of these shifts, starting with the`):x.say)}
   out.say=say.join(' ');return out;
 }
 
-/** Why person `p` can't take shift `s`, in everyday words. */
-export const plain=(p,s,b)=>b.k==='clash'?'is already working':b.k==='off'&&p.off.some(o=>o.d===s.d&&o.from===17&&o.to===24)?'asked for that evening off too':b.s.startsWith('has ')?'has the day off':b.s;
 /** The same answer the way a colleague would text it: one short line for one dropped shift. `hi` opens it. */
 export function brief(q,before,hi='No problem'){
-  const me=who(before,q.r.who).name,s=before.shifts.find(x=>q.r.days.includes(x.d)&&x.who===q.r.who),[a,b]=q.moves,nm=m=>who(before,m.to);
-  if(q.kind==='take'&&a)return`Thanks, ${me}. ${DAYS[before.shifts.find(x=>x.id===a.id).d]} is yours again.`;
-  if(q.kind!=='off'||!s)return q.say;
-  if(b){const x=before.shifts.find(y=>y.id===b.id);return`${hi}, ${me}. ${nm(a).name} has it, and ${nm(b).name} takes ${pro(nm(a))[1]} ${x.d===s.d?x.say+' shift':label(x)}.`}
-  if(a)return`${hi}, ${me}. ${nm(a).name} has it.`;
-  return`Sorry, ${me}. No one’s available. ${nobody(q,s)}`;
-}
-/** Why nobody has shift `s` after the answer `q`: the people with the right skill, each with a reason. */
-export function nobody(q,s){
-  const no={};for(const p of q.st.people)if((p.id!==q.r.who||q.kind==='take')&&(!s.skill||p.skills.includes(s.skill)))(no[plain(p,s,problems(q.st,p.id,s)[0])]??=[]).push(p.name);
-  const why=Object.entries(no).map(([t,n])=>`${list(n)} ${n.length>1?t.replace(/^is /,'are ').replace(/^has /,'have '):t}`);
-  return why.length?`${why.length===2?why.join(', and '):list(why)}.`:`The others ${data.skills[s.skill].lackMany}.`;
+  const me=who(before,q.r.who).name,[a,b]=q.moves,nm=m=>who(before,m.to);
+  if(!a)return`Sorry, ${me}. No one else can do it, so I’ve let your manager know.`;
+  const x=b&&before.shifts.find(y=>y.id===b.id);
+  return`${hi}, ${me}. ${nm(a).name} has it${b?`, and ${nm(b).name} takes ${pro(nm(a))[1]} ${x.d===q.r.days[0]?x.say+' shift':label(x)}`:''}.`;
 }
 
 // ---------- making weeks ----------
 const shiftsFor=kind=>{const k=data.kinds[kind];return Array.from({length:k.days},(_,d)=>k.shifts.map(s=>({id:`${d}-${s.k}`,d,...s,who:null}))).flat()};
-export const example=()=>({kind:'cafe',name:data.kinds.cafe.example,rules:{...data.rules},people:structuredClone(data.people),shifts:shiftsFor('cafe').map(s=>({...s,who:data.week[s.k][s.d]})),log:[]});
-export function make(kind,name,people,rules=data.rules,last){
-  let st={kind,name,rules:{...rules},people:people.map((p,i)=>({off:[],...p,id:'p'+i})),shifts:shiftsFor(kind),log:[],...(last&&{last})};
+export const example=()=>({kind:'cafe',name:data.kinds.cafe.example,rules:{...data.rules},people:structuredClone(data.people),shifts:shiftsFor('cafe').map(s=>({...s,who:data.week[s.k][s.d]}))});
+export function make(kind,name,people){
+  let st={kind,name,rules:{...data.rules},people:people.map((p,i)=>({off:[],...p,id:'p'+i})),shifts:shiftsFor(kind)};
   for(const s of st.shifts){const mv=cover(st,s);if(mv)st=apply(st,mv)}
   return st;
 }
-/** The week after for the same team: same rules, a new plan, last week's days off are over. The rest after last week's final shifts still counts. */
-export function nextWeek(st,mon){
-  const gone=(Math.round((Date.parse(mon)-Date.parse(st.mon))/864e5)||7)*24,last={};for(const s of st.shifts)if(s.who)last[s.who]=Math.max(last[s.who]??-1e4,end(s)-gone);
-  if(st.people[0].id!=='ola')return{...make(st.kind,st.name,st.people.map(p=>({...p,off:[]})),st.rules,last),mon};
-  // the example has its usual week; only shifts that break a rule this time go to somebody else
-  let n={...example(),rules:{...st.rules},last,mon};
-  for(const{id,who:w}of n.shifts){const s=n.shifts.find(x=>x.id===id);if(s.who!==w||!problems(n,w,s).length)continue;n=apply(n,[{id,to:null}]);const mv=cover(n,s,[w]);if(mv)n=apply(n,mv)}
-  return n;
-}
 /** Which shifts nobody has, in one sentence. */
 export const needs=st=>{const a=st.shifts.filter(s=>!s.who),n=a.map(s=>`${DAYS[s.d]} ${s.say}`);return!a.length?'':a.length<2?`The ${n[0]} shift needs cover.`:a.length<4?`The ${list(n)} shifts need cover.`:`${a.length} shifts need cover, starting with the ${n[0]} shift.`};
-/** `st.mon` is the Monday this rota is for, as 2027-01-04. It is saved with the rota and never moves by itself. */
-export const monday=st=>{const[y,m,d]=st.mon.split('-').map(Number);return new Date(y,m-1,d)};
 /** Monday of the week after `now`. */
 export const nextMonday=(now=new Date)=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());d.setDate(d.getDate()+(8-(d.getDay()||7)));return d};
-const dayOf=(mon,d)=>new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+d),two=n=>String(n).padStart(2,'0');
-export const iso=(d,j='')=>[d.getFullYear(),two(d.getMonth()+1),two(d.getDate())].join(j);
-const sorted=(st,id)=>st.shifts.filter(s=>!id||s.who===id).sort((a,b)=>start(a)-start(b));
-export const csv=(st,mon,id)=>{const q=v=>{v=String(v);if(/^[=+\-@\t]/.test(v))v="'"+v;return/[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
-  return'\ufeff'+[['Date','Day','Start','End','Shift','Person','Hours','Wage cost (GBP)'],...sorted(st,id).map(s=>[iso(dayOf(mon,s.d),'-'),DAYS[s.d],hh(s.from),hh(s.to),s.name,s.who?who(st,s.who).name:'Unassigned',len(s),s.who?(len(s)*who(st,s.who).wage).toFixed(2):''])].map(r=>r.map(q).join(',')).join('\r\n')};
-/** Floating local time on purpose: a 7:00 shift is 7:00 wherever the café is. */
-export const ics=(st,mon,id)=>{const x=v=>v.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),fold=l=>l.replace(/(.{60})(?=.)/gu,'$1\r\n '),stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
-  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Weekmend//Rota//EN',...sorted(st,id).filter(s=>s.who).flatMap(s=>{const d=iso(dayOf(mon,s.d));return['BEGIN:VEVENT',`UID:${d}-${s.id}@weekmend.example`,`DTSTAMP:${stamp}`,`DTSTART:${d}T${two(s.from)}0000`,`DTEND:${d}T${two(s.to)}0000`,`SUMMARY:${x(`${id?'':who(st,s.who).name+', '}${s.name}, ${st.name}`)}`,'END:VEVENT']}),'END:VCALENDAR',''].map(fold).join('\r\n')};
-/** £ per month before VAT. Yearly billing costs ten months. */
-export const price=(people,places,yearly)=>{const p=data.price,m=Math.max(0,people-p.free)*p.person+(places-1)*p.place;return{month:yearly?m*p.yearMonths/12:m,year:yearly?m*p.yearMonths:m*12,saved:m*(12-p.yearMonths)}};
+/** £ a month before VAT. */
+export const price=people=>Math.max(0,people-data.price.free)*data.price.person;

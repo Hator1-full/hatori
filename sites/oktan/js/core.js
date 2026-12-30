@@ -3,7 +3,7 @@ export const DAY = 864e5, POZA = 100, DOWOZ = 150, KM_DOBA = 250;
 /** jedno zdanie o kilometrach, wszędzie takie samo */
 export const limitKm = auto => `${KM_DOBA}\u00a0km na dobę w cenie, każdy kolejny kilometr\u00a0${auto.nadkm}\u00a0zł`;
 /** jedno zdanie o kaucji na stronie auta, w rezerwacji i w potwierdzeniu */
-export const KAUCJA = 'Blokujemy ją na karcie przy odbiorze albo przyjmujemy przelewem najpóźniej dzień wcześniej. Zwalniamy po oględzinach auta.';
+export const KAUCJA = 'Blokujemy ją na karcie przy odbiorze i zwalniamy po oględzinach auta.';
 /** pola kontaktowe: true, gdy wpis wygląda na prawdziwy */
 export const POLA = {
   imie: v => /^\p{L}[\p{L}'’.-]*(\s+\p{L}[\p{L}'’.-]*)+$/u.test(v.trim()),
@@ -52,8 +52,8 @@ export const wolny = (id, d) => d > today() && diff(today(), d) <= 180 && !zajet
 export const wolneOd = (id, a, b) => { for (let d = a; d <= b; d = plus(d, 1)) if (!wolny(id, d)) return false; return true; };
 /** dopłata za odbiór danego dnia, domyślnie w południe */
 export const doplata = (d, h = 12) => poza(d, h) ? POZA : 0;
-/** Najbliższy termin na n dób, który da się zarezerwować, także z odbiorem w niedzielę i święto (wtedy z dopłatą). bez = tylko bez dopłaty. Tego samego używa scena, cennik, strona auta i rezerwacja. */
-export function termin(id, n = 1, bez = false) { for (let i = 1; i <= 180 - n; i++) { const d = plus(today(), i); if (!(bez && doplata(d)) && wolneOd(id, d, plus(d, n))) return [d, plus(d, n)]; } return null; }
+/** Najbliższy termin na n dób, który da się zarezerwować, także z odbiorem w niedzielę i święto (wtedy z dopłatą). Tego samego używa scena, strona auta i rezerwacja. */
+export function termin(id, n = 1) { for (let i = 1; i <= 180 - n; i++) { const d = plus(today(), i); if (wolneOd(id, d, plus(d, n))) return [d, plus(d, n)]; } return null; }
 /** jak oddać auto danego dnia o danej godzinie */
 export const zwrot = (d, h) => poza(d, h) ? 'Mamy wtedy zamknięte, więc zostaw auto na placu przy Racławickiej i wrzuć kluczyk do skrytki.' : 'Oddajesz auto u nas przy Racławickiej.';
 export const pierwszy = id => termin(id)?.[0] ?? null;

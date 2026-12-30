@@ -2,7 +2,7 @@
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const NB = '\u00a0', q = new URLSearchParams(location.search), R = document.body.dataset.r;
-const zl = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, NB) + NB + 'zł';
+const tys = n => String(n).replace(/\B(?=(\d{3})+$)/g, NB);
 const ile = (n, a, b, c) => n + NB + (n === 1 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? b : c);
 const spokojnie = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const doMiejsca = (el, block = 'center') => el.scrollIntoView({block, behavior: spokojnie ? 'auto' : 'smooth'});
@@ -65,7 +65,7 @@ let teraz = czasPL();
 const napisy = [() => { const g = G(teraz), h = teraz.getHours() + teraz.getMinutes() / 60, tak = !!g && h >= g[0] && h < g[1], dalej = [1, 2, 3, 4, 5, 6].find(i => G(plus(teraz, i))), DN = ['w niedzielę', 'w poniedziałek', 'we wtorek', 'w środę', 'w czwartek', 'w piątek', 'w sobotę'];
   const txt = tak ? `Dziś otwarte do${NB}${g[1]}:00` : g && h < g[0] ? `Dziś otwieramy o${NB}9:00` : `Teraz zamknięte, otwieramy ${dalej === 1 ? 'jutro' : DN[plus(teraz, dalej).getDay()].replace(' ', NB)} o${NB}9:00`;
   $$('[data-stan]').forEach(e => e.textContent = txt); }];
-// ostatnia wizyta zaczyna się godzinę przed zamknięciem, bo najdłuższa, z jazdą próbną, trwa 60 minut
+// ostatnia wizyta zaczyna się godzinę przed zamknięciem, bo z jazdą próbną trwa 60 minut
 // przykładowo zajęte godziny, stałe dla danego dnia
 const zajete = (d, h) => (d.getDate() * 7 + h * 5 + d.getMonth()) % 4 === 0;
 const godziny = d => { const g = G(d), dzis = ten(d, teraz); return g ? Array.from({length: g[1] - g[0]}, (_, i) => g[0] + i).map(h => [h, zajete(d, h) || dzis && h <= teraz.getHours() + 1]) : []; };
@@ -83,15 +83,9 @@ if (fi) {
   const lista = $('[data-lista]'), W = $$('.wz', lista), st = $('[data-wynik]'), re = $('[data-reset]'), m = mgla(lista, 0), zmiana = przez(m);
   if (m) { const wys = () => { const w = $('.wz:not([hidden])', lista); if (w) m.c.style.height = w.offsetHeight + 18 + 'px'; }; wys(); new ResizeObserver(wys).observe(W[0]); addEventListener('resize', wys); }
   for (const s of $$('select', fi)) if ([...s.options].some(o => o.value === q.get(s.name))) s.value = q.get(s.name);
-  const NAPED = {benzyna: 'silnik benzynowy', diesel: 'silnik Diesla', elektryczny: 'napęd elektryczny'};
-  const roznice = (d, f) => [f.nadwozie && d.nadwozie !== f.nadwozie && `nadwozie ${d.nadwozie}`, f.paliwo && d.paliwo !== f.paliwo && NAPED[d.paliwo], f.cena && +d.cena > +f.cena && `cena wyższa o${NB}${zl(d.cena - f.cena)}`].filter(Boolean);
-  const kara = (d, f) => (f.nadwozie && d.nadwozie !== f.nadwozie ? 3 : 0) + (f.paliwo && d.paliwo !== f.paliwo ? 4 : 0) + (f.cena ? Math.max(0, d.cena / f.cena - 1) * 10 : 0);
-  // podobne = zgadza się nadwozie albo paliwo, a cena jest wyższa najwyżej o jedną czwartą
-  const podobne = (d, f) => !(f.nadwozie && f.paliwo && d.nadwozie !== f.nadwozie && d.paliwo !== f.paliwo) && !(f.cena && d.cena > f.cena * 1.25);
   const licz = () => {
-    const f = Object.fromEntries(new FormData(fi)), ok = W.filter(w => !roznice(w.dataset, f).length), blisko = ok.length ? null : W.filter(w => podobne(w.dataset, f)).sort((a, b) => kara(a.dataset, f) - kara(b.dataset, f))[0], pok = ok.length ? ok : blisko ? [blisko] : [];
-    const opis = blisko ? `Takiego auta teraz nie mamy. Najbliżej jest ${blisko.dataset.naz}: ${roznice(blisko.dataset, f).join(', ')}.` : !ok.length ? 'Takiego ani podobnego auta teraz nie mamy. Zmień nadwozie, paliwo albo cenę.' : ile(ok.length, 'auto', 'auta', 'aut');
-    return {f, pok, opis};
+    const f = Object.fromEntries(new FormData(fi)), pok = W.filter(({dataset: d}) => (!f.nadwozie || d.nadwozie === f.nadwozie) && (!f.paliwo || d.paliwo === f.paliwo) && (!f.cena || +d.cena <= +f.cena));
+    return {f, pok, opis: pok.length ? ile(pok.length, 'auto', 'auta', 'aut') : 'Takiego auta teraz nie mamy na placu.'};
   };
   // liczba, linki i zdjęcia zmieniają się razem; do tej chwili stara lista nie przyjmuje kliknięć
   const ustaw = ({f, pok, opis}) => { st.textContent = opis; re.hidden = !Object.values(f).some(Boolean); lista.inert = false; W.forEach(w => w.hidden = !pok.includes(w)); lista.prepend(...pok); if (m) m.c.hidden = !pok.length; if (!pok.length) return null; const i = $('img', pok[0]); i.loading = 'eager'; return i; };
@@ -102,17 +96,27 @@ if (fi) {
   ustaw(licz());
 }
 
-/* strona auta: galeria */
+/* strona auta: galeria i ta sama galeria na całym ekranie */
 const gal = $('[data-gal]');
 if (gal) {
-  const u = $('ul', gal), L = [...u.children]; let nr = 0, st = 0;
-  const pisz = i => { nr = i; $('[data-gn]', gal).textContent = `${i + 1} z ${L.length}`; L.forEach((x, k) => k === i ? x.removeAttribute('aria-hidden') : x.setAttribute('aria-hidden', 'true')); };
-  const idz = i => { pisz((i + L.length) % L.length); u.scrollTo({left: L[nr].offsetLeft - L[0].offsetLeft, behavior: spokojnie ? 'auto' : 'smooth'}); };
-  $$('[data-g]', gal).forEach(b => b.onclick = () => idz(nr + +b.dataset.g));
-  u.onkeydown = e => { const k = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (k) { e.preventDefault(); idz(nr + k); } };
-  // po przesunięciu palcem numer bierze się z miejsca, w którym lista stanęła
-  const stoi = () => pisz(Math.round(u.scrollLeft / (L[1].offsetLeft - L[0].offsetLeft)));
-  if ('onscrollend' in window) u.onscrollend = stoi; else u.onscroll = () => { clearTimeout(st); st = setTimeout(stoi, 140); };
+  const slajdy = (g, klawisze) => {
+    const u = $('ul', g), L = [...u.children]; let nr = 0, st = 0;
+    const pisz = i => { nr = i; $('[data-gn]', g).textContent = `${i + 1} z ${L.length}`; L.forEach((x, k) => k === i ? x.removeAttribute('aria-hidden') : x.setAttribute('aria-hidden', 'true')); };
+    const idz = (i, odRazu) => { pisz((i + L.length) % L.length); const a = L[nr], z = L[0]; u.scrollTo({left: a.offsetLeft - z.offsetLeft, top: a.offsetTop - z.offsetTop, behavior: odRazu || spokojnie ? 'instant' : 'smooth'}); };
+    $$('[data-g]', g).forEach(b => b.onclick = () => idz(nr + +b.dataset.g));
+    klawisze.addEventListener('keydown', e => { const k = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (k) { e.preventDefault(); idz(nr + k); } });
+    // po przesunięciu palcem liczy się zdjęcie najbliżej środka, chyba że poprzednie nadal widać w całości (na telefonie pełny ekran przewija się w dół i mieści kilka)
+    const stoi = () => { if (!u.clientWidth) return; const o = u.getBoundingClientRect(), r = x => x.getBoundingClientRect(), a = r(L[nr]), d = x => Math.abs(r(x).left + r(x).width / 2 - o.left - o.width / 2) + Math.abs(r(x).top + r(x).height / 2 - o.top - o.height / 2); if (a.left > o.left - 2 && a.right < o.right + 2 && a.top > o.top - 2 && a.bottom < o.bottom + 2) return; pisz(L.indexOf(L.reduce((x, y) => d(y) < d(x) ? y : x))); };
+    if ('onscrollend' in window) u.onscrollend = stoi; else u.onscroll = () => { clearTimeout(st); st = setTimeout(stoi, 140); };
+    return {idz, nr: () => nr, u};
+  };
+  const maly = slajdy(gal, $('ul', gal)), okno = el('dialog', {className: 'pelny', ariaLabel: $('ul', gal).getAttribute('aria-label')}), X = $('[data-pelny]', gal);
+  okno.append(el('ul', {tabIndex: 0}, ...$$('li img', gal).map(i => el('li', {}, el('img', {srcset: i.srcset, sizes: '(max-aspect-ratio:1/1) 200vw, 100vw', src: i.src, alt: i.alt, width: 2000, height: 1125, loading: 'lazy'})))), $('.gal-s', gal).cloneNode(true));
+  const z = $('[data-pelny]', okno); z.ariaLabel = 'Zamknij'; $('path', z).setAttribute('d', 'M5 5l14 14M19 5L5 19'); z.onclick = () => okno.close();
+  document.body.append(okno); const duzy = slajdy(okno, okno);
+  const otworz = () => { okno.showModal(); duzy.idz(maly.nr(), true); z.focus(); };
+  okno.addEventListener('close', () => { maly.idz(duzy.nr(), true); X.focus({preventScroll: true}); });
+  X.onclick = otworz; maly.u.addEventListener('click', otworz); maly.u.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); otworz(); } });
 }
 
 /* dolny pasek na telefonie: tylko gdy na ekranie nie ma dużego przycisku, a przy następnym aucie i niżej już nie */
@@ -122,23 +126,23 @@ if (pa) { const wid = new Set(), io = new IntersectionObserver(E => { E.forEach(
 /* pola formularzy */
 const blad = (f, n, t) => { const b = $(`[data-bl=${n}]`, f), p = f.elements[n]?.nodeType ? f.elements[n] : b.closest('fieldset'); b.textContent = t; b.id ||= 'bl-' + n; p.setAttribute('aria-describedby', b.id); t ? p.setAttribute('aria-invalid', 'true') : p.removeAttribute('aria-invalid'); return !t; };
 const telOk = v => /^(\+?48|0048)?[1-9]\d{8}$/.test(v.trim().replace(/(\d)[ \u00a0-](?=\d)/g, '$1')), imieOk = v => /^\p{L}+([ '’-]\p{L}+)*$/u.test(v) && v.length > 1, kmOk = v => /^[1-9]\d{0,6}$|^[1-9]\d{0,2}([ .\u00a0])\d{3}(\1\d{3})?$/.test(v.trim()) && +v.replace(/\D/g, '') <= 1500000;
-const pierwszy = f => { const x = $('[aria-invalid=true]', f); if (x) { (x.matches('fieldset') ? $('.godzs input:enabled', x) || $('input:enabled', x) : x).focus({preventScroll: true}); doMiejsca(x); } };
+const pierwszy = f => { const x = $('[aria-invalid=true]', f); if (x) { (x.matches('fieldset') ? $('.godzs input', x) || $('input', x) : x).focus({preventScroll: true}); doMiejsca(x); } };
 const czysc = f => f.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) blad(f, e.target.name, ''); });
 
 /* oględziny */
 const og = $('[data-ogl]');
 if (og) {
-  const f = $('form', og), DN = ['ndz.', 'pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.'], CZAS = {'Na placu': 45, 'Z jazdą próbną': 60, 'Wideorozmowa': 20}; let D = [], klucz = '';
+  const f = $('form', og), DN = ['ndz.', 'pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.']; let D = [], klucz = '';
   if (AUTA.some(a => a.id === q.get('auto'))) f.auto.value = q.get('auto');
-  const godz = () => $('[data-godz]').replaceChildren(...(D[f.elements.dzien.value] ? godziny(D[f.elements.dzien.value]) : []).map(([h, x]) => el('label', {}, el('input', {type: 'radio', name: 'godz', value: String(h), disabled: x}), el('span', {}, h + ':00', x ? el('i', {className: 'vh'}, ' zajęte') : ''))));
-  const stan = () => { const d = D[f.elements.dzien.value], h = f.elements.godz && f.elements.godz.value; return {auto: AUTA.find(a => a.id === f.auto.value), d, h, typ: f.typ.value, imie: f.imie.value.trim(), tel: f.tel.value.trim()}; };
+  const godz = () => $('[data-godz]').replaceChildren(...(D[f.elements.dzien.value] ? godziny(D[f.elements.dzien.value]) : []).filter(x => !x[1]).map(([h]) => el('label', {}, el('input', {type: 'radio', name: 'godz', value: String(h)}), el('span', {}, h + ':00'))));
+  const stan = () => { const d = D[f.elements.dzien.value], h = $('.godzs input:checked', f)?.value; return {auto: AUTA.find(a => a.id === f.auto.value), d, h, imie: f.imie.value.trim(), tel: f.tel.value.trim()}; };
   const kiedy = s => s.d ? data(s.d) + (s.h ? `, godz.${NB}${s.h}:00` : '') : 'Wybierz dzień i godzinę';
   // terminy na teraz, z zachowaniem wyboru; true = wybrany termin już przepadł
   const przelicz = () => {
     teraz = czasPL(); const N = wolneDni(8), k = JSON.stringify(N.map(d => [+d, godziny(d)])); if (k === klucz) return false;
     const s = klucz ? stan() : {}; klucz = k; D = N;
-    $('[data-dni]').replaceChildren(...D.map((d, i) => el('label', {}, el('input', {type: 'radio', name: 'dzien', value: String(i), checked: !!s.d && ten(d, s.d)}), el('span', {}, el('small', {}, DN[d.getDay()]), `${d.getDate()}.${String(d.getMonth() + 1).padStart(2, '0')}`)))); godz();
-    if (!s.h) return false; const g = $(`[name=godz][value="${s.h}"]:enabled`, f); if (g) g.checked = true; return !g;
+    $('[data-dni]').replaceChildren(...D.map((d, i) => el('label', {}, el('input', {type: 'radio', name: 'dzien', value: String(i), checked: s.d ? ten(d, s.d) : !i}), el('span', {}, el('small', {}, DN[d.getDay()]), `${d.getDate()}.${String(d.getMonth() + 1).padStart(2, '0')}`)))); godz();
+    if (!s.h) return false; const g = $(`[name=godz][value="${s.h}"]`, f); if (g) g.checked = true; return !g;
   };
   const MINAL = 'Ten termin już minął. Wybierz inny.', wroc = () => { if (przelicz()) blad(f, 'termin', MINAL); };
   // stare zdjęcie znika od razu po zmianie auta, nowe pokazuje się dopiero wczytane
@@ -150,13 +154,13 @@ if (og) {
     e.preventDefault(); const minal = przelicz(), s = stan();
     const ok = [blad(f, 'termin', minal ? MINAL : !s.d ? 'Wybierz dzień i godzinę.' : !s.h ? 'Wybierz godzinę.' : ''), blad(f, 'imie', imieOk(s.imie) ? '' : 'Wpisz imię.'), blad(f, 'tel', telOk(s.tel) ? '' : 'Wpisz 9 cyfr numeru.')].every(Boolean);
     if (!ok) return pierwszy(f);
-    zapis = s; $('[data-podsum]').replaceChildren(...[['Auto', s.auto.nazwa], ['Termin', kiedy(s)], ['Rodzaj', `${s.typ}, ${CZAS[s.typ]}${NB}minut`], ['Imię', s.imie], ['Telefon', s.tel]].map(([a, b]) => el('div', {}, el('dt', {}, a), el('dd', {}, b))));
-    $('[data-gdzie]').textContent = s.typ === 'Wideorozmowa' ? 'Zadzwonimy o umówionej godzinie i pokażemy auto na żywo.' : `Auto będzie czekało na placu przy ul.${NB}Brzozowej w${NB}Poznaniu.`; f.hidden = true; og.classList.add('gotowe'); $('h1', og).textContent = 'Termin zarezerwowany'; const k = $('[data-ok]'); k.hidden = false; k.focus({preventScroll: true}); doMiejsca($('h1', og), 'start');
+    zapis = s; $('[data-podsum]').replaceChildren(...[['Auto', s.auto.nazwa], ['Termin', kiedy(s)], ['Imię', s.imie], ['Telefon', s.tel]].map(([a, b]) => el('div', {}, el('dt', {}, a), el('dd', {}, b))));
+    $('[data-gdzie]').textContent = `Auto będzie czekało na placu przy ul.${NB}Brzozowej w${NB}Poznaniu.`; f.hidden = true; og.classList.add('gotowe'); $('h1', og).textContent = 'Termin zarezerwowany'; const k = $('[data-ok]'); k.hidden = false; k.focus({preventScroll: true}); doMiejsca($('h1', og), 'start');
   };
   $('[data-zmien]').onclick = () => { f.hidden = false; og.classList.remove('gotowe'); $('h1', og).textContent = 'Umów oględziny'; $('[data-ok]').hidden = true; wroc(); ($('.dni input:checked') || $('.dni input')).focus({preventScroll: true}); doMiejsca($('.dni')); };
   $('[data-ics]').onclick = () => {
-    const {d, auto, typ} = zapis, h = +zapis.h, p = n => String(n).padStart(2, '0'), t = (min = 0) => `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}T${p(h + Math.floor(min / 60))}${p(min % 60)}00`;
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Brzozowa Auto//PL', 'BEGIN:VEVENT', `UID:${t()}-${auto.id}@brzozowa-auto.example`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;TZID=Europe/Warsaw:${t()}`, `DTEND;TZID=Europe/Warsaw:${t(CZAS[typ])}`, `SUMMARY:Oględziny ${auto.nazwa}, ${typ.toLowerCase()}`, typ === 'Wideorozmowa' ? 'LOCATION:Rozmowa wideo' : 'LOCATION:ul. Brzozowa\\, Poznań', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const {d, auto} = zapis, h = +zapis.h, p = n => String(n).padStart(2, '0'), t = (g = 0) => `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}T${p(h + g)}0000`;
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Brzozowa Auto//PL', 'BEGIN:VEVENT', `UID:${t()}-${auto.id}@brzozowa-auto.example`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;TZID=Europe/Warsaw:${t()}`, `DTEND;TZID=Europe/Warsaw:${t(1)}`, `SUMMARY:Oględziny ${auto.nazwa}`, 'LOCATION:ul. Brzozowa\\, Poznań', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const u = URL.createObjectURL(new Blob([ics], {type: 'text/calendar'})); el('a', {href: u, download: 'ogledziny.ics'}).click(); setTimeout(() => URL.revokeObjectURL(u), 2000);
   };
   przelicz(); foto(); document.addEventListener('visibilitychange', () => document.hidden || wroc()); addEventListener('pageshow', () => { if (f.elements.dzien.value && !$('.godzs input')) godz(); wroc(); foto(); }); $('.btn', f).disabled = false;
@@ -165,9 +169,8 @@ if (og) {
 /* sprzedaj auto */
 const sp = $('[data-spr]');
 if (sp) {
-  const f = $('form', sp), F = []; ['auto', 'rok'].forEach(n => { if (q.get(n)) f[n].value = q.get(n).slice(0, f[n].maxLength); });
-  const W = $$('[name=wady]', f), nic = W.at(-1), inna = W.at(-2), pg = $('[data-podgl]'), opis = $('[data-plik]').textContent;
-  W.forEach(w => w.onchange = () => { if (w.checked) w === nic ? W.forEach(x => x !== nic && (x.checked = false)) : nic.checked = false; blad(f, 'wady', ''); if (!inna.checked) blad(f, 'opis', ''); });
+  const f = $('form', sp), F = [];
+  const pg = $('[data-podgl]'), opis = $('[data-plik]').textContent;
   const podgl = () => { pg.replaceChildren(...F.map((p, i) => el('button', {type: 'button', ariaLabel: 'Usuń zdjęcie ' + (i + 1), onclick() { F.splice(i, 1); podgl(); }}, el('img', {src: p, alt: ''}), 'Usuń'))); $('[data-plik]').textContent = F.length ? `${ile(F.length, 'zdjęcie', 'zdjęcia', 'zdjęć')} z 6` : opis; };
   // data: zamiast blob:, bo CSP strony z demo przepuszcza tylko data:
   const czytaj = p => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ok(''); r.readAsDataURL(p); });
@@ -184,11 +187,11 @@ if (sp) {
   czysc(f); $('button.btn', f).disabled = false;
   f.onsubmit = e => {
     e.preventDefault(); const r = f.rok.value.trim(), km = f.km.value.replace(/\D/g, ''), max = teraz.getFullYear();
-    const ok = [blad(f, 'auto', /\p{L}{2}/u.test(f.auto.value) && f.auto.value.trim().length > 2 ? '' : 'Wpisz markę i model.'), blad(f, 'rok', /^\d{4}$/.test(r) && r >= 1950 && r <= max ? '' : `Wpisz rok od 1950 do ${max}.`), blad(f, 'km', kmOk(f.km.value) ? '' : 'Wpisz pełny przebieg, na przykład 158 000.'), blad(f, 'tel', telOk(f.tel.value) ? '' : 'Wpisz 9 cyfr numeru.'), blad(f, 'wady', W.some(w => w.checked) ? '' : 'Zaznacz wady albo „Brak wad”.'), blad(f, 'opis', !inna.checked || /\p{L}{3}/u.test(f.opis.value) ? '' : 'Opisz tę usterkę.')].every(Boolean);
+    const ok = [blad(f, 'auto', /\p{L}{2}/u.test(f.auto.value) && f.auto.value.trim().length > 2 ? '' : 'Wpisz markę i model.'), blad(f, 'rok', /^\d{4}$/.test(r) && r >= 1950 && r <= max ? '' : `Wpisz rok od 1950 do ${max}.`), blad(f, 'km', kmOk(f.km.value) ? '' : 'Wpisz pełny przebieg, na przykład 158 000.'), blad(f, 'tel', telOk(f.tel.value) ? '' : 'Wpisz 9 cyfr numeru.')].every(Boolean);
     if (!ok) return pierwszy(f);
     // potwierdzenie dopiero, gdy wszystkie wybrane zdjęcia są wczytane
     if (trwa) { const n = wy.textContent; wy.disabled = true; wy.textContent = 'Wczytujemy zdjęcia'; return kolejka.then(() => { wy.disabled = false; wy.textContent = n; const b = $('[data-bl=foto]'); b.textContent ? doMiejsca(b) : f.requestSubmit(); }); }
-    $('[data-pods]').textContent = `${f.auto.value.trim()}, ${r}, ${zl(+km).replace('zł', 'km')}. ${nic.checked ? 'Bez zgłoszonych wad.' : 'Zgłoszone wady: ' + W.filter(x => x.checked).map(x => x.value.toLowerCase()).join(', ') + '.'}${f.opis.value.trim() ? ` Opis: ${f.opis.value.trim().replace(/[.\s]+$/, '')}.` : ''}${F.length ? ` Zdjęcia: ${F.length}.` : ''} Oddzwonimy pod numer ${f.tel.value.trim()} w${NB}ciągu jednego dnia roboczego.`;
+    $('[data-pods]').textContent = `${f.auto.value.trim()}, ${r}, ${tys(+km)}${NB}km.${f.opis.value.trim() ? ` Opis: ${f.opis.value.trim().replace(/[.\s]+$/, '')}.` : ''}${F.length ? ` Zdjęcia: ${F.length}.` : ''} Oddzwonimy pod numer ${f.tel.value.trim()} w${NB}ciągu jednego dnia roboczego.`;
     f.hidden = true; const k = $('[data-koniec]'); k.hidden = false; k.focus({preventScroll: true}); doMiejsca(k);
   };
 }
