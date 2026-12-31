@@ -313,7 +313,8 @@
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-konsult_cover.jpg",
       "status": "PUBLISHED",
       "ig_media_id": "18130931390033402",
-      "published_at": "2026-12-24T20:14+01:00"
+      "published_at": "2026-12-24T20:14+01:00",
+      "media_removed": true
     },
     {
       "id": "w4-reel-restauracje",
@@ -670,7 +671,8 @@
       ],
       "status": "PUBLISHED",
       "ig_media_id": "18150555274577743",
-      "published_at": "2026-12-24T17:13+01:00"
+      "published_at": "2026-12-24T17:13+01:00",
+      "media_removed": true
     },
     {
       "id": "n2-car-numer",
@@ -715,7 +717,8 @@
       ],
       "status": "PUBLISHED",
       "ig_media_id": "18113484449343261",
-      "published_at": "2026-12-24T15:14+01:00"
+      "published_at": "2026-12-24T15:14+01:00",
+      "media_removed": true
     },
     {
       "id": "st-kulisy2",
