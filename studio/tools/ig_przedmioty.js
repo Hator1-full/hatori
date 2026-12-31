@@ -22,7 +22,7 @@ const lg = (top, left = 440) => `<img class="lg" style="top:${top}px;left:${left
 const row = (a, b, c) => `<div class="row"><div>${a}<span>${b}</span></div><b>${c}</b></div>`;
 // typ: 'car' (1080×1350, lista slajdów) albo 'st' (1080×1920, jeden kadr); slajd = [tło, HTML na kartce, HTML poza kartką]
 const N = {
-  'car-start': { typ: 'car', date: '2026-12-28', at: '2026-12-28T12:13',
+  'car-start-2': { typ: 'car', date: '2027-01-02', at: '2027-01-02T12:13',
     caption: `Pierwszy raz u nas? To najkrótsza droga.
 
 Szkico robi strony internetowe dla firm: warsztatów, salonów, ekip remontowych, gabinetów, sklepów. Pracujemy w całej Polsce, a w Śremie i Poznaniu możemy się spotkać.
@@ -40,7 +40,7 @@ Masz już stronę? Wyślij nam jej adres w wiadomości albo wejdź na szkico.pl/
       ['kartka', `<h2>Co mam przygotować?</h2><div style="margin-top:34px">${row('Kilka zdjęć', 'telefon i&nbsp;dzienne światło wystarczą', '')}${row('Cennik', 'może być na kartce', '')}${row('Dwie minuty rozmowy', 'co robisz, gdzie i&nbsp;dla kogo', '')}${row('Logo', 'jeśli masz', '')}</div><p style="max-width:520px">Resztę układamy razem.</p>`],
       ['start', '', `<div class="top" style="top:96px;font-size:92px">Masz stronę?<br>Wyślij adres.</div><div class="top" style="top:310px;font-size:42px;font-weight:500;letter-spacing:-.01em">Sprawdzimy ją za darmo: szkico.pl/test</div><div class="top" style="top:1212px;font-size:42px;font-weight:500;letter-spacing:-.01em">Nie masz? Napisz, czym się zajmujesz.</div>`],
     ] },
-  'st-cennik': { typ: 'st', date: '2026-12-28', at: '2026-12-28T10:13', s: [['kartka9', `<h2>Cennik</h2><div style="margin-top:34px">${row('Landing', 'jedna usługa, jedna strona', zl('landing'))}${row('Wizytówka', 'oferta, cennik, godziny, mapa', zl('wizytowka'))}${row('Strona firmowa', 'do 5 podstron', zl('firmowa'))}${row('Sklep', 'koszyk, płatności, dostawa', 'od ' + zl('sklep'))}</div><p style="max-width:560px">Domena w&nbsp;cenie. Kwota na piśmie, zanim zaczniemy.</p>`]] },
+  'st-cennik-2': { typ: 'st', date: '2027-01-04', at: '2027-01-04T10:13', s: [['kartka9', `<h2>Cennik</h2><div style="margin-top:34px">${row('Landing', 'jedna usługa, jedna strona', zl('landing'))}${row('Wizytówka', 'oferta, cennik, godziny, mapa', zl('wizytowka'))}${row('Strona firmowa', 'do 5 podstron', zl('firmowa'))}${row('Sklep', 'koszyk, płatności, dostawa', 'od ' + zl('sklep'))}</div><p style="max-width:560px">Domena w&nbsp;cenie. Kwota na piśmie, zanim zaczniemy.</p>`]] },
   'st-zasady': { typ: 'st', date: '2026-12-30', at: '2026-12-30T10:13', s: [['kartka9', `<h2>Na kogo jest Twoja domena?</h2><p>Sprawdź na fakturze albo w panelu firmy, w&nbsp;której ją kupiono.</p><p>Jeśli widzisz tam nazwisko osoby, która robiła stronę, <b>to ona decyduje</b>, co się z&nbsp;adresem stanie.</p><p style="max-width:520px">U nas domena od pierwszego dnia jest <b class="red">na Ciebie</b>.</p>`]] },
   'st-test': { typ: 'st', date: '2027-01-02', at: '2027-01-02T10:13', s: [['kartka9', `<h2>Darmowy test strony</h2><div style="margin-top:34px">${row('Ty', 'wysyłasz adres strony', '')}${row('My', 'sprawdzamy numer, formularz i&nbsp;Google', '')}${row('Ty', 'dostajesz trzy rzeczy do poprawy', '')}</div><p style="max-width:540px">Bez haseł i&nbsp;bez wydzwaniania. Adres wyślij w&nbsp;wiadomości albo na <b>szkico.pl/test</b>.</p>`]] },
 };

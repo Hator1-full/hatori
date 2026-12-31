@@ -1,9 +1,9 @@
 import sys, json; sys.path.insert(0, __file__.rsplit('/specs/', 1)[0])
 from _base import build, cursor, vo, wt, subs, subs_js, vo_attach, SUB_CSS
-# ОХВАТ: «Ekspres za 3 000 zł? Biorę. Strona za 1 299 zł? Przemyślę.» 3D-кухня: экспресс и телефон с ценниками, ночью отвечает только сайт. Фирма вымышлена.
+# ОХВАТ: «Ekspres za 3 000 zł? Biorę. Strona za 790 zł? Przemyślę.» 3D-кухня: экспресс и телефон с ценниками, ночью отвечает только сайт. Фирма вымышлена.
 L, T, end = vo('reel-ekspres', 'e', [.2, .24, .2, .22, .24, 0])
 DUR = round(end + 1.8, 2)
-A = dict(kup=wt(L, T, 0, 'kupiony'), min=wt(L, T, 0, 'minut'), osi=wt(L, T, 1, 'trzysta'), mus=wt(L, T, 1, 'muszę'), prz=wt(L, T, 1, 'przemyśleć'), kaw=wt(L, T, 2, 'kawę'), tob=wt(L, T, 2, 'tobie'), kas=wt(L, T, 2, 'kasi'),
+A = dict(kup=wt(L, T, 0, 'kupiony'), min=wt(L, T, 0, 'minut'), mus=wt(L, T, 1, 'muszę'), prz=wt(L, T, 1, 'przemyśleć'), kaw=wt(L, T, 2, 'kawę'), tob=wt(L, T, 2, 'tobie'), kas=wt(L, T, 2, 'kasi'),
          cen=wt(L, T, 3, 'cennik'), nie=wt(L, T, 3, 'niedzielę'), pol=wt(L, T, 3, 'północy'), waz=wt(L, T, 4, 'ważna'), odp=wt(L, T, 4, 'odpisze'), zap=wt(L, T, 4, 'zapytanie'), eks=wt(L, T, 5, 'ekspres'), zad=wt(L, T, 5, 'żadnej'), str=wt(L, T, 5, 'strony'))
 css = SUB_CSS + '#sub{text-shadow:0 3px 18px rgba(4,20,16,.95)}#sub b.k{color:#FFA79F}' + r'''
 #room{position:absolute;inset:0;background:#0F2A24;overflow:hidden;perspective:2000px;perspective-origin:50% 42%}
@@ -65,16 +65,16 @@ body = f'''
    <div class="cup" id="u1" style="left:134px">Ty</div><div class="cup" id="u2" style="left:336px">Kasia</div></div></div>
  <div id="p"><div class="bk"></div><div class="bd"><div id="ps"><div class="sb"><span id="h1">wtorek 10:12</span><span id="h2" style="position:absolute;left:0;right:0;opacity:0">niedziela 0:00</span></div><div id="pc"><div class="im">{TABLE}<b>Stolarnia<br>Dąb</b></div>
    {''.join(f'<div class="rw">{n}<b>{c}</b></div>' for n, c in [('Stół dębowy', 'od&nbsp;2400&nbsp;zł'), ('Blat na wymiar', 'od&nbsp;650&nbsp;zł'), ('Ława', 'od&nbsp;900&nbsp;zł'), ('Krzesło', 'od&nbsp;380&nbsp;zł'), ('Regał', 'od&nbsp;1100&nbsp;zł')])}<div class="cta">Zapytaj o&nbsp;termin</div></div></div></div></div>
- <div class="tg" id="t1" style="transform:translateZ(160px)">3&nbsp;000&nbsp;zł</div><div class="tg" id="t2" style="transform:translateZ(130px)">1&nbsp;299&nbsp;zł</div>
+ <div class="tg" id="t1" style="transform:translateZ(160px)">3&nbsp;000&nbsp;zł</div><div class="tg" id="t2" style="transform:translateZ(130px)">790&nbsp;zł</div>
  <div id="ok" style="transform:translateZ(190px)">KUPIONY</div>
  <div id="nt"><b>Nowe zapytanie</b><span>Stół dębowy, na kiedy?</span></div>
  <div class="say" id="s1" style="left:1730px;top:540px;transform:translateZ(170px)">Przemyślę.</div>
  <div class="say" id="s2" style="left:590px;top:770px;transform:translateZ(300px)">Ile za stół dębowy?</div>
 </div></div></div>
 <div id="ng"></div><div id="top"></div><div id="bot"></div>
-<div id="hook"><div class="a">Ekspres za 3&nbsp;000&nbsp;zł? Biorę.</div><div class="b">Strona za 1&nbsp;299&nbsp;zł? Przemyślę.</div></div>
+<div id="hook"><div class="a">Ekspres za 3&nbsp;000&nbsp;zł? Biorę.</div><div class="b">Strona za 790&nbsp;zł? Przemyślę.</div></div>
 <img id="lg" src="assets/szkico-lockup-light.svg" alt=""><div id="tag">Stolarnia w&nbsp;rolce jest wymyślona</div>
-{subs(L, {'tysiące', 'minut', 'trzysta', 'przemyśleć', 'kasi', 'cennik', 'północy', 'zapytanie', 'strony'})}
+{subs(L, {'tysiące', 'minut', 'dziewięćdziesiąt', 'przemyśleć', 'kasi', 'cennik', 'północy', 'zapytanie', 'strony'})}
 {cursor()}
 '''
 js = subs_js(L, T) + f'const A={json.dumps(A)},DUR={DUR};' + r'''

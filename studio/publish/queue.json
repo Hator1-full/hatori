@@ -1036,7 +1036,7 @@
       "id": "reel-ekspres",
       "date": "2027-01-03",
       "at": "2027-01-03T12:13",
-      "caption": "Ekspres do firmy: trzy tysiące, decyzja w pięć minut. Strona za 1 299 zł: „muszę to przemyśleć”. I tak od stycznia do kwietnia.\n\nNie mamy nic do kawy, sami pijemy za dużo. Tylko że ekspres pracuje dla Ciebie i Kasi, a strona dla klientów. Pokazuje cennik w niedzielę o północy, kiedy Ty śpisz, a ktoś właśnie wybiera stolarza.\n\nCo u Was w firmie kupiono szybciej: ekspres czy stronę?\n\nWyślij to komuś, kto ma świetny ekspres i żadnej strony. Stolarnia w rolce jest wymyślona, cena ekspresu przykładowa.\n\n#stronainternetowa #małafirma #własnafirma #biznes #szkico",
+      "caption": "Ekspres do firmy: trzy tysiące, decyzja w pięć minut. Strona za 790 zł: „muszę to przemyśleć”. I tak od stycznia do kwietnia.\n\nNie mamy nic do kawy, sami pijemy za dużo. Tylko że ekspres pracuje dla Ciebie i Kasi, a strona dla klientów. Pokazuje cennik w niedzielę o północy, kiedy Ty śpisz, a ktoś właśnie wybiera stolarza.\n\nCo u Was w firmie kupiono szybciej: ekspres czy stronę?\n\nWyślij to komuś, kto ma świetny ekspres i żadnej strony. Stolarnia w rolce jest wymyślona, cena ekspresu przykładowa.\n\n#stronainternetowa #małafirma #własnafirma #biznes #szkico",
       "type": "REELS",
       "media": [
         "https://hator1-full.github.io/hatori/media/ig/reel-ekspres.mp4"
@@ -1166,6 +1166,33 @@
       "type": "STORY",
       "media": [
         "https://hator1-full.github.io/hatori/media/ig/st-test.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "car-start-2",
+      "date": "2027-01-02",
+      "at": "2027-01-02T12:13",
+      "caption": "Pierwszy raz u nas? To najkrótsza droga.\n\nSzkico robi strony internetowe dla firm: warsztatów, salonów, ekip remontowych, gabinetów, sklepów. Pracujemy w całej Polsce, a w Śremie i Poznaniu możemy się spotkać.\n\nNa slajdach: kto odbiera telefon, ile to kosztuje, na kogo jest domena i co przygotować.\n\nMasz już stronę? Wyślij nam jej adres w wiadomości albo wejdź na szkico.pl/test. Napiszemy, co pęka jako pierwsze. Za darmo.\n\n#stronainternetowa #stronadlafirmy #małafirma #śrem #szkico",
+      "type": "CAROUSEL",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/car-start-2_01.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-start-2_02.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-start-2_03.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-start-2_04.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-start-2_05.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-start-2_06.jpg"
+      ],
+      "status": "READY_TO_PUBLISH",
+      "hold": "nowe ceny: zamiana za car-start z 28.12, czeka, aż właściciel zgodzi się usunąć starą karuzelę"
+    },
+    {
+      "id": "st-cennik-2",
+      "date": "2027-01-04",
+      "at": "2027-01-04T10:13",
+      "type": "STORY",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/st-cennik-2.jpg"
       ],
       "status": "READY_TO_PUBLISH"
     }

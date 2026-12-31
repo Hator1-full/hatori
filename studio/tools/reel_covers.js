@@ -10,7 +10,7 @@ const INK = '#111213', WH = '#FFFFFF';
 const C = [
   ['reel-pani', .004, 520, 1480, `Ta pani pracuje<br>${r('w&nbsp;6&nbsp;firmach naraz.')}`, WH, '#FFB4AA'],
   ['reel-klocki', .30, 480, 1440, `Pierwsza wersja<br>${r('będzie brzydka.')}`, INK, '#A32822', 112],
-  ['reel-ekspres', .02, 500, 1440, `Ekspres za 3&nbsp;000 zł?<br>Biorę.<br>${r('Strona za 1&nbsp;299?')}`, WH, '#FFB4AA'],
+  ['reel-ekspres', .02, 500, 1440, `Ekspres za 3&nbsp;000 zł?<br>Biorę.<br>${r('Strona za 790&nbsp;zł?')}`, WH, '#FFB4AA'],
   ['reel-rentgen', .47, 500, 1440, `Tak widzi Cię klient.<br>${r('A&nbsp;tak widzi Cię<br>Google.')}`, WH, '#FF9A90'],
   ['reel-postanowienie', .4, 240, 1340, `Postanowienie:<br>strona firmy.<br>${r('Trzeci rok z&nbsp;rzędu.')}`, INK, '#A32822'],
   ['reel-glosowka', .5625, 420, 1440, `Nie umiesz<br>pisać tekstów?<br>${r('Nagraj głosówkę.')}`, WH, '#FFD98A'],

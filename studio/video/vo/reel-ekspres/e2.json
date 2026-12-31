@@ -1,45 +1,45 @@
 {
- "key": "c43cde2513",
- "text": "Strona za tysiąc trzysta? Muszę to przemyśleć.",
+ "key": "f30eae4c51",
+ "text": "Strona za siedemset dziewięćdziesiąt? Muszę to przemyśleć.",
  "tight": 1,
- "dur": 3.082449,
- "end": 3.082449,
- "stt": "Strona za tysiąc trzysta? Muszę to przemyśleć.",
+ "dur": 3.317551,
+ "end": 3.317551,
+ "stt": "Strona za siedemset dziewięćdziesiąt? Muszę to przemyśleć.",
  "words": [
   {
    "w": "Strona",
-   "s": 0.12,
-   "e": 0.48
+   "s": 0.16,
+   "e": 0.46
   },
   {
    "w": "za",
    "s": 0.54,
-   "e": 0.62
+   "e": 0.68
   },
   {
-   "w": "tysiąc",
-   "s": 0.7,
-   "e": 1.06
+   "w": "siedemset",
+   "s": 0.74,
+   "e": 1.12
   },
   {
-   "w": "trzysta?",
-   "s": 1.18,
-   "e": 1.6
+   "w": "dziewięćdziesiąt?",
+   "s": 1.2,
+   "e": 1.78
   },
   {
    "w": "Muszę",
-   "s": 1.98,
-   "e": 2.16
+   "s": 2.1,
+   "e": 2.3
   },
   {
    "w": "to",
-   "s": 2.2,
-   "e": 2.28
+   "s": 2.36,
+   "e": 2.44
   },
   {
    "w": "przemyśleć.",
-   "s": 2.3,
-   "e": 2.82
+   "s": 2.5,
+   "e": 3.04
   }
  ]
 }
