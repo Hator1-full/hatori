@@ -701,7 +701,8 @@
       ],
       "status": "PUBLISHED",
       "ig_media_id": "18091238462322646",
-      "published_at": "2026-12-24T10:14+01:00"
+      "published_at": "2026-12-24T10:14+01:00",
+      "media_removed": true
     },
     {
       "id": "st-ssl",
