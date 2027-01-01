@@ -888,7 +888,8 @@
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-swieta_cover.jpg",
       "status": "PUBLISHED",
       "ig_media_id": "18100649963267556",
-      "published_at": "2026-12-25T12:14+01:00"
+      "published_at": "2026-12-25T12:14+01:00",
+      "media_removed": true
     },
     {
       "id": "reel-crash",
