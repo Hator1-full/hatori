@@ -849,7 +849,8 @@
       ],
       "status": "PUBLISHED",
       "ig_media_id": "18367990795217859",
-      "published_at": "2026-12-25T17:13+01:00"
+      "published_at": "2026-12-25T17:13+01:00",
+      "media_removed": true
     },
     {
       "id": "st-swieta",
@@ -874,7 +875,8 @@
       ],
       "status": "PUBLISHED",
       "ig_media_id": "18129312571698992",
-      "published_at": "2026-12-25T15:14+01:00"
+      "published_at": "2026-12-25T15:14+01:00",
+      "media_removed": true
     },
     {
       "id": "reel-swieta",
@@ -903,7 +905,8 @@
       "cover": "https://hator1-full.github.io/hatori/media/ig/reel-crash_cover.jpg",
       "status": "PUBLISHED",
       "ig_media_id": "18143613175645503",
-      "published_at": "2026-12-25T20:14+01:00"
+      "published_at": "2026-12-25T20:14+01:00",
+      "media_removed": true
     },
     {
       "id": "st-salatka",
