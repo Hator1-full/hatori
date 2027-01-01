@@ -68,3 +68,5 @@
 | `music/bartmann-kwela-fella.mp3` | John Bartmann — «A Kwela Fella» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-glosowka | CC0 1.0 |
 | `music/loyalty-walking-shoes.mp3` | Loyalty Freak Music — «Walking Shoes» (chosic.com, github.com/SoundSafari/CC0-1.0-Music), reel-przycisk | CC0 1.0 |
 | `brand/plates/*`, `hf/assets-przycisk/*` | własne rendery Blender (`studio/tools/blender_przedmiot.py`), światło: HDRI `interior.exr` z pakietu Blender | CC0 1.0 |
+
+- Pismo odręczne w karuzeli car-zaliczka: Square Peg (Google Fonts, SIL OFL 1.1), studio/brand/fonts-hand/.

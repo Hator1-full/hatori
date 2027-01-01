@@ -1200,6 +1200,23 @@
         "https://hator1-full.github.io/hatori/media/ig/st-cennik-2.jpg"
       ],
       "status": "READY_TO_PUBLISH"
+    },
+    {
+      "id": "car-zaliczka",
+      "date": "2027-01-09",
+      "at": "2027-01-09T12:13",
+      "caption": "Najdroższe zdanie w umowie na stronę brzmi: „ustalimy później”.\n\nZanim przelejesz zaliczkę, poproś o pięć rzeczy na piśmie:\n– domena zapisana na Twoją firmę\n– liczba rund poprawek\n– data oddania i co się dzieje po terminie\n– hasła do domeny, hostingu i panelu\n– ile zapłacisz co roku\n\nPorządny wykonawca odpowie w jednej wiadomości. Nas też możesz tak sprawdzić, odpowiadamy na piśmie, zanim cokolwiek wpłacisz.\n\nKtórego punktu zabrakło w Twojej umowie?\n\nUmowa na zdjęciach jest wymyślona, a lista nie zastępuje porady prawnej.\n\n#stronainternetowa #stronadlafirmy #umowa #małafirma #szkico",
+      "type": "CAROUSEL",
+      "media": [
+        "https://hator1-full.github.io/hatori/media/ig/car-zaliczka_01.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-zaliczka_02.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-zaliczka_03.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-zaliczka_04.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-zaliczka_05.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-zaliczka_06.jpg",
+        "https://hator1-full.github.io/hatori/media/ig/car-zaliczka_07.jpg"
+      ],
+      "status": "READY_TO_PUBLISH"
     }
   ]
 }
