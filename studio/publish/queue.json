@@ -918,7 +918,8 @@
       ],
       "status": "PUBLISHED",
       "ig_media_id": "18103603862398803",
-      "published_at": "2026-12-26T10:14+01:00"
+      "published_at": "2026-12-26T10:14+01:00",
+      "media_removed": true
     },
     {
       "id": "st-zdanie",
@@ -1177,7 +1178,9 @@
       "media": [
         "https://hator1-full.github.io/hatori/media/ig/st-test.jpg"
       ],
-      "status": "READY_TO_PUBLISH"
+      "status": "PUBLISHED",
+      "ig_media_id": "18096466787244805",
+      "published_at": "2027-01-02T10:14+01:00"
     },
     {
       "id": "car-start-2",
